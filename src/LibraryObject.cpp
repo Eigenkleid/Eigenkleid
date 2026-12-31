@@ -1,4 +1,4 @@
-// EigenKleid: compiles object, class and script builtins.
+// Eigenkleid: compiles object, class and script builtins.
 // SPDX-License-Identifier: MPL-2.0
 #include "Instantiate.h"
 

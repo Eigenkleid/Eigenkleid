@@ -3,7 +3,7 @@
 
 Works on copies of .external/yalmip and .external/sedumi, which it fetches at the commits of packages.txt. The installer
 of SeDuMi compiles its C files with the 'mex' command of eigenkleid, which needs a C compiler and a BLAS library. SeDuMi
-has the GPL license: it is only used for these tests, and nothing of it becomes a part of EigenKleid.
+has the GPL license: it is only used for these tests, and nothing of it becomes a part of Eigenkleid.
 Each file of dev/tests counts as one test, except for globlib, which needs other solvers. Each test function counts too,
 named <folder>/<file>/<function>. The slowest file, bnb/test_bnb_sdpmiplib, needs about 20 minutes, more on a busy computer.
 A test that passed in baseline/yalmip-tests.txt and does not pass now is a regression.

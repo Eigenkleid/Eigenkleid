@@ -1,9 +1,9 @@
 // Runs the interpreter corpus files (tests/corpus/<name>.txt) and compares results with goldens from GNU Octave.
 // SPDX-License-Identifier: MPL-2.0
-#ifndef EigenKleid_tests_InterpCorpus_H
-#define EigenKleid_tests_InterpCorpus_H
+#ifndef Eigenkleid_tests_InterpCorpus_H
+#define Eigenkleid_tests_InterpCorpus_H
 
-#include "EigenKleid.h"
+#include "Eigenkleid.h"
 
 #include <cctype>
 #include <cmath>
@@ -17,10 +17,10 @@
 
 namespace interp {
 
-using EigenKleid::Array;
-using EigenKleid::ClassId;
+using Eigenkleid::Array;
+using Eigenkleid::ClassId;
 
-inline std::string dimText(const EigenKleid::Dims& d) {
+inline std::string dimText(const Eigenkleid::Dims& d) {
   std::string s;
   for (size_t k = 0; k < d.size(); ++k) s += (k ? "x" : "") + std::to_string(d[k]);
   return s;
@@ -43,7 +43,7 @@ inline std::string repr(const Array& v) {
     return s + "}";
   }
   if (v.is(ClassId::Struct)) {
-    const EigenKleid::StructData& d = v.structData();
+    const Eigenkleid::StructData& d = v.structData();
     std::string fields, parts;
     for (size_t f = 0; f < d.fields.size(); ++f) fields += (f ? "," : "") + d.fields[f];
     for (size_t k = 0; k < d.values.size(); ++k) parts += (k ? " ; " : "") + repr(d.values[k]);
@@ -104,12 +104,12 @@ inline void splitLine(const std::string& line, std::string& pre, std::string& ta
 // The kinds of errors that the goldens tell apart: a program with a missing function, a syntax error or too many
 // outputs does not reach the error that a case is about. No golden has the kind "internal".
 inline std::string errorKind(const std::exception& e) {
-  if (dynamic_cast<const EigenKleid::SyntaxError*>(&e)) return "error parse";
-  const auto* error = dynamic_cast<const EigenKleid::Error*>(&e);
-  if (!error || error->identifier().rfind("EigenKleid:internal:", 0) == 0) return "error internal";
+  if (dynamic_cast<const Eigenkleid::SyntaxError*>(&e)) return "error parse";
+  const auto* error = dynamic_cast<const Eigenkleid::Error*>(&e);
+  if (!error || error->identifier().rfind("Eigenkleid:internal:", 0) == 0) return "error internal";
   const std::string& id = error->identifier();
-  if (id == "EigenKleid:UndefinedFunction") return "error undefined";
-  if (id == "EigenKleid:TooManyOutputs" || id == "EigenKleid:maxlhs" || id == "EigenKleid:needMoreRhsOutputs")
+  if (id == "Eigenkleid:UndefinedFunction") return "error undefined";
+  if (id == "Eigenkleid:TooManyOutputs" || id == "Eigenkleid:maxlhs" || id == "Eigenkleid:needMoreRhsOutputs")
     return "error outputs";
   return "error";
 }
@@ -118,7 +118,7 @@ inline std::string errorKind(const std::exception& e) {
 inline std::string runLine(const std::string& line, std::string* message = nullptr) {
   std::string pre, tail;
   splitLine(line, pre, tail);
-  EigenKleid::Interpreter<> in;
+  Eigenkleid::Interpreter<> in;
   in.setOutput([](const std::string&, bool) {});
   in.setMaxLoopIterations(1000000);
   try {

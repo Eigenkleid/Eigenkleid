@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Derives the coefficients of ode78 and ode89 in EigenKleid/LibraryOde.h: explicit Runge-Kutta pairs of orders 8 and 7 with 13
+# Derives the coefficients of ode78 and ode89 in Eigenkleid/LibraryOde.h: explicit Runge-Kutta pairs of orders 8 and 7 with 13
 # stages and of orders 9 and 8 with 16 stages, and interpolants of the orders 7 and 8 with 4 and 5 more stages.
 # SPDX-License-Identifier: MPL-2.0
 """Usage: python3 ode_coefficients.py [78 | 89]  (needs mpmath). Prints the residuals of all order conditions and the code.
@@ -242,7 +242,7 @@ def main():
 
 
 def code(b, h, c, B, beta):
-    """the function el_ode78 or el_ode89 of EigenKleid/LibraryOde.h"""
+    """the function el_ode78 or el_ode89 of Eigenkleid/LibraryOde.h"""
     def f(x):
         return "0" if abs(x) < mpf(10)**-40 else repr(float(x)).replace("0.", ".", 1) if abs(x) < 1 else repr(float(x))
 

@@ -1,9 +1,9 @@
-// Runs extracted test cases (tests/external/run_suites.py) through EigenKleid in MATLAB mode.
+// Runs extracted test cases (tests/external/run_suites.py) through Eigenkleid in MATLAB mode.
 // SPDX-License-Identifier: MPL-2.0
 //
 // Input records: "@@case <id> <ok|error>", code lines, "@@end". Output: "PASS <id> [<raised error>]" or
 // "FAIL <id> <message>".
-#include "EigenKleid.h"
+#include "Eigenkleid.h"
 
 #include <csignal>
 #include <cmath>
@@ -17,10 +17,10 @@
 
 namespace {
 
-using In = EigenKleid::Interpreter<>;
-using EigenKleid::Array;
-using EigenKleid::ClassId;
-using Lib = EigenKleid::internal::Lib<EigenKleid::DefaultConfig>;
+using In = Eigenkleid::Interpreter<>;
+using Eigenkleid::Array;
+using Eigenkleid::ClassId;
+using Lib = Eigenkleid::internal::Lib<Eigenkleid::DefaultConfig>;
 
 struct TestCase {
   std::string id, expect, code;
@@ -40,7 +40,7 @@ void onAlarm(int) {
 // Octave's assert(observed, expected, tol): same size, values within tol (negative tol is relative). Without a
 // tolerance the classes must be the same as well.
 bool close(const Array& a, const Array& b, double tol) {
-  if (!EigenKleid::isArithmeticClass(a.classId()) || !EigenKleid::isArithmeticClass(b.classId()) || tol == 0)
+  if (!Eigenkleid::isArithmeticClass(a.classId()) || !Eigenkleid::isArithmeticClass(b.classId()) || tol == 0)
     return Lib::equalValues(a, b, true);
   if (a.dims() != b.dims()) return false;
   auto x = a.convertedTo<std::complex<double>>(), y = b.convertedTo<std::complex<double>>();
@@ -60,19 +60,19 @@ bool close(const Array& a, const Array& b, double tol) {
 void addHelpers(In& in, bool octaveAssert) {
   if (!octaveAssert) return;
   in.addFunction("assert", [](In&, In::Values& a, int) -> In::Values {
-    if (a.empty()) throw EigenKleid::Error("assert: not enough input arguments");
+    if (a.empty()) throw Eigenkleid::Error("assert: not enough input arguments");
     bool conditionForm =
         a.size() == 1 || (a[1].is(ClassId::Char) && !a[0].is(ClassId::Char) && !a[0].is(ClassId::Cell));
     if (conditionForm) {
       const Array& c = a[0];
-      if (!EigenKleid::isArithmeticClass(c.classId()))
-        throw EigenKleid::Error("assert: condition must be numeric or logical");
+      if (!Eigenkleid::isArithmeticClass(c.classId()))
+        throw Eigenkleid::Error("assert: condition must be numeric or logical");
       for (const auto& v : c.convertedTo<std::complex<double>>())
-        if (v == 0.0) throw EigenKleid::Error("assert: condition is false");
+        if (v == 0.0) throw Eigenkleid::Error("assert: condition is false");
       return {};
     }
     double tol = a.size() >= 3 ? a[2].elementAs<double>(0) : 0;
-    if (!close(a[0], a[1], tol)) throw EigenKleid::Error("assert: observed and expected differ");
+    if (!close(a[0], a[1], tol)) throw Eigenkleid::Error("assert: observed and expected differ");
     return {};
   });
 }
@@ -106,7 +106,7 @@ std::string oneLine(std::string s) {
 }  // namespace
 
 int main(int argc, char** argv) {
-  EigenKleid::setMaxElements(1 << 27);      // the tests of mean have 80 million elements
+  Eigenkleid::setMaxElements(1 << 27);      // the tests of mean have 80 million elements
   setenv("EIGENKLEID_AUDIO", "none", 1);    // a test must not make a sound
   setenv("EIGENKLEID_NETWORK", "none", 1);  // and must not reach the internet
   std::string file;
@@ -120,7 +120,7 @@ int main(int argc, char** argv) {
     else if (a == "--timeout" && i + 1 < argc)
       timeout = unsigned(std::strtoul(argv[++i], nullptr, 10));
     else if (a == "--error-prefix" && i + 1 < argc)
-      EigenKleid::setErrorPrefix(argv[++i]);
+      Eigenkleid::setErrorPrefix(argv[++i]);
     else if (a == "--octave-assert")
       octaveAssert = true;
     else if (file.empty())
@@ -150,12 +150,12 @@ int main(int argc, char** argv) {
       in.setMaxLoopIterations(10000000);
       addHelpers(in, octaveAssert);
       in.eval(c.code);
-    } catch (EigenKleid::Error& e) {
+    } catch (Eigenkleid::Error& e) {
       error = e.what();
       if (error.empty()) error = "error";
     } catch (std::exception& e) {
       error = std::string("internal: ") + e.what();
-    } catch (const EigenKleid::ExitRequest& e) {
+    } catch (const Eigenkleid::ExitRequest& e) {
       error = "the case ends the program with code " + std::to_string(e.code());
     }
     alarm(0);

@@ -1,4 +1,4 @@
-// EigenKleid: compiles graphics builtins.
+// Eigenkleid: compiles graphics builtins.
 // SPDX-License-Identifier: MPL-2.0
 #include "Instantiate.h"
 

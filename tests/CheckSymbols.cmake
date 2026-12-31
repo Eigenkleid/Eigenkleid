@@ -3,7 +3,7 @@
 # cmake -DNM=<nm> -DOBJDUMP=<objdump> -DLIBRARY=<file> -P CheckSymbols.cmake
 cmake_minimum_required(VERSION 3.18)
 execute_process(COMMAND ${NM} -C -u ${LIBRARY} OUTPUT_VARIABLE SYMBOLS RESULT_VARIABLE RESULT ERROR_QUIET)
-if(NOT RESULT EQUAL 0 OR NOT SYMBOLS MATCHES "EigenKleid::")
+if(NOT RESULT EQUAL 0 OR NOT SYMBOLS MATCHES "Eigenkleid::")
   message(FATAL_ERROR "The symbols of ${LIBRARY} cannot be read")
 endif()
 set(C_NAMES popen system v?fork exec[lv]p?e? posix_spawnp? kill fdopen freopen open openat creat unlink unlinkat remove
@@ -20,7 +20,7 @@ foreach(SYMBOL ${SYMBOLS})
      OR SYMBOL MATCHES "filesystem::(__)?(remove|rename|create_|copy|permissions|resize_file|last_write_time\\(.*,.*,)"
      OR SYMBOL MATCHES "filesystem::(__)?current_path\\([^)]*path const"
      OR SYMBOL MATCHES "basic_o?fstream<"
-     OR SYMBOL MATCHES "EigenKleid::(mex::call|audio::deviceBackend|net::curlBackend)\\(")
+     OR SYMBOL MATCHES "Eigenkleid::(mex::call|audio::deviceBackend|net::curlBackend)\\(")
     list(APPEND FOUND "${SYMBOL}")
   endif()
 endforeach()
@@ -42,5 +42,5 @@ if(FOUND)
   list(REMOVE_DUPLICATES FOUND)
   string(REPLACE ";" "\n  " FOUND "${FOUND}")
   message(FATAL_ERROR "The fuzz configuration refers to functions that reach outside:\n  ${FOUND}\n"
-                      "The library must call them through EigenKleid/Host.h, and fuzz/FuzzHost.h must refuse them.")
+                      "The library must call them through Eigenkleid/Host.h, and fuzz/FuzzHost.h must refuse them.")
 endif()

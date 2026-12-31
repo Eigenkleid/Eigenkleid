@@ -11,7 +11,7 @@ std::string output(const std::string& code) {
   Quiet q;
   try {
     q.in.eval(code);
-  } catch (const EigenKleid::Error& e) {
+  } catch (const Eigenkleid::Error& e) {
     q.out += "error " + e.identifier();
   }
   return q.out + q.err;
@@ -21,12 +21,12 @@ std::string output(const std::string& code) {
 // Counts and texts keep to the element limit.
 TEST(Interp, LimitedGrowth) {
   struct Limit {
-    double before = EigenKleid::maxElements();
-    Limit() { EigenKleid::setMaxElements(1e6); }
-    ~Limit() { EigenKleid::setMaxElements(before); }
+    double before = Eigenkleid::maxElements();
+    Limit() { Eigenkleid::setMaxElements(1e6); }
+    ~Limit() { Eigenkleid::setMaxElements(before); }
   } limit;
-  const std::string size = "error EigenKleid:array:SizeLimitExceeded", width = "error EigenKleid:printf:invalidWidth";
-  EXPECT_EQ(output("inline('x', 1e9);"), "error EigenKleid:inline:badCount");
+  const std::string size = "error Eigenkleid:array:SizeLimitExceeded", width = "error Eigenkleid:printf:invalidWidth";
+  EXPECT_EQ(output("inline('x', 1e9);"), "error Eigenkleid:inline:badCount");
   EXPECT_EQ(output("x = blanks(1e9);"), size);
   EXPECT_EQ(output("x = regexprep(repmat('a', 1, 1e5), 'a', repmat('b', 1, 1e5));"), size);
   EXPECT_EQ(output("x = strrep(repmat('a', 1, 1e5), 'a', repmat('b', 1, 1e5));"), size);
@@ -39,8 +39,8 @@ TEST(Interp, LimitedGrowth) {
   // A dimension beyond the last one has the length 1.
   EXPECT_EQ(output("fprintf('%d', sum([1 2], 1e9), fft([1 2], [], 1e9), flip([1 2], 1e9), sum([1 2], [1e8 1e9]));"),
             "12121212");
-  EXPECT_EQ(output("x = fft(1:2, 2, 1e9);"), "error EigenKleid:fft:badDimension");
-  EXPECT_EQ(output("x = cat(1e9, 1, 2);"), "error EigenKleid:cat:badDimension");
+  EXPECT_EQ(output("x = fft(1:2, 2, 1e9);"), "error Eigenkleid:fft:badDimension");
+  EXPECT_EQ(output("x = cat(1e9, 1, 2);"), "error Eigenkleid:cat:badDimension");
   EXPECT_EQ(output("fprintf('%d', size(nchoosek(1:3, 1e9)) == [0 1e9]);"), "11");
   // The size of the result is known before the work.
   for (const char* code :
@@ -53,7 +53,7 @@ TEST(Interp, LimitedGrowth) {
         "ishandle(speye(1e4));", "speye(1e4) \\ speye(1e4);", "x = speye(1e4); x = x(:); x = x.';"})
     EXPECT_EQ(output(code), size) << code;
   EXPECT_EQ(output("plot(zeros(0, 2^53));").substr(0, size.size()), size);
-  EXPECT_EQ(output("cell(speye(1e3));"), "error EigenKleid:getReshapeDims:sizeVector");
+  EXPECT_EQ(output("cell(speye(1e3));"), "error Eigenkleid:getReshapeDims:sizeVector");
   EXPECT_EQ(
       output("a = [1:3000; (3000:-1:1).^2]'; [l, u] = lu(a); [L, U, p] = lu(a, 'vector'); r = qr(a, 0);"
              "fprintf('%d', norm(l * u - a) < 1e-6, norm(L * U - a(p, :)) < 1e-6, size(l) == [3000 2], size(r));"),
@@ -67,7 +67,7 @@ TEST(Interp, LimitedGrowth) {
 TEST(Interp, HugeEmptyArrays) {
   const std::string x =
       "x = zeros(0, 2^52); y = zeros(2^52, 0); z = zeros(2^26, 0, 2^26); b = x > 0; c = cell(0, 2^52);";
-  const std::string size = "error EigenKleid:array:SizeLimitExceeded";
+  const std::string size = "error Eigenkleid:array:SizeLimitExceeded";
   const auto same = [&](const std::string& value, const std::string& dims) {
     EXPECT_EQ(output(x + "fprintf('%d', isequal(size(" + value + "), " + dims + "));"), "1") << value;
   };
@@ -101,7 +101,7 @@ TEST(Interp, HugeEmptyArrays) {
       output(x + "x(:, [3 5 3]) = []; y([1 2], :) = []; fprintf('%d', [size(x) size(y)] == [0 2^52-2 2^52-2 0]);"),
       "1111");
   EXPECT_EQ(output("a = zeros(0, 3); a(:, [1 2 3 1]) = []; b = zeros(0, 3); b(:, 4) = [];"),
-            "error EigenKleid:index:outOfRangeForDeletion");
+            "error Eigenkleid:index:outOfRangeForDeletion");
   EXPECT_EQ(output(x + "fprintf('%d%s', issorted(x), mat2str(y));"), "1zeros(4503599627370496,0)");
   EXPECT_EQ(output("fprintf('%d ', diag(magic(4), -1), diag(magic(4), 2), size(diag(magic(4), 9)));"),
             "5 7 15 3 8 0 1 ");
@@ -111,32 +111,32 @@ TEST(Interp, HugeEmptyArrays) {
 }
 
 TEST(Interp, UnusualArguments) {
-  EXPECT_EQ(output("colon(gcp, NaT);"), "error EigenKleid:colon:badType");
-  EXPECT_EQ(output("m = gobjects(1, 2); diag(m);"), "error EigenKleid:UndefinedFunction");
-  EXPECT_EQ(output("m = gobjects(2, 2); triu(m);"), "error EigenKleid:UndefinedFunction");
-  EXPECT_EQ(output("eigs(sparse([NaN 1; 1 2]), 1);"), "error EigenKleid:eig:notConverged");
+  EXPECT_EQ(output("colon(gcp, NaT);"), "error Eigenkleid:colon:badType");
+  EXPECT_EQ(output("m = gobjects(1, 2); diag(m);"), "error Eigenkleid:UndefinedFunction");
+  EXPECT_EQ(output("m = gobjects(2, 2); triu(m);"), "error Eigenkleid:UndefinedFunction");
+  EXPECT_EQ(output("eigs(sparse([NaN 1; 1 2]), 1);"), "error Eigenkleid:eig:notConverged");
   EXPECT_EQ(output("[u, s] = schur([1 2; 3 Inf]); fprintf('%d ', u, isnan(s));"), "1 0 0 1 1 0 1 1 ");
   EXPECT_EQ(output("g = gcp; e = g([]); fprintf('%d %s ', isequal(e, e), class(e)); x = [e, e];"),
-            "1 parallel.ProcessPool error EigenKleid:class:noArrays");
-  EXPECT_EQ(output("v(5) = gcp;"), "error EigenKleid:class:noArrays");
-  EXPECT_EQ(output("v(3) = containers.Map;"), "error EigenKleid:class:noArrays");
+            "1 parallel.ProcessPool error Eigenkleid:class:noArrays");
+  EXPECT_EQ(output("v(5) = gcp;"), "error Eigenkleid:class:noArrays");
+  EXPECT_EQ(output("v(3) = containers.Map;"), "error Eigenkleid:class:noArrays");
   EXPECT_EQ(output("v(1) = containers.Map; fprintf('%s', class(v));"), "containers.Map");
-  EXPECT_EQ(output("sprintf('%*d', Inf, 3);"), "error EigenKleid:printf:invalidWidth");
-  EXPECT_EQ(output("sum(zeros(0, 2^53));"), "error EigenKleid:array:SizeLimitExceeded");
-  EXPECT_EQ(output("prod(zeros(0, 2^53));"), "error EigenKleid:array:SizeLimitExceeded");
+  EXPECT_EQ(output("sprintf('%*d', Inf, 3);"), "error Eigenkleid:printf:invalidWidth");
+  EXPECT_EQ(output("sum(zeros(0, 2^53));"), "error Eigenkleid:array:SizeLimitExceeded");
+  EXPECT_EQ(output("prod(zeros(0, 2^53));"), "error Eigenkleid:array:SizeLimitExceeded");
   EXPECT_EQ(output("F(1:0) = containers.Map; F, disp(F), fprintf('%d', numel(F));").back(), '0');
   EXPECT_EQ(output("fprintf('%d', size(gallery('invol', 0)));"), "00");
-  EXPECT_EQ(output("eigs(@sin, 2^63);"), "error EigenKleid:array:SizeLimitExceeded");
+  EXPECT_EQ(output("eigs(@sin, 2^63);"), "error Eigenkleid:array:SizeLimitExceeded");
   EXPECT_EQ(output("fprintf('%d ', size(spdiags(1, 2, 2^40, 3)));"), "1099511627776 3 ");
   for (const char* code : {"sprand(0, 2^53, 0);", "sprand(2^53, 2^53, 0.5);", "s = sparse(2, 2); s(1, 2^50) = 1;",
                            "s = sparse(2^53, 1); reshape(s, 1, 2^53);"})
-    EXPECT_EQ(output(code), "error EigenKleid:array:SizeLimitExceeded") << code;
-  EXPECT_EQ(output("gallery('triw', [2^63 4]);"), "error EigenKleid:array:SizeLimitExceeded");
-  EXPECT_EQ(output("sscanf('1 2', '%d', [2^60 Inf]);"), "error EigenKleid:array:SizeLimitExceeded");
-  EXPECT_EQ(output("inline('x', 1e9);"), "error EigenKleid:inline:badCount");
-  EXPECT_EQ(output("toc([]);"), "error EigenKleid:toc:badId");
+    EXPECT_EQ(output(code), "error Eigenkleid:array:SizeLimitExceeded") << code;
+  EXPECT_EQ(output("gallery('triw', [2^63 4]);"), "error Eigenkleid:array:SizeLimitExceeded");
+  EXPECT_EQ(output("sscanf('1 2', '%d', [2^60 Inf]);"), "error Eigenkleid:array:SizeLimitExceeded");
+  EXPECT_EQ(output("inline('x', 1e9);"), "error Eigenkleid:inline:badCount");
+  EXPECT_EQ(output("toc([]);"), "error Eigenkleid:toc:badId");
   EXPECT_EQ(output("fprintf('%d', double(native2unicode(NaN)));"), "0");
-  EXPECT_EQ(output("parpool(2); spmd, labSend(3, 1e20); end"), "error EigenKleid:spmd:badIndex");
+  EXPECT_EQ(output("parpool(2); spmd, labSend(3, 1e20); end"), "error Eigenkleid:spmd:badIndex");
 }
 
 // The subscripts run first; the assignment then changes the variable as they left it.
@@ -157,7 +157,7 @@ TEST(Interp, SubscriptsThatChangeTheVariable) {
                    "function k = g(), global s; for i = 1:50, s(end + 1).a = i; end, k = 2; end"),
             "3 5 52 ");
   EXPECT_EQ(output("global s; s = struct('a', [1 2 3]); s.a(g()) = 5;\nfunction k = g(), global s; s = 5; k = 2; end"),
-            "error EigenKleid:dotAssToNonStruct");
+            "error Eigenkleid:dotAssToNonStruct");
   EXPECT_EQ(output("f;\nfunction f, s.a = [1 2 3]; s.a(g()) = 5; fprintf('%d ', s.a, numel(fieldnames(s)));\n"
                    "function k = g(), for i = 1:40, s.(sprintf('f%d', i)) = i; end, k = 2; end\nend"),
             "1 5 3 41 ");
@@ -186,9 +186,9 @@ TEST(Interp, RangesAsSubscripts) {
   EXPECT_EQ(run("x = 1:6; x(4:3)"), "double 1x0");
   EXPECT_EQ(run("x = 1:6; x(5:0.5:5)"), "double 1x1 5");
   for (const std::string s : {"0:5", "3:-1:0", "3:-1:-2", "1:0.5:3", "1.5:1:5.5", "1:0.1:1.2", "0.5:0.5:2", "NaN:3"})
-    EXPECT_EQ(output("x = 1:6; x(" + s + ")"), "error EigenKleid:badsubscript") << s;
-  EXPECT_EQ(output("x = 1:6; x(4:9)"), "error EigenKleid:badsubscript");
-  EXPECT_EQ(output("x = 1:6; x(9007199254740990:9007199254740994)"), "error EigenKleid:badsubscript");
+    EXPECT_EQ(output("x = 1:6; x(" + s + ")"), "error Eigenkleid:badsubscript") << s;
+  EXPECT_EQ(output("x = 1:6; x(4:9)"), "error Eigenkleid:badsubscript");
+  EXPECT_EQ(output("x = 1:6; x(9007199254740990:9007199254740994)"), "error Eigenkleid:badsubscript");
 }
 
 // The right side can be the variable itself or a part of it.
@@ -220,7 +220,7 @@ TEST(Interp, SubscriptsThatReplaceTheObject) {
   q.in.eval(
       "function k = el_replace(), global s; s = 5; k = 2; end\nfunction k = el_keep(), global s; s.v = 7:9; k = 2; "
       "end");
-  EXPECT_THROW(q.in.eval("global s; s = ElHold(); s.v(el_replace()) = 5;"), EigenKleid::Error);
+  EXPECT_THROW(q.in.eval("global s; s = ElHold(); s.v(el_replace()) = 5;"), Eigenkleid::Error);
   q.in.eval("s = ElHold(); s.v(el_keep()) = 5; fprintf('%d ', s.v(2));");
   EXPECT_EQ(q.out, "5 ");
 }
@@ -257,17 +257,17 @@ TEST(Interp, DeepNesting) {
   const auto fails = [&](const std::string& code) {
     try {
       q.in.eval(code);
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return e.identifier();
     }
     return std::string();
   };
-  EXPECT_EQ(fails("isequal(c, d)"), "EigenKleid:nesting");
-  EXPECT_EQ(fails("s = struct('a', {c}); t = struct('a', {d}); isequal(s, t)"), "EigenKleid:nesting");
+  EXPECT_EQ(fails("isequal(c, d)"), "Eigenkleid:nesting");
+  EXPECT_EQ(fails("s = struct('a', {c}); t = struct('a', {d}); isequal(s, t)"), "Eigenkleid:nesting");
   EXPECT_EQ(fails("disp(c); display(c); c"), "");
   const std::string file =
       (std::filesystem::temp_directory_path() / ("el_deep_" + std::to_string(std::random_device{}()))).string();
-  EXPECT_EQ(fails("save('" + file + ".mat', 'c')"), "EigenKleid:save:notSupported");
+  EXPECT_EQ(fails("save('" + file + ".mat', 'c')"), "Eigenkleid:save:notSupported");
   std::filesystem::remove(file + ".mat");
 }
 
@@ -308,7 +308,7 @@ TEST(Interp, CleanupWithNestedFunctions) {
 TEST(Interp, LongLoopsWithoutStorage) {
   EXPECT_EQ(run("for k = 1:1e9, break; end; k"), "double 1x1 1");
   EXPECT_EQ(run("for k = -5:-1:-1e12, if k < -6, break; end, end; k"), "double 1x1 -7");
-  EXPECT_THROW(run_or_throw("for k = 1:1e300, break; end"), EigenKleid::Error);
+  EXPECT_THROW(run_or_throw("for k = 1:1e300, break; end"), Eigenkleid::Error);
 }
 
 TEST(Interp, ErrorsOfTheStandardLibrary) {
@@ -323,18 +323,18 @@ TEST(Interp, ErrorsOfTheStandardLibrary) {
 // A callback of a data queue cannot take the pool away from the code that waits for it.
 TEST(Interp, PoolIsNotDeletedInUse) {
   const std::string start = "parpool(2); q = parallel.pool.DataQueue; afterEach(q, @(x) delete(gcp));\n";
-  EXPECT_EQ(output(start + "parfor k = 1:20, send(q, k); pause(0.001); end"), "error EigenKleid:parpool:inUse");
+  EXPECT_EQ(output(start + "parfor k = 1:20, send(q, k); pause(0.001); end"), "error Eigenkleid:parpool:inUse");
   EXPECT_EQ(output(start + "f = parfeval(@el_later, 0, q); g = parfeval(@() pause(60), 0); wait(g);\n"
                            "function el_later(q), pause(0.3); send(q, 1); end"),
-            "error EigenKleid:parpool:inUse");
+            "error Eigenkleid:parpool:inUse");
   EXPECT_EQ(output(start + "send(q, 1); disp(isempty(gcp('nocreate')));"), "   1\n");
 }
 
 // A worker that waits for others which do not come gets an error, and an interrupt ends the wait.
 TEST(Interp, SpmdWaitEnds) {
-  EXPECT_EQ(output("parpool(2);\nspmd, if spmdIndex == 1, spmdBarrier; end, end"), "error EigenKleid:spmd:aborted");
+  EXPECT_EQ(output("parpool(2);\nspmd, if spmdIndex == 1, spmdBarrier; end, end"), "error Eigenkleid:spmd:aborted");
   EXPECT_EQ(output("parpool(2);\nspmd, if spmdIndex == 1, x = spmdReceive(2); end, end"),
-            "error EigenKleid:spmd:aborted");
+            "error Eigenkleid:spmd:aborted");
   EXPECT_EQ(output("parpool(3);\nspmd, if spmdIndex == 1, spmdSend(7, 2); elseif spmdIndex == 2, pause(0.1);\n"
                    "x = spmdReceive(1); end, end\nfprintf('%d ', x{2});"),
             "7 ");
@@ -343,7 +343,7 @@ TEST(Interp, SpmdWaitEnds) {
   std::thread stop([&] {
     while (!q.in.requestInterrupt()) std::this_thread::sleep_for(std::chrono::milliseconds(5));
   });
-  EXPECT_THROW(q.in.eval("spmd, if spmdIndex == 1, spmdBarrier; else, pause(30); end, end"), EigenKleid::Error);
+  EXPECT_THROW(q.in.eval("spmd, if spmdIndex == 1, spmdBarrier; else, pause(30); end, end"), Eigenkleid::Error);
   stop.join();
 }
 
@@ -366,7 +366,7 @@ TEST(Interp, InterruptWaitsForCleanups) {
     std::string id;
     try {
       q.in.eval(code + "\n" + task);
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       id = e.identifier();
     }
     stop = true;
@@ -375,16 +375,16 @@ TEST(Interp, InterruptWaitsForCleanups) {
   };
   EXPECT_EQ(interrupted("f(); n = 9;\nfunction f(), c = onCleanup(@el_task); d = onCleanup(@el_task); el_start(); "
                         "while true, end, end"),
-            "EigenKleid:interrupted 2");
+            "Eigenkleid:interrupted 2");
   EXPECT_EQ(interrupted("f(); n = 9;\nfunction f(), o = ElSlow(); el_start(); while true, end, end\nclassdef ElSlow < "
                         "handle, methods, function delete(o), el_task(); end, end, end"),
-            "EigenKleid:interrupted 1");
+            "Eigenkleid:interrupted 1");
   // A request during a task stops the program at the next statement, and try does not catch it.
   EXPECT_EQ(interrupted("c = onCleanup(@() cellfun(@(f) f(), {@el_start, @el_task})); clear c; n = 9;"),
-            "EigenKleid:interrupted 1");
+            "Eigenkleid:interrupted 1");
   EXPECT_EQ(interrupted("c = onCleanup(@el_both); clear c; while true, end\n"
                         "function el_both(), el_start(); el_task(); try, el_task(); catch, end, end"),
-            "EigenKleid:interrupted 2");
+            "Eigenkleid:interrupted 2");
 }
 
 // A second request of the user stops a cleanup task that does not end, but not the next one.
@@ -408,13 +408,13 @@ TEST(Interp, InterruptCleanups) {
     q.in.eval(
         "global n; n = 0; f(); n = 9;\nfunction f(), a = onCleanup(@el_end); b = onCleanup(@el_end); end\n"
         "function el_end(), global n; n = n + 1; if n == 1, el_loops(); while true, end, end, end");
-  } catch (const EigenKleid::Error& e) {
+  } catch (const Eigenkleid::Error& e) {
     id = e.identifier();
   }
   user.join();
   EXPECT_TRUE(first);
   EXPECT_FALSE(again);
-  EXPECT_EQ(id, "EigenKleid:interrupted");
+  EXPECT_EQ(id, "Eigenkleid:interrupted");
   EXPECT_EQ(q.err, "Warning: The onCleanup task was interrupted\n");
   EXPECT_EQ(interp::repr(q.in.eval("n")), "double 1x1 2");
   EXPECT_EQ(interp::repr(q.in.eval("x = 0; for k = 1:10, x = x + 1; end, x")), "double 1x1 10");
@@ -436,15 +436,15 @@ TEST(Interp, ReplacedHostFunctionOnWorkers) {
 // Control errors are found also with another prefix of the error names.
 TEST(Interp, InterruptWithAnotherPrefix) {
   struct Prefix {
-    std::string old = EigenKleid::errorPrefix();
-    Prefix() { EigenKleid::setErrorPrefix("Other"); }
-    ~Prefix() { EigenKleid::setErrorPrefix(old); }
+    std::string old = Eigenkleid::errorPrefix();
+    Prefix() { Eigenkleid::setErrorPrefix("Other"); }
+    ~Prefix() { Eigenkleid::setErrorPrefix(old); }
   } prefix;
   Interp in;
   bool failed = false;
-  EXPECT_THROW(in.runCallback([] { throw EigenKleid::Error("x", EigenKleid::SourceLoc(), "EigenKleid:interrupted"); },
+  EXPECT_THROW(in.runCallback([] { throw Eigenkleid::Error("x", Eigenkleid::SourceLoc(), "Eigenkleid:interrupted"); },
                               [&](const std::string&) { failed = true; }),
-               EigenKleid::Error);
+               Eigenkleid::Error);
   EXPECT_FALSE(failed);
 }
 
@@ -469,7 +469,7 @@ struct Lookup : ::testing::Test {
   std::string value(const std::string& code) {
     try {
       return interp::repr(q.in.eval(code));
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return "error " + e.identifier();
     }
   }
@@ -496,11 +496,11 @@ TEST_F(Lookup, ChangesOfThePath) {
 TEST_F(Lookup, NewPrivateFile) {
   file("a/late.m", "function r = late(), r = helper(); end\n");
   q.in.rehash();
-  EXPECT_EQ(value("late()"), "error EigenKleid:UndefinedFunction");
+  EXPECT_EQ(value("late()"), "error Eigenkleid:UndefinedFunction");
   file("a/private/helper.m", "function r = helper(), r = 7 + deeper(); end\n");
   file("a/private/deeper.m", "function r = deeper(), r = 1; end\n");
   EXPECT_EQ(value("late()"), "double 1x1 8");
-  EXPECT_EQ(value("helper()"), "error EigenKleid:UndefinedFunction");
+  EXPECT_EQ(value("helper()"), "error Eigenkleid:UndefinedFunction");
 }
 
 // A name with a folder in it is no private function, also when the file is there: this search did not end before.
@@ -563,7 +563,7 @@ TEST_F(Lookup, ChangesOfFunctions) {
   q.in.addFunction("hosted", constant(2));
   EXPECT_EQ(value("hosted()"), "double 1x1 2");
   q.in.removeFunction("hosted");
-  EXPECT_EQ(value("hosted()"), "error EigenKleid:UndefinedFunction");
+  EXPECT_EQ(value("hosted()"), "error Eigenkleid:UndefinedFunction");
   q.in.addFunction("numel", constant(9));
   EXPECT_EQ(value("caller()"), "double 1x2 1 9");
   // A file with the name of a builtin function hides it for programs, but not for the library.
@@ -582,7 +582,7 @@ TEST_F(Lookup, NamesOfEachFunction) {
   file("a/outer.m", "function r = outer(), x = 3; inner(); r = x; function inner(), x = x + callee(); end, end\n");
   q.in.rehash();
   EXPECT_EQ(value("[one(), two(), one(), two(), outer(), outer()]"), "double 1x6 1 2 1 2 4 4");
-  EXPECT_EQ(value("local()"), "error EigenKleid:UndefinedFunction");
+  EXPECT_EQ(value("local()"), "error Eigenkleid:UndefinedFunction");
   EXPECT_EQ(value("f = @() callee(); r = f(); clear f; clear functions; r + callee()"), "double 1x1 2");
   // A function that defines another one with eval, in a loop.
   EXPECT_EQ(value("s = 0; for k = 1:3, eval(sprintf('z = 0;\\nfunction r = made(), r = %d; end', k)); s = 10 * s + "
@@ -595,11 +595,11 @@ TEST_F(Lookup, NamesOfEachFunction) {
 TEST(Interp, InterruptEndsLongBuiltins) {
   Quiet q;
   bool taken = false;
-  q.in.addFunction("stop", [](EigenKleid::Interpreter<>& in, std::vector<Array>& a, int) {
+  q.in.addFunction("stop", [](Eigenkleid::Interpreter<>& in, std::vector<Array>& a, int) {
     in.requestInterrupt();
     return a;
   });
-  q.in.addFunction("taken", [&](EigenKleid::Interpreter<>&, std::vector<Array>& a, int) {
+  q.in.addFunction("taken", [&](Eigenkleid::Interpreter<>&, std::vector<Array>& a, int) {
     taken = true;
     return a;
   });
@@ -639,8 +639,8 @@ TEST(Interp, InterruptEndsLongBuiltins) {
     try {
       q.in.eval("y = taken(" + std::string(call) + ");");
       ADD_FAILURE() << call << " was not interrupted";
-    } catch (const EigenKleid::Error& e) {
-      EXPECT_EQ(e.identifier(), "EigenKleid:interrupted") << call << ": " << e.what();
+    } catch (const Eigenkleid::Error& e) {
+      EXPECT_EQ(e.identifier(), "Eigenkleid:interrupted") << call << ": " << e.what();
     }
     EXPECT_FALSE(taken) << call;
     taken = false;
@@ -658,7 +658,7 @@ TEST(SortPolled, IsStable) {
       auto expected = v;
       const auto less = [](const auto& a, const auto& b) { return a.first < b.first; };
       std::stable_sort(expected.begin(), expected.end(), less);
-      EigenKleid::internal::sortPolled(v, less);
+      Eigenkleid::internal::sortPolled(v, less);
       EXPECT_EQ(v, expected) << n << " elements, " << values << " values";
     }
 }
@@ -682,9 +682,9 @@ TEST(Interp, StructuresWithManyFields) {
 
 TEST(FieldNames, NamesOfTheSameList) {
   for (const size_t n : {size_t(1), size_t(11), size_t(12), size_t(13), size_t(40)}) {
-    EigenKleid::FieldNames f;
+    Eigenkleid::FieldNames f;
     for (size_t k = 0; k < n; ++k) f.push_back("a long name of a field, without a short form " + std::to_string(k));
-    const EigenKleid::FieldNames shared = f;
+    const Eigenkleid::FieldNames shared = f;
     for (int k = 0; k < 40; ++k) f.push_back(f[0]);  // the first position of a name counts
     EXPECT_EQ(f.find(f[0]), 0);
     EXPECT_EQ(f.size(), n + 40);
@@ -784,7 +784,7 @@ TEST(ScalarExpressions, SameAsTheGeneralWay) {
   const auto result = [&](const std::string& code) {
     try {
       const Array x = q.in.eval(code);
-      if (!EigenKleid::isArithmeticClass(x.classId()) || x.isComplex()) return interp::repr(x);
+      if (!Eigenkleid::isArithmeticClass(x.classId()) || x.isComplex()) return interp::repr(x);
       std::string s = x.className() + " " + interp::dimText(x.dims());
       for (Eigen::Index j = 0; j < x.numel(); ++j) {
         const double d = x.elementAs<double>(j);
@@ -793,7 +793,7 @@ TEST(ScalarExpressions, SameAsTheGeneralWay) {
         s += std::isnan(d) ? " NaN" : " " + std::to_string(bits);
       }
       return s;
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return "error " + e.identifier() + " " + e.message();
     }
   };

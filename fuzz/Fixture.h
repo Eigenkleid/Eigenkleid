@@ -1,7 +1,7 @@
 // Makes the folder with the only files that a program in the fuzz build can read.
 // SPDX-License-Identifier: MPL-2.0
-#ifndef EigenKleid_FuzzFixture_H
-#define EigenKleid_FuzzFixture_H
+#ifndef Eigenkleid_FuzzFixture_H
+#define Eigenkleid_FuzzFixture_H
 
 #include "FuzzHost.h"
 
@@ -31,7 +31,7 @@ class Fixture {
     for (const auto& e : fs::recursive_directory_iterator(m_root))
       if (!e.is_symlink()) fs::last_write_time(e.path(), time);
 
-    EigenKleid::host::Sandbox& s = EigenKleid::host::sandbox();
+    Eigenkleid::host::Sandbox& s = Eigenkleid::host::sandbox();
     s.root = s.folder = m_root;
     s.environment = {{"HOME", m_root.string()},
                      {"EIGENKLEID_PREFDIR", (m_root / "preferences").string()},
@@ -48,7 +48,7 @@ class Fixture {
   const std::filesystem::path& root() const { return m_root; }
   // The current folder of the programs is the root again.
   void reset() const {
-    EigenKleid::host::Sandbox& s = EigenKleid::host::sandbox();
+    Eigenkleid::host::Sandbox& s = Eigenkleid::host::sandbox();
     std::lock_guard<std::mutex> lock(s.mutex);
     s.folder = m_root;
   }
@@ -57,4 +57,4 @@ class Fixture {
   std::filesystem::path m_root;
 };
 
-#endif  // EigenKleid_FuzzFixture_H
+#endif  // Eigenkleid_FuzzFixture_H

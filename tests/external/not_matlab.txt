@@ -341,9 +341,9 @@ test/classdef-load-save/classdef-load-save-binary.tst:273  # '-binary' is a file
 test/classdef-load-save/classdef-load-save-text.tst:273  # '-text' is a file format of Octave only
 test/classdef-refactor/classdef-refactor.tst:207  # completion_matches is a function of Octave only
 test/file-encoding/file-encoding.tst:110  # oruntests is a function of Octave only
-liboctinterp/corefcn/numeric/mappers.cc:1631  # counts the bytes of a text; EigenKleid counts its characters
-test/file-encoding/CP1251/test_CP1251.m:35  # counts the bytes of a text; EigenKleid counts its characters
-test/file-encoding/test_CP1252.m:35  # counts the bytes of a text; EigenKleid counts its characters
+liboctinterp/corefcn/numeric/mappers.cc:1631  # counts the bytes of a text; Eigenkleid counts its characters
+test/file-encoding/CP1251/test_CP1251.m:35  # counts the bytes of a text; Eigenkleid counts its characters
+test/file-encoding/test_CP1252.m:35  # counts the bytes of a text; Eigenkleid counts its characters
 scripts/statistics/quantile.m:602  # Octave gives a column for 'all' only when the array has no elements, and else the shape of the probabilities
 scripts/statistics/quantile.m:604  # Octave gives a column for 'all' only when the array has no elements, and else the shape of the probabilities
 scripts/statistics/quantile.m:606  # Octave gives a column for 'all' only when the array has no elements, and else the shape of the probabilities
@@ -359,8 +359,8 @@ crates/runmat-vm/tests/functions.rs::arguments_block_validators_preserve_wide_in
 crates/runmat-vm/tests/typed_integer_literals.rs::typed_radix_literals_remain_exact_in_argument_defaults_and_validators#1  # a validator with arguments but without the value is syntax of RunMat; a search of MTEX, Spinach, EasySpin, Chebfun and Pulseq shows no use
 crates/runmat-vm/tests/functions.rs::method_syntax_with_semantic_function_callee_executes_directly#1  # x.f(y) for a number x and a function f is syntax that only RunMat shows
 crates/runmat-vm/tests/control_flow.rs::block_comment_is_ignored#1  # a block comment that begins and ends inside of lines is syntax of RunMat; Octave needs the marks on lines of their own
-crates/runmat-vm/tests/control.rs::stepinfo_ss_model_form_reports_owning_unsupported_model_error_in_vm#1  # EigenKleid computes stepinfo of a state-space model, which RunMat does not support
+crates/runmat-vm/tests/control.rs::stepinfo_ss_model_form_reports_owning_unsupported_model_error_in_vm#1  # Eigenkleid computes stepinfo of a state-space model, which RunMat does not support
 crates/runmat-vm/tests/integer_multidimensional_fft_and_table_selection.rs::compiled_documented_multidimensional_fft_and_table_integer_forms_execute#1  # uint64([9007199254740993 7]) must be exact, but the array is double first; a later version of this test in RunMat writes uint64 at each number
-crates/runmat-vm/tests/struct_member_csl.rs::struct_array_member_list_builds_cells_rows_and_call_arguments#1  # {e.v} of a structure array without elements is 1-by-0; Octave gives 0-by-0, as EigenKleid
-crates/runmat-vm/tests/integer_array_construction_and_conversion_semantics.rs::compiled_magic_uses_first_real_element_floor_and_supports_order_two#1  # magic([3.9 99]) is an error in Octave and in EigenKleid; RunMat uses the first element
+crates/runmat-vm/tests/struct_member_csl.rs::struct_array_member_list_builds_cells_rows_and_call_arguments#1  # {e.v} of a structure array without elements is 1-by-0; Octave gives 0-by-0, as Eigenkleid
+crates/runmat-vm/tests/integer_array_construction_and_conversion_semantics.rs::compiled_magic_uses_first_real_element_floor_and_supports_order_two#1  # magic([3.9 99]) is an error in Octave and in Eigenkleid; RunMat uses the first element
 scripts/general/blkdiag.m:211  # blkdiag() is [] in RunMat, and CORA relies on it; Octave raises an error

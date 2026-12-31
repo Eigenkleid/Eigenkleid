@@ -1,4 +1,4 @@
-# Tests of the packages that fail for a known reason outside of EigenKleid. They count as failures, but not as regressions.
+# Tests of the packages that fail for a known reason outside of Eigenkleid. They count as failures, but not as regressions.
 # An error, a crash or a time limit of such a test is still a regression.
 # One test per line: package, test, optionally the processors where it fails, then "#" and the reason. Keep each reason
 # specific. The processors are x86_64 and arm64.
@@ -147,7 +147,7 @@ runmat  crates/runmat-vm/tests/integer_text_only_admission_semantics.rs::compile
 runmat  crates/runmat-vm/tests/stats_ml.rs::compiled_lime_explanations#1  # lime explains models of machine learning, which is not planned
 runmat  crates/runmat-vm/tests/datetime.rs::business_day_helpers_execute_in_scripts#1  # business days need the holidays of one stock exchange; fbusdate, lbusdate and days252bus are not planned
 runmat  crates/runmat-vm/tests/struct_member_csl.rs::builtin_class_array_property_list_builds_cells_rows_and_call_arguments#1  # buildplan and the build tool are not planned
-runmat  crates/runmat-vm/tests/io_uigetdir.rs::uigetdir_resolves_and_cancels_cleanly_without_dialog_provider#1  # without a display uigetdir is an error in EigenKleid; RunMat returns 0, as if the user cancelled
+runmat  crates/runmat-vm/tests/io_uigetdir.rs::uigetdir_resolves_and_cancels_cleanly_without_dialog_provider#1  # without a display uigetdir is an error in Eigenkleid; RunMat returns 0, as if the user cancelled
 runmat  crates/runmat-vm/tests/functions.rs::compiled_compatibility_release_queries_preserve_result_types_and_comparison_depth#1  # the case needs the date of the release that RunMat names
 runmat  crates/runmat-vm/tests/basics.rs::rand_legacy_seed_forms_execute_from_source#1  # rand('seed') gives the 625 numbers of the generator's state; RunMat and Octave give one number
 runmat  crates/runmat-vm/tests/integer_text_only_admission_semantics.rs::compiled_string_conversion_preserves_wide_integer_text_and_zero_clamps_counts#1  # strncmp with a negative count is an error, as in Octave
@@ -162,42 +162,42 @@ cora  discrDynamics/partition/test_partition_exactIntersection  # its data are i
 cora  discrDynamics/road/test_carReach_reach  # its data are in git lfs, and a plain clone has only a pointer to them
 cora  discrDynamics/road/test_intersectionDatabase  # its data are in git lfs, and a plain clone has only a pointer to them
 cora  models/test_gitlfs  # its data are in git lfs, and a plain clone has only a pointer to them
-cora  nn/layers/linear/test_nn_nnAvgPool2DLayer  # needs dlconv of a deep learning toolbox, which EigenKleid does not have
-cora  nn/layers/linear/test_nn_nnConv2DLayer  # needs dlconv of a deep learning toolbox, which EigenKleid does not have
-cora  nn/layers/linear/test_nn_nnConvTranspose2DLayer  # needs dltranspconv of a deep learning toolbox, which EigenKleid does not have
-cora  nn/layers/linear/testnn_nnConv2DLayer_dlconv  # needs dlconv of a deep learning toolbox, which EigenKleid does not have
-cora  nn/layers/linear/testnn_nnConv2DLayer_evaluateIntervalBatch  # needs dlconv of a deep learning toolbox, which EigenKleid does not have
-cora  nn/layers/linear/testnn_nnConv2DLayer_evaluateZonotopeBatch  # needs dlconv of a deep learning toolbox, which EigenKleid does not have
-cora  nn/layers/linear/testnn_nnConv2DLayer_evaluateZonotopeBatch_ivalcenter  # needs dlconv of a deep learning toolbox, which EigenKleid does not have
-cora  nn/layers/linear/testnn_nnConvTranspose2DLayer_dlconv  # needs dltranspconv of a deep learning toolbox, which EigenKleid does not have
-cora  nn/layers/linear/testnn_nnConvTranspose2DLayer_evalutateIntervalBatch  # needs dltranspconv of a deep learning toolbox, which EigenKleid does not have
-cora  nn/layers/linear/testnn_nnConvTranspose2DLayer_evalutateZonotopeBatch  # needs dltranspconv of a deep learning toolbox, which EigenKleid does not have
-cora  nn/layers/linear/testnn_nnConvTranspose2DLayer_evalutateZonotopeBatch_ivalcenter  # needs dltranspconv of a deep learning toolbox, which EigenKleid does not have
-cora  nn/neuralNetwork/testnn_neuralNetwork_computeReducedNetwork  # needs a converter for ONNX files, which EigenKleid does not claim
-cora  nn/neuralNetwork/testnn_neuralNetwork_convertDLToolboxNetwork  # needs a converter for ONNX files, which EigenKleid does not claim
-cora  nn/neuralNetwork/testnn_neuralNetwork_exportNetworkAsCellArray  # needs a converter for ONNX files, which EigenKleid does not claim
-cora  nn/neuralNetwork/testnn_neuralNetwork_exportONNXNetwork  # needs a converter for ONNX files, which EigenKleid does not claim
-cora  nn/neuralNetwork/testnn_neuralNetwork_importFromJSON  # needs a converter for ONNX files, which EigenKleid does not claim
-cora  nn/neuralNetwork/testnn_neuralNetwork_nnCompositeLayer  # needs a converter for ONNX files, which EigenKleid does not claim
-cora  nn/neuralNetwork/testnn_neuralNetwork_readNetwork  # needs a converter for ONNX files, which EigenKleid does not claim
-cora  nn/neuralNetwork/testnn_neuralNetwork_readONNXNetwork  # needs a converter for ONNX files, which EigenKleid does not claim
-cora  nn/neuralNetwork/testnn_neuralNetwork_residualConnection  # needs featureInputLayer of a deep learning toolbox, which EigenKleid does not claim
-cora  nn/neuralNetwork/testnn_neuralNetwork_train  # needs featureInputLayer of a deep learning toolbox, which EigenKleid does not claim
-cora  nn/neuralNetwork/testnn_neuralNetwork_verify  # needs a converter for ONNX files, which EigenKleid does not claim
-cora  nn/neuralNetwork/testnn_neuralNetwork_verify_options  # needs a converter for ONNX files, which EigenKleid does not claim
-cora  nn/neuralNetwork/testnn_neuralNetwork_verify_vnncomp_import  # needs a converter for ONNX files, which EigenKleid does not claim
-cora  nn/rl/test_nn_rl_agentRL_validateOptions  # needs featureInputLayer of a deep learning toolbox, which EigenKleid does not claim
+cora  nn/layers/linear/test_nn_nnAvgPool2DLayer  # needs dlconv of a deep learning toolbox, which Eigenkleid does not have
+cora  nn/layers/linear/test_nn_nnConv2DLayer  # needs dlconv of a deep learning toolbox, which Eigenkleid does not have
+cora  nn/layers/linear/test_nn_nnConvTranspose2DLayer  # needs dltranspconv of a deep learning toolbox, which Eigenkleid does not have
+cora  nn/layers/linear/testnn_nnConv2DLayer_dlconv  # needs dlconv of a deep learning toolbox, which Eigenkleid does not have
+cora  nn/layers/linear/testnn_nnConv2DLayer_evaluateIntervalBatch  # needs dlconv of a deep learning toolbox, which Eigenkleid does not have
+cora  nn/layers/linear/testnn_nnConv2DLayer_evaluateZonotopeBatch  # needs dlconv of a deep learning toolbox, which Eigenkleid does not have
+cora  nn/layers/linear/testnn_nnConv2DLayer_evaluateZonotopeBatch_ivalcenter  # needs dlconv of a deep learning toolbox, which Eigenkleid does not have
+cora  nn/layers/linear/testnn_nnConvTranspose2DLayer_dlconv  # needs dltranspconv of a deep learning toolbox, which Eigenkleid does not have
+cora  nn/layers/linear/testnn_nnConvTranspose2DLayer_evalutateIntervalBatch  # needs dltranspconv of a deep learning toolbox, which Eigenkleid does not have
+cora  nn/layers/linear/testnn_nnConvTranspose2DLayer_evalutateZonotopeBatch  # needs dltranspconv of a deep learning toolbox, which Eigenkleid does not have
+cora  nn/layers/linear/testnn_nnConvTranspose2DLayer_evalutateZonotopeBatch_ivalcenter  # needs dltranspconv of a deep learning toolbox, which Eigenkleid does not have
+cora  nn/neuralNetwork/testnn_neuralNetwork_computeReducedNetwork  # needs a converter for ONNX files, which Eigenkleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_convertDLToolboxNetwork  # needs a converter for ONNX files, which Eigenkleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_exportNetworkAsCellArray  # needs a converter for ONNX files, which Eigenkleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_exportONNXNetwork  # needs a converter for ONNX files, which Eigenkleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_importFromJSON  # needs a converter for ONNX files, which Eigenkleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_nnCompositeLayer  # needs a converter for ONNX files, which Eigenkleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_readNetwork  # needs a converter for ONNX files, which Eigenkleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_readONNXNetwork  # needs a converter for ONNX files, which Eigenkleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_residualConnection  # needs featureInputLayer of a deep learning toolbox, which Eigenkleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_train  # needs featureInputLayer of a deep learning toolbox, which Eigenkleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_verify  # needs a converter for ONNX files, which Eigenkleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_verify_options  # needs a converter for ONNX files, which Eigenkleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_verify_vnncomp_import  # needs a converter for ONNX files, which Eigenkleid does not claim
+cora  nn/rl/test_nn_rl_agentRL_validateOptions  # needs featureInputLayer of a deep learning toolbox, which Eigenkleid does not claim
 cora  nn/test_nn_conZonotope_ReLU_approx  # its data are in git lfs, and a plain clone has only a pointer to them
 cora  nn/test_nn_conZonotope_ReLU_exact  # its data are in git lfs, and a plain clone has only a pointer to them
 cora  nn/test_nn_numeric  # its data are in git lfs, and a plain clone has only a pointer to them
 cora  nn/test_nn_polyZonotope_adaptive_output_ref  # its data are in git lfs, and a plain clone has only a pointer to them
-cora  nn/test_nn_polyZonotope_cnn_random  # needs dlconv of a deep learning toolbox, which EigenKleid does not have
+cora  nn/test_nn_polyZonotope_cnn_random  # needs dlconv of a deep learning toolbox, which Eigenkleid does not have
 cora  nn/test_nn_taylm_ReLU  # its data are in git lfs, and a plain clone has only a pointer to them
 cora  nn/test_nn_taylm_sigmoid  # its data are in git lfs, and a plain clone has only a pointer to them
 cora  nn/test_nn_taylm_tanh  # its data are in git lfs, and a plain clone has only a pointer to them
 cora  nn/test_nn_zonotope_relu  # its data are in git lfs, and a plain clone has only a pointer to them
 cora  nn/test_nn_zonotope_tanh  # its data are in git lfs, and a plain clone has only a pointer to them
-cora  nn/testnn_polyZonotope_cnn_verivital_avg  # needs imageDatastore of a deep learning toolbox, which EigenKleid does not claim
-cora  nn/testnn_polyZonotope_cnn_verivital_max  # needs imageDatastore of a deep learning toolbox, which EigenKleid does not claim
+cora  nn/testnn_polyZonotope_cnn_verivital_avg  # needs imageDatastore of a deep learning toolbox, which Eigenkleid does not claim
+cora  nn/testnn_polyZonotope_cnn_verivital_max  # needs imageDatastore of a deep learning toolbox, which Eigenkleid does not claim
 cora  unitTests/test_requiredToolboxes  # its data are in git lfs, and a plain clone has only a pointer to them
 cora  unitTests/testnn_requiredToolboxes  # its data are in git lfs, and a plain clone has only a pointer to them

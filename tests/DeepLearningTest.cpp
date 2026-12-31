@@ -51,11 +51,11 @@ function varargout = targets(x), y = sum(x{1} .^ 2) + 3 * sum(x{2}); s.a = x{1};
              // The gradient goes through a function that has its own gradient: y = sum(4 x^3).
              "[y, a, b] = dlfeval(@outer, dlarray([1 2 3])); near(y.Data, 144) && near(a.Data, 12 * [1 4 9])",
              "near(b.Data, [4 8 12])",
-             "strcmp(catch_(@() dlfeval(@twice, dlarray([1 2]))), 'EigenKleid:dlgradient:secondDerivative')",
+             "strcmp(catch_(@() dlfeval(@twice, dlarray([1 2]))), 'Eigenkleid:dlgradient:secondDerivative')",
              "g = dlfeval(@unused, dlarray([1 2])); near(g.Data, [2 4])",
              "s = dlfeval(@targets, {dlarray(single([1 2])), dlarray([5; 6], 'CB')}); isequal(s.a.Data, single([2 4]))",
              "isa(s.a.Data, 'single') && isequal(s.b{1}.Data, [3; 3]) && strcmp(s.b{1}.Format, 'CB')",
-             "strcmp(catch_(@() dlgradient(sum(dlarray([1 2])), dlarray(1))), 'EigenKleid:dlgradient:badInput')",
+             "strcmp(catch_(@() dlgradient(sum(dlarray([1 2])), dlarray(1))), 'Eigenkleid:dlgradient:badInput')",
          });
 }
 
@@ -79,7 +79,7 @@ function varargout = grads(f, varargin), y = f(varargin{:}); [varargout{1:nargou
                     "m = min(dlarray(single([4 3; 1 2])), [], 'all'); isequal(m.Data, single(1)) && isa(m.Data, "
                     "'single')",
                     "r = relu(dlarray([-Inf NaN 3])); isequaln(r.Data, [0 NaN 3]) && isequal(relu([-1 2]), [0 2])",
-                    "strcmp(catch_(@() max(dlarray(1i), 0)), 'EigenKleid:max:badInput')",
+                    "strcmp(catch_(@() max(dlarray(1i), 0)), 'Eigenkleid:max:badInput')",
                 });
 }
 
@@ -113,8 +113,8 @@ TEST(DeepLearning, Losses) {
              "/ 3)",
              "isempty(check(@(x) crossentropy(softmax(x, 'DataFormat', 'CB'), T, 'DataFormat', 'CB'), P))",
              "isempty(check(@(x) huber(x, 0 * P, [1; 2; 3], 'DataFormat', 'CB', 'TransitionPoint', 0.4), P))",
-             "strcmp(catch_(@() l2loss(dlarray(P), T)), 'EigenKleid:l2loss:badInput')",
-             "strcmp(catch_(@() mse(y, T, 'Reduction', 'none')), 'EigenKleid:mse:badOption')",
+             "strcmp(catch_(@() l2loss(dlarray(P), T)), 'Eigenkleid:l2loss:badInput')",
+             "strcmp(catch_(@() mse(y, T, 'Reduction', 'none')), 'Eigenkleid:mse:badOption')",
          });
   // The label sequence 2 with 2 frames and the blank 1 has the paths 22, 12 and 21; the sequence 2 2 needs 3 frames.
   c("q = @(x) dlarray(reshape(x, [3 1 2]), 'CBT'); f = @(x) ctc(reshape(x, [3 1 2]), 2, [], [], 'DataFormat', 'CBT');");
@@ -136,13 +136,13 @@ TEST(DeepLearning, Data) {
       c,
       {
           "isequal(read(d), {[1 2]; [3 4]}) && isequal(read(d), {[5 6]}) && ~hasdata(d)",
-          "strcmp(catch_(@() read(d)), 'EigenKleid:arrayDatastore:badInput')",
+          "strcmp(catch_(@() read(d)), 'Eigenkleid:arrayDatastore:badInput')",
           "reset(d); hasdata(d) && isequal(readall(s), s.Data) && isequal(read(s), [1 2]) && isequal(read(s), [3 4])",
           "isequal(read(arrayDatastore([1 2; 3 4], 'IterationDimension', 2)), {[1; 3]})",
           "t = table([1; 2], {'a'; 'b'}); r = read(arrayDatastore(t, 'OutputType', 'same')); isequal(r, t(1, :))",
           "p = partition(q, 3, 2); isequal(next(p), int8([3; 4])) && ~hasdata(p)",
           "isequal(next(q), int8([1; 2])) && isequal(q.next(), int8([3; 4])) && isequal(next(q), int8(5))",
-          "strcmp(catch_(@() next(q)), 'EigenKleid:minibatchqueue:badInput')",
+          "strcmp(catch_(@() next(q)), 'Eigenkleid:minibatchqueue:badInput')",
           "reset(q); q.PartialMiniBatch = 'discard'; next(q); next(q); ~hasdata(q)",
           "q.PartialMiniBatch = 'return'; shuffle(q); x = {next(q), next(q), next(q)}; isequal(sort(cat(1, x{:})), "
           "int8((1:5)'))",
@@ -151,11 +151,11 @@ TEST(DeepLearning, Data) {
           "isequal(x.Data, single([1 2])) && strcmp(x.Format, 'CB') && isequal(y, uint8([11; 22]))",
           "x = next(minibatchqueue(arrayDatastore(ones(4, 3, 5), 'IterationDimension', 3), 'MiniBatchSize', 5)); "
           "isequal(size(x), [4 3 5]) && isa(x.Data, 'single')",
-          "strcmp(catch_(@() minibatchqueue(d, 'Size', 2)), 'EigenKleid:minibatchqueue:badOption')",
+          "strcmp(catch_(@() minibatchqueue(d, 'Size', 2)), 'Eigenkleid:minibatchqueue:badOption')",
       });
   c("q = minibatchqueue(arrayDatastore((1:3)'), 'MiniBatchFcn', @(x) numel(x), 'PreprocessingEnvironment', "
     "'parallel');");
-  expectTrue(c, {"strcmp(catch_(@() next(q)), 'EigenKleid:minibatchqueue:noPool') && hasdata(q)"});
+  expectTrue(c, {"strcmp(catch_(@() next(q)), 'Eigenkleid:minibatchqueue:noPool') && hasdata(q)"});
 }
 
 TEST(DeepLearning, OneHot) {
@@ -171,8 +171,8 @@ TEST(DeepLearning, OneHot) {
                  "isequal(size(onehotencode(ones(2, 3), 3, 'ClassNames', [0 1])), [2 3 2])",
                  "b = [1 2; 2 1]; isequal(onehotdecode(onehotencode(b, 3), [1 2], 3, 'double'), b)",
                  "isequal(onehotencode([\"b\" \"a\"], 1), [0 1; 1 0])",
-                 "strcmp(catch_(@() onehotencode([1 5], 1, 'ClassNames', [1 2])), 'EigenKleid:onehotencode:badInput')",
-                 "strcmp(catch_(@() onehotencode([1 2], 2)), 'EigenKleid:onehotencode:badInput')",
+                 "strcmp(catch_(@() onehotencode([1 5], 1, 'ClassNames', [1 2])), 'Eigenkleid:onehotencode:badInput')",
+                 "strcmp(catch_(@() onehotencode([1 2], 2)), 'Eigenkleid:onehotencode:badInput')",
              });
 }
 
@@ -226,12 +226,12 @@ TEST(Networks, LayersAndGraphs) {
       {
           "strcmp(class(g.Layers), 'nnet.cnn.layer.Layer') && numel(h.Layers) == 5 && height(h.Connections) == 5",
           "isequal(h.LayerNames(4), \"fullyconnected\") && isequal(h.Connections.Destination(end), \"sum/in2\")",
-          "strcmp(catch_(@() connectLayers(h, 'a', 'sum/in2')), 'EigenKleid:layerGraph:connected')",
-          "strcmp(catch_(@() connectLayers(h, 'x', 'a')), 'EigenKleid:layerGraph:noSuchLayer')",
+          "strcmp(catch_(@() connectLayers(h, 'a', 'sum/in2')), 'Eigenkleid:layerGraph:connected')",
+          "strcmp(catch_(@() connectLayers(h, 'x', 'a')), 'Eigenkleid:layerGraph:noSuchLayer')",
           "strcmp(catch_(@() connectLayers(layerGraph([reluLayer(Name='p'); reluLayer(Name='q')]), 'q', 'p')), "
-          "'EigenKleid:layerGraph:cycle')",
-          "strcmp(catch_(@() addLayers(h, reluLayer(Name='a'))), 'EigenKleid:layerGraph:badInput')",
-          "strcmp(catch_(@() dlnetwork(g)), 'EigenKleid:dlnetwork:notConnected')",
+          "'Eigenkleid:layerGraph:cycle')",
+          "strcmp(catch_(@() addLayers(h, reluLayer(Name='a'))), 'Eigenkleid:layerGraph:badInput')",
+          "strcmp(catch_(@() dlnetwork(g)), 'Eigenkleid:dlnetwork:notConnected')",
           "rng(1); net = dlnetwork(h); y = predict(net, dlarray(X, 'SSCB')); isequal(size(predict(net, X)), [3 2]) && "
           "isequal(size(y), [2 3]) && isequal(net.InputNames, {'in'}) && isequal(net.OutputNames, {'fullyconnected'})",
           // The sum of both paths by hand, for the first observation.
@@ -239,8 +239,8 @@ TEST(Networks, LayersAndGraphs) {
           "rot90(double(L(2).Weights(:, :, 1, k)), 2), 'same') + double(L(5).Weights(1, 1, 1, k)) * x; end; "
           "max(abs(double(L(4).Weights) * s(:) - double(y.Data(:, 1)))) < 1e-5",
           "contains(evalc('net.Layers'), 'sum') && contains(evalc('net'), 'dlnetwork with 5 layers')",
-          "strcmp(catch_(@() fullyConnectedLayer(uint64(2)^53 + 1)), 'EigenKleid:dlnetwork:badInput')",
-          "strcmp(catch_(@() reluLayer('Size', 2)), 'EigenKleid:ReLULayer:badOption')",
+          "strcmp(catch_(@() fullyConnectedLayer(uint64(2)^53 + 1)), 'Eigenkleid:dlnetwork:badInput')",
+          "strcmp(catch_(@() reluLayer('Size', 2)), 'Eigenkleid:ReLULayer:badOption')",
           "r = analyzeNetwork(h); r.NumLayers == 5 && isempty(layerGraph().Layers)",
       });
 }
@@ -256,11 +256,11 @@ TEST(Networks, PredictAndState) {
           // Numbers have the observations in rows, and the results too.
           "near(predict(net, X), X * W' + [1 2]) && isa(predict(net, X), 'double')",
           "y = predict(net, dlarray(X', 'CB')); strcmp(y.Format, 'CB') && near(y.Data, W * X' + [1; 2])",
-          "strcmp(catch_(@() predict(net, ones(4, 2))), 'EigenKleid:dlnetwork:inputSize')",
+          "strcmp(catch_(@() predict(net, ones(4, 2))), 'Eigenkleid:dlnetwork:inputSize')",
           "a = net; a.Learnables.Value{2} = dlarray([0; 0]); near(predict(a, X), X * W') && near(predict(net, X), X * "
           "W' + [1 2])",
           "f = [tempname '.mat']; save(f, 'net'); q = load(f); delete(f); isequal(predict(q.net, X), predict(net, X))",
-          "strcmp(catch_(@() dlnetwork([sequenceInputLayer(2); lstmLayer(3)])), 'EigenKleid:dlnetwork:notSupported')",
+          "strcmp(catch_(@() dlnetwork([sequenceInputLayer(2); lstmLayer(3)])), 'Eigenkleid:dlnetwork:notSupported')",
           // The state of the GRU goes on where the sequence was cut.
           "s = dlnetwork([sequenceInputLayer(2); gruLayer(3)]); x = rand(2, 1, 6); y = predict(s, dlarray(x, 'CBT')); "
           "[~, z] = predict(s, dlarray(x(:, :, 1:4), 'CBT')); s.State = z; w = predict(s, dlarray(x(:, :, 5:6), "
@@ -307,9 +307,9 @@ TEST(Networks, TrainingOptions) {
              {
                  "o = trainingOptions('adam', MaxEpochs=uint16(5), Shuffle=\"never\"); isa(o.MaxEpochs, 'uint16') && "
                  "strcmp(o.Shuffle, 'never') && o.InitialLearnRate == 0.001 && strcmp(o.SolverName, 'adam')",
-                 "strcmp(catch_(@() trainingOptions('adam', 'Momentum', 0.5)), 'EigenKleid:trainingOptions:badOption')",
-                 "strcmp(catch_(@() trainingOptions('sgdm', 'Momentum', 2)), 'EigenKleid:trainingOptions:badInput')",
-                 "strcmp(catch_(@() trainingOptions('newton')), 'EigenKleid:nnet:badOption')",
+                 "strcmp(catch_(@() trainingOptions('adam', 'Momentum', 0.5)), 'Eigenkleid:trainingOptions:badOption')",
+                 "strcmp(catch_(@() trainingOptions('sgdm', 'Momentum', 2)), 'Eigenkleid:trainingOptions:badInput')",
+                 "strcmp(catch_(@() trainingOptions('newton')), 'Eigenkleid:nnet:badOption')",
              });
 }
 
@@ -333,7 +333,7 @@ TEST(Networks, Optimizers) {
           "1e-8))",
           "t = sgdmupdate(P, struct('b', {{1}}, 'a', g), [], 1); strcmp(t.a.Format, 'CB') && isequal(t.a.Data, p - g) "
           "&& isequal(t.b, {2})",
-          "strcmp(catch_(@() sgdmupdate(P, struct('a', g), [])), 'EigenKleid:sgdmupdate:badInput')",
+          "strcmp(catch_(@() sgdmupdate(P, struct('a', g), [])), 'Eigenkleid:sgdmupdate:badInput')",
           "net = dlnetwork([featureInputLayer(2); fullyConnectedLayer(1, Weights=[1 2], Bias=3)]); net = dlupdate(@(x) "
           "2 * x, net); isequal(net.Layers(2).Weights, [2 4]) && net.Layers(2).Bias == 6",
       });
@@ -373,8 +373,8 @@ TEST(Networks, Training) {
           "r = trainNetwork(X, T, [layers; regressionLayer], trainingOptions('adam', MaxEpochs=1, Verbose=false)); "
           "isequal(size(predict(r, X)), [60 1])",
           "contains(evalc(\"trainnet(X, T, l, 'mse', trainingOptions('sgdm', MaxEpochs=1));\"), 'Iteration')",
-          "strcmp(catch_(@() trainNetwork(X, T, deep, o)), 'EigenKleid:trainNetwork:badInput') && "
-          "strcmp(catch_(@() trainnet(X, T(1:9), l, 'mse', o)), 'EigenKleid:trainnet:badInput')",
+          "strcmp(catch_(@() trainNetwork(X, T, deep, o)), 'Eigenkleid:trainNetwork:badInput') && "
+          "strcmp(catch_(@() trainnet(X, T(1:9), l, 'mse', o)), 'Eigenkleid:trainnet:badInput')",
       });
 }
 

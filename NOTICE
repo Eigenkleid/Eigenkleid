@@ -1,4 +1,4 @@
-EigenKleid
+Eigenkleid
 Copyright (C) 2026 Michael Tesch
 
 This Source Code Form is subject to the terms of the Mozilla Public License,
@@ -7,7 +7,7 @@ one at https://mozilla.org/MPL/2.0/. The file LICENSE has the full text.
 
 ----------------------------------------------------------------------------
 
-EigenKleid started from EigenLab by Dr. Marcel Paz Goldschen-Ohm
+Eigenkleid started from EigenLab by Dr. Marcel Paz Goldschen-Ohm
 (https://github.com/marcel-goldschen-ohm/EigenLab). Any part of EigenLab that
 remains in this program is used under its original license:
 
@@ -35,7 +35,7 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------
 
-The colors of the map turbo in EigenKleid/LibraryImage.h are by Anton Mikhailov:
+The colors of the map turbo in Eigenkleid/LibraryImage.h are by Anton Mikhailov:
 
 Copyright 2019 Google LLC.
 SPDX-License-Identifier: Apache-2.0
@@ -51,7 +51,7 @@ With EIGENKLEID_WITH_AUDIO, the build downloads miniaudio v0.11.26 by David Reid
 (https://github.com/mackron/miniaudio, commit
 877ea4a7c2601c7b0f2a44e83dfac42e6470fea6) and compiles it into the library. It
 is available as public domain (www.unlicense.org) or under MIT No Attribution.
-EigenKleid uses it under the second license:
+Eigenkleid uses it under the second license:
 
 MIT No Attribution
 
@@ -147,7 +147,7 @@ With EIGENKLEID_WITH_IMAGES, the build downloads stb by Sean Barrett and others
 (https://github.com/nothings/stb, commit
 21866938dc8288aec83f31bb02e655a0d3847cd7) and compiles stb_image v2.34 and
 stb_image_write v1.19 into the library. They are available as public domain
-(www.unlicense.org) or under the MIT License. EigenKleid uses them as public
+(www.unlicense.org) or under the MIT License. Eigenkleid uses them as public
 domain:
 
 This is free and unencumbered software released into the public domain.

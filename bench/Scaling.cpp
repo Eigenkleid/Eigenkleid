@@ -14,7 +14,7 @@
 #include <string>
 #include <vector>
 
-#include "EigenKleid.h"
+#include "Eigenkleid.h"
 #include "Growth.h"
 
 #ifdef __GLIBC__
@@ -43,8 +43,8 @@ std::string repeat(const std::string& s, int64_t n, const std::string& sep = "")
 
 Op parseOp(std::string code) {
   return [code] {
-    EigenKleid::syntax::ParseOptions opt;
-    benchmark::DoNotOptimize(EigenKleid::syntax::Parser(opt).parseProgram(code));
+    Eigenkleid::syntax::ParseOptions opt;
+    benchmark::DoNotOptimize(Eigenkleid::syntax::Parser(opt).parseProgram(code));
   };
 }
 
@@ -52,7 +52,7 @@ std::string num(int64_t n) { return std::to_string(n); }
 
 // The interpreter is built once per size; the timed operation runs the code in it.
 Op interpOp(std::string code, const std::string& setup = "") {
-  auto in = std::make_shared<EigenKleid::Interpreter<>>();
+  auto in = std::make_shared<Eigenkleid::Interpreter<>>();
   in->setOutput([](const std::string&, bool) {});
   if (!setup.empty()) in->eval(setup);
   return [in, code] { benchmark::DoNotOptimize(in->eval(code)); };
@@ -119,7 +119,7 @@ std::vector<Case> cases() {
       {"interp/repeated-eval", oN, 256, 262144,
        [](int64_t n) -> Op {
          return [n] {
-           EigenKleid::Interpreter<> p;
+           Eigenkleid::Interpreter<> p;
            p.setCacheExpressions(true);
            p.eval("x = 1;");
            for (int64_t i = 0; i < n; ++i) p.eval("x = x + 1;");
@@ -664,7 +664,7 @@ std::vector<Case> cases() {
 
 // The same operation on the CPU and on the GPU, with the values in place and until the result is complete.
 void addGpuCases(std::vector<Case>& all) {
-  const EigenKleid::gpu::Backend* b = EigenKleid::gpu::backend();
+  const Eigenkleid::gpu::Backend* b = Eigenkleid::gpu::backend();
   if (!b) return;
   struct Kind {
     const char *name, *code, *size;

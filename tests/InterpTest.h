@@ -1,7 +1,7 @@
 // Helpers of the Interp*Test.cpp files.
 // SPDX-License-Identifier: MPL-2.0
-#ifndef EigenKleid_tests_InterpTest_H
-#define EigenKleid_tests_InterpTest_H
+#ifndef Eigenkleid_tests_InterpTest_H
+#define Eigenkleid_tests_InterpTest_H
 
 #include <gtest/gtest.h>
 
@@ -12,9 +12,9 @@
 #include <random>
 #include <thread>
 
-using EigenKleid::Array;
-using EigenKleid::ClassId;
-using Interp = EigenKleid::Interpreter<>;
+using Eigenkleid::Array;
+using Eigenkleid::ClassId;
+using Interp = Eigenkleid::Interpreter<>;
 
 // A path in the temporary folder that no other test run uses.
 inline std::filesystem::path freshPath(const std::string& stem, const std::string& extension = "") {
@@ -46,7 +46,7 @@ struct Classes {
   std::string operator()(const std::string& code) {
     try {
       return interp::repr(q.in.eval(code));
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return "error " + e.identifier();
     }
   }
@@ -57,4 +57,4 @@ inline void expectTrue(Classes& c, std::initializer_list<const char*> lines) {
   for (const char* code : lines) EXPECT_EQ(c(code), "logical 1x1 1") << code;
 }
 
-#endif  // EigenKleid_tests_InterpTest_H
+#endif  // Eigenkleid_tests_InterpTest_H

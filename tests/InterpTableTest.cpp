@@ -10,14 +10,14 @@ struct Tables : ::testing::Test {
   void yes(const std::string& code) {
     try {
       EXPECT_EQ(interp::repr(q.in.eval(code)), "logical 1x1 1") << code;
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       ADD_FAILURE() << code << "\n  " << e.message();
     }
   }
   std::string errorOf(const std::string& code) {
     try {
       q.in.eval(code);
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return e.identifier();
     }
     return "";
@@ -54,7 +54,7 @@ TEST_F(Tables, NamesOfArguments) {
   yes("k = {x, x}; isequal(table(k{:}, y).Properties.VariableNames, {'Var1', 'Var2', 'y'})");
   yes("isequal(table(x, y, 'VariableNames', {'p', 'q'}).Properties.VariableNames, {'p', 'q'})");
   yes("f = @(x) table(x); isequal(f(3).Properties.VariableNames, {'x'}) && isequal(size(table()), [0 0])");
-  EXPECT_EQ(errorOf("table(x, x)"), "EigenKleid:table:DuplicateVarNames");
+  EXPECT_EQ(errorOf("table(x, x)"), "Eigenkleid:table:DuplicateVarNames");
 }
 
 TEST_F(Tables, Assignment) {
@@ -244,9 +244,9 @@ TEST(Interp, Timetables) {
           "isequal(superclasses(TT), {'tabular'}) && isequal(superclasses(table(1)), {'tabular'})",
           "A = TT; A(2, :) = {7}; isequal(A.x, [10; 7]) && isequal(A.Time, TT.Time)",
       });
-  EXPECT_EQ(c("timetable(seconds([1; 2]), [1; 2; 3])"), "error EigenKleid:timetable:IncorrectNumberOfRowTimes");
-  EXPECT_EQ(c("TT(4, :) = {7};"), "error EigenKleid:timetable:NoRowTimes");
-  EXPECT_EQ(c("[TT; table(1)]"), "error EigenKleid:table:concat");
+  EXPECT_EQ(c("timetable(seconds([1; 2]), [1; 2; 3])"), "error Eigenkleid:timetable:IncorrectNumberOfRowTimes");
+  EXPECT_EQ(c("TT(4, :) = {7};"), "error Eigenkleid:timetable:NoRowTimes");
+  EXPECT_EQ(c("[TT; table(1)]"), "error Eigenkleid:table:concat");
   EXPECT_EQ(c("istabular(1) || istabular({TT})"), "logical 1x1 0");
 }
 

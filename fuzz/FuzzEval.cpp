@@ -20,7 +20,7 @@ EIGENKLEID_EXTERN_INTERPRETER(FuzzConfig)
 
 namespace {
 
-using Interpreter = EigenKleid::Interpreter<FuzzConfig>;
+using Interpreter = Eigenkleid::Interpreter<FuzzConfig>;
 
 // Interrupts a program after half a second, as a user does. What does not end then is a fault, which -timeout reports.
 class Watch {
@@ -163,8 +163,8 @@ extern "C" size_t LLVMFuzzerCustomMutator(uint8_t* data, size_t size, size_t max
 
 extern "C" int LLVMFuzzerInitialize(int*, char***) {
   setenv("TZ", "UTC0", 1);
-  EigenKleid::setMaxElements(1 << 16);
-  EigenKleid::internal::WorkerPool<FuzzConfig>::cleanupSeconds = 1;  // cleanup tasks of workers
+  Eigenkleid::setMaxElements(1 << 16);
+  Eigenkleid::internal::WorkerPool<FuzzConfig>::cleanupSeconds = 1;  // cleanup tasks of workers
   fixture();
   return 0;
 }
@@ -182,13 +182,13 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
     try {
       in.eval(code);
     } catch (std::exception&) {
-    } catch (const EigenKleid::ExitRequest&) {
+    } catch (const Eigenkleid::ExitRequest&) {
     }
   }
-  EigenKleid::syntax::ParseOptions opt;
-  opt.lex.commandSyntax = EigenKleid::syntax::CommandSyntax::Auto;
+  Eigenkleid::syntax::ParseOptions opt;
+  opt.lex.commandSyntax = Eigenkleid::syntax::CommandSyntax::Auto;
   try {
-    EigenKleid::syntax::Parser(opt).parseProgram(code);
+    Eigenkleid::syntax::Parser(opt).parseProgram(code);
   } catch (std::exception&) {
   }
   return 0;

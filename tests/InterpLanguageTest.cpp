@@ -47,8 +47,8 @@ TEST(Interp, RecursionAndScopes) {
   EXPECT_EQ(q.in.var("x").scalarDouble(), 3628800);
   EXPECT_EQ(q.in.var("c2").scalarDouble(), 2);
   EXPECT_EQ(q.in.var("gv").scalarDouble(), 10);
-  EXPECT_THROW(q.in.eval("y = deep(1);\nfunction r = deep(n)\n  r = deep(n + 1);\nend\n"), EigenKleid::Error);
-  EXPECT_THROW(q.in.eval("y = noout();\nfunction r = noout()\nend\n"), EigenKleid::Error);
+  EXPECT_THROW(q.in.eval("y = deep(1);\nfunction r = deep(n)\n  r = deep(n + 1);\nend\n"), Eigenkleid::Error);
+  EXPECT_THROW(q.in.eval("y = noout();\nfunction r = noout()\nend\n"), Eigenkleid::Error);
 }
 
 TEST(Interp, CommaSeparatedLists) {
@@ -64,14 +64,14 @@ TEST(Interp, ErrorsCarryIdentifierAndLocation) {
   try {
     q.in.eval("x = 1;\ny = [1 2] * [3 4];");
     FAIL();
-  } catch (const EigenKleid::Error& e) {
+  } catch (const Eigenkleid::Error& e) {
     EXPECT_EQ(e.loc().line, 2);
-    EXPECT_EQ(e.identifier(), "EigenKleid:innerdim");
+    EXPECT_EQ(e.identifier(), "Eigenkleid:innerdim");
   }
   try {
     q.in.eval("error('a:b', 'v=%d', 3)");
     FAIL();
-  } catch (const EigenKleid::Error& e) {
+  } catch (const Eigenkleid::Error& e) {
     EXPECT_EQ(e.message(), "v=3");
     EXPECT_EQ(e.identifier(), "a:b");
   }
@@ -95,7 +95,7 @@ TEST(Interp, HostApi) {
   Quiet q;
   q.in.setVar("m", Array::make(ClassId::Double, {2, 2}, std::vector<double>{1, 2, 3, 4}));
   q.in.addFunction("twice", [](Interp&, Interp::Values& a, int) {
-    return Interp::Values{Interp::O::binary(EigenKleid::syntax::Op::Mul, a[0], Array::scalar(2))};
+    return Interp::Values{Interp::O::binary(Eigenkleid::syntax::Op::Mul, a[0], Array::scalar(2))};
   });
   Array r = q.in.eval("twice(m(2, :))");
   ASSERT_EQ(r.numel(), 2);
@@ -103,7 +103,7 @@ TEST(Interp, HostApi) {
   EXPECT_EQ(r.elementAs<double>(1), 8);
   EXPECT_TRUE(q.in.hasVar("ans"));
   q.in.setMaxLoopIterations(100);
-  EXPECT_THROW(q.in.eval("while true, end"), EigenKleid::Error);
+  EXPECT_THROW(q.in.eval("while true, end"), Eigenkleid::Error);
 }
 
 // a(:) shares the elements of a until one of them changes.
@@ -249,12 +249,12 @@ TEST(Interp, WorkspaceFunctions) {
 
 TEST(Interp, MaxElements) {
   Quiet q;
-  const double old = EigenKleid::maxElements();
-  EigenKleid::setMaxElements(100);
-  EXPECT_THROW(q.in.eval("a = zeros(11);"), EigenKleid::Error);
-  EXPECT_THROW(q.in.eval("b = 1:101;"), EigenKleid::Error);
-  EXPECT_THROW(q.in.eval("c = repmat(1:60, 1, 2);"), EigenKleid::Error);
-  EXPECT_THROW(q.in.eval("c = 1:60; c = [c c];"), EigenKleid::Error);
+  const double old = Eigenkleid::maxElements();
+  Eigenkleid::setMaxElements(100);
+  EXPECT_THROW(q.in.eval("a = zeros(11);"), Eigenkleid::Error);
+  EXPECT_THROW(q.in.eval("b = 1:101;"), Eigenkleid::Error);
+  EXPECT_THROW(q.in.eval("c = repmat(1:60, 1, 2);"), Eigenkleid::Error);
+  EXPECT_THROW(q.in.eval("c = 1:60; c = [c c];"), Eigenkleid::Error);
   // Expansion and products make large results from small arrays.
   for (const char* code :
        {"r.' + r", "r.' == r", "r.' & r", "int8(r).' - int8(r)", "int64(r).' * 2 - int64(r)", "max(r.', r)",
@@ -263,18 +263,18 @@ TEST(Interp, MaxElements) {
     try {
       q.in.eval("r = 1:20; x = " + std::string(code) + ";");
       ADD_FAILURE() << code;
-    } catch (const EigenKleid::Error& e) {
-      EXPECT_EQ(e.identifier(), "EigenKleid:array:SizeLimitExceeded") << code << ": " << e.what();
+    } catch (const Eigenkleid::Error& e) {
+      EXPECT_EQ(e.identifier(), "Eigenkleid:array:SizeLimitExceeded") << code << ": " << e.what();
     }
   EXPECT_NO_THROW(q.in.eval("r = 1:10; x = r.' + r; x = r.' * r; x = x + r; x = speye(20) * 2; x = x .* x;"));
   EXPECT_NO_THROW(q.in.eval("a = zeros(10);"));
-  EigenKleid::setMaxElements(old);
+  Eigenkleid::setMaxElements(old);
   EXPECT_NO_THROW(q.in.eval("a = zeros(11);"));
 }
 
 // Nested functions, their handles and their persistent variables are freed with the interpreter.
 TEST(Interp, FreesFunctionCycles) {
-  struct Probe : EigenKleid::HandleObject {
+  struct Probe : Eigenkleid::HandleObject {
     std::string className() const override { return "Probe"; }
   };
   std::weak_ptr<Probe> weak;
@@ -282,7 +282,7 @@ TEST(Interp, FreesFunctionCycles) {
     auto p = std::make_shared<Probe>();
     weak = p;
     Interp in;
-    in.var("p") = EigenKleid::Array::object(std::move(p));
+    in.var("p") = Eigenkleid::Array::object(std::move(p));
     in.eval(
         "f(p); clear p\n"
         "function f(x)\n  h = @n; h();\n  function n()\n    persistent q\n    q = x;\n  end\nend\n");
@@ -299,14 +299,14 @@ TEST(Interp, Exit) {
     int exit = -1;
     try {
       q.in.eval(code);
-    } catch (const EigenKleid::ExitRequest& e) {
+    } catch (const Eigenkleid::ExitRequest& e) {
       exit = e.code();
     }
     EXPECT_TRUE(q.in.varNames().empty() || exit < 0);
     q.in.eval("x = 1;");  // the host program can go on
     return std::to_string(exit) + " " + q.out;
   };
-  static_assert(!std::is_base_of<std::exception, EigenKleid::ExitRequest>::value, "no handler for errors catches it");
+  static_assert(!std::is_base_of<std::exception, Eigenkleid::ExitRequest>::value, "no handler for errors catches it");
   EXPECT_EQ(end("exit"), "0 ");
   EXPECT_EQ(end("a = 1; quit(3); disp('no')"), "3 ");
   EXPECT_EQ(end("quit(4, 'force')"), "4 ");
@@ -334,9 +334,9 @@ TEST(Interp, Exit) {
   EXPECT_EQ(end("try, f; catch, disp('no'); end\nfunction f, a = onCleanup(@() exit(18)); error('x'), end"), "18 ");
   // A worker ends its task only.
   EXPECT_EQ(end("p = parpool(2); f = parfeval(@() exit(19), 0); wait(f); disp(f.Error.identifier); delete(p);"),
-            "-1 EigenKleid:exit:onWorker\n");
+            "-1 Eigenkleid:exit:onWorker\n");
   EXPECT_EQ(end("p = parpool(2); try, parfor k = 1:4, quit(20); end, catch e, disp(e.identifier); end, delete(p);"),
-            "-1 EigenKleid:quit:onWorker\n");
+            "-1 Eigenkleid:quit:onWorker\n");
 }
 
 // vectorize gives text for an anonymous function too, so that eval can use it. GNU Octave gives a function handle.
@@ -421,7 +421,7 @@ TEST(Interp, ValueOfNestedEval) {
   EXPECT_EQ(inner, "double 1x1 5");
   EXPECT_EQ(interp::repr(in.eval("x = 42; f();\nfunction f(), host(); end")), "double 1x1 42");
   EXPECT_EQ(inner, "double 1x1 5");
-  EXPECT_THROW(in.eval("x = 1; error('a:b', 'c')"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("x = 1; error('a:b', 'c')"), Eigenkleid::Error);
   EXPECT_EQ(interp::repr(in.eval("clear w")), "double 0x0");
 }
 
@@ -449,7 +449,7 @@ TEST(Interp, OnCleanup) {
   EXPECT_EQ(run("c = onCleanup(@() 1); [isobject(c), isa(c, 'handle'), isa(c, 'onCleanup')]"), "logical 1x3 1 1 1");
   for (const char* code :
        {"onCleanup(5)", "cancel(5)", "c = onCleanup(@() 1); c.nosuch", "c = onCleanup(@() 1); [c c]"})
-    EXPECT_THROW(run_or_throw(code), EigenKleid::Error) << code;
+    EXPECT_THROW(run_or_throw(code), Eigenkleid::Error) << code;
   // Destroying the interpreter does not run pending tasks.
   {
     Interp in2;
@@ -475,7 +475,7 @@ TEST(Interp, TableAndDictionary) {
             "logical 1x1 1");
   for (const char* code : {"d = dictionary(1, 2); d(3)", "t = table([1;2], [1;2;3])", "t = table(1); t.Var9",
                            "t = table([1;2]); t(:)", "t = table([1;2]); t(5, 1)"})
-    EXPECT_THROW(run_or_throw(code), EigenKleid::Error) << code;
+    EXPECT_THROW(run_or_throw(code), Eigenkleid::Error) << code;
 }
 
 // An array condition is true when it is not empty and has no zero; the expected values come from GNU Octave.
@@ -493,8 +493,8 @@ TEST(Interp, CommandWords) {
   std::string words;
   in.addFunction("cmd", [&](Interp&, Interp::Values& a, int) {
     words.clear();
-    for (const EigenKleid::Array& x : a) words += (x.is(EigenKleid::ClassId::Char) ? x.text() : "#") + "|";
-    return Interp::Values{EigenKleid::Array::scalar(double(a.size()))};
+    for (const Eigenkleid::Array& x : a) words += (x.is(Eigenkleid::ClassId::Char) ? x.text() : "#") + "|";
+    return Interp::Values{Eigenkleid::Array::scalar(double(a.size()))};
   });
   const std::pair<const char*, const char*> cases[] = {
       {"cmd ...\n a b", "a|b|"},
@@ -518,11 +518,11 @@ TEST(Interp, CommandWords) {
   };
   for (const auto& c : cases) {
     words = "none";
-    in.setVar("code", EigenKleid::Array::chars(c.first));
+    in.setVar("code", Eigenkleid::Array::chars(c.first));
     in.eval("eval(code);");
     EXPECT_EQ(words, c.second) << c.first;
   }
-  EXPECT_THROW(in.eval("eval('cmd ''a');"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("eval('cmd ''a');"), Eigenkleid::Error);
 }
 
 // Callers of strrep that must not replace overlapping matches, and qr(A, 0) of one row.
@@ -544,18 +544,18 @@ TEST(Interp, QuotedFieldsCountAndEconomyQr) {
 
 TEST(Interp, ErrorPrefix) {
   struct Reset {
-    ~Reset() { EigenKleid::setErrorPrefix("EigenKleid"); }
+    ~Reset() { Eigenkleid::setErrorPrefix("Eigenkleid"); }
   } reset;
-  EigenKleid::setErrorPrefix("Other");
+  Eigenkleid::setErrorPrefix("Other");
   Interp in;
   const auto isTrue = [&](const std::string& code) { return in.eval(code).scalarDouble() == 1; };
   EXPECT_TRUE(isTrue("try, noSuchFunction(1); catch e, end, strcmp(e.identifier, 'Other:UndefinedFunction')"));
   EXPECT_TRUE(isTrue("[~, id] = lasterr(); strcmp(id, 'Other:UndefinedFunction')"));
   EXPECT_TRUE(isTrue("try, error('My:own', 'x'); catch e, end, strcmp(e.identifier, 'My:own')"));
   EXPECT_TRUE(
-      isTrue("warning('off', 'Other:a'); warning('EigenKleid:a', 'x'); [~, id] = lastwarn(); strcmp(id, 'Other:a')"));
+      isTrue("warning('off', 'Other:a'); warning('Eigenkleid:a', 'x'); [~, id] = lastwarn(); strcmp(id, 'Other:a')"));
   for (const char* bad : {"", "a b", "1a", "a:"})
-    EXPECT_THROW(EigenKleid::setErrorPrefix(bad), std::invalid_argument) << bad;
+    EXPECT_THROW(Eigenkleid::setErrorPrefix(bad), std::invalid_argument) << bad;
 }
 
 // The functions around a caught error, also when the function that raised it catches it.
@@ -574,7 +574,7 @@ TEST(Interp, StackOfCaughtError) {
 
 // Sets the usual release again.
 struct UsualRelease {
-  ~UsualRelease() { EigenKleid::setRelease("R2026b"); }
+  ~UsualRelease() { Eigenkleid::setRelease("R2026b"); }
 };
 
 TEST(Interp, ReleaseThatProgramsGet) {
@@ -586,7 +586,7 @@ TEST(Interp, ReleaseThatProgramsGet) {
   EXPECT_FALSE(older("R2025a") || older("R2026a") || older("R2026b"));
   EXPECT_TRUE(older("R2027a"));
   expectTrue(c,
-             {"strcmp(version, '26.2.0 (R2026b) EigenKleid') && strcmp(version('-release'), '2026b')",
+             {"strcmp(version, '26.2.0 (R2026b) Eigenkleid') && strcmp(version('-release'), '2026b')",
               "isequal([verLessThan('matlab', '26.2'), verLessThan('matlab', '26.2.1'), verLessThan('MATLAB', '9.14'), "
               "verLessThan('parallel', '26.10')], [false true false true])",
               "r = matlabRelease; r.Release == \"R2026b\" && r.Update == 0 && year(r.Date) == 2026",
@@ -595,8 +595,8 @@ TEST(Interp, ReleaseThatProgramsGet) {
               "'release', 0), isMATLABReleaseOlderThan(\"R2026b\", 'prerelease')], [true false false])"});
   for (const char* s : {"'2026a'", "'r2026a'", "'R2026c'", "3", "'R2026a', 'beta'", "'R2026a', 'release', -1"})
     EXPECT_EQ(c("isMATLABReleaseOlderThan(" + std::string(s) + ")"),
-              "error EigenKleid:isMATLABReleaseOlderThan:badInput");
-  EXPECT_EQ(c("verLessThan('nothing', '1')"), "error EigenKleid:verLessThan:badInput");
+              "error Eigenkleid:isMATLABReleaseOlderThan:badInput");
+  EXPECT_EQ(c("verLessThan('nothing', '1')"), "error Eigenkleid:verLessThan:badInput");
   // Each release has its number; workers report the same one.
   for (const auto& x : std::map<std::string, std::string>{{"R2006a", "7.2"},
                                                           {"R2012a", "7.14"},
@@ -607,22 +607,22 @@ TEST(Interp, ReleaseThatProgramsGet) {
                                                           {"R2023a", "9.14"},
                                                           {"R2023b", "23.2"},
                                                           {"2025B", "25.2"}}) {
-    EigenKleid::setRelease(x.first);
-    EXPECT_EQ(EigenKleid::release().number(), x.second) << x.first;
+    Eigenkleid::setRelease(x.first);
+    EXPECT_EQ(Eigenkleid::release().number(), x.second) << x.first;
   }
-  EigenKleid::setRelease("R2025b");
+  Eigenkleid::setRelease("R2025b");
   EXPECT_TRUE(older("R2026a") && !older("R2025b"));
-  EXPECT_EQ(c("p = parpool(1); fetchOutputs(parfeval(@() isequal(version, '25.2.0 (R2025b) EigenKleid'), 1))"),
+  EXPECT_EQ(c("p = parpool(1); fetchOutputs(parfeval(@() isequal(version, '25.2.0 (R2025b) Eigenkleid'), 1))"),
             "logical 1x1 1");
   for (const char* s : {"", "R", "R2026", "R2026c", "26.2", "R2005b", "R2026b ", "R20266"})
-    EXPECT_THROW(EigenKleid::setRelease(s), std::invalid_argument) << s;
-  EXPECT_EQ(EigenKleid::release().name(), "R2025b");
+    EXPECT_THROW(Eigenkleid::setRelease(s), std::invalid_argument) << s;
+  EXPECT_EQ(Eigenkleid::release().name(), "R2025b");
 }
 
 TEST(Interp, ProductsAndTheirFolders) {
   Classes c;
   c.q.in.setInstallFolder(EIGENKLEID_BUILD_FOLDER);
-  for (const auto& p : EigenKleid::products) {
+  for (const auto& p : Eigenkleid::products) {
     c.q.in.setVar("f", Array::chars(p.folder));
     c.q.in.setVar("n", Array::chars(p.name));
     c.q.in.setVar("l", Array::chars(p.license));
@@ -645,8 +645,8 @@ TEST(Interp, ProductsAndTheirFolders) {
   EXPECT_EQ(c("[ok, m] = license('checkout', 'foo'); ~ok && contains(m, 'foo') && strcmp(license('inuse', "
               "'Optimization_Toolbox').feature, 'optimization_toolbox')"),
             "logical 1x1 1");
-  EXPECT_EQ(c("toolboxdir('images')"), "error EigenKleid:toolboxdir:notFound");
-  EXPECT_EQ(c("license('test')"), "error EigenKleid:license:badInput");
+  EXPECT_EQ(c("toolboxdir('images')"), "error Eigenkleid:toolboxdir:notFound");
+  EXPECT_EQ(c("license('test')"), "error Eigenkleid:license:badInput");
 }
 
 TEST(Interp, VersionAndToolboxFolder) {
@@ -655,11 +655,11 @@ TEST(Interp, VersionAndToolboxFolder) {
   EXPECT_TRUE(
       isTrue("[v, d] = version(); w = ver('matlab'); strcmp(v, version()) && strcmp(d, version('-date')) && "
              "strcmp(d, w.Date)"));
-  EXPECT_THROW(in.eval("[v, d] = version('-date')"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("[v, d] = version('-date')"), Eigenkleid::Error);
   EXPECT_TRUE(isTrue("ischar(toolboxdir('')) && ~exist(fullfile(toolboxdir(''), 'no'), 'dir')"));
-  EXPECT_THROW(in.eval("toolboxdir('no')"), EigenKleid::Error);
-  EXPECT_THROW(in.eval("toolboxdir(3)"), EigenKleid::Error);
-  EXPECT_THROW(in.eval("histc([1 2 3], [3 2 1])"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("toolboxdir('no')"), Eigenkleid::Error);
+  EXPECT_THROW(in.eval("toolboxdir(3)"), Eigenkleid::Error);
+  EXPECT_THROW(in.eval("histc([1 2 3], [3 2 1])"), Eigenkleid::Error);
   EXPECT_TRUE(isTrue("isequal(size(histc([1 2 3], [])), [1 0])"));
 }
 
@@ -674,8 +674,8 @@ TEST(Interp, LastErrorAsStruct) {
   EXPECT_TRUE(
       isTrue("s = struct('message', 'mm', 'identifier', 'x:y'); lasterror(s); [m, id] = lasterr; "
              "strcmp(m, 'mm') && strcmp(id, 'x:y')"));
-  EXPECT_THROW(in.eval("lasterror('foo')"), EigenKleid::Error);
-  EXPECT_THROW(in.eval("lasterror(3)"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("lasterror('foo')"), Eigenkleid::Error);
+  EXPECT_THROW(in.eval("lasterror(3)"), Eigenkleid::Error);
   in.eval("function el_fail(), error('inside'); end");
   EXPECT_TRUE(isTrue("try, el_fail(); catch, end, e = lasterror; strcmp(e.stack(1).name, 'el_fail')"));
 }
@@ -683,7 +683,7 @@ TEST(Interp, LastErrorAsStruct) {
 // The generator is the published MT19937; the C++ standard gives its 10000th number. The reals are those of an
 // independent program with the same generator (the module random of Python, with the state of the seed 5489).
 TEST(Interp, SequenceOfTheMersenneTwister) {
-  EigenKleid::internal::rnd::Twister g(5489), h;
+  Eigenkleid::internal::rnd::Twister g(5489), h;
   std::mt19937 other(42);
   for (int k = 1; k < 10000; ++k) g();
   EXPECT_EQ(g(), 4123659995u);
@@ -698,7 +698,7 @@ TEST(Interp, SequenceOfTheMersenneTwister) {
   EXPECT_TRUE(isTrue("rng(4); rand(1, 701); s = rng; a = rand(1, 9); rand(1, 999); rng(s); isequal(a, rand(1, 9))"));
   EXPECT_TRUE(isTrue("isa(s.State, 'uint32') && isequal(size(s.State), [625 1]) && s.Seed == 4"));
   EXPECT_TRUE(isTrue("s.State = []; rng(s); a = rand; rng(4); a == rand"));
-  EXPECT_THROW(in.eval("s.State = 1:3; rng(s)"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("s.State = 1:3; rng(s)"), Eigenkleid::Error);
   EXPECT_TRUE(isTrue("x = rand(1000, 'single'); isa(x, 'single') && all(x(:) > 0 & x(:) < 1)"));
 }
 
@@ -717,7 +717,7 @@ TEST(Interp, RandomStreamState) {
   EXPECT_TRUE(isTrue("rng(3); a = rand; rng(3); rand(t, 9); randn(t, 9); a == rand"));
   for (const char* bad :
        {"t.State = 1", "t.State = -ones(625, 1)", "t.State = [zeros(624, 1); 700]", "t.Substream = 0", "t.Seed = 3"})
-    EXPECT_THROW(in.eval(bad), EigenKleid::Error) << bad;
+    EXPECT_THROW(in.eval(bad), Eigenkleid::Error) << bad;
 }
 
 TEST(Interp, HandlesFromTextKeepTheirCode) {
@@ -749,8 +749,8 @@ TEST(Interp, ExpressionsVersionsAndLastError) {
       isTrue("[g, x, y] = gcd(intmax('int64'), int64(-6)); "
              "g == 1 && x == 1 && strcmp(sprintf('%d', y), '1537228672809129301')"));
   EXPECT_TRUE(isTrue("gcd(intmin('int64'), int64(-1)) == 1 && gcd(intmin('int64'), int64(6)) == 2"));
-  EXPECT_THROW(in.eval("gcd(int8(4), 1.5)"), EigenKleid::Error);
-  EXPECT_THROW(in.eval("[a, b, c, d] = gcd(4, 6)"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("gcd(int8(4), 1.5)"), Eigenkleid::Error);
+  EXPECT_THROW(in.eval("[a, b, c, d] = gcd(4, 6)"), Eigenkleid::Error);
   EXPECT_TRUE(isTrue("isempty(symvar('')) && isequal(symvar(\"b'*a\"), {'a'; 'b'})"));
   EXPECT_TRUE(isTrue("isequal(regexptranslate('escape', [\"a.b\" \"c\"]), [\"a\\.b\" \"c\"])"));
   EXPECT_TRUE(isTrue("isequal(vectorize(\"a*b\"), \"a.*b\")"));
@@ -758,7 +758,7 @@ TEST(Interp, ExpressionsVersionsAndLastError) {
       isTrue("v = ver('matlab'); isequal(fieldnames(v), {'Name'; 'Version'; 'Release'; 'Date'}) && "
              "strncmp(version, v.Version, numel(v.Version)) && contains(version, v.Release)"));
   EXPECT_TRUE(isTrue("isempty(ver('no such product')) && strcmp(ver('optim').Name, 'Optimization Toolbox')"));
-  EXPECT_THROW(in.eval("error('top:level', 'not caught')"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("error('top:level', 'not caught')"), Eigenkleid::Error);
   EXPECT_TRUE(isTrue("[m, id] = lasterr; strcmp(m, 'not caught') && strcmp(id, 'top:level')"));
 }
 
@@ -814,11 +814,11 @@ TEST(Interp, ArgumentCheckMessages) {
       "try, p.parse('k', 2); catch e, d = {e.identifier, e.message}; end\n"
       "try, p.parse('zz', 2); catch e, f = e.identifier; end\n"
       "r = {a{:}, b{:}, c, d{:}, f};\n"
-      "want = {'EigenKleid:fn:expectedPositive', 'fn: X (argument #2) must be positive', "
-      "'EigenKleid:validateattributes:invalidType', 'input must be of class char, but it is of class double', "
-      "'EigenKleid:fn:unrecognizedStringChoice', 'EigenKleid:InputParser:ArgumentFailedValidation', "
+      "want = {'Eigenkleid:fn:expectedPositive', 'fn: X (argument #2) must be positive', "
+      "'Eigenkleid:validateattributes:invalidType', 'input must be of class char, but it is of class double', "
+      "'Eigenkleid:fn:unrecognizedStringChoice', 'Eigenkleid:InputParser:ArgumentFailedValidation', "
       "'fn: the value of ''k'' is not valid: it must satisfy the function ischar', "
-      "'EigenKleid:InputParser:UnmatchedParameter'}; ok = isequal(r, want);");
+      "'Eigenkleid:InputParser:UnmatchedParameter'}; ok = isequal(r, want);");
   EXPECT_EQ(q.in.var("ok").scalarDouble(), 1);
 }
 
@@ -854,7 +854,7 @@ TEST(Interp, EmptyArraysOfHandles) {
            });
     for (const std::string use : {"x()", "feval(x)", "feval(x, 1)", "func2str(x)", "functions(x)", "nargin(x)",
                                   "nargout(x)", "cellfun(x, {1})", "arrayfun(x, 1)", "structfun(x, struct('a', 1))"})
-      EXPECT_EQ(c("strcmp(failure(@() " + use + "), 'EigenKleid:emptyHandle')"), "logical 1x1 1") << use;
+      EXPECT_EQ(c("strcmp(failure(@() " + use + "), 'Eigenkleid:emptyHandle')"), "logical 1x1 1") << use;
     c("lastwarn(''); a = 5; q = {x, 1}; s = struct('h', x, 'k', 2); m = containers.Map('k', x); o = x'; p = [x x];");
     c("save(f, 'a', 'q', 's', 'm', 'o', 'p'); y = load(f); save(f, 'x'); z = load(f); delete(f);");
     expectTrue(c, {"y.a == 5 && isequal(y.q, q) && isequal(y.s, s) && isequal(y.o, o) && isequal(y.p, p)",
@@ -898,7 +898,7 @@ TEST(Interp, InputThatWasNotGiven) {
       "n = {}; for h = {@() f(1), @() f(1, 2), @() f(1, 2, 3)}, try, h{1}(); catch e, n{end + 1} = e.identifier; end, "
       "end");
   EXPECT_EQ(interp::repr(q.in.eval(
-                "isequal(n, {'EigenKleid:minrhs', 'EigenKleid:UndefinedFunction', 'EigenKleid:TooManyInputs'})")),
+                "isequal(n, {'Eigenkleid:minrhs', 'Eigenkleid:UndefinedFunction', 'Eigenkleid:TooManyInputs'})")),
             "logical 1x1 1");
 }
 
@@ -1053,12 +1053,12 @@ TEST(Interp, RegexpExtendedPatterns) {
        "isequal(size(regexp(repmat('ab,', 1, 1e4), '(\\w)(\\w)', 'tokens')), [1 1e4])",
        "isequal(regexp(repmat('ab', 1, 1e5), '((?:a|b)*)$', 'end'), 2e5)"});
   const std::vector<std::pair<std::string, std::string>> errors = {
-      {"regexp('ab', '(?<=a\\Kb)')", "EigenKleid:regexp:invalidPattern"},
-      {"regexp('ab', '\\Ca')", "EigenKleid:regexp:invalidPattern"},
-      {"regexp('ab', '(??{a})')", "EigenKleid:regexp:invalidPattern"},
-      {"regexp('ab', [repmat('(', 1, 1000) repmat(')', 1, 1000)])", "EigenKleid:regexp:invalidPattern"},
-      {"regexp('aaa', '(?R)')", "EigenKleid:regexp:matchFailed"},
-      {"regexp([repmat('a', 1, 60) 'b'], '^(a+)+$')", "EigenKleid:regexp:matchFailed"}};
+      {"regexp('ab', '(?<=a\\Kb)')", "Eigenkleid:regexp:invalidPattern"},
+      {"regexp('ab', '\\Ca')", "Eigenkleid:regexp:invalidPattern"},
+      {"regexp('ab', '(??{a})')", "Eigenkleid:regexp:invalidPattern"},
+      {"regexp('ab', [repmat('(', 1, 1000) repmat(')', 1, 1000)])", "Eigenkleid:regexp:invalidPattern"},
+      {"regexp('aaa', '(?R)')", "Eigenkleid:regexp:matchFailed"},
+      {"regexp([repmat('a', 1, 60) 'b'], '^(a+)+$')", "Eigenkleid:regexp:matchFailed"}};
   for (const auto& [code, id] : errors)
     EXPECT_EQ(c("x = ''; try, " + code + "; catch e, x = e.identifier; end; strcmp(x, '" + id + "')"), "logical 1x1 1")
         << code;
@@ -1096,25 +1096,25 @@ TEST(Interp, InverseOfNearlySingularMatrices) {
   // magic(4) is exactly singular: its last pivot, and so the number and the kind of the warning, is only rounding.
   EXPECT_NE(last("x = inv(magic(4))").find("ingularMatrix"), std::string::npos) << q.err;
   yes("norm(x) > 1e15");
-  EXPECT_EQ(last("x = inv(vander(1:12))"), "EigenKleid:nearlySingularMatrix");
+  EXPECT_EQ(last("x = inv(vander(1:12))"), "Eigenkleid:nearlySingularMatrix");
   EXPECT_NE(q.err.find("RCOND = "), std::string::npos) << q.err;
   yes("all(isfinite(x(:))) && rcond(vander(1:12)) > 0 && rcond(vander(1:12)) < eps");
-  EXPECT_EQ(last("x = inv(hilb(12))"), "EigenKleid:nearlySingularMatrix");
+  EXPECT_EQ(last("x = inv(hilb(12))"), "Eigenkleid:nearlySingularMatrix");
   yes("all(isfinite(x(:))) && isequal(x, x')");
-  EXPECT_EQ(last("x = inv(single(hilb(8)))"), "EigenKleid:nearlySingularMatrix");
-  EXPECT_EQ(last("x = inv([1 2; 3 NaN])"), "EigenKleid:nearlySingularMatrix");
+  EXPECT_EQ(last("x = inv(single(hilb(8)))"), "Eigenkleid:nearlySingularMatrix");
+  EXPECT_EQ(last("x = inv([1 2; 3 NaN])"), "Eigenkleid:nearlySingularMatrix");
   EXPECT_NE(q.err.find("RCOND = NaN."), std::string::npos) << q.err;
   for (const char* singular : {"zeros(3)", "ones(4)", "[1 2 3; 0 0 0; 4 5 7]", "[1 0 3; 2 0 1; 4 0 7]", "[1 1i; 1i -1]",
                                "[1 2; 3 Inf]", "single([1 2; 2 4])", "sparse([1 0; 0 0])", "sparse([1 1i; 1i -1])"}) {
-    EXPECT_EQ(last("x = inv(" + std::string(singular) + ")"), "EigenKleid:singularMatrix") << singular;
+    EXPECT_EQ(last("x = inv(" + std::string(singular) + ")"), "Eigenkleid:singularMatrix") << singular;
     yes("all(isinf(full(x(:))))");
   }
   for (const char* good : {"hilb(11)", "[1 1e-30; 0 0.51 * eps]", "1e-200 * eye(2)", "NaN", "Inf", "[1 2; 3 4]"})
     EXPECT_EQ(last("x = inv(" + std::string(good) + ")"), "") << good;
-  EXPECT_EQ(last("x = inv([1 1e-30; 0 0.49 * eps])"), "EigenKleid:nearlySingularMatrix");
+  EXPECT_EQ(last("x = inv([1 1e-30; 0 0.49 * eps])"), "Eigenkleid:nearlySingularMatrix");
   for (const char* complex : {"[1 1i; 1i -1 + eps]", "sparse([1 1i; 1i -1 + eps])"}) {
-    EXPECT_EQ(last("x = inv(" + std::string(complex) + ")"), "EigenKleid:nearlySingularMatrix") << complex;
-    EXPECT_EQ(last("x = " + std::string(complex) + " \\ [1; 2]"), "EigenKleid:nearlySingularMatrix") << complex;
+    EXPECT_EQ(last("x = inv(" + std::string(complex) + ")"), "Eigenkleid:nearlySingularMatrix") << complex;
+    EXPECT_EQ(last("x = " + std::string(complex) + " \\ [1; 2]"), "Eigenkleid:nearlySingularMatrix") << complex;
   }
   EXPECT_EQ(last("[x, r] = inv(magic(4)); [x, s] = inv(ones(3))"), "");  // the second output replaces the warning
   yes("r >= 0 && r < eps && s == 0");
@@ -1130,13 +1130,13 @@ TEST(Interp, DivisionBySingularMatrix) {
     q.in.eval("lastwarn(''); " + code + "; [m, id] = lastwarn();");
     return q.in.eval("id").text();
   };
-  EXPECT_EQ(last("x = [1 2; 2 4] \\ [1; 2]"), "EigenKleid:singularMatrix");
+  EXPECT_EQ(last("x = [1 2; 2 4] \\ [1; 2]"), "Eigenkleid:singularMatrix");
   EXPECT_EQ(q.err, "Warning: Matrix is singular to working precision.\n");
-  EXPECT_EQ(last("x = [1 2] / [1 2; 2 4]"), "EigenKleid:singularMatrix");
-  EXPECT_EQ(last("x = inv([1 2; 2 4])"), "EigenKleid:singularMatrix");
-  EXPECT_EQ(last("x = [1 1; 1 1 + 4e-16] \\ [1; 2]"), "EigenKleid:nearlySingularMatrix");
+  EXPECT_EQ(last("x = [1 2] / [1 2; 2 4]"), "Eigenkleid:singularMatrix");
+  EXPECT_EQ(last("x = inv([1 2; 2 4])"), "Eigenkleid:singularMatrix");
+  EXPECT_EQ(last("x = [1 1; 1 1 + 4e-16] \\ [1; 2]"), "Eigenkleid:nearlySingularMatrix");
   EXPECT_NE(q.err.find("RCOND = 1.110"), std::string::npos) << q.err;
-  EXPECT_EQ(last("x = single([1 1; 1 1 + 3e-7]) \\ [1; 2]"), "EigenKleid:nearlySingularMatrix");
+  EXPECT_EQ(last("x = single([1 1; 1 1 + 3e-7]) \\ [1; 2]"), "Eigenkleid:nearlySingularMatrix");
   EXPECT_EQ(last("x = [1 2; 3 5] \\ [1; 2]"), "");
   // Dense and sparse matrices warn by the same rule. GNU Octave does not warn for these sparse matrices.
   // Rounding decides which of the two warnings an exactly singular matrix such as magic(4) gives.
@@ -1145,37 +1145,37 @@ TEST(Interp, DivisionBySingularMatrix) {
       const std::string id = last(std::string("A = ") + m + "; b = ones(size(A, 1), 1); x = " + form);
       EXPECT_NE(id.find("ingularMatrix"), std::string::npos) << m << " " << form;
     }
-  EXPECT_EQ(last("x = sparse([1 1; 1 1 + 4e-16]) \\ [1; 2]"), "EigenKleid:nearlySingularMatrix");
-  EXPECT_EQ(last("x = sparse([1 1; 1 1]) \\ [1; 2]"), "EigenKleid:singularMatrix");
+  EXPECT_EQ(last("x = sparse([1 1; 1 1 + 4e-16]) \\ [1; 2]"), "Eigenkleid:nearlySingularMatrix");
+  EXPECT_EQ(last("x = sparse([1 1; 1 1]) \\ [1; 2]"), "Eigenkleid:singularMatrix");
   EXPECT_EQ(last("x = sparse([1 2; 3 5]) \\ [1; 2]; y = sparse(0, 0) \\ zeros(0, 1)"), "");
   EXPECT_EQ(last("x = [1 2; 3 5; 1 1] \\ [1; 2; 3]"), "");
   // Packages read NaN or Inf in the solution as a system without a solution; GNU Octave gives a finite solution.
   for (const char* m : {"[1 2; 2 4]", "[1 2 3; 0 0 4; 0 0 5]", "ones(2)"})
     for (const char* form : {"A \\ b", "sparse(A) \\ b"}) {
-      EXPECT_EQ(last(std::string("A = ") + m + "; b = ones(size(A, 1), 1); x = " + form), "EigenKleid:singularMatrix");
+      EXPECT_EQ(last(std::string("A = ") + m + "; b = ones(size(A, 1), 1); x = " + form), "Eigenkleid:singularMatrix");
       EXPECT_EQ(q.in.eval("~all(isfinite(x))").scalarDouble(), 1) << m << " " << form;
     }
   // A matrix that is not square and does not have full rank.
   for (const char* m : {"[1 1; 1 1; 1 1]", "[1 2 3; 2 4 6]", "sparse([1 1; 1 1; 1 1])", "zeros(2, 3)",
                         "[1 2 3; 4 5 6; 7 8 9; 10 11 12]"}) {
-    EXPECT_EQ(last(std::string("A = ") + m + "; b = (1:size(A, 1))'; x = A \\ b;"), "EigenKleid:rankDeficientMatrix")
+    EXPECT_EQ(last(std::string("A = ") + m + "; b = (1:size(A, 1))'; x = A \\ b;"), "Eigenkleid:rankDeficientMatrix")
         << m;
     EXPECT_EQ(q.in.eval("all(isfinite(x))").scalarDouble(), 1) << m;
   }
   EXPECT_EQ(last("x = zeros(0, 2) \\ zeros(0, 1); y = [1 2 3; 4 5 6] \\ [1; 2]"), "");
   EXPECT_EQ(last("x = [1 2; 2 4] / 2; y = zeros(0) \\ zeros(0, 1)"), "");
   q.err.clear();
-  q.in.eval("warning('off', 'EigenKleid:singularMatrix'); x = [1 2; 2 4] \\ [1; 2];");
+  q.in.eval("warning('off', 'Eigenkleid:singularMatrix'); x = [1 2; 2 4] \\ [1; 2];");
   EXPECT_EQ(q.err, "");
   q.in.eval("x = sparse([1 1; 1 1 + 4e-16]) \\ [1; 2]; x = ones(3, 2) \\ ones(3, 1);");
   EXPECT_NE(q.err.find("close to singular"), std::string::npos) << q.err;
   EXPECT_NE(q.err.find("full rank. Rank = 1."), std::string::npos) << q.err;
   q.err.clear();
-  EigenKleid::setErrorPrefix("Name");
+  Eigenkleid::setErrorPrefix("Name");
   q.in.eval(
       "warning('off', 'Name:nearlySingularMatrix'); warning('off', 'Name:rankDeficientMatrix'); "
       "x = sparse([1 1; 1 1 + 4e-16]) \\ [1; 2]; x = ones(3, 2) \\ ones(3, 1);");
-  EigenKleid::setErrorPrefix("EigenKleid");
+  Eigenkleid::setErrorPrefix("Eigenkleid");
   EXPECT_EQ(q.err, "");
 }
 
@@ -1187,7 +1187,7 @@ TEST(Interp, JoinsWithEmptyArraysOfOtherSizes) {
     EXPECT_EQ(interp::repr(q.in.eval("isequal(x, " + same + ")")), "logical 1x1 1") << code;
     EXPECT_EQ(q.in.eval("id").text(), id) << code;
   };
-  const std::string row = "ones(1, 5)", column = "ones(5, 1)", warns = "EigenKleid:catenate:emptySize";
+  const std::string row = "ones(1, 5)", column = "ones(5, 1)", warns = "Eigenkleid:catenate:emptySize";
   for (const char* e : {"zeros(0, 3)", "sparse(0, 3)", "zeros(3, 0)", "single(zeros(0, 3))", "true(0, 3)"}) {
     const std::string s = e;
     check("[" + row + "; " + s + "]", row, warns);
@@ -1205,7 +1205,7 @@ TEST(Interp, JoinsWithEmptyArraysOfOtherSizes) {
   check("['ab'; zeros(0, 3)]", "'ab'", "");
   for (const char* bad : {"[zeros(0, 3); zeros(0, 5)]", "[ones(1, 5); zeros(0, 3, 2)]", "[ones(1, 5); ones(1, 3)]",
                           "[struct('a', {1, 2}); zeros(0, 3)]"})
-    EXPECT_THROW(q.in.eval(bad), EigenKleid::Error) << bad;
+    EXPECT_THROW(q.in.eval(bad), Eigenkleid::Error) << bad;
   EXPECT_EQ(interp::repr(q.in.eval("isa([single(ones(1, 5)); zeros(0, 3)], 'single')")), "logical 1x1 1");
 }
 
@@ -1261,8 +1261,8 @@ TEST(Interp, ConversionsOfText) {
           "isequal(struct2array(struct('a', 1, 'b', [2 3])), [1 2 3])", "error([]); true",
           "strcmp(int2str(uint64(18446744073709551615)), '18446744073709551615')",  // Octave rounds it
           "mustBeFolder(pwd); true"});
-  EXPECT_EQ(c("mustBeFolder('el_no_folder')"), "error EigenKleid:validators:mustBeFolder");
-  EXPECT_EQ(c("mustBeFile(pwd)"), "error EigenKleid:validators:mustBeFile");
+  EXPECT_EQ(c("mustBeFolder('el_no_folder')"), "error Eigenkleid:validators:mustBeFolder");
+  EXPECT_EQ(c("mustBeFile(pwd)"), "error Eigenkleid:validators:mustBeFile");
   EXPECT_EQ(c("append(1, 'a')").substr(0, 5), "error");
 }
 
@@ -1293,9 +1293,9 @@ TEST(Interp, MapsWithoutEntriesAndKeysAsSubscripts) {
              "f = [tempname '.mat']; m = containers.Map(int32([5 7]), {1, 2}); save(f, 'm'); w = load(f); delete(f); "
              "strcmp(w.m.KeyType, 'int32') && w.m(7) == 2 && length(w.m) == 2",
          });
-  EXPECT_EQ(c("containers.Map.empty(2, 3)"), "error EigenKleid:class:emptyMustBeZero");
-  EXPECT_EQ(c("containers.Map.empty(0, 0)"), "error EigenKleid:Containers:Map:emptySize");
-  EXPECT_EQ(c("subsref(magic(3), struct('type', '()', 'subs', 1))"), "error EigenKleid:subsref:badSubs");
+  EXPECT_EQ(c("containers.Map.empty(2, 3)"), "error Eigenkleid:class:emptyMustBeZero");
+  EXPECT_EQ(c("containers.Map.empty(0, 0)"), "error Eigenkleid:Containers:Map:emptySize");
+  EXPECT_EQ(c("subsref(magic(3), struct('type', '()', 'subs', 1))"), "error Eigenkleid:subsref:badSubs");
 }
 
 // Octave has no strings. The errors and the texts are those of RunMat, and that a number becomes text in a string array
@@ -1306,8 +1306,8 @@ TEST(Interp, TextsInAssignmentsToElements) {
        {"x = [1 2]; x([1 2]) = \"z\";", "x = [1 2]; x(1) = \"5\";", "x = [1 2; 3 4]; x(:, 1) = \"z\";",
         "x = [1+2i 3]; x(1) = \"z\";", "x = [true false]; x(1) = \"1\";", "x = int8([1 2]); x(1) = \"7\";",
         "x = single(1); x(2) = \"7\";", "s.a = [1 2]; s.a(1) = \"7\";", "x = [\"a\", \"b\"]; x(1) = {[1 2]};"})
-    EXPECT_EQ(c(code), "error EigenKleid:invalidConversion") << code;
-  EXPECT_EQ(c("x = 'abc'; x(1) = \"de\";"), "error EigenKleid:index:lhsrhsmismatch");
+    EXPECT_EQ(c(code), "error Eigenkleid:invalidConversion") << code;
+  EXPECT_EQ(c("x = 'abc'; x(1) = \"de\";"), "error Eigenkleid:index:lhsrhsmismatch");
   expectTrue(c, {
                     "x = [\"a\", \"b\"]; x(1) = 5; x(3) = true; isequal(x, [\"5\", \"b\", \"1\"])",
                     "x = [\"a\", \"b\"]; x(1) = 'cc'; isequal(x, [\"cc\", \"b\"])",
@@ -1362,10 +1362,10 @@ TEST(Interp, ComplexIntegers) {
                 });
   for (const char* code :
        {"z + 1;", "z * 2;", "abs(z);", "sum(z);", "max(z, 2);", "char(z);", "cumsum(z);", "typecast(z(1), 'int16');"})
-    EXPECT_EQ(c(z + code), "error EigenKleid:complexInteger:notSupported") << code;
+    EXPECT_EQ(c(z + code), "error Eigenkleid:complexInteger:notSupported") << code;
   for (const char* code : {"-z;", "logical(z);", "bitand(z, z);"}) EXPECT_EQ(c(z + code).substr(0, 5), "error") << code;
-  EXPECT_EQ(c("complex(int8(1), int16(1))"), "error EigenKleid:complex:mixedClasses");
-  EXPECT_EQ(c("complex(int8([1 2]), int8([1 2 3]))"), "error EigenKleid:dimagree");
+  EXPECT_EQ(c("complex(int8(1), int16(1))"), "error Eigenkleid:complex:mixedClasses");
+  EXPECT_EQ(c("complex(int8([1 2]), int8([1 2 3]))"), "error Eigenkleid:dimagree");
 }
 
 TEST(Interp, ComplexIntegersInFiles) {

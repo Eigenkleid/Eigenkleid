@@ -1,4 +1,4 @@
-// EigenKleid: compiles the MEX builtins.
+// Eigenkleid: compiles the MEX builtins.
 // SPDX-License-Identifier: MPL-2.0
 #include "Instantiate.h"
 

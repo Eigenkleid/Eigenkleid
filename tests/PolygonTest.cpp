@@ -1,4 +1,4 @@
-// EigenKleid: tests of polyshape and boundary.
+// Eigenkleid: tests of polyshape and boundary.
 // SPDX-License-Identifier: MPL-2.0
 #include "InterpTest.h"
 
@@ -26,9 +26,9 @@ TEST(Polygons, Construction) {
              "p = polyshape(); isempty(p.Vertices) && area(p) == 0 && p.NumRegions == 0 && isscalar(p)",
              "isempty(polyshape(1:3, 2:4).Vertices) && isempty(polyshape([1 2], [1 2]).Vertices)",
          });
-  EXPECT_EQ(c("polyshape([1 2 3], [1 2])"), "error EigenKleid:polyshape:badInput");
-  EXPECT_EQ(c("polyshape([0 0; 1 Inf; 1 0])"), "error EigenKleid:polyshape:badInput");
-  EXPECT_EQ(c("polyshape([0 0; 1 1; 1 0], 'Other', 1)"), "error EigenKleid:polyshape:badInput");
+  EXPECT_EQ(c("polyshape([1 2 3], [1 2])"), "error Eigenkleid:polyshape:badInput");
+  EXPECT_EQ(c("polyshape([0 0; 1 Inf; 1 0])"), "error Eigenkleid:polyshape:badInput");
+  EXPECT_EQ(c("polyshape([0 0; 1 1; 1 0], 'Other', 1)"), "error Eigenkleid:polyshape:badInput");
 }
 
 TEST(Polygons, SetOperations) {
@@ -70,7 +70,7 @@ TEST(Polygons, Buffers) {
           "q = polybuffer(p, 1e-8); isequal(isinterior(q, [2 + 5e-9, 2 + 5e-8], [1 1]), [true; false])",
           "h = subtract(p, polyshape([0.5 0.5; 0.5 1; 1 1; 1 0.5])); polybuffer(h, 0.3).NumHoles == 0",
       });
-  EXPECT_EQ(c("polybuffer(p, NaN)"), "error EigenKleid:polybuffer:badInput");
+  EXPECT_EQ(c("polybuffer(p, NaN)"), "error Eigenkleid:polybuffer:badInput");
 }
 
 // The areas and the points of random polygons fit each other. Corners on a grid make common edges and points.
@@ -128,7 +128,7 @@ TEST(Polygons, BoundaryOfPoints) {
           "[x, y] = meshgrid(0:4); k = (x < 1.5 | y < 1.5); [~, a] = boundary(x(k), y(k), 1); a == 7.5",
           "isempty(boundary((1:4)', (1:4)')) && isempty(boundary([1 2], [1 2]))",
       });
-  EXPECT_EQ(c("boundary(X, 2)"), "error EigenKleid:boundary:badInput");
+  EXPECT_EQ(c("boundary(X, 2)"), "error Eigenkleid:boundary:badInput");
 }
 
 }  // namespace

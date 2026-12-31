@@ -15,7 +15,7 @@ SCRIPT = """addpath(genpath('{root}/rtbcommon'), genpath('{root}/spatialmath'), 
 addpath('{root}/robotics/models', '{root}/robotics/data', '{root}/robotics/simulink');
 """
 FILES = {}
-# These checks need images of a figure (print and getframe), and EigenKleid has no renderer.
+# These checks need images of a figure (print and getframe), and Eigenkleid has no renderer.
 NEED_A_RENDERER = {"spatialmath/UtilityTest": ["Animate_folder_test", "Animate_gif_test"]}
 
 
@@ -45,7 +45,7 @@ def checks_of(test, result, output):
     result, checks = package_tests.function_checks(FILES[test], result, output)
     for name in NEED_A_RENDERER.get(test, []):
         if "this needs a display" in checks.get(name, ""):
-            checks[name] = "SKIP EigenKleid has no renderer"
+            checks[name] = "SKIP Eigenkleid has no renderer"
     return result, checks
 
 

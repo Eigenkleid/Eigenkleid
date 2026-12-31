@@ -40,11 +40,11 @@ TEST(Interp, MatFileOfVersion73) {
   header.resize(124, ' ');
   std::fstream(file, std::ios::in | std::ios::out | std::ios::binary) << header << std::string("\0\2IM", 4);
   EXPECT_EQ(run("try, s = load('" + file +
-                "'); r = s.x; catch e, r = strcmp(e.identifier, 'EigenKleid:load:notSupported') && contains(e.message, "
+                "'); r = s.x; catch e, r = strcmp(e.identifier, 'Eigenkleid:load:notSupported') && contains(e.message, "
                 "'libhdf5-dev'); end; r"),
             expected);
 #ifdef EIGENKLEID_WITH_HDF5
-  EXPECT_EQ(run("w = warning('off', 'EigenKleid:load:notSupported'); s = load('" + file +
+  EXPECT_EQ(run("w = warning('off', 'Eigenkleid:load:notSupported'); s = load('" + file +
                 "'); m = lastwarn; warning(w); isequal(fieldnames(s), {'x'}) && contains(m, 'f (function_handle)')"),
             "logical 1x1 1");
 #endif
@@ -91,7 +91,7 @@ TEST(Interp, MatFileOfVersion73WithImpossibleSizes) {
       if (!sparse || size > 0) {
         EXPECT_EQ(run("try, load('" + file +
                       "'); r = ''; catch e, r = e.identifier; end; strcmp(r, "
-                      "'EigenKleid:load:corruptFile')"),
+                      "'Eigenkleid:load:corruptFile')"),
                   "logical 1x1 1")
             << size << sparse;
       }
@@ -132,7 +132,7 @@ TEST(Interp, TextFilesNotAsOctave) {
             "double 2x2 2 5 3 6");
   EXPECT_EQ(run(file + "'a,b\\n1,2\\n'" + open +
                 "fclose(h); try, dlmread(f); r = 0; catch e, r = "
-                "strcmp(e.identifier, 'EigenKleid:dlmread:badNumber'); end, delete(f); r"),
+                "strcmp(e.identifier, 'Eigenkleid:dlmread:badNumber'); end, delete(f); r"),
             "logical 1x1 1");
   EXPECT_EQ(run(file + "'hello'" + open + "fclose(h); t = evalc('type(f)'); delete(f); contains(t, 'hello')"),
             "logical 1x1 1");
@@ -162,8 +162,8 @@ TEST(Interp, CopyMoveAndEnvironment) {
              "isequal(fullfile(\"a\", 'b'), \"a/b\") && isstring(fullfile(\"a\", 'b')) && ischar(fullfile('a', 'b'))",
              "unsetenv({'EL_A', 'EL_B', 'EL_C', 'EL_D'}); ~any(isenv([\"EL_A\" \"EL_D\"]))",
          });
-  EXPECT_EQ(c("copyfile('a1.t', 'b.t', 'x')"), "error EigenKleid:copyfile:badOption");
-  EXPECT_EQ(c("setenv({'EL_A', 'EL_B', 'EL_C'}, {'1', '2'})"), "error EigenKleid:setenv:badSize");
+  EXPECT_EQ(c("copyfile('a1.t', 'b.t', 'x')"), "error Eigenkleid:copyfile:badOption");
+  EXPECT_EQ(c("setenv({'EL_A', 'EL_B', 'EL_C'}, {'1', '2'})"), "error Eigenkleid:setenv:badSize");
   c("cd(old); rmdir(d, 's')");
 }
 
@@ -185,14 +185,14 @@ TEST(Interp, Preferences) {
                  "rmpref('g'); ~ispref('g') && ispref('a b')",
                  "isequal({dir(d).name}, {'.', '..', 'preferences.mat'})",
              });
-  EXPECT_EQ(c("getpref('a b', 'no')"), "error EigenKleid:getpref:notFound");
-  EXPECT_EQ(c("addpref('a b', {'n', 'e'}, {1, 2})"), "error EigenKleid:addpref:exists");
+  EXPECT_EQ(c("getpref('a b', 'no')"), "error Eigenkleid:getpref:notFound");
+  EXPECT_EQ(c("addpref('a b', {'n', 'e'}, {1, 2})"), "error Eigenkleid:addpref:exists");
   EXPECT_EQ(c("ispref('a b', 'n')"), "logical 1x1 0");
-  EXPECT_EQ(c("rmpref('no')"), "error EigenKleid:rmpref:notFound");
-  EXPECT_EQ(c("rmpref('a b', {'e', 'no'})"), "error EigenKleid:rmpref:notFound");
+  EXPECT_EQ(c("rmpref('no')"), "error Eigenkleid:rmpref:notFound");
+  EXPECT_EQ(c("rmpref('a b', {'e', 'no'})"), "error Eigenkleid:rmpref:notFound");
   EXPECT_EQ(c("ispref('a b', 'e')"), "logical 1x1 1");
-  EXPECT_EQ(c("setpref('g', {'a', 'b'}, 1)"), "error EigenKleid:setpref:badInput");
-  EXPECT_EQ(c("setpref('a b', 'e', inline('x'))"), "error EigenKleid:save:notSupported");
+  EXPECT_EQ(c("setpref('g', {'a', 'b'}, 1)"), "error Eigenkleid:setpref:badInput");
+  EXPECT_EQ(c("setpref('a b', 'e', inline('x'))"), "error Eigenkleid:save:notSupported");
   EXPECT_EQ(c("getpref('a b', 'e')"), "double 0x0");
   c("rmdir(fileparts(d), 's'); setenv('EIGENKLEID_PREFDIR', before)");
 }
@@ -227,14 +227,14 @@ TEST(Interp, MemoryMappedFile) {
           "m = memmapfile(f, 'writable', true, 'format', 'uint16', 'repeat', 6); m.Data([5 2]) = [1 2]; "
           "isequal(size(m.Data), [6 1]) && isequal(m.Data([2 5]), uint16([2; 1]))",
       });
-  EXPECT_EQ(c("m.Data(7)"), "error EigenKleid:badsubscript");
-  EXPECT_EQ(c("m.Data(7) = 1"), "error EigenKleid:memmapfile:badInput");
-  EXPECT_EQ(c("m.Data = 1"), "error EigenKleid:memmapfile:badInput");
-  EXPECT_EQ(c("m = memmapfile(f); m.Data(1) = 1"), "error EigenKleid:memmapfile:notWritable");
-  EXPECT_EQ(c("m = memmapfile(f, 'Offset', 50); m.Data"), "error EigenKleid:memmapfile:tooSmall");
-  EXPECT_EQ(c("memmapfile([f 'no'])"), "error EigenKleid:memmapfile:cannotOpen");
-  EXPECT_EQ(c("memmapfile(f, 'Format', 'int7')"), "error EigenKleid:memmapfile:badInput");
-  EXPECT_EQ(c("memmapfile(f, 'No', 1)"), "error EigenKleid:memmapfile:badOption");
+  EXPECT_EQ(c("m.Data(7)"), "error Eigenkleid:badsubscript");
+  EXPECT_EQ(c("m.Data(7) = 1"), "error Eigenkleid:memmapfile:badInput");
+  EXPECT_EQ(c("m.Data = 1"), "error Eigenkleid:memmapfile:badInput");
+  EXPECT_EQ(c("m = memmapfile(f); m.Data(1) = 1"), "error Eigenkleid:memmapfile:notWritable");
+  EXPECT_EQ(c("m = memmapfile(f, 'Offset', 50); m.Data"), "error Eigenkleid:memmapfile:tooSmall");
+  EXPECT_EQ(c("memmapfile([f 'no'])"), "error Eigenkleid:memmapfile:cannotOpen");
+  EXPECT_EQ(c("memmapfile(f, 'Format', 'int7')"), "error Eigenkleid:memmapfile:badInput");
+  EXPECT_EQ(c("memmapfile(f, 'No', 1)"), "error Eigenkleid:memmapfile:badOption");
   c("delete(f)");
 }
 
@@ -284,10 +284,10 @@ TEST(Interp, HelpOfFiles) {
           "strcmp(which('f1>g'), fullfile(d, 'f1.m')) && isempty(which('f1>no')) && isempty(which('f1/g'))",
           "contains(evalc('help'), 'class.method')",
       });
-  EXPECT_EQ(c("help('s2')"), "error EigenKleid:help:notDocumented");
+  EXPECT_EQ(c("help('s2')"), "error Eigenkleid:help:notDocumented");
   for (const char* name : {"nosuch", "f1.g", "f1/g", "f1>no", "@c1/m", "", "c1.no"})
-    EXPECT_EQ(c("help('" + std::string(name) + "')"), "error EigenKleid:help:notFound") << name;
-  EXPECT_EQ(c("help(5)"), "error EigenKleid:help:badInput");
+    EXPECT_EQ(c("help('" + std::string(name) + "')"), "error Eigenkleid:help:notFound") << name;
+  EXPECT_EQ(c("help(5)"), "error Eigenkleid:help:badInput");
   fs::remove_all(dir);
 }
 
@@ -296,7 +296,7 @@ TEST(Interp, OlderNames) {
   expectTrue(
       c, {"isequal(str2mat('a', '', 'bcd'), ['a  '; '   '; 'bcd']) && isequal(str2mat('PET', 'FMRI'), char('PET', "
           "'FMRI'))",
-          "s = nargchk(1, 2, 3, 'struct'); strcmp(s.identifier, 'EigenKleid:nargchk:tooManyInputs')",
+          "s = nargchk(1, 2, 3, 'struct'); strcmp(s.identifier, 'Eigenkleid:nargchk:tooManyInputs')",
           "[a, b] = strread('10:x', '%d%s', 'delimiter', ':'); a == 10 && isequal(b, {'x'})",
           "a = strread(sprintf('ab c\\nd'), '%s', 'delimiter', '\\n', 'whitespace', ''); isequal(a, {'ab c'; 'd'})"});
 }
@@ -328,9 +328,9 @@ TEST(Interp, JsonEncodeNotAsOctave) {
       run("s = struct('a', {{1; 'b'}}, 'c', magic(3), 'd', struct('e', {1; 2})); isequal(jsondecode(jsonencode(s)), "
           "s) && isequal(jsondecode(jsonencode(s, 'PrettyPrint', true)), s)"),
       "logical 1x1 1");
-  EXPECT_EQ(c("jsonencode(1 + 2i)"), "error EigenKleid:jsonencode:unsupported");
-  EXPECT_EQ(c("jsonencode(table(1))"), "error EigenKleid:jsonencode:unsupported");
-  EXPECT_EQ(c("jsonencode(1, 'No', true)"), "error EigenKleid:jsonencode:badOption");
+  EXPECT_EQ(c("jsonencode(1 + 2i)"), "error Eigenkleid:jsonencode:unsupported");
+  EXPECT_EQ(c("jsonencode(table(1))"), "error Eigenkleid:jsonencode:unsupported");
+  EXPECT_EQ(c("jsonencode(1, 'No', true)"), "error Eigenkleid:jsonencode:badOption");
 }
 
 TEST(Interp, PrintfNotAsOctave) {
@@ -385,7 +385,7 @@ TEST(Interp, PrivateScripts) {
   in.addPath(dir.string());
   EXPECT_EQ(interp::repr(in.eval("elStart()")), "double 1x1 6");
   EXPECT_EQ(interp::repr(in.eval("elStartScript; x")), "double 1x1 6");
-  EXPECT_THROW(in.eval("elSecond"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("elSecond"), Eigenkleid::Error);
   fs::remove_all(dir);
 }
 
@@ -426,7 +426,7 @@ TEST(Interp, OwnFunctionsComeBeforeMethods) {
   EXPECT_EQ(text("elA(x, x)"), "method");
   EXPECT_EQ(text("both(x)"), "local method");
   EXPECT_EQ(text("go(elOldC())"), "private local method");
-  EXPECT_THROW(in.eval("elD(x)"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("elD(x)"), Eigenkleid::Error);
   fs::remove_all(dir);
 }
 
@@ -480,7 +480,7 @@ TEST(Interp, HandlesKeepTheirFunction) {
   EXPECT_EQ(text("plain(o, @elThing)"), "file");
   EXPECT_EQ(text("run(o, @elPriv)"), "method");
   EXPECT_EQ(text("plain(o, @elPriv)"), "file");
-  EXPECT_THROW(in.eval("f = @elPriv; f(o)"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("f = @elPriv; f(o)"), Eigenkleid::Error);
   fs::remove_all(dir);
 }
 
@@ -494,7 +494,7 @@ TEST(Interp, SaveSkipsUnsupportedValues) {
   EXPECT_EQ(run(f + "n = save(f, '-struct', 'd', '-skipunsupported'); w = load(f); delete(f); {n{1}, w.x}"),
             "cell 1x2 {char 1x1 104 ; double 1x1 1}");
   EXPECT_EQ(run(f + "try, save(f, 'b'); r = ''; catch e, r = e.identifier; end; strcmp(r, "
-                    "'EigenKleid:save:notSupported')"),
+                    "'Eigenkleid:save:notSupported')"),
             "logical 1x1 1");
   EXPECT_EQ(run(f + "x = save(f, 'a'); x"), "error");
 }
@@ -597,8 +597,8 @@ TEST(Interp, FunctionFiles) {
         "function r = twins(), r = [one() two()]; end\nfunction r = one()\n function set(), r = 1; end\n set();\nend\n"
         "function r = two()\n function set(), r = 2; end\n set();\nend\n");
   EXPECT_EQ(interp::repr(in.eval("twins()")), "double 1x2 1 2");
-  EXPECT_THROW(in.eval("hidden(1)"), EigenKleid::Error);
-  EXPECT_THROW(in.eval("local(1)"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("hidden(1)"), Eigenkleid::Error);
+  EXPECT_THROW(in.eval("local(1)"), Eigenkleid::Error);
   EXPECT_EQ(interp::repr(in.eval("try, outer1({}, 1, 2); catch e, end; n = 0; "
                                  "try, outer1('a', 2); catch e, n = 1; end; n")),
             "double 1x1 1");
@@ -613,7 +613,7 @@ TEST(Interp, LanguageFiles) {
   auto write = [&](const char* name, const char* text) { std::ofstream(dir / name) << text; };
   write("ElLocal.m",
         "classdef ElLocal\n properties v double = 4; end\n properties\n w {elCheck(w)} = elStart()\n end\nend\n"
-        "function elCheck(x), if x < 0, error('EigenKleid:test:negative', 'negative'); end, end\n"
+        "function elCheck(x), if x < 0, error('Eigenkleid:test:negative', 'negative'); end, end\n"
         "function r = elStart(), r = 7; end\n");
   write("ElColon.m", "classdef ElColon\n methods\n function r = colon(varargin), r = 10 * nargin; end\n end\nend\n");
   write("oneline.m", "function r = oneline(a)\n arguments, a double = 3; end\n r = 2 * a;\nend\n");
@@ -626,9 +626,9 @@ TEST(Interp, LanguageFiles) {
   in.setOutput([](const std::string&, bool) {});
   in.addPath(dir.string());
   EXPECT_EQ(interp::repr(in.eval("o = ElLocal(); [o.v, o.w]")), "double 1x2 4 7");
-  EXPECT_THROW(in.eval("o.w = -1;"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("o.w = -1;"), Eigenkleid::Error);
   EXPECT_EQ(interp::repr(in.eval("[1:ElColon(), ElColon():2:3]")), "double 1x2 20 30");
-  EXPECT_THROW(in.eval("1:ElLocal();"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("1:ElLocal();"), Eigenkleid::Error);
   EXPECT_EQ(interp::repr(in.eval("[oneline(), oneline(1)]")), "double 1x2 6 2");
   EXPECT_EQ(interp::repr(in.eval("strcmp(oneline2(int8(1)), 'double')")), "logical 1x1 1");
   EXPECT_EQ(interp::repr(in.eval("nestargs(20)")), "double 1x1 25");
@@ -642,7 +642,7 @@ TEST(Interp, LanguageFiles) {
 TEST(Interp, ScriptWithLocalFunctions) {
   Classes c;
   EXPECT_EQ(c("localscript; [lq, lh(5)]"), "double 1x2 6 11");
-  EXPECT_EQ(c("helper(1)"), "error EigenKleid:UndefinedFunction");
+  EXPECT_EQ(c("helper(1)"), "error Eigenkleid:UndefinedFunction");
 }
 
 TEST(Interp, TableFilesAndText) {
@@ -674,9 +674,9 @@ TEST(Interp, TableFilesAndText) {
           "[s, t] = system('echo hi'); s == 0 && strcmp(strtrim(t), 'hi')",
           "fu(1:2) = parallel.Future; numel(fu) == 2",
       });
-  EXPECT_EQ(c("T('r3', :)"), "error EigenKleid:table:UnrecognizedRowName");
-  EXPECT_EQ(c("T.Properties.RowNames = {'a', 'a'}"), "error EigenKleid:table:DuplicateRowNames");
-  EXPECT_EQ(c("strcat([\"a\" \"b\"], {'a', 'b', 'c'})"), "error EigenKleid:strcat:InvalidInputSize");
+  EXPECT_EQ(c("T('r3', :)"), "error Eigenkleid:table:UnrecognizedRowName");
+  EXPECT_EQ(c("T.Properties.RowNames = {'a', 'a'}"), "error Eigenkleid:table:DuplicateRowNames");
+  EXPECT_EQ(c("strcat([\"a\" \"b\"], {'a', 'b', 'c'})"), "error Eigenkleid:strcat:InvalidInputSize");
 }
 
 // Texts from formats and from values, in the forms of the packages that use them.
@@ -706,11 +706,11 @@ TEST(Interp, TextsFromFormats) {
           "isequal(unique([\"b\" \"a\"; \"b\" \"a\"; \"a\" \"z\"], 'rows'), [\"a\" \"z\"; \"b\" \"a\"])",
           "isequal(sortrows([\"b\" \"a\"; \"a\" \"c\"]), [\"a\" \"c\"; \"b\" \"a\"])",
       });
-  EXPECT_EQ(c("compose('%d-%d', 1)"), "error EigenKleid:compose:badInput");
-  EXPECT_EQ(c("compose('%d', {1})"), "error EigenKleid:compose:badInput");
-  EXPECT_EQ(c("compose(\"%d %d\", [1 2], [1 2 3])"), "error EigenKleid:compose:badInput");
-  EXPECT_EQ(c("formattedDisplayText(1, 'x', 2)"), "error EigenKleid:formattedDisplayText:badOption");
-  EXPECT_EQ(c("func2str('abc')"), "error EigenKleid:UndefinedFunction");
+  EXPECT_EQ(c("compose('%d-%d', 1)"), "error Eigenkleid:compose:badInput");
+  EXPECT_EQ(c("compose('%d', {1})"), "error Eigenkleid:compose:badInput");
+  EXPECT_EQ(c("compose(\"%d %d\", [1 2], [1 2 3])"), "error Eigenkleid:compose:badInput");
+  EXPECT_EQ(c("formattedDisplayText(1, 'x', 2)"), "error Eigenkleid:formattedDisplayText:badOption");
+  EXPECT_EQ(c("func2str('abc')"), "error Eigenkleid:UndefinedFunction");
 }
 
 // Arrays without elements in assignments, joins, sets and containers.
@@ -730,9 +730,9 @@ TEST(Interp, EmptyArraysInForms) {
                     "T = table([1; 2], {'a'; 'b'}); isequal(T.Properties.VariableTypes, [\"double\" \"cell\"])",
                     "T.Properties.VariableNames = {'p', 'q'}; isequal(T.p, [1; 2])",
                 });
-  EXPECT_EQ(c("T.Properties.VariableTypes = [\"single\" \"cell\"]"), "error EigenKleid:table:VariableTypes");
-  EXPECT_EQ(c("a = zeros(2, 0); a(:, 1:2) = [1 2]"), "error EigenKleid:subsassigndimmismatch");
-  EXPECT_EQ(c("a = []; a.b"), "error EigenKleid:structRefFromNonStruct");
+  EXPECT_EQ(c("T.Properties.VariableTypes = [\"single\" \"cell\"]"), "error Eigenkleid:table:VariableTypes");
+  EXPECT_EQ(c("a = zeros(2, 0); a(:, 1:2) = [1 2]"), "error Eigenkleid:subsassigndimmismatch");
+  EXPECT_EQ(c("a = []; a.b"), "error Eigenkleid:structRefFromNonStruct");
 }
 
 // repmat of an object with its own subsref and size, the constructor as a method, and the text of an object.
@@ -797,7 +797,7 @@ TEST(Interp, FilesOnTheSearchPath) {
              "/el_data.txt')"));
   EXPECT_TRUE(isTrue("fopen('el_data.txt', 'r+') == -1"));
   EXPECT_TRUE(isTrue("strcmp(which('el_data.txt'), '" + d + "/el_data.txt') && isempty(which('el_none.txt'))"));
-  EXPECT_THROW(in.eval("load('el_none')"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("load('el_none')"), Eigenkleid::Error);
   // Text files with rows of numbers.
   std::ofstream(dir / "el_num.txt") << "% head\n# x\n1, 2,3 % tail\n\n4\t-2.5E-1 Inf\r\n";
   std::ofstream(dir / "3-x.y.txt") << "  7\n";
@@ -806,8 +806,8 @@ TEST(Interp, FilesOnTheSearchPath) {
   EXPECT_TRUE(isTrue("isequal(load('-ascii', 'el_num.txt'), load('el_num.txt', '-ASCII'))"));
   EXPECT_TRUE(isTrue("load el_num.txt; load('3-x.y.txt'); isequal(size(el_num), [2 3]) && X3_x_y == 7"));
   for (const char* bad : {"load('el_ragged.txt')", "load('el_data.txt')", "load('-ascii', 'el_vals.mat')"})
-    EXPECT_THROW(in.eval(bad), EigenKleid::Error) << bad;
-  EXPECT_THROW(in.eval("fileread('el_none.txt')"), EigenKleid::Error);
+    EXPECT_THROW(in.eval(bad), Eigenkleid::Error) << bad;
+  EXPECT_THROW(in.eval("fileread('el_none.txt')"), Eigenkleid::Error);
   fs::remove_all(dir);
 }
 
@@ -846,7 +846,7 @@ TEST(Interp, DatesAndTexts) {
   for (const char* code : {"datevec('2013-08-15 09:00:35/abc')", "datevec('13/45/2001')", "datevec('')",
                            "datenum(int32(2000), 1, 1)", "datenum(2000, 1)", "datevec({'1/2/2003', 4})",
                            "weekday(1, 'foo')", "sscanf('1', '%q')", "native2unicode(97, 'foo')", "strsplit('a', {})"})
-    EXPECT_THROW(in.eval(code), EigenKleid::Error) << code;
+    EXPECT_THROW(in.eval(code), Eigenkleid::Error) << code;
 }
 
 TEST(Interp, ClockShellAndCorrelation) {
@@ -855,7 +855,7 @@ TEST(Interp, ClockShellAndCorrelation) {
   EXPECT_TRUE(isTrue("[c, dst] = clock(); isequal(size(c), [1 6]) && islogical(dst) && all(c(1:5) == fix(c(1:5)))"));
   EXPECT_TRUE(isTrue("c = clock(); s = etime(clock(), c); s >= 0 && s < 60"));
   EXPECT_TRUE(isTrue("abs(now() - 719529 - etime(clock(), [1970 1 1 0 0 0]) / 86400) < 1e-3"));
-  EXPECT_THROW(in.eval("etime([2020 1 1], [2020 1 1])"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("etime([2020 1 1], [2020 1 1])"), Eigenkleid::Error);
   EXPECT_TRUE(
       isTrue("d = datestr(clock()); strcmp(d(1:11), datestr(now(), 1)) || strcmp(d(1:11), datestr(now() - 1, 1))"));
   EXPECT_TRUE(isTrue(
@@ -864,11 +864,11 @@ TEST(Interp, ClockShellAndCorrelation) {
   EXPECT_TRUE(isTrue("abs(corr([1 5 2 2]', [3 1 4 4]', 'type', 'Spearman') + 1 / 3) < 1e-14"));
   EXPECT_TRUE(isTrue("isequal(corr([1 2; 3 5; 4 1], 'type', 'Pearson'), corr([1 2; 3 5; 4 1]))"));
   EXPECT_TRUE(isTrue("abs(corr(logical([1; 0; 1]), [1; 3; 2]) + sqrt(3) / 2) < 1e-14"));
-  EXPECT_THROW(in.eval("corr([1; 2], [1; 2], 'type', 'Kendall')"), EigenKleid::Error);
-  EXPECT_THROW(in.eval("corr([1; 2], [1; 2], 'rows', 'complete')"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("corr([1; 2], [1; 2], 'type', 'Kendall')"), Eigenkleid::Error);
+  EXPECT_THROW(in.eval("corr([1; 2], [1; 2], 'rows', 'complete')"), Eigenkleid::Error);
 #ifndef _WIN32
   EXPECT_TRUE(isTrue("s = unix('exit 3'); s == 3"));
-  EXPECT_THROW(in.eval("unix()"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("unix()"), Eigenkleid::Error);
 #endif
 }
 
@@ -909,7 +909,7 @@ TEST(Interp, BinaryFiles) {
   EXPECT_TRUE(reads(", [2 0]", "zeros(0, 0)", 0));
   EXPECT_TRUE(isTrue("frewind(f); [v, n] = fread(f, [2 4], 'int16'); n == 7 && v(2, 4) == 0"));
   for (const char* bad : {"-1", "[Inf 2]", "1, 'foo'", "1, 'bit4'", "1, 'int16=>foo'", "1, 'int16', 0, 'foo'"})
-    EXPECT_THROW(in.eval("fread(f, " + std::string(bad) + ")"), EigenKleid::Error) << bad;
+    EXPECT_THROW(in.eval("fread(f, " + std::string(bad) + ")"), Eigenkleid::Error) << bad;
   in.eval("fclose(f); f = fopen(name, 'r', 'ieee-be'); [~, ~, order] = fopen(f);");
   EXPECT_TRUE(reads(", 2, 'int16'", "[258; 772]", 4));
   EXPECT_TRUE(isTrue("fclose(f); strcmp(order, 'ieee-be')"));
@@ -966,7 +966,7 @@ TEST(Interp, ScriptsAndHandlesOfFiles) {
   // The present folder can be removed; cd still leaves it.
   q.in.eval("p = pwd; mkdir(d, 'sub'); cd(fullfile(d, 'sub')); rmdir(fullfile(d, 'sub'));");
 #ifdef __linux__
-  EXPECT_THROW(q.in.eval("pwd"), EigenKleid::Error);
+  EXPECT_THROW(q.in.eval("pwd"), Eigenkleid::Error);
 #endif
   yes("cd(p); strcmp(pwd, p) && ischar(userpath())");
   fs::remove_all(dir);
@@ -1053,8 +1053,8 @@ TEST(Interp, LibrarySourcesInAnyOrder) {
   // A source with an error does not disturb the other functions.
   in.addScriptFunctions("function r = el_bad()\n  r = (;\nend\n");
   EXPECT_EQ(value("quantile(1:3, 0.5)"), 2);
-  EXPECT_THROW(value("el_bad()"), EigenKleid::Error);
-  EXPECT_THROW(value("el_bad()"), EigenKleid::Error);
+  EXPECT_THROW(value("el_bad()"), Eigenkleid::Error);
+  EXPECT_THROW(value("el_bad()"), Eigenkleid::Error);
 }
 
 // Files on the search path and in the current folder come before the functions of the library. The order is that of GNU
@@ -1086,10 +1086,10 @@ TEST(Interp, FilesBeforeBuiltinFunctions) {
   // One warning for each file, which can be switched off.
   q.in.eval("addpath([d '/a']);");
   EXPECT_NE(q.err.find("cosh.m hides the library function of the same name"), std::string::npos) << q.err;
-  yes("[~, id] = lastwarn(); strcmp(id, 'EigenKleid:hiddenFunction')");
+  yes("[~, id] = lastwarn(); strcmp(id, 'Eigenkleid:hiddenFunction')");
   q.err.clear();
   q.in.eval(
-      "rmpath([d '/a']); addpath([d '/a']); warning('off', 'EigenKleid:hiddenFunction'); addpath([d '/b'], '-end');");
+      "rmpath([d '/a']); addpath([d '/a']); warning('off', 'Eigenkleid:hiddenFunction'); addpath([d '/b'], '-end');");
   EXPECT_EQ(q.err, "");
 
   // Calls, names in text and handles; a handle to the builtin function also finds the file.
@@ -1159,7 +1159,7 @@ TEST(InterpFile, PrivateFunctionsByDot) {
   q.in.eval("addpath('" + dir.string() + "'); p = el_Pv; p.a = 5;");
   EXPECT_EQ(interp::repr(q.in.eval("[p.first(), p.second(), p.third(), p.outside(), p.n]")), "double 1x5 8 5 7 7 1");
   EXPECT_EQ(interp::repr(q.in.eval("try, p.hidden(1); id = ''; catch e, id = e.identifier; end, strcmp(id, "
-                                   "'EigenKleid:noSuchMethodOrField')")),
+                                   "'Eigenkleid:noSuchMethodOrField')")),
             "logical 1x1 1");
   q.in.eval("rmpath('" + dir.string() + "');");
   fs::remove_all(dir);
@@ -1193,7 +1193,7 @@ TEST(Interp, RegexprepExpressions) {
             "logical 1x1 1");
   EXPECT_EQ(run("strcmp(regexprep('ab', 'b', '${x'), 'a${x')"), "logical 1x1 1");
   EXPECT_EQ(run("try, regexprep('ab', 'b', '${7}'); r = ''; catch e, r = e.identifier; end; "
-                "strcmp(r, 'EigenKleid:regexprep:badExpression')"),
+                "strcmp(r, 'Eigenkleid:regexprep:badExpression')"),
             "logical 1x1 1");
 }
 
@@ -1214,7 +1214,7 @@ TEST(Interp, SplitAndExtract) {
            "isequal(split([\"a b\" \"c d\"]), cat(3, [\"a\" \"c\"], [\"b\" \"d\"])) && isequal(split(\" a  b\"), "
            "[\"\"; \"a\"; \"b\"])",
            "try, split([\"a b\"; \"c\"]); ok = false; catch e, ok = strcmp(e.identifier, "
-           "'EigenKleid:split:unequalParts'); end; ok",
+           "'Eigenkleid:split:unequalParts'); end; ok",
            "isequal(extractAfter({'xa'; 'yb '}, 1), {'a'; 'b '}) && isequal(extractBefore([\"a=1\" \"b=2\"], '='), "
            "[\"a\" \"b\"]) && "
            "strcmp(extractAfter('a=b=c', '='), 'b=c')",
@@ -1279,7 +1279,7 @@ TEST(Interp, DamagedArchives) {
   const std::string unpack =
       "h = fopen([d '/z.zip'], 'w'); fwrite(h, y); fclose(h); r = ''; try, unzip([d '/z.zip'], [d '/u']); catch e, "
       "r = e.identifier; end, n = numel(dir([d '/u/*bin*'])); rmdir(d, 's'); ";
-  const std::string bad = "n == 0 && strcmp(r, 'EigenKleid:archive:badData')", yes = "logical 1x1 1";
+  const std::string bad = "n == 0 && strcmp(r, 'Eigenkleid:archive:badData')", yes = "logical 1x1 1";
   EXPECT_EQ(c(setup + unpack + "n == 1 && isempty(r)"), yes);
   EXPECT_EQ(c(setup + "y([p + 20, 19]) = y(19) - 1; " + unpack + bad), yes);
   // The packed data are complete, so the file stays, and the error comes after it, as with Octave for a checksum.
@@ -1295,7 +1295,7 @@ TEST(Interp, DamagedArchives) {
     std::string kept = unpack;
     kept.insert(kept.find("rmdir"), whole);
     EXPECT_EQ(c(setup + change.first + kept +
-                "n == 1 && isequal(double(v), zeros(1, 100000)) && strcmp(r, 'EigenKleid:" + change.second + "')"),
+                "n == 1 && isequal(double(v), zeros(1, 100000)) && strcmp(r, 'Eigenkleid:" + change.second + "')"),
               yes)
         << change.first;
   }
@@ -1306,7 +1306,7 @@ TEST(Interp, DamagedArchives) {
   for (const char* name :
        {"C:/defgh.bin", "C:\\defgh.bin", "abc\\efgh.bin", "./C:/fgh.bin", "../defgh.bin", "/bcdefgh.bin"}) {
     EXPECT_EQ(c(setup + "y = double(strrep(char(y), 'abcdefgh.bin', '" + name + "')); " + unpack +
-                "n == 0 && strcmp(r, 'EigenKleid:unzip:badName')"),
+                "n == 0 && strcmp(r, 'Eigenkleid:unzip:badName')"),
               yes)
         << name;
   }
@@ -1386,8 +1386,8 @@ function helper(tc), assignin('base', 'reached', 1), end
   EXPECT_EQ(value("[reached, last, y, isfolder(folder)]"), "double 1x4 0 3 4 0");
   EXPECT_NE(q.out.find("a note"), std::string::npos) << q.out;
   EXPECT_NE(q.out.find("1 passed, 3 failed, 3 incomplete"), std::string::npos) << q.out;
-  EXPECT_THROW(q.in.eval("assertSuccess(r)"), EigenKleid::Error);
-  EXPECT_THROW(q.in.eval("runtests('no_such_test')"), EigenKleid::Error);
+  EXPECT_THROW(q.in.eval("assertSuccess(r)"), Eigenkleid::Error);
+  EXPECT_THROW(q.in.eval("runtests('no_such_test')"), Eigenkleid::Error);
   q.in.eval("assertSuccess(r([1 5])); s = run(demo_test); one = runtests('demo_test/good_test');");
   EXPECT_EQ(value("[numel(s), numel(one), size(table(r))]"), "double 1x4 5 1 5 6");
   q.in.eval("all = testsuite('" + dir.string() + "'); p = runtests('demo_test', 'ProcedureName', 'test_assume');");
@@ -1485,9 +1485,9 @@ end
         "t.verifyNotEqual(ElPoint(1), ElPoint(1.1), 'RelTol', 1e-3); t.Failed"),
       "logical 1x1 0");
   EXPECT_EQ(c("t.verifyEqual(ElPoint(1), ElPoint(1 + 1e-12)); t.Failed"), yes);
-  EXPECT_EQ(c("testsuite('ElShared')"), "error EigenKleid:testsuite:notSupported");
-  EXPECT_EQ(c("testsuite('ElFixture')"), "error EigenKleid:testsuite:notTestClass");
-  c("warning('off', 'EigenKleid:testsuite:badClass'); 1");
+  EXPECT_EQ(c("testsuite('ElShared')"), "error Eigenkleid:testsuite:notSupported");
+  EXPECT_EQ(c("testsuite('ElFixture')"), "error Eigenkleid:testsuite:notTestClass");
+  c("warning('off', 'Eigenkleid:testsuite:badClass'); 1");
   EXPECT_EQ(c("numel(testsuite('" + d + "'))"), "double 1x1 9");
   fs::remove_all(dir);
 }
@@ -1529,7 +1529,7 @@ TEST(Interp, UnitTestNames) {
         << ".unittest.TestCase(t, t.inner()); end\n"
         << "  end\n  methods (Access = ?matlab.unittest.TestCase)\n    function r = inner(~), r = true; end\n  "
            "end\nend\n";
-    EXPECT_EQ(c("m = MyCase" + name + "; m.inner()"), "error EigenKleid:class:accessDenied");
+    EXPECT_EQ(c("m = MyCase" + name + "; m.inner()"), "error Eigenkleid:class:accessDenied");
     EXPECT_EQ(c("m = MyCase" + name + "; m.testOne(); isa(m, 'matlab.unittest.TestCase') && ~m.Failed"),
               "logical 1x1 1");
     EXPECT_EQ(c("q = runtests('MyCase" + name + "'); [q.Passed]"), "logical 1x1 1");
@@ -1684,25 +1684,25 @@ TEST(Interp, FilesAndValuesThatEasySpinReads) {
              "&& strcmp(getNodeName(e), 'a') && getLength(getChildNodes(e)) == 1",
              "lastwarn('old'); warning(''); warning('a:b', ''); strcmp(lastwarn, 'old')",
          });
-  EXPECT_EQ(c("x2 = []; x2(:) = [1 2 3];"), "error EigenKleid:index:lhsrhsmismatch");
+  EXPECT_EQ(c("x2 = []; x2(:) = [1 2 3];"), "error Eigenkleid:index:lhsrhsmismatch");
 }
 
 // A function handle does not stop the save of the other values; the warning names its place.
 TEST(Interp, SaveLeavesOutFunctionHandles) {
   Classes c;
-  c("w = warning('off', 'EigenKleid:save:functionHandle'); f = [tempname '.mat']; a = 5; g = inline('x + 1');");
+  c("w = warning('off', 'Eigenkleid:save:functionHandle'); f = [tempname '.mat']; a = 5; g = inline('x + 1');");
   expectTrue(
       c, {
              "s = struct('p', 1, 'h', g, 'c', {{1, g, 'z'}}); save(f); q = load(f); q.a == 5 && ~isfield(q, 'g') && "
              "isequal(q.s, struct('p', 1, 'c', {{1, [], 'z'}}))",
-             "[m, id] = lastwarn; contains(m, 'g, s.h, s.c{2}') && strcmp(id, 'EigenKleid:save:functionHandle')",
+             "[m, id] = lastwarn; contains(m, 'g, s.h, s.c{2}') && strcmp(id, 'Eigenkleid:save:functionHandle')",
              "t = struct('h', {g, 7}, 'k', {g, g}, 'n', {1, 2}); save(f, 't', 'g'); q = load(f); "
              "isequal(fieldnames(q), {'t'}) && isequal(q.t, struct('h', {[], 7}, 'n', {1, 2})) && contains(lastwarn, "
              "'t(1).h, t(1).k, t(2).k, g')",
              "save(f, '-struct', 's'); q = load(f); isequal(fieldnames(q), {'p'; 'c'})",
              "lastwarn(''); save(f, 'a'); isempty(lastwarn)",
          });
-  EXPECT_EQ(c("save(f, 'g')"), "error EigenKleid:save:notSupported");
+  EXPECT_EQ(c("save(f, 'g')"), "error Eigenkleid:save:notSupported");
   EXPECT_EQ(c("load(f).a"), "double 1x1 5");  // the error does not change the file
   c("delete(f); warning(w);");
 }
@@ -1712,7 +1712,7 @@ TEST(Interp, SaveWritesObjectsOnce) {
   Classes c;
   c("classdef Counted\n  properties, x = 1; end\n"
     "  methods, function s = saveobj(o), global calls; calls = calls + 1; s = o; end, end\nend\n");
-  c("global calls; f = [tempname '.mat']; w = warning('off', 'EigenKleid:save:functionHandle');");
+  c("global calls; f = [tempname '.mat']; w = warning('off', 'Eigenkleid:save:functionHandle');");
   expectTrue(c, {
                     "calls = 0; u = {Counted(), Counted(), 3}; save(f, 'u'); n = calls; q = load(f); "
                     "n == 2 && isequal(q.u, u)",
@@ -1745,11 +1745,11 @@ TEST(Interp, SaveWritesAnonymousFunctions) {
 
 TEST(Interp, SaveWarnsOfAnotherVersion) {
   Classes c;
-  c("w = warning('off', 'EigenKleid:save:otherVersion'); f = [tempname '.mat']; x = 1; lastwarn('');");
+  c("w = warning('off', 'Eigenkleid:save:otherVersion'); f = [tempname '.mat']; x = 1; lastwarn('');");
   expectTrue(c, {
                     "save(f, 'x', '-v7'); save(f, 'x', '-v6'); isempty(lastwarn)",
                     "save(f, 'x', '-v7.3', '-nocompression'); [m, id] = lastwarn; strcmp(id, "
-                    "'EigenKleid:save:otherVersion') && contains(m, '-v7.3') && isequal(load(f).x, 1)",
+                    "'Eigenkleid:save:otherVersion') && contains(m, '-v7.3') && isequal(load(f).x, 1)",
                 });
   c("delete(f); warning(w);");
 }
@@ -1772,7 +1772,7 @@ TEST(Interp, SaveWritesHandlesOfNamedFunctions) {
              "q.M('n'); z = q.M('k'); z(0) == 1 && v{1}(0) == 0",
          });
   // The function of a script exists only there.
-  EXPECT_EQ(c("g = @own_function; save(f, 'g')"), "error EigenKleid:save:notSupported");
+  EXPECT_EQ(c("g = @own_function; save(f, 'g')"), "error Eigenkleid:save:notSupported");
   c("rmpath(d); rmdir(d, 's'); delete(f);");
 }
 
@@ -1965,7 +1965,7 @@ TEST(InterpFile, LoadReadsFunctionHandles) {
       spaces);
   Classes c;
   c("function id = erroridentifier(f), id = ''; try, f(); catch e, id = e.identifier; end, end");
-  c("w = warning('off', 'EigenKleid:load:notSupported'); a = -1; b = -1; file = '" + from + "'; q = load(file);");
+  c("w = warning('off', 'Eigenkleid:load:notSupported'); a = -1; b = -1; file = '" + from + "'; q = load(file);");
   expectTrue(c,
              {
                  "isequal(func2str(q.f), 'cos') && q.f(0) == 1",
@@ -1980,11 +1980,11 @@ TEST(InterpFile, LoadReadsFunctionHandles) {
                  // What is not read is left out, with a warning.
                  "~isfield(q, 'old') && ~isfield(q, 'kind') && isequal(q.part, {1; []})",
                  "[m, id] = lastwarn; contains(m, 'old (stranger), kind (function_handle), part{2} (function_handle)') "
-                 "&& strcmp(id, 'EigenKleid:load:notSupported')",
+                 "&& strcmp(id, 'Eigenkleid:load:notSupported')",
                  "lastwarn(''); r = load(file, 'last'); r.last == 42 && isempty(lastwarn)",
              });
   // The function is searched at the call.
-  EXPECT_EQ(c("q.s.o(1)"), "error EigenKleid:UndefinedFunction");
+  EXPECT_EQ(c("q.s.o(1)"), "error Eigenkleid:UndefinedFunction");
   // save -append would lose the handles, so it does not change the file.
   EXPECT_EQ(c("save(file, 'a', '-append')").substr(0, 5), "error");
   EXPECT_EQ(c("load(file).last"), "double 1x1 42");
@@ -2096,7 +2096,7 @@ TEST(InterpFile, LoadReadsFunctionHandlesOfVersion73) {
   std::fstream(from, std::ios::in | std::ios::out | std::ios::binary) << header << std::string("\0\2IM", 4);
   Classes c;
   c("function id = erroridentifier(f), id = ''; try, f(); catch e, id = e.identifier; end, end");
-  c("w = warning('off', 'EigenKleid:load:notSupported'); a = -1; file = '" + from + "'; q = load(file);");
+  c("w = warning('off', 'Eigenkleid:load:notSupported'); a = -1; file = '" + from + "'; q = load(file);");
   expectTrue(
       c, {
              "q.named(0) == 1 && q.scalar(1) == 3 && q.plain(1) == 2 && isempty(q.none)",
@@ -2104,20 +2104,20 @@ TEST(InterpFile, LoadReadsFunctionHandlesOfVersion73) {
              "~isfield(q, 'inner') && contains(lastwarn, 'inner (function_handle)')",
              "strcmp(class(q.none), 'function_handle') && isequal(size(q.none), [0 0]) && isequal(q.none, q.none)",
              "contains(evalc('q'), 'none: [0×0 function_handle]') && isempty([q.none q.none])",
-             "strcmp(erroridentifier(@() q.none()), 'EigenKleid:emptyHandle')",
+             "strcmp(erroridentifier(@() q.none()), 'Eigenkleid:emptyHandle')",
              "none = q.none; save([file '5'], 'none'); p = load([file '5']); delete([file '5']); isequal(p.none, none)",
          });
   c("warning(w); delete(file);");
 }
 #endif
 
-// The two layouts of dates in MAT-files have no name of a property in common: files of EigenKleid had "seconds",
+// The two layouts of dates in MAT-files have no name of a property in common: files of Eigenkleid had "seconds",
 // "milliseconds" or "months", and others have "data", "millis" or "components".
 TEST(InterpFile, DatesOfBothLayouts) {
   using namespace matbytes;
   const std::string from = freshPath("el_dates", ".mat").string();
   {
-    SavedFile f;  // as EigenKleid wrote it
+    SavedFile f;  // as Eigenkleid wrote it
     const std::string v =
         f.variable("t", "datetime",
                    {{"seconds", wideNumbers({1704067200, 1704153600})},
@@ -2179,7 +2179,7 @@ TEST(InterpFile, DatesOfBothLayouts) {
         f.variable("w", "timetable", {{"any", structure({{"other", number(1)}})}});
     std::ofstream(from, std::ios::binary) << file(v, f.last());
   }
-  c("w = warning('off', 'EigenKleid:load:notSupported'); q = load(file);");
+  c("w = warning('off', 'Eigenkleid:load:notSupported'); q = load(file);");
   expectTrue(c,
              {
                  "isequal(q.t, datetime(2024, 1, 1:2)) && strcmp(q.t.Format, 'dd-MMM-yyyy') && isempty(q.t.TimeZone)",

@@ -1,0 +1,18 @@
+// Eigenkleid: language features that a build can turn off.
+// SPDX-License-Identifier: MPL-2.0
+#ifndef Eigenkleid_Features_H
+#define Eigenkleid_Features_H
+
+namespace Eigenkleid {
+
+struct Features {
+  bool complex = true;     // imaginary literals and complex values
+  bool classdef = true;    // classdef files, obj@Super(...), ?Class
+  bool containers = true;  // cell arrays, brace indexing and field access s.f and s.(name)
+  bool strings = true;     // character vectors and strings
+  bool handles = true;     // function handles and anonymous functions
+};
+
+}  // namespace Eigenkleid
+
+#endif

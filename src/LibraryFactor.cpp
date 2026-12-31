@@ -1,4 +1,4 @@
-// EigenKleid: compiles the factorization builtins.
+// Eigenkleid: compiles the factorization builtins.
 // SPDX-License-Identifier: MPL-2.0
 #include "Instantiate.h"
 

@@ -1,7 +1,7 @@
-// EigenKleid: the Metal backend for single precision arrays on Apple GPUs.
+// Eigenkleid: the Metal backend for single precision arrays on Apple GPUs.
 // SPDX-License-Identifier: MPL-2.0
-#include "EigenKleid/Gpu.h"
-#include "EigenKleid/Ops.h"
+#include "Eigenkleid/Gpu.h"
+#include "Eigenkleid/Ops.h"
 
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
@@ -13,7 +13,7 @@
 #include <map>
 #include <mutex>
 
-namespace EigenKleid {
+namespace Eigenkleid {
 namespace gpu {
 namespace {
 
@@ -189,7 +189,7 @@ const char* typeText(Type t)
 {
   raise(std::string("Metal: ") + what +
             (e ? ": " + std::string(e.localizedDescription.UTF8String) : ""),
-        "EigenKleid:gpuArray:deviceError");
+        "Eigenkleid:gpuArray:deviceError");
 }
 
 struct MetalBuffer : Buffer {
@@ -251,7 +251,7 @@ struct MetalBackend : Backend {
       r->memory = [m_device newBufferWithLength:std::max<size_t>(bytes, 4)
                                         options:MTLResourceStorageModeShared];
     if (!r->memory)
-      raise("Out of memory on the GPU device", "EigenKleid:gpuArray:oom");
+      raise("Out of memory on the GPU device", "Eigenkleid:gpuArray:oom");
     return r;
   }
   BufferPtr upload(const void* data, size_t bytes) override
@@ -370,7 +370,7 @@ struct MetalBackend : Backend {
       }
       if (n.size() > 8)
         raise("Arrays on the GPU can have 8 dimensions at most",
-              "EigenKleid:gpuArray:tooManyDimensions");
+              "Eigenkleid:gpuArray:tooManyDimensions");
       GridParams p = {};
       for (size_t d = 0; d < n.size(); ++d) {
         p.n[d] = uint32_t(n[d]);
@@ -529,4 +529,4 @@ Backend* metalBackend()
 }
 
 }  // namespace gpu
-}  // namespace EigenKleid
+}  // namespace Eigenkleid

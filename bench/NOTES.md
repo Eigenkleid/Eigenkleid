@@ -4,7 +4,7 @@ Measurements that someone could want to repeat, with their result, so that they 
 
 ## Matrix products on x86-64: shelved (2026-12-28)
 
-Decision: no work on this in EigenKleid, unless it blocks a function. A slow numeric kernel is reported to Eigen or
+Decision: no work on this in Eigenkleid, unless it blocks a function. A slow numeric kernel is reported to Eigen or
 corrected there. Faults in the code around the kernels are corrected here.
 
 **What was found.** The program is compiled for any x86-64 processor, so Eigen uses SSE2. Full complex products are
@@ -13,7 +13,7 @@ builds have NEON with fused multiply-add, and there is no such gap.
 
 One thread of an AMD Zen 2 processor with other load; Octave 11.3 with OpenBLAS:
 
-| | EigenKleid | with `-mavx2 -mfma` | Octave |
+| | Eigenkleid | with `-mavx2 -mfma` | Octave |
 |---|---|---|---|
 | complex 144 x 144 times vector | 21 us | 9 us | 7 us |
 | complex 144 x 144 times matrix | 2.9 ms | 0.89 ms | 0.48 ms |
@@ -21,7 +21,7 @@ One thread of an AMD Zen 2 processor with other load; Octave 11.3 with OpenBLAS:
 
 On an Apple arm64 processor, one thread:
 
-| | EigenKleid | Octave |
+| | Eigenkleid | Octave |
 |---|---|---|
 | complex 144 x 144 times vector | 5.9 us | 10.9 us |
 | complex 144 x 144 times matrix | 0.60 ms | 0.66 ms |

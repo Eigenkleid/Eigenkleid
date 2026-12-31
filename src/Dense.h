@@ -1,10 +1,10 @@
-// EigenKleid: the dense solvers of Eigen that several files in src/ use.
+// Eigenkleid: the dense solvers of Eigen that several files in src/ use.
 // SPDX-License-Identifier: MPL-2.0
 //
 // They are compiled once for each scalar type, in src/Dense*.cpp, because they take most of the compile time of the
 // linear algebra.
-#ifndef EigenKleid_Dense_H
-#define EigenKleid_Dense_H
+#ifndef Eigenkleid_Dense_H
+#define Eigenkleid_Dense_H
 
 #include <Eigen/Dense>
 #include <Eigen/Eigenvalues>
@@ -64,4 +64,4 @@ extern template class Eigen::ComplexQZ<Eigen::MatrixXcf>;
 extern template class Eigen::ComplexQZ<Eigen::MatrixXcd>;
 #endif
 
-#endif  // EigenKleid_Dense_H
+#endif  // Eigenkleid_Dense_H

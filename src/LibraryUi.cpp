@@ -1,4 +1,4 @@
-// EigenKleid: compiles the builtins of controls, dialogs and callbacks.
+// Eigenkleid: compiles the builtins of controls, dialogs and callbacks.
 // SPDX-License-Identifier: MPL-2.0
 #include "Instantiate.h"
 

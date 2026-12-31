@@ -1,17 +1,17 @@
-# EigenKleid
+# Eigenkleid
 
-EigenKleid is an interpreter for a math language, written in C++17 on top of
+Eigenkleid is an interpreter for a math language, written in C++17 on top of
 [Eigen](https://eigen.tuxfamily.org). It is a header-only library that a C++ program can embed, and
 a command-line program, `eigenkleid`.
 
 It has a lexer, a recursive descent parser that makes a syntax tree, and an evaluator over
-dynamically typed arrays. Results are checked against GNU Octave. EigenKleid is in development: not
+dynamically typed arrays. Results are checked against GNU Octave. Eigenkleid is in development: not
 every function of the language exists yet.
 
 ```cpp
-#include "EigenKleid.h"
+#include "Eigenkleid.h"
 
-EigenKleid::Interpreter<> in;
+Eigenkleid::Interpreter<> in;
 in.eval("A = [4 -2; 1 1]; b = [2; 3]; x = A \\ b");     // solves A*x = b and shows x
 in.eval("s.name = 'test'; s.values = {1, 'two', [3 4]};");
 in.eval("n = cellfun(@(c) numel(c), s.values)");
@@ -41,7 +41,7 @@ next start gives. `matlabroot` is `lib/eigenkleid` next to the folder `bin` of a
 when there is no such folder, as in a build tree or for a program that was copied.
 
 Programs ask for the release and for products. `--release R2025b` sets the release that they get, `R2026b` without it.
-`ver` and `license` know the products of the table in [Release.h](EigenKleid/Release.h): the subjects of which EigenKleid
+`ver` and `license` know the products of the table in [Release.h](Eigenkleid/Release.h): the subjects of which Eigenkleid
 has the functions that its test packages call.
 
 `matlabroot` has a virtual folder `toolbox`, because packages look for the functions of the language there. It exists only
@@ -53,7 +53,7 @@ checks it.
   a function in the math language, and `built-in (<path>)` for a function in C++. `which name -all` also gives what a file
   on the search path hides. The stack of an error and `functions` have the same paths.
 * The files have no text: `fopen` gives -1, and `fileread`, `type`, `copyfile` and other functions that read raise
-  `EigenKleid:toolbox:builtIn`. Nothing in the folder can be written, made or deleted (`EigenKleid:toolbox:readOnly`), and `cd`
+  `Eigenkleid:toolbox:builtIn`. Nothing in the folder can be written, made or deleted (`Eigenkleid:toolbox:readOnly`), and `cd`
   cannot go there. `addpath` and `rmpath` accept the folders and change nothing.
 * Programs outside of the interpreter, for example those that `system` and `mex` start, see only the disk, and so no such
   folder. A real folder `toolbox` in `matlabroot` stays hidden from the functions of the language.
@@ -107,22 +107,22 @@ current folder does not run.
 `eigenkleid --set format=long` changes a line, and `eigenkleid --set format=` removes it. Several folders for `path` have a
 colon between them. Comments and unknown keys stay in the file. `eigenkleid --no-config` does not use the file.
 
-Other programs with a prompt can use the same code from `EigenKleid/LineEdit.h`: `complete(in, line, cursor)`,
-`isIncomplete(code)`, `promptText()` and the class `History`; and from `EigenKleid/Settings.h` the class `Settings`. The class
-`FirstStart` in `EigenKleid/FirstStart.h` finds what a first start needs, and creates it after the answer.
+Other programs with a prompt can use the same code from `Eigenkleid/LineEdit.h`: `complete(in, line, cursor)`,
+`isIncomplete(code)`, `promptText()` and the class `History`; and from `Eigenkleid/Settings.h` the class `Settings`. The class
+`FirstStart` in `Eigenkleid/FirstStart.h` finds what a first start needs, and creates it after the answer.
 
 ## Use from C++
 
-Put the repository root on the include path and include `EigenKleid.h`. All names are in the
-namespace `EigenKleid`.
+Put the repository root on the include path and include `Eigenkleid.h`. All names are in the
+namespace `Eigenkleid`.
 
 ### Data in and out
 
-Every value is an `EigenKleid::Array`. Numeric data is stored in column order, as in Eigen.
+Every value is an `Eigenkleid::Array`. Numeric data is stored in column order, as in Eigen.
 
 ```cpp
-using EigenKleid::Array;
-using EigenKleid::ClassId;
+using Eigenkleid::Array;
+using Eigenkleid::ClassId;
 
 Eigen::MatrixXd m = Eigen::MatrixXd::Random(3, 4);
 in.setVar("m", Array::make(ClassId::Double, {m.rows(), m.cols()},
@@ -143,10 +143,10 @@ A program that starts packages for the user, for example one with a window, sets
 command:
 
 ```cpp
-EigenKleid::setRelease("R2026b");             // for all interpreters; this one is the usual release
+Eigenkleid::setRelease("R2026b");             // for all interpreters; this one is the usual release
 in.setInstallFolder("/opt/my/share");       // matlabroot; see below
 in.addStartPath("/opt/my/functions");       // a folder of the program: restoredefaultpath keeps it
-EigenKleid::Settings::read().apply(in);       // the settings of the user (EigenKleid/Settings.h), if the program uses them
+Eigenkleid::Settings::read().apply(in);       // the settings of the user (Eigenkleid/Settings.h), if the program uses them
 ```
 
 * The folder for `setInstallFolder` belongs to the program. Its folder `toolbox` is virtual, so the program and its installer
@@ -154,17 +154,17 @@ EigenKleid::Settings::read().apply(in);       // the settings of the user (Eigen
   of the program.
 * No folder of the user may be below it, because packages take the files there for a part of the language.
 * **Memory:** the interpreter makes many small blocks, mostly for small arrays and lists of arguments. A program that links
-  the CMake target `EigenKleid::small_blocks` keeps free ones for each thread, as the `eigenkleid` program does; two cases of
+  the CMake target `Eigenkleid::small_blocks` keeps free ones for each thread, as the `eigenkleid` program does; two cases of
   Spinach execute 12% and 16% fewer instructions with it:
 
   ```cmake
-  target_link_libraries(my_program PRIVATE EigenKleid::eigenkleid EigenKleid::small_blocks)
+  target_link_libraries(my_program PRIVATE Eigenkleid::eigenkleid Eigenkleid::small_blocks)
   ```
 
   The target replaces `operator new` and `operator delete` in all C++ code of the program. So a program that has a
   replacement of its own, or links an allocator library with one, must not link it. A build without CMake must compile
   [src/SmallBlocks.cpp](src/SmallBlocks.cpp) into the program itself: from a static library the linker can leave the file
-  out without a message. `EigenKleid::smallBlocksActive()` in `EigenKleid/SmallBlocks.h` reports whether the lists work, and a
+  out without a message. `Eigenkleid::smallBlocksActive()` in `Eigenkleid/SmallBlocks.h` reports whether the lists work, and a
   call of it keeps the file in the program. They are off with sanitizers and on Windows.
 * `setRelease` throws `std::invalid_argument` for a text that is not a release. The settings can also have a release;
   a value that must win is set after them.
@@ -172,27 +172,27 @@ EigenKleid::Settings::read().apply(in);       // the settings of the user (Eigen
 ### Functions, output and limits
 
 ```cpp
-in.addFunction("twice", [](EigenKleid::Interpreter<>& in, std::vector<Array>& args, int nargout) {
+in.addFunction("twice", [](Eigenkleid::Interpreter<>& in, std::vector<Array>& args, int nargout) {
   return in.call("plus", {args.at(0), args.at(0)});
 });
 in.addPath("my/functions");           // directory with .m files
 in.addStartPath("my/library");        // the same, and restoredefaultpath keeps it
 in.setInstallFolder("/opt/my");       // for matlabroot, instead of the folder of the program; see below
-EigenKleid::setRelease("R2025b");       // for version() and similar functions, in all interpreters
+Eigenkleid::setRelease("R2025b");       // for version() and similar functions, in all interpreters
 in.setOutput([](const std::string& text, bool isError) { std::cout << text; });
 in.setMaxLoopIterations(1000000);     // 0 means no limit
-in.requestInterrupt();                // from any thread: ends the program with the error EigenKleid:interrupted
+in.requestInterrupt();                // from any thread: ends the program with the error Eigenkleid:interrupted
 in.setCacheExpressions(true);         // keep the syntax tree of repeated code
 ```
 
-An error throws `EigenKleid::Error`, which derives from `std::runtime_error` and has `message()`,
-`identifier()` (for example `EigenKleid:badsubscript`) and `loc()`. `EigenKleid::setMaxElements(n)`
+An error throws `Eigenkleid::Error`, which derives from `std::runtime_error` and has `message()`,
+`identifier()` (for example `Eigenkleid:badsubscript`) and `loc()`. `Eigenkleid::setMaxElements(n)`
 changes the maximum number of elements of one array (2^29 by default), and
-`EigenKleid::setMaxUnpackedBytes(n)` the size of the data that one gzip file or ZIP archive can give (16 GiB by default).
+`Eigenkleid::setMaxUnpackedBytes(n)` the size of the data that one gzip file or ZIP archive can give (16 GiB by default).
 
 `exit` and `quit` do not end the program. They run the `onCleanup` tasks and `delete` methods, clear
-the workspace, and throw `EigenKleid::ExitRequest` with the exit code in `code()`. It is neither an
-`EigenKleid::Error` nor a `std::exception`, so catch it around `eval` and decide there.
+the workspace, and throw `Eigenkleid::ExitRequest` with the exit code in `code()`. It is neither an
+`Eigenkleid::Error` nor a `std::exception`, so catch it around `eval` and decide there.
 
 ### Configuration
 
@@ -201,11 +201,11 @@ all of them. `MinimalConfig` keeps only real `double` and `logical` arrays, for 
 disabled feature gives a clear error.
 
 ```cpp
-struct ZeroBased : EigenKleid::DefaultConfig {
+struct ZeroBased : Eigenkleid::DefaultConfig {
   static constexpr int indexBase = 0;    // a(0) is the first element
   static constexpr bool files = false;   // no file access
 };
-EigenKleid::Interpreter<ZeroBased> zb;
+Eigenkleid::Interpreter<ZeroBased> zb;
 ```
 
 The switches are `complex`, `integers` (with `single`), `containers` (cell arrays and structs), `strings`, `handles`,
@@ -259,7 +259,7 @@ A build with `indexBase = 0` has only the builtins, which are about 700 function
   `clear classes`; objects that still exist then, for example in global variables, keep their old class.
 * **Order of functions:** local and nested functions, private functions, methods, then files in the current folder and
   on the search path, and last the functions of the library. A file with the name of a library function takes its
-  place in programs, with one warning (`EigenKleid:hiddenFunction`) at `addpath`; `builtin(name, ...)` still calls the
+  place in programs, with one warning (`Eigenkleid:hiddenFunction`) at `addpath`; `builtin(name, ...)` still calls the
   library function. The functions of the library themselves do not use such files.
 * **Last element of a range:** when the last element of `a:d:b` differs from `b` only by rounding, it is `b` itself, as in
   RunMat. In GNU Octave it can be smaller by the last digit: `t = 0:0.01:(10*0.01-0.01)` ends at 0.09 there, and the limit is
@@ -330,12 +330,12 @@ A build with `indexBase = 0` has only the builtins, which are about 700 function
   `(2 + 3i)*x`. A symbol can have complex values too, so that `a'` is `conj(a)`; one made by `syms a real` has none,
   and `a'` is `a`. Two symbols of the same name are equal, also when only one of them is real.
 * **Singular systems:** `A\b` with a singular square matrix gives the result of the elimination, which has `Inf` and
-  `NaN`, and the warning `EigenKleid:singularMatrix`. GNU Octave and RunMat give a finite least-norm solution there, but
-  packages test for `NaN` or `Inf`. A matrix that is close to singular gives `EigenKleid:nearlySingularMatrix`, also a
+  `NaN`, and the warning `Eigenkleid:singularMatrix`. GNU Octave and RunMat give a finite least-norm solution there, but
+  packages test for `NaN` or `Inf`. A matrix that is close to singular gives `Eigenkleid:nearlySingularMatrix`, also a
   sparse one, for which Octave does not always warn. When a matrix that is not square does not have full rank, the
-  solution has zeros for the dependent columns, with the warning `EigenKleid:rankDeficientMatrix`.
+  solution has zeros for the dependent columns, with the warning `Eigenkleid:rankDeficientMatrix`.
 * **Empty arrays in `[a; b]`, `[a, b]` and `cat`:** beside arrays with elements, an empty matrix of another size, such
-  as `zeros(0, 3)` under a row of five numbers, is left out with the warning `EigenKleid:catenate:emptySize`. GNU Octave
+  as `zeros(0, 3)` under a row of five numbers, is left out with the warning `Eigenkleid:catenate:emptySize`. GNU Octave
   gives an error for most of them.
 * **Iterative solvers:** `pcg` (preconditioned conjugate gradients), `gmres` (restarted,
   left-preconditioned) and `bicgstab` (right-preconditioned, `iter` counts half iterations) with the
@@ -403,7 +403,7 @@ A build with `indexBase = 0` has only the builtins, which are about 700 function
   `toeppen`, `wathen` and `dorr` give sparse matrices. A trailing `'single'` or `'double'` sets the
   class.
 * **Library functions written in the interpreted language**
-  ([LibraryScript.h](EigenKleid/LibraryScript.h), compiled on first use): sets, `accumarray`,
+  ([LibraryScript.h](Eigenkleid/LibraryScript.h), compiled on first use): sets, `accumarray`,
   `ndgrid`, `interp1`, `integral`, `ode45`, `bvp4c`, `fzero`, `fminsearch`, statistics, polynomials, degree
   trigonometry and text helpers.
 * **Tests:** the framework is the package `eigenkleid.unittest`: `TestCase`, `TestSuite`, `TestRunner`,
@@ -435,7 +435,7 @@ A build with `indexBase = 0` has only the builtins, which are about 700 function
   When only the checksum or the size in a ZIP archive is wrong, `unzip` keeps the file, as Octave does for the
   checksum, unpacks the other files, and then gives the error. `gunzip` does not keep such a file. When one gzip
   file or ZIP archive gives more than 16 GiB (`max_unpacked_bytes` in the settings file), the error is
-  `EigenKleid:archive:tooLarge`, and all files that the call took from this archive are removed; empty folders can stay,
+  `Eigenkleid:archive:tooLarge`, and all files that the call took from this archive are removed; empty folders can stay,
   and files with the same names that were there before are lost. A name that leads out of the folder is an error
   before the first file is written.
 * **Tables:** `table` with names from the arguments, row names and `Properties`; `T(rows, variables)`, `T{rows, variables}`
@@ -493,7 +493,7 @@ A build with `indexBase = 0` has only the builtins, which are about 700 function
   operation needs it on the CPU; that copy is made once and kept. `el_gpuplace(x)` gives `'cpu'`, `'device'` or
   `'both'` for the place of the values.
   Without a GPU all values stay on the CPU. An array that does not fit in the memory of the GPU gives the error
-  `EigenKleid:gpuArray:oom`. `gather`, `gpuDevice`, `canUseGPU`, `pagefun`, `arrayfun`, `gputimeit` and
+  `Eigenkleid:gpuArray:oom`. `gather`, `gpuDevice`, `canUseGPU`, `pagefun`, `arrayfun`, `gputimeit` and
   `gpuArray.zeros` and similar constructors are supported. `save` stores the values as a usual
   array. `Config::gpu = false` removes the class.
 
@@ -517,7 +517,7 @@ y = twice(x);
   `mexLock`. `inmem` and `mislocked` show the state.
 * Real input arrays are not copied, so a MEX file must not change its inputs. An error leaves the
   function as a C++ exception.
-* The headers are in [EigenKleid/mex](EigenKleid/mex); the environment variable `EIGENKLEID_MEX_INCLUDE`
+* The headers are in [Eigenkleid/mex](Eigenkleid/mex); the environment variable `EIGENKLEID_MEX_INCLUDE`
   gives another place. The Fortran and C++ class interfaces, `mat.h`, `engine.h` and `lapack.h` are missing.
 * `blas.h` declares the functions of BLAS with counts of 64 bits and calls the BLAS library of the system, usually
   one with counts of 32 bits; link it with `-lmwblas`. A larger count is an error. `cdotu`, `cdotc`, `zdotu` and
@@ -553,11 +553,11 @@ r = audiorecorder(44100, 16, 1); recordblocking(r, 2); y = getaudiodata(r);
   Without the permission the recording has only zeros. An application needs `NSMicrophoneUsageDescription` in its `Info.plist`.
 * **No device:** without `EIGENKLEID_WITH_AUDIO`, on a computer without a device, on the workers of a parallel pool, and
   with the environment variable `EIGENKLEID_AUDIO=none`, playing and recording give the error
-  `EigenKleid:audio:noDevice`, and `beep` does nothing.
+  `Eigenkleid:audio:noDevice`, and `beep` does nothing.
 * **Files:** `audioread`, `audioinfo` and `audiowrite` have an own implementation of WAV files with 8, 16, 24 or 32-bit
   integers and 32 or 64-bit floating-point numbers. With `EIGENKLEID_WITH_AUDIO`, FLAC and MP3 files can also be read.
-* **Host programs:** `in.setAudioBackend(backend)` replaces the devices by an `EigenKleid::audio::Backend`
-  ([Audio.h](EigenKleid/Audio.h)); [AudioMemory.h](EigenKleid/AudioMemory.h) is an example that keeps the samples.
+* **Host programs:** `in.setAudioBackend(backend)` replaces the devices by an `Eigenkleid::audio::Backend`
+  ([Audio.h](Eigenkleid/Audio.h)); [AudioMemory.h](Eigenkleid/AudioMemory.h) is an example that keeps the samples.
   `in.requestInterrupt()` stops everything, also from another thread or a signal handler. `in.runEvents()` runs the
   callbacks that are due.
 
@@ -573,12 +573,12 @@ r = audiorecorder(44100, 16, 1); recordblocking(r, 2); y = getaudiodata(r);
 * **`tar`, `untar`:** also with gzip. Links are left out with a warning, and names outside of the folder give an error.
 * **`clipboard`** keeps its text in the interpreter, unless the host program gives the clipboard of the system with
   `in.setClipboard(f)`.
-* **`fftw`** accepts its settings, but the transforms of EigenKleid have no plans.
+* **`fftw`** accepts its settings, but the transforms of Eigenkleid have no plans.
 
 ### Network
 
 `urlread`, `urlwrite`, `webread`, `webwrite` and `websave` with `weboptions` read local files with `file://` addresses.
-This version has no transport for HTTP yet, so other addresses give the error `EigenKleid:network:disabled`, unless the
+This version has no transport for HTTP yet, so other addresses give the error `Eigenkleid:network:disabled`, unless the
 host program has a backend for them.
 
 ```
@@ -586,8 +586,8 @@ s = urlread('file:///home/me/a.txt'); [s, ok, message] = urlread(address);   % o
 r = webread(address, 'name', value, weboptions('Timeout', 60));             % JSON gives a value, text a text
 ```
 
-* **Host programs:** `in.setNetworkBackend(backend)` takes an `EigenKleid::net::Backend` ([Network.h](EigenKleid/Network.h)),
-  which sends one request. EigenKleid itself follows at most 5 redirects, only to `http` and `https`. A password and the
+* **Host programs:** `in.setNetworkBackend(backend)` takes an `Eigenkleid::net::Backend` ([Network.h](Eigenkleid/Network.h)),
+  which sends one request. Eigenkleid itself follows at most 5 redirects, only to `http` and `https`. A password and the
   headers of the program go only to the first server. `in.setNetworkAllowed(false)` or the environment variable
   `EIGENKLEID_NETWORK=none` forbids every request, also in the workers of a pool.
 * **Files:** a download goes to a temporary file next to the target, which gets its name at the end.
@@ -606,11 +606,11 @@ r = webread(address, 'name', value, weboptions('Timeout', 60));             % JS
 * **Write:** PNG with 1, 8 or 16 bits, `Alpha`, and palettes with `Transparency`; BMP; JPEG with `Quality`; PGM and PPM.
   `double` data from 0 to 1 becomes 8 bits, or 16 bits in a PNG file with `'BitDepth', 16`.
 * **Not supported:** TIFF files, and writing of GIF files. Without `EIGENKLEID_WITH_IMAGES`, the functions give the error
-  `EigenKleid:image:notAvailable`.
+  `Eigenkleid:image:notAvailable`.
 
 ### Graphics without a display
 
-EigenKleid draws nothing. With `Config::graphics`, the graphics functions make objects in memory, so
+Eigenkleid draws nothing. With `Config::graphics`, the graphics functions make objects in memory, so
 that programs with plots run to their end and can read their plots back:
 
 * figures, axes, `subplot`, `tiledlayout`, `legend`, `colorbar` and the labels;
@@ -624,7 +624,7 @@ that programs with plots run to their end and can read their plots back:
   `default...` properties of `groot`.
 
 `hgsave` and `savefig` write these objects to a MAT-file with the extension `.fig`, and `hgload` and `openfig` make them
-again. The content of the file is a format of EigenKleid: figure files of other programs cannot be read. Callbacks that
+again. The content of the file is a format of Eigenkleid: figure files of other programs cannot be read. Callbacks that
 `save` cannot write, such as functions of a script, are left out with a warning.
 
 Automatic axis limits go outward from the data to the next ticks, as in GNU Octave and RunMat: `plot([0 1.7], [0 5.61])`
@@ -670,52 +670,52 @@ uicontrol(f, 'String', 'done', 'Position', [100 20 60 20], 'Callback', @(h, e) u
   change in the axes. `PreSet`, `PreGet` and `PostGet` give an error.
 
 **Without a host program** there is no user. Functions that wait without a time limit, and dialogs with an answer,
-then give the error `EigenKleid:ui:noDisplay`, also on the workers of a parallel pool; a program never waits forever.
+then give the error `Eigenkleid:ui:noDisplay`, also on the workers of a parallel pool; a program never waits forever.
 Message boxes print their text. For tests, `el_uipost(h, kind, value)` posts an event, for example `el_uipost(button,
 'Action')`, `el_uipost(slider, 'Value', 3)` or `el_uipost(f, 'Close')`. `el_uiuser(@f)` sets a function that plays the
 user: it runs when a function waits and there is no event. Its argument is a structure for a dialog, which
 `el_uipost(r.Id, 'Reply', answer)` answers, and else `[]`.
 
-**A host program** draws the figures and controls. It gives the interpreter an `EigenKleid::ui::Backend`
-([Ui.h](EigenKleid/Ui.h)) and posts what the user does:
+**A host program** draws the figures and controls. It gives the interpreter an `Eigenkleid::ui::Backend`
+([Ui.h](Eigenkleid/Ui.h)) and posts what the user does:
 
 ```cpp
-#include "EigenKleid.h"
-#include "EigenKleid/LibraryGraphics.h"
+#include "Eigenkleid.h"
+#include "Eigenkleid/LibraryGraphics.h"
 
-struct Window : EigenKleid::ui::Backend {
+struct Window : Eigenkleid::ui::Backend {
   void refresh() override;                                  // read the objects and draw them again
-  void request(const EigenKleid::ui::Request& r) override;    // show a dialog, and return at once
+  void request(const Eigenkleid::ui::Request& r) override;    // show a dialog, and return at once
 };
 in.setUiBackend(std::make_shared<Window>());
 auto queue = in.uiQueue();                                  // safe to keep and to use in another thread
-queue->post(EigenKleid::ui::Event::action(id));               // a button was pressed
-queue->post(EigenKleid::ui::Event::changed(id, EigenKleid::Array::scalar(3)));
-queue->post(EigenKleid::ui::Event::reply(request, {"/home/me/a.txt"}));
+queue->post(Eigenkleid::ui::Event::action(id));               // a button was pressed
+queue->post(Eigenkleid::ui::Event::changed(id, Eigenkleid::Array::scalar(3)));
+queue->post(Eigenkleid::ui::Event::reply(request, {"/home/me/a.txt"}));
 in.runEvents();                                             // while the interpreter has nothing to do
 in.requestInterrupt();                                      // from another thread: stops the running program
 ```
 
-* **Objects:** `EigenKleid::internal::graphicsOf(in.call("groot", {}, 1).at(0))` is the root of a tree of objects with
+* **Objects:** `Eigenkleid::internal::graphicsOf(in.call("groot", {}, 1).at(0))` is the root of a tree of objects with
   `type`, `kids` (the newest first) and `property(name, value)`. The host reads them in `refresh` or between its
   calls, on the thread of the interpreter. `id` is never used again. `revision` grows when the object changes, and
   `treeRevision` also when an object below it changes, so a host draws only the figures with a new `treeRevision`.
-* **Controls:** `EigenKleid::ui::view(object)` describes both families in the same way (kind, text, items, value, limits,
-  colors, font). `EigenKleid::ui::rect(object)` is the place in the parent, and `rectInFigure(object)` the place in the
+* **Controls:** `Eigenkleid::ui::view(object)` describes both families in the same way (kind, text, items, value, limits,
+  colors, font). `Eigenkleid::ui::rect(object)` is the place in the parent, and `rectInFigure(object)` the place in the
   figure, in pixels from the lower left corner. Units and grids are already applied.
-* **Axes:** `EigenKleid::ui::axisLimits(object, 'x')` and `EigenKleid::ui::colorLimits(object)` give the limits that a program
-  reads with `xlim` and `clim`. After a zoom the host has limits of its own: `EigenKleid::ui::axisTicks(low, high, log, parts)`
-  ([AxisLimits.h](EigenKleid/AxisLimits.h)) gives the ticks between them. `parts` tells how many parts fit into the picture;
-  with 5, the default, the ticks are those of `xticks`. `EigenKleid::ui::roundedLimits(low, high, log)` rounds limits. After
+* **Axes:** `Eigenkleid::ui::axisLimits(object, 'x')` and `Eigenkleid::ui::colorLimits(object)` give the limits that a program
+  reads with `xlim` and `clim`. After a zoom the host has limits of its own: `Eigenkleid::ui::axisTicks(low, high, log, parts)`
+  ([AxisLimits.h](Eigenkleid/AxisLimits.h)) gives the ticks between them. `parts` tells how many parts fit into the picture;
+  with 5, the default, the ticks are those of `xticks`. `Eigenkleid::ui::roundedLimits(low, high, log)` rounds limits. After
   `axis equal` (`DataAspectRatioMode` is `manual`) one unit must have the same length on all axes: only the host knows the
   size of the axes in pixels, so it widens the automatic limits of the shorter axis itself.
-* **Tables:** `EigenKleid::ui::TableView(object)` ([UiTable.h](EigenKleid/UiTable.h)) gives the columns and the text of a
+* **Tables:** `Eigenkleid::ui::TableView(object)` ([UiTable.h](Eigenkleid/UiTable.h)) gives the columns and the text of a
   cell. The host reports a changed cell with `Event::edited`, and selected cells with `Event::changed`.
 * **Event numbers:** `post` returns the number of the event, and `queue->done()` the number up to which all events are
   done. A host that reads it in `refresh` shows its own value of a slider until the event of that value is done.
 * **Keys:** `pause` without an argument waits for `Event::keyDown`. The object is the figure, or 0 for the window in
   which the user types commands. Another source of keys can be set with `in.setKeyWait`.
-* **Scroll bars:** `EigenKleid::ui::scrolling(container)` gives the size of the whole contents and the part that is shown,
+* **Scroll bars:** `Eigenkleid::ui::scrolling(container)` gives the size of the whole contents and the part that is shown,
   and the host reports a move with `Event::scrolled`.
 * **Clicks:** the host reports the point in the figure, and the library finds the line, bar, image or other object
   there. In 3-D the host names the object. A key with control or command runs the menu item with this `Accelerator`.
@@ -728,7 +728,7 @@ in.requestInterrupt();                                      // from another thre
   time, and can repeat only `requestInterrupt()` without a new request of the user.
 * **Grids:** numbers are pixels, `'fit'` is the size of the largest component in the row or column, and `'1x'`, `'2x'`
   share the rest. The host can measure texts with `Backend::textSize`; else the size is an estimate.
-* [UiMemory.h](EigenKleid/UiMemory.h) is an example without a display, which [tests/UiTest.cpp](tests/UiTest.cpp) uses.
+* [UiMemory.h](Eigenkleid/UiMemory.h) is an example without a display, which [tests/UiTest.cpp](tests/UiTest.cpp) uses.
 
 An inch has 96 pixels, and a character of the unit `characters` 8 by 17. Not supported yet: `uitable`, `uitab`,
 `uitree`, `uilistbox`, `uispinner`, `uiradiobutton`, toolbars, `uisetcolor`, `uisetfont`, and App Designer files.
@@ -740,7 +740,7 @@ versions of `lu`, `qr`, `ichol` and `svds` (they use full copies or are missing)
 
 ## Build
 
-EigenKleid needs a C++17 compiler. CMake downloads the headers of a pinned Eigen master commit
+Eigenkleid needs a C++17 compiler. CMake downloads the headers of a pinned Eigen master commit
 (`EIGENKLEID_EIGEN_COMMIT`); `-DEIGENKLEID_USE_SYSTEM_EIGEN=ON` uses an installed Eigen 5 instead.
 
 ```bash
@@ -748,10 +748,10 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j
 ```
 
-In another CMake project, use `add_subdirectory` and link `EigenKleid::EigenKleid`, which is header-only:
+In another CMake project, use `add_subdirectory` and link `Eigenkleid::Eigenkleid`, which is header-only:
 each file that makes an interpreter then compiles all of it. The target brings the include paths of Eigen
 and PCRE2 and links PCRE2; a build without CMake must do both. A larger project should turn on
-`EIGENKLEID_BUILD_LIBRARY` and link `EigenKleid::eigenkleid`, which compiles the interpreter once, in the
+`EIGENKLEID_BUILD_LIBRARY` and link `Eigenkleid::eigenkleid`, which compiles the interpreter once, in the
 parts that are in [src](src). For a configuration of your own, compile the same files with
 `EIGENKLEID_CONFIG` and `EIGENKLEID_CONFIG_HEADER`, and write `EIGENKLEID_EXTERN_INTERPRETER(MyConfig)`
 in the files that use it; [tests/CMakeLists.txt](tests/CMakeLists.txt) does this for `ZeroBased`.
@@ -760,7 +760,7 @@ all of them.
 
 | Option | Default | Effect |
 |---|---|---|
-| `EIGENKLEID_BUILD_LIBRARY` | ON (top level) | compiled library `EigenKleid::eigenkleid` with the default interpreter |
+| `EIGENKLEID_BUILD_LIBRARY` | ON (top level) | compiled library `Eigenkleid::eigenkleid` with the default interpreter |
 | `EIGENKLEID_BUILD_CLI` | ON (top level) | the `eigenkleid` command-line interpreter |
 | `EIGENKLEID_WITH_METAL` | ON on Apple systems | run `single` `gpuArray` operations on the GPU |
 | `EIGENKLEID_WITH_CUDA` | OFF | run `single` and `double` `gpuArray` operations on an NVIDIA GPU; see below |
@@ -769,7 +769,7 @@ all of them.
 | `EIGENKLEID_USE_SYSTEM_PCRE2` | ON | use an installed [PCRE2](https://github.com/PCRE2Project/pcre2) of version 10.43 or later for the regular expressions; without one, or with OFF, version 10.50 is downloaded and becomes a part of the library `eigenkleid` |
 | `EIGENKLEID_WITH_AUDIO` | ON, except on Windows | play and record with [miniaudio](https://github.com/mackron/miniaudio) (downloaded at a pinned commit) |
 | `EIGENKLEID_WITH_IMAGES` | ON | `imread`, `imwrite` and `imfinfo` with [stb_image and stb_image_write](https://github.com/nothings/stb) (downloaded at a pinned commit) |
-| `EIGENKLEID_WITH_ARCHIVES` | ON | `zip`, `unzip`, `gzip`, `gunzip` and compressed MAT-files with [miniz](https://github.com/richgel999/miniz) (release 3.1.2, downloaded); without it they give the error `EigenKleid:archive:notAvailable` |
+| `EIGENKLEID_WITH_ARCHIVES` | ON | `zip`, `unzip`, `gzip`, `gunzip` and compressed MAT-files with [miniz](https://github.com/richgel999/miniz) (release 3.1.2, downloaded); without it they give the error `Eigenkleid:archive:notAvailable` |
 | `EIGENKLEID_CLI_ISOCLINE` | ON | line editing, history and Tab completion in `eigenkleid`, with [isocline](https://github.com/daanx/isocline) (MIT, downloaded at a pinned commit) |
 | `EIGENKLEID_BUILD_TESTS` | ON (top level) | GoogleTest tests, run with `ctest` |
 | `EIGENKLEID_BUILD_BENCH` | ON (top level) | Google Benchmark scaling benchmarks `eigenkleid-bench` |
@@ -831,7 +831,7 @@ tests/external/run_cora.py build/eigenkleid       # the short test suite of CORA
 ```
 
 The packages are shallow clones at pinned commits, and nothing from them is copied into
-EigenKleid. EigenKleid does not pass all of these tests. The files in `tests/external/baseline/`
+Eigenkleid. Eigenkleid does not pass all of these tests. The files in `tests/external/baseline/`
 record the present results, and a case that passed before and fails now is a regression. `--accept`
 records new results. A test whose process uses more than 12 GB is stopped and fails with
 "memory limit"; `--memory` changes this. A pool that a test starts without a number of workers has 4
@@ -839,21 +839,21 @@ of them on every computer; `--workers` changes this.
 
 Each runner prints the passes, the total and the percentage. `run_suites.py` also prints a table by
 folder and the most frequent missing functions. A case that must raise an error does not pass when
-the error only says that a function of Octave or RunMat is missing in EigenKleid. Cases that use a
+the error only says that a function of Octave or RunMat is missing in Eigenkleid. Cases that use a
 name of `tests/external/octave_only.txt` do not run.
 
 The tests of Octave are inside its source files, so `run_suites.py` fetches the complete repositories of Octave and RunMat.
 They are in a folder of their own beside the package folder, `.external-suites/` or `$EIGENKLEID_SUITES_DIR`, where no search
 of the packages finds them. Only `run_suites.py` reads this folder. Nobody else opens or searches it, neither a person nor a
-program, because the source code of Octave and RunMat is not a source for EigenKleid. To read the tests, use the files
+program, because the source code of Octave and RunMat is not a source for Eigenkleid. To read the tests, use the files
 `octave-cases.txt` and `runmat-cases.txt` in the package folder, which each run writes: they hold the cases that run, without
 any other code. Clones that an older version left in the package folder move at the next run.
 
 `run_jsonlab.py` also compiles the MEX function of ZMat (GPL-3.0) in the copy, because JSONLab has no base64 encoder of its
-own. It is only a test package: nothing of it becomes a part of EigenKleid.
+own. It is only a test package: nothing of it becomes a part of Eigenkleid.
 
 When Ipopt is installed (`pkg-config` finds it), `run_matpower.py` also compiles the MEX function of mexIPOPT in the
-temporary copy and runs MATPOWER's tests for it; `--no-ipopt` leaves them out. EigenKleid itself does not use Ipopt.
+temporary copy and runs MATPOWER's tests for it; `--no-ipopt` leaves them out. Eigenkleid itself does not use Ipopt.
 
 The Marine Systems Simulator has no tests with a verdict. `run_mss.py` counts for each of its scripts whether it runs to
 its end, which is a weak test, and for the scripts that Octave runs too, whether the numeric variables at the end agree
@@ -885,14 +885,17 @@ tests/external/clean.py
 
 The project was called EigenLab2 before. What a user must change:
 
+For a few days in December 2026 the name was spelled EigenKleid, in the error identifiers and in the C++ names too.
+Code from those days needs the present spelling, Eigenkleid. Figure files from then still load.
+
 | before | now |
 |---|---|
 | the command `eigenlab` | `eigenkleid` |
 | the settings folder `~/.eigenlab` | `~/.eigenkleid`; the first start asks and moves it |
 | variables of the environment such as `EIGENLAB_WORKERS` | `EIGENKLEID_WORKERS`; the command warns at each start about an old one that is set, also with `--no-config`, and the runners in `tests/external` stop |
-| error and warning identifiers such as `EigenLab:nomem` | `EigenKleid:nomem` |
+| error and warning identifiers such as `EigenLab:nomem` | `Eigenkleid:nomem` |
 | classes such as `eigenlab.unittest.TestCase` | `eigenkleid.unittest.TestCase`; `matlab.unittest.TestCase` works as before |
-| in C++: `#include "EigenLab2.h"`, the namespace `EigenLab`, the macros `EIGENLAB_...`, the CMake target `EigenLab2::eigenlab` | `EigenKleid.h`, `EigenKleid`, `EIGENKLEID_...`, `EigenKleid::eigenkleid` |
+| in C++: `#include "EigenLab2.h"`, the namespace `EigenLab`, the macros `EIGENLAB_...`, the CMake target `EigenLab2::eigenlab` | `Eigenkleid.h`, `Eigenkleid`, `EIGENKLEID_...`, `Eigenkleid::eigenkleid` |
 
 * **Identifiers in programs:** change them where a program compares `err.identifier` or calls `warning('off', ...)`, `error` or
   `MException` with one. Nothing is translated: an identifier that a file holds as text, such as that of a saved error, keeps
@@ -903,16 +906,16 @@ The project was called EigenLab2 before. What a user must change:
 
 ## License and credits
 
-Copyright (C) 2026 Michael Tesch. EigenKleid is free software under the [Mozilla Public License,
-version 2.0](LICENSE), the license of Eigen. A program can use EigenKleid under its own license; a
-changed file of EigenKleid that is distributed stays under the MPL.
+Copyright (C) 2026 Michael Tesch. Eigenkleid is free software under the [Mozilla Public License,
+version 2.0](LICENSE), the license of Eigen. A program can use Eigenkleid under its own license; a
+changed file of Eigenkleid that is distributed stays under the MPL.
 
-EigenKleid started from [EigenLab](https://github.com/marcel-goldschen-ohm/EigenLab), created by
+Eigenkleid started from [EigenLab](https://github.com/marcel-goldschen-ohm/EigenLab), created by
 Dr. Marcel Paz Goldschen-Ohm. Thanks to him and to the contributors of EigenLab: Ilja Honkonen,
 Peter Fankhauser and Tobias Schlemmer. The parser and the runtime are new; [NOTICE](NOTICE) has the
 original MIT license of EigenLab.
 
-EigenKleid uses [Eigen](https://eigen.tuxfamily.org) (MPL 2.0), and its command-line program uses
+Eigenkleid uses [Eigen](https://eigen.tuxfamily.org) (MPL 2.0), and its command-line program uses
 [isocline](https://github.com/daanx/isocline) (MIT). Its audio backend uses
 [miniaudio](https://github.com/mackron/miniaudio) by David Reid (public domain or MIT-0), and its
 regular expressions use [PCRE2](https://github.com/PCRE2Project/pcre2) (BSD).

@@ -1,6 +1,6 @@
-// EigenKleid: the audio backend for Core Audio, PulseAudio, ALSA and WASAPI, with miniaudio.
+// Eigenkleid: the audio backend for Core Audio, PulseAudio, ALSA and WASAPI, with miniaudio.
 // SPDX-License-Identifier: MPL-2.0
-#include "EigenKleid/Audio.h"
+#include "Eigenkleid/Audio.h"
 
 #include <algorithm>
 #include <fstream>
@@ -29,7 +29,7 @@
 #pragma GCC diagnostic pop
 #endif
 
-namespace EigenKleid {
+namespace Eigenkleid {
 namespace audio {
 namespace {
 
@@ -41,7 +41,7 @@ struct Context {
   Context() {
     const ma_backend order[] = {ma_backend_coreaudio, ma_backend_wasapi, ma_backend_pulseaudio, ma_backend_alsa};
     ma_context_config c = ma_context_config_init();
-    c.pulse.pApplicationName = "EigenKleid";
+    c.pulse.pApplicationName = "Eigenkleid";
     const ma_result r = ma_context_init(order, 4, &c, &context);
     open = r == MA_SUCCESS;
     if (!open) error = ma_result_description(r);
@@ -192,7 +192,7 @@ class DeviceBackend : public Backend {
     if (r != MA_SUCCESS && find(*s->context, input).empty()) noDevice(std::string("the computer has no ") + kind);
     if (r != MA_SUCCESS)
       throw Error(std::string("The audio ") + kind + " cannot be opened: " + ma_result_description(r), SourceLoc(),
-                  "EigenKleid:audio:deviceError");
+                  "Eigenkleid:audio:deviceError");
     return s;
   }
 };
@@ -205,4 +205,4 @@ BackendPtr deviceBackend() {
 }
 
 }  // namespace audio
-}  // namespace EigenKleid
+}  // namespace Eigenkleid

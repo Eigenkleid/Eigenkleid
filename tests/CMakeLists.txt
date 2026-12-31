@@ -13,7 +13,7 @@ if(EIGENKLEID_BUILD_LIBRARY)
                        LibraryMath LibraryLinalg LibrarySvd LibraryFactor LibraryQr LibraryEig LibraryDecomposition
                        LibraryDecompositionReal LibrarySparse LibraryIterative LibraryEigs LibraryMatrix
                        LibraryGallery LibraryPencil LibraryPolygon LibraryProgramming LibraryObject LibraryDatetime LibrarySymbolic LibraryParallel LibrarySpecial)
-  target_compile_definitions(eigenkleid_minimal PRIVATE EIGENKLEID_CONFIG=EigenKleid::MinimalConfig)
+  target_compile_definitions(eigenkleid_minimal PRIVATE EIGENKLEID_CONFIG=Eigenkleid::MinimalConfig)
   # The header leaves out the parts that do not depend on the index base.
   eigenkleid_add_library(eigenkleid_zero_based Interpreter Indexing Gpu LibraryCore LibraryText LibraryMath LibrarySparse
                        LibraryFile LibraryObject LibraryDatetime LibrarySymbolic LibraryParallel)
@@ -29,7 +29,7 @@ if(EIGENKLEID_BUILD_LIBRARY)
     target_compile_options(eigenkleid_fuzz_config PRIVATE -O0)
     target_link_libraries(eigenkleid_fuzz_config PUBLIC eigenkleid)
     add_executable(eigenkleid_fuzz_tests FuzzConfigTest.cpp)
-    target_compile_definitions(eigenkleid_fuzz_tests PRIVATE EIGENKLEID_SOURCE_DIR="${PROJECT_SOURCE_DIR}/EigenKleid")
+    target_compile_definitions(eigenkleid_fuzz_tests PRIVATE EIGENKLEID_SOURCE_DIR="${PROJECT_SOURCE_DIR}/Eigenkleid")
     target_link_libraries(eigenkleid_fuzz_tests PRIVATE eigenkleid_fuzz_config GTest::gtest_main)
     target_compile_options(eigenkleid_fuzz_tests PRIVATE ${EIGENKLEID_WARNINGS} ${EIGENKLEID_SANITIZERS})
     target_link_options(eigenkleid_fuzz_tests PRIVATE ${EIGENKLEID_SANITIZERS})
@@ -63,7 +63,7 @@ gtest_discover_tests(eigenkleid_tests DISCOVERY_TIMEOUT 60 DISCOVERY_MODE PRE_TE
 # The operators new and delete of the eigenkleid program are those of a whole program, so their tests are one too.
 find_package(Threads REQUIRED)
 add_executable(eigenkleid_block_tests SmallBlocksTest.cpp)
-target_link_libraries(eigenkleid_block_tests PRIVATE EigenKleid::small_blocks GTest::gtest_main Threads::Threads)
+target_link_libraries(eigenkleid_block_tests PRIVATE Eigenkleid::small_blocks GTest::gtest_main Threads::Threads)
 target_compile_options(eigenkleid_block_tests PRIVATE ${EIGENKLEID_WARNINGS} ${EIGENKLEID_SANITIZERS})
 target_link_options(eigenkleid_block_tests PRIVATE ${EIGENKLEID_SANITIZERS})
 gtest_discover_tests(eigenkleid_block_tests DISCOVERY_TIMEOUT 60 DISCOVERY_MODE PRE_TEST)

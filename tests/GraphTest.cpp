@@ -1,4 +1,4 @@
-// EigenKleid: tests of graphs with directed and undirected edges.
+// Eigenkleid: tests of graphs with directed and undirected edges.
 // SPDX-License-Identifier: MPL-2.0
 #include "InterpTest.h"
 
@@ -32,10 +32,10 @@ TEST(Graph, SearchesPathsAndNeighbors) {
           "'incoming'); isequal(k, {'b'; 'x'; 'a'}) && isequal(d, [1; 1; 2])",
           "isequal(nearest(h, 1, Inf), [2; 3]) && isequal(size(nearest(h, 1, 0)), [0 1])",
       });
-  EXPECT_EQ(c("toposort(digraph([1 2], [2 1]))"), "error EigenKleid:graph:InvalidArgument");
-  EXPECT_EQ(c("distances(digraph([1 2], [2 1], [-1 -1]))"), "error EigenKleid:graph:InvalidArgument");
-  EXPECT_EQ(c("distances(graph(1, 2, -1))"), "error EigenKleid:graph:InvalidArgument");
-  EXPECT_EQ(c("bfsearch(graph(1, 2), 3)"), "error EigenKleid:graph:InvalidArgument");
+  EXPECT_EQ(c("toposort(digraph([1 2], [2 1]))"), "error Eigenkleid:graph:InvalidArgument");
+  EXPECT_EQ(c("distances(digraph([1 2], [2 1], [-1 -1]))"), "error Eigenkleid:graph:InvalidArgument");
+  EXPECT_EQ(c("distances(graph(1, 2, -1))"), "error Eigenkleid:graph:InvalidArgument");
+  EXPECT_EQ(c("bfsearch(graph(1, 2), 3)"), "error Eigenkleid:graph:InvalidArgument");
 }
 
 // JSONLab and MTEX make graphs from tables, and use the names of nodes and other variables of the edges.
@@ -99,7 +99,7 @@ TEST(Graph, ComponentsOfDirectedGraphs) {
           "n = 50000; g = digraph([1:n-1 n], [2:n 1]); all(conncomp(g) == 1) && numel(unique(conncomp(digraph(1:n-1, "
           "2:n)))) == n",
       });
-  EXPECT_EQ(c("conncomp(digraph(1, 2), 'Type', 'other')"), "error EigenKleid:graph:InvalidArgument");
+  EXPECT_EQ(c("conncomp(digraph(1, 2), 'Type', 'other')"), "error Eigenkleid:graph:InvalidArgument");
 }
 
 // The forms come from calls in CORA, the COBRA Toolbox and SBFSEM-tools; testMoieties of COBRA reads the signs.
@@ -135,7 +135,7 @@ TEST(Graph, ChangesOfEdgesAndNodes) {
       });
   for (const char* bad : {"rmedge(g, 3)", "rmnode(g, 4)", "addnode(n, 1)", "addedge(g, 0, 1)", "addedge(g, 1, 3, 5)",
                           "reordernodes(g, [1 2])"})
-    EXPECT_EQ(c(bad), "error EigenKleid:graph:InvalidArgument") << bad;
+    EXPECT_EQ(c(bad), "error Eigenkleid:graph:InvalidArgument") << bad;
 }
 
 }  // namespace

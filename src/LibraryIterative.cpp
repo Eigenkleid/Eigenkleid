@@ -1,4 +1,4 @@
-// EigenKleid: compiles the iterative solvers and the incomplete Cholesky factorization.
+// Eigenkleid: compiles the iterative solvers and the incomplete Cholesky factorization.
 // SPDX-License-Identifier: MPL-2.0
 #include "Instantiate.h"
 

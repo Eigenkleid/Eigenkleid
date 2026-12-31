@@ -4,7 +4,7 @@
 
 #include <fstream>
 
-#include "EigenKleid.h"
+#include "Eigenkleid.h"
 
 namespace {
 
@@ -34,12 +34,12 @@ class ParseCorpus : public ::testing::TestWithParam<ParseCase> {};
 
 TEST_P(ParseCorpus, SyntaxTree) {
   const ParseCase& c = GetParam();
-  EigenKleid::syntax::ParseOptions opt;
+  Eigenkleid::syntax::ParseOptions opt;
   opt.lex.commandWords = {"format", "clear", "hold", "disp", "close", "clc", "more", "warning"};
   std::string got;
   try {
-    got = EigenKleid::syntax::toString(EigenKleid::syntax::Parser(opt).parseProgram(c.source));
-  } catch (EigenKleid::SyntaxError& e) {
+    got = Eigenkleid::syntax::toString(Eigenkleid::syntax::Parser(opt).parseProgram(c.source));
+  } catch (Eigenkleid::SyntaxError& e) {
     got = c.expected == "error" ? "error" : "error: " + std::string(e.what());
   }
   EXPECT_EQ(got, c.expected) << "parse.txt line " << c.line << ": " << c.source;
@@ -54,9 +54,9 @@ TEST(Parser, LongChainsDoNotOverflowTheStack) {
   std::string sum = "x = 1", fields = "y = s";
   for (int i = 0; i < 1000000; ++i) sum += " + 1";
   for (int i = 0; i < 200000; ++i) fields += ".f";
-  EigenKleid::syntax::Parser().parseProgram(sum);
-  EigenKleid::syntax::Parser().parseProgram(fields);
-  EigenKleid::Interpreter<> in;
+  Eigenkleid::syntax::Parser().parseProgram(sum);
+  Eigenkleid::syntax::Parser().parseProgram(fields);
+  Eigenkleid::Interpreter<> in;
   in.setOutput([](const std::string&, bool) {});
   EXPECT_EQ(in.eval(sum).elementAs<double>(0), 1000001.0);
 }

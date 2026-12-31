@@ -28,5 +28,5 @@ confirm_recursive_rmdir history_timestamp_format_string sighup_dumps_octave_core
 sigterm_dumps_octave_core dassl_options daspk_options dasrt_options lsode_options quad_options unicode_idx
 spstats cholinsert choldelete cholshift trexc
 parseparams news python isieee isaxes isfigure
-# Functions of the desktop, of other programs and of archive files. The common language has them, EigenKleid does not.
+# Functions of the desktop, of other programs and of archive files. The common language has them, Eigenkleid does not.
 menu recycle perl publish grabcode dos ls what open edit tar zip gzip

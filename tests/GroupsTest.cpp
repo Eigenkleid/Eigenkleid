@@ -1,4 +1,4 @@
-// EigenKleid: groups of observations, partitions, samples, outliers, classification and distributions by name.
+// Eigenkleid: groups of observations, partitions, samples, outliers, classification and distributions by name.
 // SPDX-License-Identifier: MPL-2.0
 //
 // Octave does not have these functions; the values are from the definitions and agree with RunMat.
@@ -35,8 +35,8 @@ TEST(Groups, NumbersNamesAndCounts) {
           "200 && "
           "statget(p, 'tolx') == 1e-3 && statget(p, 'Tune', 7) == 7",
       });
-  EXPECT_EQ(c("statset('nofunction')"), "error EigenKleid:statset:unknownFunction");
-  EXPECT_EQ(c("confusionmat([1 2 3], [1 2 3], 'Order', [1 2])"), "error EigenKleid:confusionmat:badInput");
+  EXPECT_EQ(c("statset('nofunction')"), "error Eigenkleid:statset:unknownFunction");
+  EXPECT_EQ(c("confusionmat([1 2 3], [1 2 3], 'Order', [1 2])"), "error Eigenkleid:confusionmat:badInput");
 }
 
 TEST(Groups, EstimatesFromMatrices) {
@@ -114,7 +114,7 @@ TEST(Groups, PartitionsAndSamples) {
           "isequal(size(mvnrnd([0 0; 10 20], cat(3, eye(2), [4 0; 0 9]))), [2 2])",
           "w = hamming(uint16(4), 'periodic', 'single'); isa(w, 'single') && isequal(size(w), [4 1])",
       });
-  EXPECT_EQ(c("cvpartition(4, 'KFold', 5)"), "error EigenKleid:cvpartition:badInput");
+  EXPECT_EQ(c("cvpartition(4, 'KFold', 5)"), "error Eigenkleid:cvpartition:badInput");
 }
 
 TEST(Groups, DistributionsByName) {
@@ -126,7 +126,7 @@ TEST(Groups, DistributionsByName) {
              "icdf('Weibull', 0.5, 3, 4) == wblinv(0.5, 3, 4) && cdf('exp', 1, 2, 'upper') == expcdf(1, 2, 'upper')",
              "isequal(size(random('Negative Binomial', 3, 0.5, 2, 4)), [2 4])",
          });
-  EXPECT_EQ(c("pdf('nothing', 1)"), "error EigenKleid:pdf:badInput");
+  EXPECT_EQ(c("pdf('nothing', 1)"), "error Eigenkleid:pdf:badInput");
 }
 
 // The values are from scipy.stats.hypergeom.
@@ -209,8 +209,8 @@ TEST(Groups, FamiliesByName) {
        "pdf('Half Normal', 3, 1, 2) == pdf('hn', 2, 2) && pdf('gp', 3, 0.2, 2, 1) == pdf('gp', 2, 0.2, 2)",
        "isequal(pdf('Rician', [-1 0], 1, 2), [0 0]) && isnan(cdf('Logistic', NaN, 0, 1)) && isnan(pdf('ev', 1, 0, -1))",
        "x = pdf('Logistic', [1; 2], [0 1], 1); isequal(size(x), [2 2]) && x(2, 2) == x(1, 1)"});
-  EXPECT_EQ(c("icdf('nothing', 1)"), "error EigenKleid:icdf:badInput");
-  EXPECT_EQ(c("pdf('Logistic', 1, 0)"), "error EigenKleid:pdf:badInput");
+  EXPECT_EQ(c("icdf('nothing', 1)"), "error Eigenkleid:icdf:badInput");
+  EXPECT_EQ(c("pdf('Logistic', 1, 0)"), "error Eigenkleid:pdf:badInput");
 }
 
 }  // namespace

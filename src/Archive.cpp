@@ -1,6 +1,6 @@
-// EigenKleid: gzip files and ZIP archives. miniz does the compression and reads and writes the archives.
+// Eigenkleid: gzip files and ZIP archives. miniz does the compression and reads and writes the archives.
 // SPDX-License-Identifier: MPL-2.0
-#include "EigenKleid/Archive.h"
+#include "Eigenkleid/Archive.h"
 
 #include <algorithm>
 #include <exception>
@@ -22,11 +22,11 @@
 #pragma GCC diagnostic pop
 #endif
 
-namespace EigenKleid {
+namespace Eigenkleid {
 namespace archive {
 namespace {
 
-[[noreturn]] void bad(const std::string& why) { internal::raise(why, "EigenKleid:archive:badData"); }
+[[noreturn]] void bad(const std::string& why) { internal::raise(why, "Eigenkleid:archive:badData"); }
 [[noreturn]] void endsEarly() { bad("The compressed file ends too early"); }
 
 const mz_uint8* bytesOf(const char* s) { return reinterpret_cast<const mz_uint8*>(s); }
@@ -76,7 +76,7 @@ struct Output {
       internal::raise("The unpacked data are larger than the limit of " + internal::countText(maxUnpackedBytes()) +
                           " bytes. The user can change it with max_unpacked_bytes in the settings file, or the program "
                           "that runs the code with setMaxUnpackedBytes",
-                      "EigenKleid:archive:tooLarge");
+                      "Eigenkleid:archive:tooLarge");
     size += n;
     crc = mz_crc32(crc, bytesOf(s), n);
     if (!out.write(s, std::streamsize(n))) bad("The unpacked data cannot be written");
@@ -222,7 +222,7 @@ void writeZip(const std::vector<ZipItem>& items, std::ostream& out, int level) {
     std::error_code ec;
     const auto size = std::filesystem::file_size(e.file, ec);
     if (!in || ec)
-      internal::raise("zip: cannot read the file '" + e.file.string() + "'", "EigenKleid:zip:fileNotFound");
+      internal::raise("zip: cannot read the file '" + e.file.string() + "'", "Eigenkleid:zip:fileNotFound");
     check(
         mz_zip_writer_add_read_buf_callback(&zip, e.name.c_str(), readAt, &in, size, &time, nullptr, 0,
                                             mz_uint(level) | MZ_ZIP_FLAG_WRITE_HEADER_SET_SIZE, nullptr, 0, nullptr, 0),
@@ -285,7 +285,7 @@ std::string inflateZlib(const std::string& in, size_t limit) {
   const auto inflater = std::make_unique<Inflater>(TINFL_FLAG_PARSE_ZLIB_HEADER);
   inflater->add(in.data(), in.size(), [&](const char* s, size_t n) {
     if (n > limit - out.size())
-      internal::raise("The unpacked data are too large", "EigenKleid:array:SizeLimitExceeded");
+      internal::raise("The unpacked data are too large", "Eigenkleid:array:SizeLimitExceeded");
     out.append(s, n);
   });
   if (!inflater->done()) endsEarly();
@@ -293,4 +293,4 @@ std::string inflateZlib(const std::string& in, size_t limit) {
 }
 
 }  // namespace archive
-}  // namespace EigenKleid
+}  // namespace Eigenkleid

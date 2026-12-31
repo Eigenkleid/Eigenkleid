@@ -1,4 +1,4 @@
-// EigenKleid: compiles the builtins for polygons.
+// Eigenkleid: compiles the builtins for polygons.
 // SPDX-License-Identifier: MPL-2.0
 #include "Instantiate.h"
 

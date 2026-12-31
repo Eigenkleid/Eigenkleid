@@ -1,7 +1,7 @@
 // Interpreter<Config>: image functions, imread, imwrite and imfinfo.
 // SPDX-License-Identifier: MPL-2.0
 #include "InterpTest.h"
-#include "EigenKleid/Images.h"
+#include "Eigenkleid/Images.h"
 
 namespace {
 
@@ -51,10 +51,10 @@ TEST(Interp, ImageFiltersAndSizes) {
           "255]) && isequal(imhist([true false true]), [1; 2]) && isequal(imhist([1 2 2], jet(3)), [1; 2; 0])",
           "isequal(mat2gray([1 2 3]), [0 0.5 1]) && isequal(mat2gray(uint8([0 64 255]), [0 128]), [0 0.5 1])",
       });
-  EXPECT_EQ(c("imfilter(uint8([1 2]), [1 1], 'valid')"), "error EigenKleid:imfilter:badOption");
-  EXPECT_EQ(c("fspecial('disk', 5)"), "error EigenKleid:fspecial:badOption");
-  EXPECT_EQ(c("imresize(A, 2, 'lanczos3')"), "error EigenKleid:imresize:badOption");
-  EXPECT_EQ(c("imresize(A, -1)"), "error EigenKleid:imresize:badInput");
+  EXPECT_EQ(c("imfilter(uint8([1 2]), [1 1], 'valid')"), "error Eigenkleid:imfilter:badOption");
+  EXPECT_EQ(c("fspecial('disk', 5)"), "error Eigenkleid:fspecial:badOption");
+  EXPECT_EQ(c("imresize(A, 2, 'lanczos3')"), "error Eigenkleid:imresize:badOption");
+  EXPECT_EQ(c("imresize(A, -1)"), "error Eigenkleid:imresize:badInput");
 }
 
 TEST(Interp, ImageShapes) {
@@ -92,9 +92,9 @@ TEST(Interp, ImageShapes) {
           "[L, n] = bwlabel([1 0 1; 0 1 0; 0 0 1], 4); n == 4 && isequal(L, [1 0 3; 0 2 0; 0 0 4])",
           "[L, n] = bwlabel([1 0 1; 0 1 0; 0 0 1]); n == 1 && isequal(L, [1 0 1; 0 1 0; 0 0 1])",
       });
-  EXPECT_EQ(c("strel('ball', 2)"), "error EigenKleid:strel:badOption");
-  EXPECT_EQ(c("bwdist(w, 'x')"), "error EigenKleid:bwdist:badOption");
-  EXPECT_EQ(c("bwlabel(w, 6)"), "error EigenKleid:bwlabel:badInput");
+  EXPECT_EQ(c("strel('ball', 2)"), "error Eigenkleid:strel:badOption");
+  EXPECT_EQ(c("bwdist(w, 'x')"), "error Eigenkleid:bwdist:badOption");
+  EXPECT_EQ(c("bwlabel(w, 6)"), "error Eigenkleid:bwlabel:badInput");
 }
 
 TEST(Interp, LabColorsAndImshow) {
@@ -121,16 +121,16 @@ TEST(Interp, LabColorsAndImshow) {
           "k = imshow(rand(3, 3, 3)); strcmp(k.CDataMapping, 'direct')",
           "close(h); true",
       });
-  EXPECT_EQ(c("imshow()"), "error EigenKleid:narginchk:notEnoughInputs");
-  EXPECT_EQ(c("imshow({'cell'})"), "error EigenKleid:imshow:badInput");
-  EXPECT_EQ(c("imshow(ones(3, 3, 3, 'int16'))"), "error EigenKleid:imshow:badInput");
-  EXPECT_EQ(c("imshow(ones(4, 4, 4))"), "error EigenKleid:imshow:badInput");
-  EXPECT_EQ(c("imshow('nofile.png')"), "error EigenKleid:imread:fileNotFound");
+  EXPECT_EQ(c("imshow()"), "error Eigenkleid:narginchk:notEnoughInputs");
+  EXPECT_EQ(c("imshow({'cell'})"), "error Eigenkleid:imshow:badInput");
+  EXPECT_EQ(c("imshow(ones(3, 3, 3, 'int16'))"), "error Eigenkleid:imshow:badInput");
+  EXPECT_EQ(c("imshow(ones(4, 4, 4))"), "error Eigenkleid:imshow:badInput");
+  EXPECT_EQ(c("imshow('nofile.png')"), "error Eigenkleid:imread:fileNotFound");
 }
 
 #ifdef EIGENKLEID_WITH_IMAGES
 
-// Small pictures as the bytes of their files, made with zlib and not with EigenKleid.
+// Small pictures as the bytes of their files, made with zlib and not with Eigenkleid.
 const std::pair<const char*, const char*> pictures[] = {
     {"g2.png",
      "89504e470d0a1a0a0000000d494844520000000400000001020000000096e748b00000000a4944415478da63900600001d00"
@@ -212,7 +212,7 @@ TEST_F(ImageFiles, ReadGif) {
           "isequal(imread('gif.gif', 2), [1 1 3]) && isequal(imread('gif.gif', 'Index', 2), [1 1 3])",
           "a = imread('gif.gif', 'Frames', 'all'); isequal(size(a), [1 3 1 2]) && isequal(a(:, :, 1, 2), [1 1 3])",
           "q = imfinfo('gif.gif'); numel(q) == 2 && strcmp(q(2).ColorType, 'indexed')"});
-  EXPECT_EQ(c("imread('gif.gif', 3)"), "error EigenKleid:imread:badFrame");
+  EXPECT_EQ(c("imread('gif.gif', 3)"), "error Eigenkleid:imread:badFrame");
 }
 
 TEST_F(ImageFiles, WriteAndReadPng) {
@@ -235,7 +235,7 @@ TEST_F(ImageFiles, WriteAndReadPng) {
        "isequal(t, uint8([0 255]))",
        "imwrite(logical([0 1 1]), [1 0 0; 0 0 1], f); [a, m] = imread(f); islogical(a) && isequal(a, [0 1 1]) && "
        "isequal(m, [1 0 0; 0 0 1])",
-       "warning('off', 'EigenKleid:imwrite:smallMap'); imwrite([1 4], eye(3), f); [a, m] = imread(f); isequal(a, [0 "
+       "warning('off', 'Eigenkleid:imwrite:smallMap'); imwrite([1 4], eye(3), f); [a, m] = imread(f); isequal(a, [0 "
        "3]) "
        "&& isequal(m, [eye(3); 0 0 0])",
        "imwrite(g, [d 'noext'], 'png'); isequal(imread([d 'noext']), g)"});
@@ -270,18 +270,18 @@ TEST_F(ImageFiles, Info) {
 }
 
 TEST_F(ImageFiles, Errors) {
-  EXPECT_EQ(c("imread('nofile.png')"), "error EigenKleid:imread:fileNotFound");
-  EXPECT_EQ(c("imfinfo('nofile.png')"), "error EigenKleid:imfinfo:fileNotFound");
-  EXPECT_EQ(c("imwrite(g, [d 'x.tif'])"), "error EigenKleid:imwrite:badFormat");
-  EXPECT_EQ(c("imwrite(g, [d 'no/folder.png'])"), "error EigenKleid:imwrite:cannotWrite");
+  EXPECT_EQ(c("imread('nofile.png')"), "error Eigenkleid:imread:fileNotFound");
+  EXPECT_EQ(c("imfinfo('nofile.png')"), "error Eigenkleid:imfinfo:fileNotFound");
+  EXPECT_EQ(c("imwrite(g, [d 'x.tif'])"), "error Eigenkleid:imwrite:badFormat");
+  EXPECT_EQ(c("imwrite(g, [d 'no/folder.png'])"), "error Eigenkleid:imwrite:cannotWrite");
   for (const char* code : {"imread", "imread(5)", "imfinfo", "imfinfo(5)", "imfinfo('g2.png', 5)", "imwrite",
                            "imwrite(g)", "imwrite(g, eye(3))", "imwrite(g, [], f)", "imwrite(g, [d 'x'])",
                            "imwrite([], f)", "imwrite(sparse(eye(2)), f)", "imwrite(int16(g), f)", "imwrite({1}, f)",
                            "imwrite(1i, f)", "imwrite(ones(2, 2, 4), f)", "imwrite(g, f, 'Alpha', 1)",
                            "imwrite([0 1], eye(3), f)", "imwrite(g, f, 'BitDepth', 7)"})
-    EXPECT_EQ(c(code).substr(0, 16), "error EigenKleid") << code;
+    EXPECT_EQ(c(code).substr(0, 16), "error Eigenkleid") << code;
   write("text.png", "This is not a picture.");
-  EXPECT_EQ(c("imread('text.png')"), "error EigenKleid:image:badFormat");
+  EXPECT_EQ(c("imread('text.png')"), "error Eigenkleid:image:badFormat");
 }
 
 // Each cut and each changed byte gives an error or a picture, and never more.
@@ -303,8 +303,8 @@ TEST_F(ImageFiles, DamagedFiles) {
         // A buffer of the exact size, so that the sanitizers find each read after its end.
         const std::unique_ptr<char[]> exact(new char[s.size()]);
         std::copy(s.begin(), s.end(), exact.get());
-        EigenKleid::images::decode({exact.get(), s.size()});
-      } catch (const EigenKleid::Error&) {
+        Eigenkleid::images::decode({exact.get(), s.size()});
+      } catch (const Eigenkleid::Error&) {
         return false;
       }
       return true;
@@ -335,18 +335,18 @@ std::string number(uint32_t v, int bytes, bool bigEndian = false) {
 TEST_F(ImageFiles, ElementLimit) {
   c("x = uint8(reshape(mod(0:1172, 256), 23, 17, 3)); imwrite(x, 'c.png'); imwrite(x, 'c.bmp'); imwrite(x, 'c.jpg'); "
     "imwrite(x, 'c.ppm'); imwrite(x(:, :, 1), 'c.pgm'); imwrite(x(:, :, 1), 'gray.bmp'); 1");
-  const double old = EigenKleid::maxElements();
+  const double old = Eigenkleid::maxElements();
   for (const char* name : {"c.png", "c.bmp", "c.jpg", "c.ppm", "c.pgm", "gray.bmp", "gif.gif"}) {
     const std::string file = std::string("('") + name + "')";
     const double size = std::string(name) == "gif.gif" ? 6 : name[0] == 'g' || name[3] == 'g' ? 391 : 1173;
-    EigenKleid::setMaxElements(size - 1);
-    EXPECT_EQ(c("imread" + file), "error EigenKleid:array:SizeLimitExceeded") << name;
+    Eigenkleid::setMaxElements(size - 1);
+    EXPECT_EQ(c("imread" + file), "error Eigenkleid:array:SizeLimitExceeded") << name;
     if (size > 300) {
       EXPECT_EQ(c("q = imfinfo" + file + "; q(1).Width > 1"), "logical 1x1 1") << name;
     }
-    EigenKleid::setMaxElements(size);
+    Eigenkleid::setMaxElements(size);
     EXPECT_EQ(c("numel(imread" + file + ") > 2"), "logical 1x1 1") << name;
-    EigenKleid::setMaxElements(old);
+    Eigenkleid::setMaxElements(old);
   }
 }
 
@@ -361,7 +361,7 @@ TEST_F(ImageFiles, DamagedSize) {
     write("bad", s.replace(at, field.size(), field));
     return c("imread('bad')");
   };
-  const std::string corrupt = "error EigenKleid:image:corruptFile", large = "error EigenKleid:array:SizeLimitExceeded";
+  const std::string corrupt = "error Eigenkleid:image:corruptFile", large = "error Eigenkleid:array:SizeLimitExceeded";
   for (const char* name : {"c.bmp", "gray.bmp"}) {
     EXPECT_EQ(changed(name, 22, number(10000, 4)), corrupt) << name;
     EXPECT_EQ(changed(name, 22, number(100000000, 4)), large) << name;
@@ -414,10 +414,10 @@ TEST_F(ImageFiles, BmpFromTheTop) {
 
 TEST(Interp, ImagesNotAvailable) {
   Classes c;
-  EXPECT_EQ(c("f = [tempname() '.png']; imwrite(1, f)"), "error EigenKleid:image:notAvailable");
-  EXPECT_EQ(c("fclose(fopen(f, 'w')); imshow(f)"), "error EigenKleid:image:notAvailable");
+  EXPECT_EQ(c("f = [tempname() '.png']; imwrite(1, f)"), "error Eigenkleid:image:notAvailable");
+  EXPECT_EQ(c("fclose(fopen(f, 'w')); imshow(f)"), "error Eigenkleid:image:notAvailable");
   EXPECT_EQ(c("delete(f); figure('Visible', 'off'); h = imshow([1 0]); strcmp(h.Type, 'image')"), "logical 1x1 1");
-  EXPECT_EQ(c("imread('nofile.png')"), "error EigenKleid:imread:fileNotFound");
+  EXPECT_EQ(c("imread('nofile.png')"), "error Eigenkleid:imread:fileNotFound");
 }
 
 #endif

@@ -1,4 +1,4 @@
-// EigenKleid: compiles parallel, numeric and geometry builtins.
+// Eigenkleid: compiles parallel, numeric and geometry builtins.
 // SPDX-License-Identifier: MPL-2.0
 #include "Instantiate.h"
 

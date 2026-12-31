@@ -1,4 +1,4 @@
-// EigenKleid: compiles core builtins.
+// Eigenkleid: compiles core builtins.
 // SPDX-License-Identifier: MPL-2.0
 #include "Instantiate.h"
 

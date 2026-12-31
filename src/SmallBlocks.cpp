@@ -1,7 +1,7 @@
 // Operators new and delete with lists of free small blocks for each thread; see SmallBlocks.h. The interpreter makes
 // two small blocks for each small array, and the allocator of the system keeps only a few of each size at hand.
 // SPDX-License-Identifier: MPL-2.0
-#include "EigenKleid/SmallBlocks.h"
+#include "Eigenkleid/SmallBlocks.h"
 
 #include <cstdlib>
 #include <new>
@@ -80,13 +80,13 @@ void keepOrFree(void* p, std::size_t c) noexcept {
 
 }  // namespace
 
-std::size_t EigenKleid::smallBlocksKept() {
+std::size_t Eigenkleid::smallBlocksKept() {
   std::size_t n = 0;
   for (const unsigned k : lists.count) n += k;
   return n;
 }
 
-bool EigenKleid::smallBlocksActive() {
+bool Eigenkleid::smallBlocksActive() {
   // Pointers, because compilers assume that the operators change nothing that a program can see.
   void* (*volatile get)(std::size_t) = ::operator new;
   void (*volatile put)(void*, std::size_t) = ::operator delete;
@@ -142,7 +142,7 @@ void operator delete[](void* p, std::size_t n) noexcept { operator delete(p, n);
 
 #else
 
-std::size_t EigenKleid::smallBlocksKept() { return 0; }
-bool EigenKleid::smallBlocksActive() { return false; }
+std::size_t Eigenkleid::smallBlocksKept() { return 0; }
+bool Eigenkleid::smallBlocksActive() { return false; }
 
 #endif  // EIGENKLEID_SMALL_BLOCKS

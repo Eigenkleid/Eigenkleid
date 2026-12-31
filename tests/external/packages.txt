@@ -1,4 +1,4 @@
-# Open-source MATLAB packages used as local regression input (never copied into EigenKleid).
+# Open-source MATLAB packages used as local regression input (never copied into Eigenkleid).
 # name  url  commit  [subdirectory to test]
 spinach       https://github.com/IlyaKuprov/Spinach                   d56ab3b3c4aa893e13aec603ca0ddf5450b3c048
 chebfun       https://github.com/chebfun/chebfun                      7574c77680d7e82b79626300bf255498271a72df

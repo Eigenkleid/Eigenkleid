@@ -14,7 +14,7 @@ the variables to reference/mss.json. It leaves out what depends on random number
 
 The functions in ANSWERS stand for the user: they press the first button of a dialog, take the first item of a menu and
 then its last one, give 5 for a number, and select the whole frequency range of a plot. The files in LEFT_OUT are deleted
-from the copy, because they mention MathWorks and would hide the functions of EigenKleid.
+from the copy, because they mention MathWorks and would hide the functions of Eigenkleid.
 A result that passed in baseline/mss-tests.txt and does not pass now is a regression.
 """
 import concurrent.futures

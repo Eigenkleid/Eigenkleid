@@ -12,15 +12,15 @@
 #include <string>
 #include <thread>
 
-#include "EigenKleid.h"
-#include "EigenKleid/AudioMemory.h"
+#include "Eigenkleid.h"
+#include "Eigenkleid/AudioMemory.h"
 #include "EvalValue.h"
 
 namespace {
 
-using EigenKleid::Array;
-using EigenKleid::audio::MemoryBackend;
-using Interp = EigenKleid::Interpreter<>;
+using Eigenkleid::Array;
+using Eigenkleid::audio::MemoryBackend;
+using Interp = Eigenkleid::Interpreter<>;
 
 // No interpreter of this test program uses a real device.
 const bool g_noDevice = [] {
@@ -72,7 +72,7 @@ class Audio : public ::testing::Test {
   std::string errorOf(const std::string& code) {
     try {
       in.eval(code);
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return e.identifier();
     }
     return "";
@@ -191,7 +191,7 @@ TEST_F(Audio, InterruptStopsAndEndsTheWait) {
   std::thread other([&] {
     if (soon([&] { return backend->count() == 2; })) in.requestInterrupt();
   });
-  EXPECT_EQ(errorOf("playblocking(p)"), "EigenKleid:interrupted");
+  EXPECT_EQ(errorOf("playblocking(p)"), "Eigenkleid:interrupted");
   other.join();
   finishSounds();
   // An interrupt from before does not stop a new sound.
@@ -231,7 +231,7 @@ TEST_F(Audio, CyclesCloseWithTheInterpreter) {
            rec + "r.TimerFcn = @(varargin) r.TotalSamples; record(r); a = r; clear r",
        }) {
     auto device = std::make_shared<MemoryBackend>(0);
-    std::weak_ptr<EigenKleid::HandleObject> object;
+    std::weak_ptr<Eigenkleid::HandleObject> object;
     {
       Interp other;
       other.setAudioBackend(device);
@@ -253,7 +253,7 @@ TEST_F(Audio, CyclesCloseWithTheInterpreter) {
   }
   EXPECT_EQ(device->openStreams(), 0u);
   Array tag;
-  const EigenKleid::ObjectPtr player = handleIn(kept, "a");
+  const Eigenkleid::ObjectPtr player = handleIn(kept, "a");
   ASSERT_TRUE(player);
   EXPECT_TRUE(player->property("Tag", tag) && tag.text() == "x");
 }
@@ -287,8 +287,8 @@ TEST_F(Audio, PlayerProperties) {
   EXPECT_TRUE(holds("s = set(p); s.Tag = 'c'; set(p, s); s = get(p); strcmp(s.Tag, 'c') && s.TotalSamples == 3"));
   EXPECT_TRUE(holds("set(p, {'Tag', 'UserData'}, {'d', 5}); strcmp(p.Tag, 'd') && p.UserData == 5"));
   EXPECT_TRUE(holds("p.NumberOfChannels == 2 && isa(p, 'audioplayer') && isa(p, 'handle') && isvalid(p)"));
-  EXPECT_EQ(errorOf("set(p, 'Running', 'on')"), "EigenKleid:audio:readOnly");
-  EXPECT_EQ(errorOf("get(p, 'nothing')"), "EigenKleid:audio:badProperty");
+  EXPECT_EQ(errorOf("set(p, 'Running', 'on')"), "Eigenkleid:audio:readOnly");
+  EXPECT_EQ(errorOf("get(p, 'nothing')"), "Eigenkleid:audio:badProperty");
   shown.clear();
   in.eval("p");
   EXPECT_NE(shown.find("SampleRate: 8000"), std::string::npos) << shown;
@@ -369,7 +369,7 @@ TEST_F(Audio, Recorder) {
   EXPECT_TRUE(
       holds("r = audiorecorder; isequal({r.SampleRate r.BitsPerSample r.NumChannels r.TotalSamples "
             "r.CurrentSample r.Running}, {8000 8 1 0 1 'off'}) && ~isrecording(r)"));
-  EXPECT_EQ(errorOf("getaudiodata(r)"), "EigenKleid:audiorecorder:empty");
+  EXPECT_EQ(errorOf("getaudiodata(r)"), "Eigenkleid:audiorecorder:empty");
   EXPECT_TRUE(
       holds("recordblocking(r, 0.25); x = getaudiodata(r); isequal(size(x), [2000 1]) && isa(x, 'double') && "
             "isequal(x, (mod(0:1999, 256)' - 128) / 128) && r.TotalSamples == 2000 && ~isrecording(r)"));
@@ -428,14 +428,14 @@ TEST_F(Audio, NoDevice) {
   auto errorIn = [&](const char* code) {
     try {
       none.eval(code);
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return e.identifier();
     }
     return std::string();
   };
-  EXPECT_EQ(errorIn("sound([0 1])"), "EigenKleid:audio:noDevice");
-  EXPECT_EQ(errorIn("p = audioplayer([0 1], 8000); play(p)"), "EigenKleid:audio:noDevice");
-  EXPECT_EQ(errorIn("record(audiorecorder)"), "EigenKleid:audio:noDevice");
+  EXPECT_EQ(errorIn("sound([0 1])"), "Eigenkleid:audio:noDevice");
+  EXPECT_EQ(errorIn("p = audioplayer([0 1], 8000); play(p)"), "Eigenkleid:audio:noDevice");
+  EXPECT_EQ(errorIn("record(audiorecorder)"), "Eigenkleid:audio:noDevice");
   EXPECT_EQ(errorIn("beep; clear sound; clear all"), "");
   EXPECT_EQ(numberOf(none.eval("audiodevinfo(0) + audiodevinfo(1);"), "audiodevinfo"), 0);
   EXPECT_EQ(numberOf(none.eval("d = audiodevinfo; isempty(d.input) && isempty(d.output);"), "audiodevinfo"), 1);
@@ -486,8 +486,8 @@ TEST_F(AudioFile, RoundTrip) {
               "abs(i.Duration - 5 / 22050) < 1e-12 && strcmp(i.CompressionMethod, 'Uncompressed')"))
         << bits;
   EXPECT_TRUE(holds("isequal(audioread(f, [2 3]), y(2:3, :)) && isequal(audioread(f, [4 inf]), y(4:5, :))"));
-  EXPECT_EQ(errorOf("audioread(f, [2 9])"), "EigenKleid:audioread:badRange");
-  EXPECT_EQ(errorOf("audioread(f, [3 2])"), "EigenKleid:audioread:badRange");
+  EXPECT_EQ(errorOf("audioread(f, [2 9])"), "Eigenkleid:audioread:badRange");
+  EXPECT_EQ(errorOf("audioread(f, [3 2])"), "Eigenkleid:audioread:badRange");
 }
 
 TEST_F(AudioFile, NativeClassesAndClipping) {
@@ -516,14 +516,14 @@ TEST_F(AudioFile, Texts) {
 }
 
 TEST_F(AudioFile, Errors) {
-  EXPECT_EQ(errorOf("audioread('nothing.wav')"), "EigenKleid:audioread:fileNotFound");
-  EXPECT_EQ(errorOf("audioinfo('nothing.wav')"), "EigenKleid:audioinfo:fileNotFound");
+  EXPECT_EQ(errorOf("audioread('nothing.wav')"), "Eigenkleid:audioread:fileNotFound");
+  EXPECT_EQ(errorOf("audioinfo('nothing.wav')"), "Eigenkleid:audioinfo:fileNotFound");
   for (const char* code : {"audiowrite('a.mp3', 0, 8000)", "audiowrite(f, 1i, 8000)", "audiowrite(f, 0, 0)",
                            "audiowrite(f, 0, 8000, 'BitsPerSample', 12)", "audiowrite(f, 0, 8000, 'x', 1)",
                            "audiowrite(f, zeros(1, 300), 8000)", "audiowrite(fullfile(d, 'no', 'a.wav'), 0, 8000)"})
     EXPECT_NE(errorOf(code), "") << code;
   write("this is not a sound");
-  EXPECT_EQ(errorOf("audioread(f)"), "EigenKleid:audioread:badFormat");
+  EXPECT_EQ(errorOf("audioread(f)"), "Eigenkleid:audioread:badFormat");
 }
 
 // Headers that are damaged or not usual.

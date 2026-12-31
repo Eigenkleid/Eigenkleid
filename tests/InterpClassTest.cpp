@@ -87,7 +87,7 @@ end
   const auto r = [&](const std::string& code) {
     try {
       return interp::repr(in.eval(code));
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return "error " + e.identifier();
     }
   };
@@ -99,7 +99,7 @@ end
   yes("isobject(p) && numel(p) == 3 && isequal({p.Name}, {'a', 'b', 'c'}) && p(2).Width == 5 && p(3).Size == 3");
   // The method of the common class gets the array; the class of one element gives its own.
   yes("p.count() == 3 && strcmp(p(1).label(), 'bolt a') && strcmp(label(p(2)), 'part b')");
-  EXPECT_EQ(r("p.Width"), "error EigenKleid:noSuchMethodOrField");
+  EXPECT_EQ(r("p.Width"), "error Eigenkleid:noSuchMethodOrField");
   // Assignment, growth and erasing change the class with the elements.
   yes("q = p; q(2) = Bolt('d'); strcmp(class(q), 'Bolt') && strcmp(class(p), 'Part') && strcmp(q(2).Name, 'd')");
   yes("q = Bolt('a'); q(2) = Nut('b'); q(end + 1) = Bolt('c'); q(2).Width = 7; "
@@ -113,13 +113,13 @@ end
   // A gap gets objects of the common class, which cannot be abstract. The variable keeps its value then.
   yes("q = AloneToo; q(3) = Alone; isequal(size(q), [1 3]) && strcmp(class(q(2)), 'Alone') && "
       "strcmp(class(q(1)), 'AloneToo')");
-  EXPECT_EQ(r("q = Bolt; q(3) = Nut;"), "error EigenKleid:class:abstract");
+  EXPECT_EQ(r("q = Bolt; q(3) = Nut;"), "error Eigenkleid:class:abstract");
   yes("strcmp(class(q), 'Bolt') && isscalar(q)");
   yes("q = Part.empty(0, 1); strcmp(class(q), 'Part') && isempty(q); q(1) = Nut; strcmp(class(q), 'Nut')");
   // Classes without a common superclass of this kind.
   for (const char* code : {"[Alone, Common]", "[AloneToo; CommonToo]", "[Bolt, Plain]", "[Plain, Bolt]", "[p; Alone]",
                            "[Bolt, datetime(2020, 1, 1)]", "q = Bolt; q(2) = Alone;", "q = p; q(2) = Plain;"})
-    EXPECT_EQ(r(code), "error EigenKleid:class:heterogeneousArray") << code;
+    EXPECT_EQ(r(code), "error Eigenkleid:class:heterogeneousArray") << code;
   EXPECT_EQ(r("[Plain, Other]").substr(0, 5), "error");
   // Handle objects stay the same objects.
   yes("h = [HOne, HTwo]; g = h(2); g.y = 9; h(1).x = 4; h(2).y == 9 && isequal([h.x], [4 1]) && strcmp(class(h), "
@@ -170,7 +170,7 @@ TEST(Interp, DynamicProperties) {
   const auto r = [&](const std::string& code) {
     try {
       return interp::repr(in.eval(code));
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return "error " + e.identifier();
     }
   };
@@ -182,13 +182,13 @@ TEST(Interp, DynamicProperties) {
   EXPECT_EQ(
       r("isequal(properties(q), {'a'; 'y'; 'late'}) && strcmp(m.Name, 'y') && isequal(Dyn('x'), p) && ~isequal(p, q)"),
       "logical 1x1 1");
-  EXPECT_EQ(r("addprop(q, 'a')"), "error EigenKleid:class:propertyInUse");
-  EXPECT_EQ(r("addprop(containers.Map, 'a')"), "error EigenKleid:class:noDynamicProperties");
-  EXPECT_EQ(r("m.SetAccess = 'private'; q.y = 1;"), "error EigenKleid:class:accessDenied");
+  EXPECT_EQ(r("addprop(q, 'a')"), "error Eigenkleid:class:propertyInUse");
+  EXPECT_EQ(r("addprop(containers.Map, 'a')"), "error Eigenkleid:class:noDynamicProperties");
+  EXPECT_EQ(r("m.SetAccess = 'private'; q.y = 1;"), "error Eigenkleid:class:accessDenied");
   // An array of objects with different properties, and copies.
   in.eval("v = [Dyn('b'), Dyn('c')];");
   EXPECT_EQ(r("[v.a]"), "double 1x2 1 1");
-  EXPECT_EQ(r("[v.b]"), "error EigenKleid:noSuchMethodOrField");
+  EXPECT_EQ(r("[v.b]"), "error Eigenkleid:noSuchMethodOrField");
   EXPECT_EQ(r("w = copy(v); w(2).c = 9; [numel(w), w(1).b, v(2).c, w(2).c]"), "double 1x4 2 7 7 9");
   EXPECT_EQ(r("d = DynChild('z'); s = superclasses(d); d.z == 7 && isequal(s(1:2), {'Dyn'; 'handle'}) && any(strcmp(s, "
               "'dynamicprops'))"),
@@ -218,7 +218,7 @@ TEST(Interp, ClassesFromBuiltinClasses) {
   const auto r = [&](const std::string& code) {
     try {
       return interp::repr(in.eval(code));
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return "error " + e.identifier();
     }
   };
@@ -254,8 +254,8 @@ TEST(Interp, ClassesFromBuiltinClasses) {
   // A class with properties must define indexing and concatenation itself.
   EXPECT_EQ(r("t = Tagged([1 2], 'abc'); t.tag"), r("'abc'"));
   EXPECT_EQ(r("t + 1"), "double 1x2 2 3");
-  EXPECT_EQ(r("t(1)"), "error EigenKleid:class:notSupported");
-  EXPECT_EQ(r("[t t]"), "error EigenKleid:class:notSupported");
+  EXPECT_EQ(r("t(1)"), "error Eigenkleid:class:notSupported");
+  EXPECT_EQ(r("[t t]"), "error Eigenkleid:class:notSupported");
 }
 
 TEST(Interp, Enumerations) {
@@ -266,7 +266,7 @@ TEST(Interp, Enumerations) {
   const auto r = [&](const std::string& code) {
     try {
       return interp::repr(in.eval(code));
-    } catch (const EigenKleid::Error&) {
+    } catch (const Eigenkleid::Error&) {
       return std::string("error");
     }
   };
@@ -370,7 +370,7 @@ TEST(Interp, OutputsOfOwnSubsref) {
   EXPECT_TRUE(isTrue("isequal({x(1:3)}, {1}) && isequal({x{1:2}}, {2, '{}'}) && 1 + x.a == 2 && 1 + x(1).a == 2"));
   EXPECT_TRUE(isTrue("y = x(1:9).a; n = 0; for z = x(1:9).a, n = z; end, isequal([y n], [9 9])"));
   for (const char* code : {"1 + x(1:3).a", "-x(1:3).a", "x(1:3).a'", "1 + x{1:3}"})
-    EXPECT_EQ(c(code), "error EigenKleid:index:expected_one_output_from_expression") << code;
+    EXPECT_EQ(c(code), "error Eigenkleid:index:expected_one_output_from_expression") << code;
 }
 
 TEST(Interp, EqualObjectsInCycles) {
@@ -413,7 +413,7 @@ TEST(Interp, CyclesAreFreed) {
            pool + self + "spmd, b = SelfRef(); b.other = b; c = spmdCat({b}); end",
            pool + self + "s = p.ValueStore; s('s') = {s, a};",
        }) {
-    std::weak_ptr<EigenKleid::HandleObject> object;
+    std::weak_ptr<Eigenkleid::HandleObject> object;
     {
       Classes c;
       ASSERT_NO_THROW(c.q.in.eval(code)) << code;
@@ -423,7 +423,7 @@ TEST(Interp, CyclesAreFreed) {
     EXPECT_TRUE(object.expired()) << code;
   }
   // An object that the host program still has keeps its plain data.
-  EigenKleid::Array kept, value;
+  Eigenkleid::Array kept, value;
   {
     Classes c;
     kept = c.q.in.eval("a = SelfRef(); a.other = a; a.value = 7; a");
@@ -485,7 +485,7 @@ TEST(Interp, HandleClass) {
   c("clear a; clear b x");
   EXPECT_EQ(c.q.out, "bye 16\nbye 8\n");
   EXPECT_EQ(c("a = Acc(1); delete(a); isvalid(a)"), "logical 1x1 0");
-  EXPECT_EQ(c("a.total"), "error EigenKleid:class:invalidHandle");
+  EXPECT_EQ(c("a.total"), "error Eigenkleid:class:invalidHandle");
 }
 
 TEST(Interp, ValueClass) {
@@ -500,7 +500,7 @@ TEST(Interp, ValueClass) {
   EXPECT_EQ(c("e = q([]); [size(e), numel([e.a]), isempty(Base.empty)]"), "double 1x4 0 0 0 1");
   EXPECT_EQ(c("p = PrivB(); p = p.setSuperA(7); [p.a, p.superA()]"), "double 1x3 3 1 7");
   EXPECT_EQ(c("t = Priv(); t.viaPrivate()"), "double 1x1 42");
-  EXPECT_EQ(c("t.v"), "error EigenKleid:class:accessDenied");
+  EXPECT_EQ(c("t.v"), "error Eigenkleid:class:accessDenied");
   EXPECT_EQ(c("isequal(Der(1, 2), Der(1, 2)) && ~isequal(Der(1, 2), Der(1, 3))"), "logical 1x1 1");
 }
 
@@ -569,7 +569,7 @@ TEST(Interp, ClassPackagesAndEnumerations) {
 
 TEST(Interp, AbstractClass) {
   Classes c;
-  EXPECT_EQ(c("Shape()"), "error EigenKleid:class:abstract");
+  EXPECT_EQ(c("Shape()"), "error Eigenkleid:class:abstract");
   EXPECT_EQ(c("[s, n] = Square(3); t = copy(s); t.w = 5; u = s; u.w = 4; [n, s.area(), t.area()]"),
             "double 1x3 1 16 25");
   EXPECT_EQ(c("strcmp(s.describe(), '4 sides, area 16')"), "logical 1x1 1");
@@ -614,7 +614,7 @@ TEST(Interp, ClassMetadata) {
   const auto r = [&](const std::string& code) {
     try {
       return interp::repr(in.eval(code));
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return "error " + e.identifier();
     }
   };
@@ -625,7 +625,7 @@ TEST(Interp, ClassMetadata) {
   // The properties of the class come before those of the superclass, whose private ones are not members.
   yes("isequal({t.PropertyList.Name}, {'z', 'p1', 'p2', 'q', 'K', 'd'})");
   yes("isequal([m.PropertyList.HasDefault], logical([1 0 1 1 0 1])) && m.PropertyList(1).DefaultValue == 3");
-  EXPECT_EQ(r("m.PropertyList(2).DefaultValue"), "error EigenKleid:class:noDefaultDefined");
+  EXPECT_EQ(r("m.PropertyList(2).DefaultValue"), "error Eigenkleid:class:noDefaultDefined");
   yes("p = m.PropertyList(3); strcmp(p.SetAccess, 'private') && strcmp(p.GetAccess, 'public') && p.Transient && "
       "~p.Constant && m.PropertyList(4).Constant && m.PropertyList(5).Dependent && m.PropertyList(5).Hidden");
   yes("g = m.PropertyList(5).GetMethod; g(MetaBase()) == 4 && isempty(m.PropertyList(1).SetMethod)");
@@ -647,12 +647,12 @@ TEST(Interp, ClassMetadata) {
   in.eval("classdef Selfish\n  properties (Constant), me = ?Selfish; end\n  properties, p = 1; end\nend\n");
   yes("x = Selfish.me; strcmp(x.PropertyList(2).Name, 'p') && x.PropertyList(1).DefaultValue == x");
   // An object of the metadata cannot be used after its interpreter.
-  EigenKleid::Array kept, out;
+  Eigenkleid::Array kept, out;
   {
     Interp ends;
     kept = ends.eval("?handle");
   }
-  EXPECT_THROW(kept.object()->property("SuperclassList", out), EigenKleid::Error);
+  EXPECT_THROW(kept.object()->property("SuperclassList", out), Eigenkleid::Error);
   EXPECT_TRUE(kept.object()->property("Name", out));
 }
 
@@ -735,18 +735,18 @@ TEST(InterpClass, Import) {
   expectTrue(c, {"import pk.fn; fn(2) == 21", "isequal(import, {'pk.fn'})",
                  "f = @fn; g = @(x) fn(x); f(1) == 11 && g(3) == 31", "isequal(cellfun(@fn, {1, 2}), [11 21])",
                  "el_within(2) == 21 && el_nested(5) == 50 && el_local(5) == 5"});
-  EXPECT_EQ(c("el_without(2)"), "error EigenKleid:UndefinedFunction");
+  EXPECT_EQ(c("el_without(2)"), "error Eigenkleid:UndefinedFunction");
   c.q.in.eval("clear import");
-  EXPECT_EQ(c("fn(2)"), "error EigenKleid:UndefinedFunction");
+  EXPECT_EQ(c("fn(2)"), "error Eigenkleid:UndefinedFunction");
   expectTrue(c, {"isempty(import) && iscell(import)", "f(1) == 11 && g(3) == 31",
                  "import pk.*; sub(2) == 20 && Color.Red.v == 1 && strcmp(class(Color.Blue), 'pk.Color')",
                  "sub = [7 8]; sub(2) == 8",  // a variable comes first
                  "clear import; import Acc.make; strcmp(class(make(3)), 'Acc')",
                  "clear import; import Acc.*; strcmp(class(make(3)), 'Acc')"});
-  EXPECT_EQ(c("K"), "error EigenKleid:UndefinedFunction");
-  EXPECT_EQ(c("import pk.missing"), "error EigenKleid:import:notFound");
-  EXPECT_EQ(c("import pk"), "error EigenKleid:import:badName");
-  EXPECT_EQ(c("import pk.fn; import Acc.fn"), "error EigenKleid:import:notFound");
+  EXPECT_EQ(c("K"), "error Eigenkleid:UndefinedFunction");
+  EXPECT_EQ(c("import pk.missing"), "error Eigenkleid:import:notFound");
+  EXPECT_EQ(c("import pk"), "error Eigenkleid:import:badName");
+  EXPECT_EQ(c("import pk.fn; import Acc.fn"), "error Eigenkleid:import:notFound");
 }
 
 // The same name from two packages is an error where it is used.
@@ -758,9 +758,9 @@ TEST(InterpClass, ImportOfTheSameName) {
   std::ofstream(dir / "+two" / "f.m") << "function r = f(), r = 2; end\n";
   Classes c;
   c.q.in.addPath(dir.string());
-  EXPECT_EQ(c("import one.* two.*; f()"), "error EigenKleid:import:ambiguous");
+  EXPECT_EQ(c("import one.* two.*; f()"), "error Eigenkleid:import:ambiguous");
   expectTrue(c, {"import two.f; f() == 2"});
-  EXPECT_EQ(c("import one.f; f()"), "error EigenKleid:import:ambiguous");
+  EXPECT_EQ(c("import one.f; f()"), "error Eigenkleid:import:ambiguous");
   std::filesystem::remove_all(dir);
 }
 
@@ -812,7 +812,7 @@ TEST(Interp, HandleBehindPrivateSetAccess) {
   EXPECT_EQ(c("h.c{1}.d = 8; h.c{1}.d"), "double 1x1 8");
   for (const char* code :
        {"h.v(2) = 9", "h.v = 9", "h.parts(1) = ElPart", "h.parts = ElPart", "h.plain.d = 2", "h.secret.d = 2"})
-    EXPECT_EQ(c(code), "error EigenKleid:class:accessDenied") << code;
+    EXPECT_EQ(c(code), "error Eigenkleid:class:accessDenied") << code;
   // The tests of the Spatial Math toolbox compare objects with a tolerance in isequal.
   std::ofstream(dir / "nearTest.m") << "function tests = nearTest, tests = functiontests(localfunctions); end\n"
                                        "function a_test(t), verifyEqual(t, ElNear(1), ElNear(1.01)); end\n"

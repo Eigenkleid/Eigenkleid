@@ -1,13 +1,13 @@
 // FirstStart.h: nothing in the home folder changes before the answer.
 // SPDX-License-Identifier: MPL-2.0
-#include "EigenKleid/FirstStart.h"
+#include "Eigenkleid/FirstStart.h"
 #include "InterpTest.h"
 
 #ifndef _WIN32
 namespace fs = std::filesystem;
-using EigenKleid::FirstStart;
-using EigenKleid::History;
-using EigenKleid::Settings;
+using Eigenkleid::FirstStart;
+using Eigenkleid::History;
+using Eigenkleid::Settings;
 using Lines = std::vector<std::string>;
 
 namespace {

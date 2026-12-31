@@ -1,6 +1,6 @@
-// EigenKleid: image files. PNG and BMP with palettes are read here; stb_image reads the other formats.
+// Eigenkleid: image files. PNG and BMP with palettes are read here; stb_image reads the other formats.
 // SPDX-License-Identifier: MPL-2.0
-#include "EigenKleid/Images.h"
+#include "Eigenkleid/Images.h"
 
 #include <algorithm>
 #include <cmath>
@@ -31,14 +31,14 @@
 #pragma GCC diagnostic pop
 #endif
 
-namespace EigenKleid {
+namespace Eigenkleid {
 namespace images {
 namespace {
 
 using Bytes = const unsigned char*;
 
 [[noreturn]] void damaged(const std::string& why) {
-  internal::raise("The image file is damaged: " + why, "EigenKleid:image:corruptFile");
+  internal::raise("The image file is damaged: " + why, "Eigenkleid:image:corruptFile");
 }
 Bytes bytesOf(std::string_view s) { return reinterpret_cast<Bytes>(s.data()); }
 uint32_t big32(Bytes p) { return uint32_t(p[0]) << 24 | uint32_t(p[1]) << 16 | uint32_t(p[2]) << 8 | p[3]; }
@@ -55,7 +55,7 @@ void putLittle(std::string& s, uint32_t v, int n) {
 }
 int intSize(size_t n) {
   if (n > size_t(std::numeric_limits<int>::max()))
-    internal::raise("The image is too large", "EigenKleid:image:tooLarge");
+    internal::raise("The image is too large", "Eigenkleid:image:tooLarge");
   return int(n);
 }
 // Raises the usual error for a picture with more elements than the limit, before the samples are decoded.
@@ -383,7 +383,7 @@ std::string encodeBmp(const Picture& p) {
 [[noreturn]] void stbFailed() {
   const char* why = stbi_failure_reason();
   if (why && std::string(why) == "unknown image type")
-    internal::raise("The format of the image file is not supported", "EigenKleid:image:badFormat");
+    internal::raise("The format of the image file is not supported", "Eigenkleid:image:badFormat");
   damaged(why ? why : "it cannot be decoded");
 }
 
@@ -541,7 +541,7 @@ std::string stbJpeg(size_t width, size_t height, int channels, const std::string
   std::string out;
   // stb_image_write takes the quality 0 as the default.
   if (!stbi_write_jpg_to_func(append, &out, int(width), int(height), channels, bytes.data(), std::max(1, quality)))
-    internal::raise("The image cannot be written as JPEG", "EigenKleid:image:cannotWrite");
+    internal::raise("The image cannot be written as JPEG", "Eigenkleid:image:cannotWrite");
   return out;
 }
 
@@ -631,9 +631,9 @@ std::string encode(const Picture& p, int quality) {
     return (p.channels == 3 ? "P6\n" : "P5\n") + std::to_string(p.width) + " " + std::to_string(p.height) + "\n255\n" +
            bytes;
   if (p.width > 65535 || p.height > 65535)
-    internal::raise("A JPEG image has at most 65535 rows and columns", "EigenKleid:image:tooLarge");
+    internal::raise("A JPEG image has at most 65535 rows and columns", "Eigenkleid:image:tooLarge");
   return p.channels == 3 ? stbJpeg(p.width, p.height, 3, bytes, quality) : encodeGrayJpeg(p, bytes, quality);
 }
 
 }  // namespace images
-}  // namespace EigenKleid
+}  // namespace Eigenkleid

@@ -1,4 +1,4 @@
-// EigenKleid: compiles the factorizations of complex matrices.
+// Eigenkleid: compiles the factorizations of complex matrices.
 // SPDX-License-Identifier: MPL-2.0
 #define EIGENKLEID_COMPILE_DENSE
 #include "Dense.h"

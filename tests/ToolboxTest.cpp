@@ -1,4 +1,4 @@
-// EigenKleid: the virtual folder "toolbox" in the folder of the installation.
+// Eigenkleid: the virtual folder "toolbox" in the folder of the installation.
 // SPDX-License-Identifier: MPL-2.0
 #include <filesystem>
 #include <fstream>
@@ -77,8 +77,8 @@ TEST_F(Toolbox, SymbolicLinks) {
                       "any(strcmp({dir(a).name}, 'toolbox')) && any(strcmp({dir(b).name}, 'toolbox'))",
                       "strcmp(which('knnsearch'), [matlabroot '/toolbox/stats/knnsearch.m'])",
                   });
-    EXPECT_EQ(c("mkdir([a '/toolbox/new'])"), "error EigenKleid:toolbox:readOnly");
-    EXPECT_EQ(c("fileread([b '/toolbox/stats/knnsearch.m'])"), "error EigenKleid:toolbox:builtIn");
+    EXPECT_EQ(c("mkdir([a '/toolbox/new'])"), "error Eigenkleid:toolbox:readOnly");
+    EXPECT_EQ(c("fileread([b '/toolbox/stats/knnsearch.m'])"), "error Eigenkleid:toolbox:builtIn");
   }
   // A second link, which the program does not know.
   fs::create_directory_symlink(real, root / "other");
@@ -122,7 +122,7 @@ TEST_F(Toolbox, Lists) {
 }
 
 TEST_F(Toolbox, FilesHaveNoText) {
-  const std::string error = "error EigenKleid:toolbox:builtIn";
+  const std::string error = "error Eigenkleid:toolbox:builtIn";
   for (const char* code : {"fileread(f)", "type(f)", "type('knnsearch')", "readlines(f)", "load(f)", "imread(f)",
                            "audioread(f)", "xmlread(f)", "run(f)", "gzip(f)", "zip([r '/a.zip'], f)",
                            "zip([r '/a.zip'], [t '/stats'])", "tar([r '/a.tar'], f)", "tar([r '/a.tar'], [t '/stats'])",
@@ -130,16 +130,16 @@ TEST_F(Toolbox, FilesHaveNoText) {
     EXPECT_EQ(c(code), error) << code;
   expectTrue(c, {
                     "[id, m] = fopen(f); id == -1 && contains(m, 'part of the program') + contains(m, 'no text')",
-                    "[ok, m, id] = copyfile(f, r); ~ok && contains(m, f) && strcmp(id, 'EigenKleid:toolbox:builtIn')",
+                    "[ok, m, id] = copyfile(f, r); ~ok && contains(m, f) && strcmp(id, 'Eigenkleid:toolbox:builtIn')",
                     "numel(dir(r)) == 4",
                 });
-  EXPECT_EQ(c("fileread([t '/stats/none.m'])"), "error EigenKleid:fileread:cannotOpenFile");
+  EXPECT_EQ(c("fileread([t '/stats/none.m'])"), "error Eigenkleid:fileread:cannotOpenFile");
 }
 
 TEST_F(Toolbox, NothingChanges) {
   c("x = 1; tar([r '/a.tar'], [r '/note.txt']);");
   c("zip([r '/a.zip'], [r '/note.txt']);");  // an error in a build without archives
-  const std::string error = "error EigenKleid:toolbox:readOnly";
+  const std::string error = "error Eigenkleid:toolbox:readOnly";
   for (const char* code : {"mkdir(t, 'new')",
                            "mkdir([t '/a/b'])",
                            "mkdir(t)",
@@ -163,14 +163,14 @@ TEST_F(Toolbox, NothingChanges) {
                            "gzip([r '/note.txt'], t)"})
     EXPECT_EQ(c(code), error) << code;
   for (const char* code : {"rename(f, [r '/a.m'])", "rename([r '/note.txt'], n)"})
-    EXPECT_EQ(c(code), "error EigenKleid:rename:failed") << code;
+    EXPECT_EQ(c(code), "error Eigenkleid:rename:failed") << code;
   for (const char* code : {"writelines(\"a\", n)", "dlmwrite(n, 1)", "writematrix(1, n)", "fileattrib(f, '+w')"})
-    EXPECT_EQ(c(code).substr(0, 16), "error EigenKleid") << code;
-  EXPECT_EQ(c("cd(t)"), "error EigenKleid:cd:NonExistentFolder");
+    EXPECT_EQ(c(code).substr(0, 16), "error Eigenkleid") << code;
+  EXPECT_EQ(c("cd(t)"), "error Eigenkleid:cd:NonExistentFolder");
   expectTrue(c, {
                     "[id, m] = fopen(n, 'w'); id == -1 && ~isempty(m)",
                     "[id, m] = fopen(f, 'r+'); id == -1 && ~isempty(m)",
-                    "[ok, m, id] = mkdir(t, 'new'); ~ok && ~isempty(m) && strcmp(id, 'EigenKleid:toolbox:readOnly')",
+                    "[ok, m, id] = mkdir(t, 'new'); ~ok && ~isempty(m) && strcmp(id, 'Eigenkleid:toolbox:readOnly')",
                     "strcmp(fileread([r '/note.txt']), 'text') && isfile(f)",
                 });
 }
@@ -196,7 +196,7 @@ TEST_F(Toolbox, StackAndHiddenFunctions) {
   EXPECT_EQ(c("ischar(which('sin', 'builtin'))"), "logical 1x1 1");
   // A function of the host program is in no folder.
   c.q.in.addFunction("hostfunction",
-                     [](EigenKleid::Interpreter<>&, std::vector<Array>&, int) { return std::vector<Array>(); });
+                     [](Eigenkleid::Interpreter<>&, std::vector<Array>&, int) { return std::vector<Array>(); });
   EXPECT_EQ(c("strcmp(which('hostfunction'), 'built-in (hostfunction)')"), "logical 1x1 1");
 }
 
@@ -205,7 +205,7 @@ TEST_F(Toolbox, AllFunctionsHaveFiles) {
   for (const std::string& n : c.q.in.parsedScriptFunctions()) {
     const std::string file = c.q.in.libraryFile(n);
     ASSERT_FALSE(file.empty()) << n;
-    EXPECT_TRUE(EigenKleid::files::fs::exists(file, *std::make_unique<std::error_code>())) << file;
+    EXPECT_TRUE(Eigenkleid::files::fs::exists(file, *std::make_unique<std::error_code>())) << file;
   }
   for (const std::string& n : c.q.in.builtinNames()) EXPECT_FALSE(c.q.in.libraryFile(n).empty()) << n;
 }

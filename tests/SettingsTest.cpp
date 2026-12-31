@@ -1,10 +1,10 @@
 // Settings.h: the settings file that programs share.
 // SPDX-License-Identifier: MPL-2.0
-#include "EigenKleid/Settings.h"
+#include "Eigenkleid/Settings.h"
 #include "InterpTest.h"
 
 namespace fs = std::filesystem;
-using EigenKleid::Settings;
+using Eigenkleid::Settings;
 using Lines = std::vector<std::string>;
 
 namespace {
@@ -82,8 +82,8 @@ TEST_F(SettingsFile, ReleaseOfTheLanguage) {
   write("release = R2024a\n");
   Interp in;
   Settings::read(file).apply(in);
-  EXPECT_EQ(EigenKleid::release().name(), "R2024a");
-  EigenKleid::setRelease("R2026b");
+  EXPECT_EQ(Eigenkleid::release().name(), "R2024a");
+  Eigenkleid::setRelease("R2026b");
   EXPECT_NE(Settings::set("release", {"R24"}, file), "");
   write("release = 26.2\n");
   EXPECT_EQ(Settings::read(file).warnings.size(), 1u);
@@ -94,7 +94,7 @@ TEST_F(SettingsFile, UsualValues) {
   EXPECT_EQ(s.warnings, Lines{});
   EXPECT_EQ(s.path, Lines{});
   EXPECT_EQ(s.startup, "");
-  EXPECT_EQ(s.historySize, EigenKleid::History::defaultLimit);
+  EXPECT_EQ(s.historySize, Eigenkleid::History::defaultLimit);
   fs::create_directories(home / "eigenkleid" / "tools");
   std::ofstream(home / "eigenkleid" / "startup.m") << "x = 1;";
   s = Settings::read(file);
@@ -133,8 +133,8 @@ TEST_F(SettingsFile, PathsAtTheStart) {
   EXPECT_EQ(c("p = restoredefaultpath; strcmp(el_where, 'host') && el_in_host"), "logical 1x1 1");
   EXPECT_EQ(in.path(), Lines{host});
   EXPECT_EQ(in.var("p").text(), host);
-  EXPECT_EQ(c("el_in_own"), "error EigenKleid:UndefinedFunction");
-  EXPECT_EQ(c("el_in_added"), "error EigenKleid:UndefinedFunction");
+  EXPECT_EQ(c("el_in_own"), "error Eigenkleid:UndefinedFunction");
+  EXPECT_EQ(c("el_in_added"), "error Eigenkleid:UndefinedFunction");
   EXPECT_EQ(in.eval("pathdef;").text(), host + ":" + own);
   EXPECT_EQ(Settings::values("path", file), Lines{own});  // only the session changed
   // A library function of the same name comes back.
@@ -185,7 +185,7 @@ TEST_F(SettingsFile, WrongLinesGiveWarnings) {
   ASSERT_EQ(s.warnings.size(), 9u);
   EXPECT_NE(s.warnings[1].find("line 2: workers must be a whole number"), std::string::npos) << s.warnings[1];
   EXPECT_NE(s.warnings[8].find("~/missing does not exist"), std::string::npos) << s.warnings[8];
-  EXPECT_EQ(s.historySize, EigenKleid::History::defaultLimit);
+  EXPECT_EQ(s.historySize, Eigenkleid::History::defaultLimit);
   EXPECT_TRUE(s.format.empty() && s.path.empty() && s.startup.empty() && s.prompt.empty());
   EXPECT_EQ(Settings::read(home.string()).warnings.size(), 1u) << "a folder in place of the file";
 }
@@ -244,18 +244,18 @@ TEST_F(SettingsFile, Apply) {
   fs::create_directories(home / "p");
   std::ofstream(home / "p" / "settings_fn.m") << "function y = settings_fn\ny = 5;\nend\n";
   write("format = long\npath = ~/p\nworkers = 3\nmax_unpacked_bytes = 5000\n");
-  const double limit = EigenKleid::maxUnpackedBytes();
+  const double limit = Eigenkleid::maxUnpackedBytes();
   Interp in;
   Settings::read(file).apply(in);
-  EXPECT_EQ(EigenKleid::maxUnpackedBytes(), 5000);
-  EigenKleid::setMaxUnpackedBytes(limit);
+  EXPECT_EQ(Eigenkleid::maxUnpackedBytes(), 5000);
+  Eigenkleid::setMaxUnpackedBytes(limit);
   EXPECT_TRUE(in.formatLong());
   in.eval("a = settings_fn; c = parcluster; n = c.NumWorkers;");
   EXPECT_EQ(in.var("a").elementAs<double>(0), 5);
   if (!std::getenv("EIGENKLEID_WORKERS")) {
     EXPECT_EQ(in.var("n").elementAs<double>(0), 3);
   }
-  EigenKleid::setDefaultWorkers(0);
+  Eigenkleid::setDefaultWorkers(0);
 }
 
 }  // namespace

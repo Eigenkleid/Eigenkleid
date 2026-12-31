@@ -1,8 +1,8 @@
-// EigenKleid: the C interface for MEX files, on arrays that are converted at the start and the end of each call.
+// Eigenkleid: the C interface for MEX files, on arrays that are converted at the start and the end of each call.
 // SPDX-License-Identifier: MPL-2.0
-#include "EigenKleid/Mex.h"
+#include "Eigenkleid/Mex.h"
 
-#include "EigenKleid/mex/mex.h"
+#include "Eigenkleid/mex/mex.h"
 #include <cmath>
 #include <cstdarg>
 #include <cstdio>
@@ -13,9 +13,9 @@
 #include <unordered_set>
 #include <dlfcn.h>
 
-using EigenKleid::Array;
-using EigenKleid::ClassId;
-using EigenKleid::Error;
+using Eigenkleid::Array;
+using Eigenkleid::ClassId;
+using Eigenkleid::Error;
 using Dims = std::vector<mwSize>;
 
 // The data is in re and im (separate), or in ic (interleaved) after a function of that layout asked for it.
@@ -38,7 +38,7 @@ struct mxArray_tag {
 namespace {
 
 [[noreturn]] void fail(const std::string& msg, const std::string& id) {
-  throw Error(msg, EigenKleid::SourceLoc(), "EigenKleid:mex:" + id);
+  throw Error(msg, Eigenkleid::SourceLoc(), "Eigenkleid:mex:" + id);
 }
 
 struct Module {
@@ -53,7 +53,7 @@ struct Module {
 
 // The memory and the arrays that one call made and did not give away.
 struct Context {
-  EigenKleid::mex::Host* host;
+  Eigenkleid::mex::Host* host;
   Module* module;
   Context* outer;
   std::unordered_set<void*> blocks;
@@ -193,7 +193,7 @@ mxArray* fromArray(const Array& v) {
       T* x = static_cast<T*>(allocate(a->nzmax, sizeof(T)));
       mwIndex k = 0;
       for (Eigen::Index c = 0; c < m.outerSize(); ++c) {
-        for (typename EigenKleid::SparseStorage<T>::InnerIterator it(m, c); it; ++it, ++k) {
+        for (typename Eigenkleid::SparseStorage<T>::InnerIterator it(m, c); it; ++it, ++k) {
           a->ir[k] = mwIndex(it.row());
           x[k] = it.value();
         }
@@ -225,7 +225,7 @@ mxArray* fromArray(const Array& v) {
       v.visitArithmetic([&](auto tag) {
         using T = decltype(tag);
         const std::vector<T>& d = v.data<T>();
-        if constexpr (EigenKleid::internal::is_complex<T>::value) {
+        if constexpr (Eigenkleid::internal::is_complex<T>::value) {
           a->ic = allocate(d.size(), sizeof(T));
           std::memcpy(a->ic, d.data(), d.size() * sizeof(T));
         } else if (!d.empty()) {
@@ -244,7 +244,7 @@ mxArray* fromArray(const Array& v) {
 
 Array toArray(const mxArray* a) {
   if (!a) return Array();
-  EigenKleid::Dims dims(a->dims.begin(), a->dims.end());
+  Eigenkleid::Dims dims(a->dims.begin(), a->dims.end());
   const size_t n = count(a->dims);
   switch (a->kind) {
     case mxArray::Opaque:
@@ -271,8 +271,8 @@ Array toArray(const mxArray* a) {
             if (k >= a->nzmax || a->ir[k] >= a->dims[0]) fail("The sparse output has invalid indices", "badSparse");
             t.emplace_back(Eigen::Index(a->ir[k]), Eigen::Index(c), x[k]);
           }
-        EigenKleid::SparseStorage<T> m(dims[0], dims[1]);
-        EigenKleid::internal::assembleSparse(m, t);
+        Eigenkleid::SparseStorage<T> m(dims[0], dims[1]);
+        Eigenkleid::internal::assembleSparse(m, t);
         return Array::sparseFromMex(a->cls, std::move(m));
       };
       if (a->cls == ClassId::Logical) return build(uint8_t());
@@ -388,7 +388,7 @@ std::string formatted(const char* fmt, va_list args) {
 
 }  // namespace
 
-namespace EigenKleid {
+namespace Eigenkleid {
 namespace mex {
 
 std::vector<Array> call(const std::string& file, Host& host, const std::vector<Array>& args, int nargout) {
@@ -401,7 +401,7 @@ std::vector<Array> call(const std::string& file, Host& host, const std::vector<A
   struct Running {
     Context c;
     std::vector<mxArray*> inputs;
-    explicit Running(EigenKleid::mex::Host& h, Module& mod) : c{&h, &mod, t_context, {}, {}, false} {
+    explicit Running(Eigenkleid::mex::Host& h, Module& mod) : c{&h, &mod, t_context, {}, {}, false} {
       t_context = &c;
       ++mod.running;
     }
@@ -466,7 +466,7 @@ bool unload(const std::string& file) {
 }
 
 }  // namespace mex
-}  // namespace EigenKleid
+}  // namespace Eigenkleid
 
 // ---- the C interface ----
 
@@ -504,10 +504,10 @@ ClassId classOf(mxClassID id) {
 }
 
 mxArray* newArray(mxArray::Kind kind, ClassId cls, Dims dims, bool complex) {
-  if (complex && !EigenKleid::isFloatClass(cls)) fail("Complex integer arrays are not supported", "complexInteger");
+  if (complex && !Eigenkleid::isFloatClass(cls)) fail("Complex integer arrays are not supported", "complexInteger");
   double total = 1;
   for (mwSize d : dims) total *= double(d);
-  if (total > EigenKleid::maxElements() && kind != mxArray::Sparse)
+  if (total > Eigenkleid::maxElements() && kind != mxArray::Sparse)
     fail("The array exceeds the maximum array size", "sizeLimit");
   auto* a = new mxArray_tag;
   a->kind = kind;
@@ -596,7 +596,7 @@ std::vector<Array> callHost(int nlhs, int nrhs, mxArray* prhs[], const char* nam
 }
 mxArray* exceptionOf(const Error& e) {
   const std::string id =
-      e.identifier().empty() ? EigenKleid::internal::visibleId("EigenKleid:mex:error") : e.identifier();
+      e.identifier().empty() ? Eigenkleid::internal::visibleId("Eigenkleid:mex:error") : e.identifier();
   return track(fromArray(
       context().host->call("MException", {Array::chars(id), Array::chars("%s"), Array::chars(e.message())}, 1)[0]));
 }
@@ -663,7 +663,7 @@ mxArray* mxCreateCharMatrixFromStrings(mwSize m, const char** s) {
   std::vector<std::u16string> rows;
   size_t n = 0;
   for (mwSize k = 0; k < m; ++k) {
-    rows.push_back(EigenKleid::internal::utf8To16(s[k] ? s[k] : ""));
+    rows.push_back(Eigenkleid::internal::utf8To16(s[k] ? s[k] : ""));
     n = std::max(n, rows.back().size());
   }
   mxArray* a = newDense(ClassId::Char, {m == 1 && n == 0 ? 0 : m, n}, false);
@@ -712,10 +712,10 @@ mxClassID mxGetClassID(const mxArray* a) {
   return ids[size_t(checked(a)->cls)];
 }
 const char* mxGetClassName(const mxArray* a) {
-  return checked(a)->kind == mxArray::Opaque ? a->name.c_str() : EigenKleid::className(a->cls);
+  return checked(a)->kind == mxArray::Opaque ? a->name.c_str() : Eigenkleid::className(a->cls);
 }
 bool mxIsClass(const mxArray* a, const char* name) { return std::strcmp(mxGetClassName(a), name) == 0; }
-bool mxIsNumeric(const mxArray* a) { return EigenKleid::isNumericClass(checked(a)->cls); }
+bool mxIsNumeric(const mxArray* a) { return Eigenkleid::isNumericClass(checked(a)->cls); }
 bool mxIsDouble(const mxArray* a) { return checked(a)->cls == ClassId::Double; }
 bool mxIsSingle(const mxArray* a) { return checked(a)->cls == ClassId::Single; }
 bool mxIsInt8(const mxArray* a) { return checked(a)->cls == ClassId::Int8; }
@@ -873,7 +873,7 @@ int mxMakeArrayReal(mxArray* a) {
   return 1;
 }
 int mxMakeArrayComplex(mxArray* a) {
-  if (!EigenKleid::isFloatClass(checked(a)->cls)) return 0;
+  if (!Eigenkleid::isFloatClass(checked(a)->cls)) return 0;
   a->complex = true;
   toInterleaved(a);
   return 1;
@@ -883,7 +883,7 @@ int mxGetString(const mxArray* a, char* buf, mwSize n) {
   if (!n) return 1;
   buf[0] = '\0';
   if (!mxIsChar(a)) return 1;
-  const std::string s = EigenKleid::internal::utf16To8(static_cast<const char16_t*>(a->re), count(a->dims));
+  const std::string s = Eigenkleid::internal::utf16To8(static_cast<const char16_t*>(a->re), count(a->dims));
   const size_t k = std::min(s.size(), n - 1);
   std::memcpy(buf, s.data(), k);
   buf[k] = '\0';
@@ -891,7 +891,7 @@ int mxGetString(const mxArray* a, char* buf, mwSize n) {
 }
 char* mxArrayToString(const mxArray* a) {
   if (!mxIsChar(a)) return nullptr;
-  const std::string s = EigenKleid::internal::utf16To8(static_cast<const char16_t*>(a->re), count(a->dims));
+  const std::string s = Eigenkleid::internal::utf16To8(static_cast<const char16_t*>(a->re), count(a->dims));
   char* p = static_cast<char*>(mxMalloc(s.size() + 1));
   std::memcpy(p, s.c_str(), s.size() + 1);
   return p;
@@ -988,7 +988,7 @@ void mexErrMsgIdAndTxt(const char* id, const char* fmt, ...) {
   va_start(args, fmt);
   const std::string s = formatted(fmt, args);
   va_end(args);
-  throw Error(s, EigenKleid::SourceLoc(), id);
+  throw Error(s, Eigenkleid::SourceLoc(), id);
 }
 void mexWarnMsgTxt(const char* msg) { context().host->call("warning", {Array::chars("%s"), Array::chars(msg)}, 0); }
 void mexWarnMsgIdAndTxt(const char* id, const char* fmt, ...) {

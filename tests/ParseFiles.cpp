@@ -1,6 +1,6 @@
 // Parses .m files (or directory trees of them) and reports syntax errors.
 // SPDX-License-Identifier: MPL-2.0
-#include "EigenKleid/SyntaxParser.h"
+#include "Eigenkleid/SyntaxParser.h"
 
 #include <algorithm>
 #include <cctype>
@@ -12,7 +12,7 @@
 #include <sstream>
 
 namespace fs = std::filesystem;
-using namespace EigenKleid::syntax;
+using namespace Eigenkleid::syntax;
 
 namespace {
 
@@ -148,7 +148,7 @@ int main(int argc, char** argv) {
           for (const auto& m : c->methods)
             for (const auto& fn : m.functions) commands(*fn, cmds);
       }
-    } catch (EigenKleid::Error& e) {
+    } catch (Eigenkleid::Error& e) {
       error = std::to_string(e.loc().line) + ":" + std::to_string(e.loc().col) + "\t" + oneLine(e.message());
     } catch (std::exception& e) {
       error = "0:0\tinternal error: " + oneLine(e.what());

@@ -1,13 +1,13 @@
 // Interpreter<Config>: linear, integer and quadratic programs. The optima are known, or the test checks the optimality
 // conditions, which prove an optimum of a convex problem.
 // SPDX-License-Identifier: MPL-2.0
-#include "EigenKleid/IntegerProgram.h"
-#include "EigenKleid/Simplex.h"
+#include "Eigenkleid/IntegerProgram.h"
+#include "Eigenkleid/Simplex.h"
 #include "InterpTest.h"
 
 namespace {
 
-using Simplex = EigenKleid::internal::Simplex;
+using Simplex = Eigenkleid::internal::Simplex;
 
 constexpr const char helpers[] = R"(
 function ok = el_near(a, b), ok = isequal(size(a), size(b)) && all(abs(a(:) - b(:)) <= 1e-9 * (1 + abs(b(:)))); end
@@ -28,7 +28,7 @@ struct Programs : ::testing::Test {
   std::string errorOf(const std::string& code) {
     try {
       q.in.eval(code);
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return e.identifier();
     }
     return "";
@@ -210,12 +210,12 @@ TEST_F(Programs, IntegerLimitsAndGap) {
 }
 
 TEST_F(Programs, IntegerErrors) {
-  EXPECT_EQ(errorOf("intlinprog([1; 2], 3, [1 1], 1)"), "EigenKleid:intlinprog:badInput");
-  EXPECT_EQ(errorOf("intlinprog([1; 2], 1.5, [1 1], 1)"), "EigenKleid:intlinprog:badInput");
-  EXPECT_EQ(errorOf("intlinprog([1; 2], [1 1], [1 1], 1)"), "EigenKleid:intlinprog:badInput");
-  EXPECT_EQ(errorOf("intlinprog([1; Inf], 1, [1 1], 1)"), "EigenKleid:intlinprog:badInput");
-  EXPECT_EQ(errorOf("intlinprog([1; 2], 1, [1 1], 1, [], [], [], [], [1 2 3], o)"), "EigenKleid:intlinprog:badInput");
-  EXPECT_EQ(errorOf("intlinprog([1; 2], 1)"), "EigenKleid:intlinprog:badInput");
+  EXPECT_EQ(errorOf("intlinprog([1; 2], 3, [1 1], 1)"), "Eigenkleid:intlinprog:badInput");
+  EXPECT_EQ(errorOf("intlinprog([1; 2], 1.5, [1 1], 1)"), "Eigenkleid:intlinprog:badInput");
+  EXPECT_EQ(errorOf("intlinprog([1; 2], [1 1], [1 1], 1)"), "Eigenkleid:intlinprog:badInput");
+  EXPECT_EQ(errorOf("intlinprog([1; Inf], 1, [1 1], 1)"), "Eigenkleid:intlinprog:badInput");
+  EXPECT_EQ(errorOf("intlinprog([1; 2], 1, [1 1], 1, [], [], [], [], [1 2 3], o)"), "Eigenkleid:intlinprog:badInput");
+  EXPECT_EQ(errorOf("intlinprog([1; 2], 1)"), "Eigenkleid:intlinprog:badInput");
 }
 
 TEST_F(Programs, Quadratic) {
@@ -377,7 +377,7 @@ TEST_F(Programs, QuadraticWithoutCycles) {
 
 // The factors of a similar matrix go to the new solver; the old one makes new ones when it is used again.
 TEST_F(Programs, SolversShareTheirAnalysis) {
-  using Values = std::vector<EigenKleid::Array>;
+  using Values = std::vector<Eigenkleid::Array>;
   const auto value = [&](const char* code) { return q.in.eval(code); };
   value(
       "n = 80; P = spdiags(ones(n, 1) * [1 4 1], -1:1, n, n); C = speye(20, n); K = [P, C'; C, -speye(20)]; b = "
@@ -388,11 +388,11 @@ TEST_F(Programs, SolversShareTheirAnalysis) {
     a.insert(a.end(), old.begin(), old.end());
     return q.in.callLibrary("el_quasidefinite", a, 1).at(0);
   };
-  const auto solves = [&](const EigenKleid::Array& F, const char* K) {
+  const auto solves = [&](const Eigenkleid::Array& F, const char* K) {
     q.in.setVar("x", q.in.callLibrary("el_quasidefinite", {F, value("b")}, 1).at(0));
     yes("norm(" + std::string(K) + " * x - b) < 1e-10 * norm(b)");
   };
-  const EigenKleid::Array first = solver("K", {}), second = solver("L", {first}), third = solver("J", {second});
+  const Eigenkleid::Array first = solver("K", {}), second = solver("L", {first}), third = solver("J", {second});
   for (int pass = 0; pass < 2; ++pass) {
     solves(first, "K");
     solves(second, "L");
@@ -430,12 +430,12 @@ TEST_F(Programs, MessagesAndErrors) {
   q.out.clear();
   q.in.eval("x = linprog(1, [], [], [], [], 0, 1); x = quadprog(1, 1, [], [], [], [], [], [], [], o);");
   EXPECT_EQ(q.out, "\nOptimal solution found.\n\n");
-  EXPECT_EQ(errorOf("linprog(int8(-1), int8(1), int8(1))"), "EigenKleid:linprog:badInput");
-  EXPECT_EQ(errorOf("linprog([1; 2], [1 2 3], 1)"), "EigenKleid:linprog:badInput");
-  EXPECT_EQ(errorOf("linprog([1; 2], [1 2], [1; 2])"), "EigenKleid:linprog:badInput");
-  EXPECT_EQ(errorOf("linprog([1; NaN], [1 2], 1)"), "EigenKleid:linprog:badInput");
-  EXPECT_EQ(errorOf("quadprog([1 2 3], [1; 2])"), "EigenKleid:quadprog:badInput");
-  EXPECT_EQ(errorOf("quadprog(1i, 1)"), "EigenKleid:quadprog:badInput");
+  EXPECT_EQ(errorOf("linprog(int8(-1), int8(1), int8(1))"), "Eigenkleid:linprog:badInput");
+  EXPECT_EQ(errorOf("linprog([1; 2], [1 2 3], 1)"), "Eigenkleid:linprog:badInput");
+  EXPECT_EQ(errorOf("linprog([1; 2], [1 2], [1; 2])"), "Eigenkleid:linprog:badInput");
+  EXPECT_EQ(errorOf("linprog([1; NaN], [1 2], 1)"), "Eigenkleid:linprog:badInput");
+  EXPECT_EQ(errorOf("quadprog([1 2 3], [1; 2])"), "Eigenkleid:quadprog:badInput");
+  EXPECT_EQ(errorOf("quadprog(1i, 1)"), "Eigenkleid:quadprog:badInput");
 }
 
 // The bounds allow exactly one point. The slope of the dual objective is then 0 after the last bound flip, and a
@@ -452,8 +452,8 @@ TEST_F(Programs, OnlyOnePointIsAllowed) {
 struct SmallPrograms : ::testing::Test {
   static constexpr double inf = std::numeric_limits<double>::infinity();
   using Vec = Simplex::Vec;
-  EigenKleid::internal::rnd::Twister random{7};
-  int whole(int lo, int hi) { return int(EigenKleid::internal::rnd::integer(int64_t(lo), int64_t(hi), random)); }
+  Eigenkleid::internal::rnd::Twister random{7};
+  int whole(int lo, int hi) { return int(Eigenkleid::internal::rnd::integer(int64_t(lo), int64_t(hi), random)); }
   // The least value of a row between the bounds, and a point that has it.
   static Vec lowest(const Eigen::RowVectorXd& a, const Vec& lo, const Vec& hi) {
     return (a.transpose().array() > 0).select(lo, hi);
@@ -485,7 +485,7 @@ TEST_F(SmallPrograms, OnePointOrNone) {
 
 // Integer programs with tight limits or equations and many ties, against all points between the bounds.
 TEST_F(SmallPrograms, IntegerAgainstAllPoints) {
-  using EigenKleid::internal::BranchAndBound;
+  using Eigenkleid::internal::BranchAndBound;
   int without = 0;
   for (int t = 0; t < 6000; ++t) {
     const int n = whole(2, 3), m = whole(1, 3);
@@ -523,7 +523,7 @@ TEST_F(SmallPrograms, IntegerAgainstAllPoints) {
 
 // Random problems, many without bounds: each call ends, and no point of a box is better than the result.
 TEST_F(SmallPrograms, IntegerWithoutBounds) {
-  using EigenKleid::internal::IntegerProgram;
+  using Eigenkleid::internal::IntegerProgram;
   using Status = IntegerProgram::Status;
   int count[5] = {};
   for (int t = 0; t < 3000; ++t) {
@@ -625,9 +625,9 @@ TEST_F(Programs, NonlinearAtKinksOfConstraints) {
 }
 
 TEST(Simplex, ContinuesFromTheLastBasis) {
-  EigenKleid::internal::rnd::Twister g(5);
+  Eigenkleid::internal::rnd::Twister g(5);
   const auto whole = [&](int lo, int hi) {
-    return double(EigenKleid::internal::rnd::integer(int64_t(lo), int64_t(hi), g));
+    return double(Eigenkleid::internal::rnd::integer(int64_t(lo), int64_t(hi), g));
   };
   const double inf = std::numeric_limits<double>::infinity();
   size_t warm = 0, cold = 0;
@@ -721,15 +721,15 @@ TEST(Timer, ErrorsAndLateTasks) {
   const auto id = [&](const std::string& code) {
     try {
       q.in.eval(code);
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return e.identifier();
     }
     return std::string();
   };
-  EXPECT_EQ(id("t.Period = 0;"), "EigenKleid:timer:badInput");
-  EXPECT_EQ(id("t.ExecutionMode = 'x';"), "EigenKleid:timer:badInput");
-  EXPECT_EQ(id("set(t, 'no', 1);"), "EigenKleid:timer:badProperty");
-  EXPECT_EQ(id("t.StartDelay = 60; start(t); start(t);"), "EigenKleid:timer:alreadyRunning");
+  EXPECT_EQ(id("t.Period = 0;"), "Eigenkleid:timer:badInput");
+  EXPECT_EQ(id("t.ExecutionMode = 'x';"), "Eigenkleid:timer:badInput");
+  EXPECT_EQ(id("set(t, 'no', 1);"), "Eigenkleid:timer:badProperty");
+  EXPECT_EQ(id("t.StartDelay = 60; start(t); start(t);"), "Eigenkleid:timer:alreadyRunning");
 }
 
 // The functions of a program can have the names of methods of the class timer.

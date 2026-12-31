@@ -1,4 +1,4 @@
-// EigenKleid: tests of text patterns and of the functions that take a part of a text. The shapes and classes of the
+// Eigenkleid: tests of text patterns and of the functions that take a part of a text. The shapes and classes of the
 // results are those of RunMat.
 // SPDX-License-Identifier: MPL-2.0
 #include "InterpTest.h"
@@ -30,8 +30,8 @@ TEST(Pattern, PartsOfPatterns) {
              "matches(\"12\", digitsPattern(1, 2)) && ~matches(\"123\", digitsPattern(1, 2)) && matches(\"123\", "
              "digitsPattern(2, Inf))",
          });
-  EXPECT_EQ(c("digitsPattern(-1)"), "error EigenKleid:digitsPattern:InvalidArgument");
-  EXPECT_EQ(c("pattern(5)"), "error EigenKleid:pattern:InvalidArgument");
+  EXPECT_EQ(c("digitsPattern(-1)"), "error Eigenkleid:digitsPattern:InvalidArgument");
+  EXPECT_EQ(c("pattern(5)"), "error Eigenkleid:pattern:InvalidArgument");
 }
 
 TEST(Pattern, FunctionsOfTexts) {
@@ -76,7 +76,7 @@ TEST(Pattern, FunctionsOfTexts) {
           "isequal(matches({'a' 'b'}, {'b', 'c'}), [false true]) && matches('AB', 'ab', 'IgnoreCase', true)",
           "strcmp(replace('a.b', '.', '$1'), 'a$1b') && isequal(replace(\"a1\", d, \"$0\\\"), \"a$0\\\")",
       });
-  EXPECT_EQ(c("extract([\"a1\" \"b\"], d)"), "error EigenKleid:extract:InvalidArgument");
+  EXPECT_EQ(c("extract([\"a1\" \"b\"], d)"), "error Eigenkleid:extract:InvalidArgument");
 }
 
 TEST(Pattern, ClipsValuesOfArraysAndTables) {

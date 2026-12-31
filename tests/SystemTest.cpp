@@ -37,7 +37,7 @@ struct Folder : Classes {
 
 TEST(System, Input) {
   Folder c;
-  EXPECT_EQ(c("input('x')"), "error EigenKleid:input:noUser");
+  EXPECT_EQ(c("input('x')"), "error Eigenkleid:input:noUser");
   c.answer({"42", "hello w", "", "", "[1 2; 3 4];", "aa + 1", "1 +", "7", "y = 3", "b == 2"});
   EXPECT_EQ(c("input('n? ')"), "double 1x1 42");
   EXPECT_EQ(c("strcmp(input('s? ', 's'), 'hello w')"), "logical 1x1 1");
@@ -51,10 +51,10 @@ TEST(System, Input) {
   EXPECT_EQ(c("input('')"), "double 1x1 7");
   EXPECT_EQ(c("input('') + y"), "double 1x1 6");
   EXPECT_EQ(c("b = 2; input('')"), "logical 1x1 1");
-  EXPECT_EQ(c("input('')"), "error EigenKleid:input:end");
+  EXPECT_EQ(c("input('')"), "error Eigenkleid:input:end");
   EXPECT_EQ(c.asked, "n? s? v? ");
-  EXPECT_EQ(c("input('a', 'b')"), "error EigenKleid:input:badInput");
-  EXPECT_EQ(c("input(3)"), "error EigenKleid:input:badInput");
+  EXPECT_EQ(c("input('a', 'b')"), "error Eigenkleid:input:badInput");
+  EXPECT_EQ(c("input(3)"), "error Eigenkleid:input:badInput");
 }
 
 TEST(System, MenuAndKeyboard) {
@@ -80,7 +80,7 @@ TEST(System, Diary) {
   c.q.in.eval("diary on; fprintf('more\\n'); diary; fprintf('no\\n');");
   EXPECT_EQ(c.read("log.txt"), first + "more\n");
   EXPECT_EQ(c("[s, g] = diary; ~s && strcmp(f, g)"), "logical 1x1 1");
-  EXPECT_EQ(c("diary(fullfile(d, 'no', 'x'))"), "error EigenKleid:diary:cannotWrite");
+  EXPECT_EQ(c("diary(fullfile(d, 'no', 'x'))"), "error Eigenkleid:diary:cannotWrite");
   EXPECT_NE(c.q.out.find("no\n"), std::string::npos);
 }
 
@@ -119,7 +119,7 @@ TEST(System, Profile) {
              "isequal(size(q.Hierarchical), [0 "
              "1])",
          });
-  EXPECT_EQ(c("profile('foo')"), "error EigenKleid:profile:badAction");
+  EXPECT_EQ(c("profile('foo')"), "error Eigenkleid:profile:badAction");
 }
 
 TEST(System, Publish) {
@@ -145,8 +145,8 @@ TEST(System, Publish) {
       c("q = 0; publish(fullfile(d, 'page.m'), struct('evalCode', false, 'outputDir', fullfile(d, 'o'))); q == 0 && "
         "isfile(fullfile(d, 'o', 'page.html'))"),
       "logical 1x1 1");
-  EXPECT_EQ(c("publish(fullfile(d, 'none.m'))"), "error EigenKleid:publish:badInput");
-  EXPECT_EQ(c("publish(fullfile(d, 'page.m'), 'pdf')"), "error EigenKleid:publish:badInput");
+  EXPECT_EQ(c("publish(fullfile(d, 'none.m'))"), "error Eigenkleid:publish:badInput");
+  EXPECT_EQ(c("publish(fullfile(d, 'page.m'), 'pdf')"), "error Eigenkleid:publish:badInput");
 }
 
 #ifdef EIGENKLEID_WITH_ARCHIVES
@@ -172,8 +172,8 @@ TEST(System, TarFiles) {
   fs::permissions(c.path / "a.txt", fs::perms::owner_exec, fs::perm_options::add);
   c("tar('run.tar', 'a.txt'); untar('run.tar', 'run')");
   EXPECT_NE(fs::status(c.path / "run" / "a.txt").permissions() & fs::perms::owner_exec, fs::perms::none);
-  EXPECT_EQ(c("untar('none.tar')"), "error EigenKleid:untar:fileNotFound");
-  EXPECT_EQ(c("tar('w.tar', 'nofile')"), "error EigenKleid:tar:fileNotFound");
+  EXPECT_EQ(c("untar('none.tar')"), "error Eigenkleid:untar:fileNotFound");
+  EXPECT_EQ(c("tar('w.tar', 'nofile')"), "error Eigenkleid:tar:fileNotFound");
   EXPECT_FALSE(fs::exists(c.path / "w.tar"));
   // Names outside of the folder, and damaged files.
   const auto entry = [&](std::string name, char type, const std::string& data) {
@@ -197,7 +197,7 @@ TEST(System, TarFiles) {
   const auto put = [&](const std::string& s) { std::ofstream(c.path / "bad.tar", std::ios::binary) << s; };
   for (const char* name : {"../evil", "/evil", "s/../../evil"}) {
     put(entry(name, '0', "x"));
-    EXPECT_EQ(c("untar('bad.tar', 'r')"), "error EigenKleid:untar:badName") << name;
+    EXPECT_EQ(c("untar('bad.tar', 'r')"), "error Eigenkleid:untar:badName") << name;
   }
   EXPECT_FALSE(fs::exists(c.path / "evil"));
   put(entry("PaxHeader", 'x', "17 path=dir/name\n") + entry("short", '0', "pax") + entry("link", '2', ""));
@@ -207,9 +207,9 @@ TEST(System, TarFiles) {
   std::string broken = entry("a", '0', "data");
   broken[0] = 'b';
   put(broken);
-  EXPECT_EQ(c("untar('bad.tar', 'r')"), "error EigenKleid:archive:badData");
+  EXPECT_EQ(c("untar('bad.tar', 'r')"), "error Eigenkleid:archive:badData");
   put(entry("a", '0', std::string(2000, 'x')).substr(0, 1500));
-  EXPECT_EQ(c("untar('bad.tar', 'r')"), "error EigenKleid:archive:badData");
+  EXPECT_EQ(c("untar('bad.tar', 'r')"), "error Eigenkleid:archive:badData");
   c("cd('/')");
 }
 #endif
@@ -246,8 +246,8 @@ TEST(Source, FilesNameTheirLicense) {
                                   line == "/* SPDX-License-Identifier: MPL-2.0 */"));
     EXPECT_TRUE(found) << file << ": line 2 or 3 must be // SPDX-License-Identifier: MPL-2.0";
   };
-  check(root / "EigenKleid.h");
-  for (const char* folder : {"EigenKleid", "src", "cli", "tests", "bench", "fuzz"})
+  check(root / "Eigenkleid.h");
+  for (const char* folder : {"Eigenkleid", "src", "cli", "tests", "bench", "fuzz"})
     for (const auto& e : fs::recursive_directory_iterator(root / folder)) check(e.path());
   EXPECT_GT(count, 200u);
 }

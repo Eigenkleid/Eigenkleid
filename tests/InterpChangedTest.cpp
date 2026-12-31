@@ -20,7 +20,7 @@ class ChangedFiles : public ::testing::Test {
   std::string run(const std::string& code) {
     try {
       return interp::repr(q.in.eval(code));
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return "error " + e.identifier();
     }
   }
@@ -52,7 +52,7 @@ TEST_F(ChangedFiles, Functions) {
     EXPECT_EQ(run(all), now) << refresh;
   }
   std::filesystem::remove(dir / "el_f.m");
-  EXPECT_EQ(run("rehash; el_f()"), "error EigenKleid:UndefinedFunction");
+  EXPECT_EQ(run("rehash; el_f()"), "error Eigenkleid:UndefinedFunction");
 }
 
 TEST_F(ChangedFiles, WhichFile) {
@@ -126,7 +126,7 @@ TEST_F(ChangedFiles, StructClasses) {
   write("@ElBox/ElBox.m", "function o = ElBox(v), o = class(struct('a', v + 1), 'ElBox'); end\n");
   EXPECT_EQ(run("rehash; [get(ElBox(5)) get(x)]"), "double 1x2 60 50");
   write("@ElBox/ElBox.m", "function o = ElBox(v), o = class(struct('a', v, 'b', 2), 'ElBox'); end\n");
-  EXPECT_EQ(run("rehash; ElBox(5)"), "error EigenKleid:class:fieldMismatch");
+  EXPECT_EQ(run("rehash; ElBox(5)"), "error Eigenkleid:class:fieldMismatch");
   EXPECT_EQ(run("get(x)"), "double 1x1 50");
   EXPECT_EQ(run("global g; g = x; clear classes; y = ElBox(5); global g; [get(y) get(g)]"), "double 1x2 50 50");
 }

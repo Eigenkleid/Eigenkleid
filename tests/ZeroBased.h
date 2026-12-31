@@ -1,12 +1,12 @@
 // The default configuration with 0-based indices.
 // SPDX-License-Identifier: MPL-2.0
-#ifndef EigenKleid_ZeroBased_H
-#define EigenKleid_ZeroBased_H
+#ifndef Eigenkleid_ZeroBased_H
+#define Eigenkleid_ZeroBased_H
 
-#include "EigenKleid.h"
+#include "Eigenkleid.h"
 
 // Without the parts that do not run in the tests of this configuration.
-struct ZeroBased : EigenKleid::DefaultConfig {
+struct ZeroBased : Eigenkleid::DefaultConfig {
   static constexpr int indexBase = 0;
   static constexpr bool mex = false;
   static constexpr bool gpu = false;
@@ -14,7 +14,7 @@ struct ZeroBased : EigenKleid::DefaultConfig {
   static constexpr bool audio = false;
 };
 
-namespace EigenKleid {
+namespace Eigenkleid {
 namespace internal {
 
 // The operators and the linear algebra never use an index of the language, and compiling them again takes long: the
@@ -43,6 +43,6 @@ EIGENKLEID_LEAVE_OUT(Programming)
 #undef EIGENKLEID_LEAVE_OUT
 
 }  // namespace internal
-}  // namespace EigenKleid
+}  // namespace Eigenkleid
 
-#endif  // EigenKleid_ZeroBased_H
+#endif  // Eigenkleid_ZeroBased_H

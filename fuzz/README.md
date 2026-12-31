@@ -22,7 +22,7 @@ see compressed and swapped memory; `tests/external/limited.py` counts it.
 
 ## The host
 
-The library uses files, the environment and processes only through `EigenKleid::host` (`EigenKleid/Host.h`). A normal build
+The library uses files, the environment and processes only through `Eigenkleid::host` (`Eigenkleid/Host.h`). A normal build
 has only other names for the functions of the C++ library there. The fuzz build selects `FuzzHost.h` with the macro
 `EIGENKLEID_HOST_HEADER`:
 
@@ -30,7 +30,7 @@ has only other names for the functions of the C++ library there. The fuzz build 
   through `..` and links, are refused, so an input cannot read the files of the user, and results do not depend on them.
 - The environment has only a few fixed variables. `cd` changes a folder of the programs, not that of the process.
 - Everything that writes, deletes, renames, changes the environment, starts a process, loads a MEX file or opens a sound
-  device ends with the error `EigenKleid:host:refused`.
+  device ends with the error `Eigenkleid:host:refused`.
 
 A function of `std::filesystem` that `FuzzHost.h` does not have cannot be used by the library in the fuzz build. The tests
 `FuzzConfig*` check the shim, the source code and the symbols of the compiled library.

@@ -30,13 +30,13 @@ struct FuzzConfigTest : ::testing::Test {
   // The identifier of the error that ends the program; empty without one.
   std::string run(const std::string& code) {
     fixture.reset();
-    EigenKleid::Interpreter<FuzzConfig> in;
+    Eigenkleid::Interpreter<FuzzConfig> in;
     in.setOutput([](const std::string&, bool) {});
     in.addPath(root.string());
     in.setInstallFolder(root.string());
     try {
       in.eval(code);
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return e.identifier().empty() ? e.message() : e.identifier();
     }
     return "";
@@ -51,7 +51,7 @@ struct FuzzConfigTest : ::testing::Test {
   }
 };
 
-const char* const refused = "EigenKleid:host:refused";
+const char* const refused = "Eigenkleid:host:refused";
 
 TEST_F(FuzzConfigTest, ProgramsReadTheFixtures) {
   for (const std::string code :
@@ -103,7 +103,7 @@ TEST_F(FuzzConfigTest, ProgramsChangeNothing) {
 #ifdef EIGENKLEID_WITH_ARCHIVES
   EXPECT_EQ(run("unzip('archive.zip')"), refused);
 #else
-  EXPECT_EQ(run("unzip('archive.zip')"), "EigenKleid:archive:notAvailable");  // it reads the archive first
+  EXPECT_EQ(run("unzip('archive.zip')"), "Eigenkleid:archive:notAvailable");  // it reads the archive first
 #endif
   // The error of a cleanup task is only a warning.
   EXPECT_EQ(run("c = onCleanup(@() delete('text.txt')); clear c"), "");
@@ -154,8 +154,8 @@ TEST_F(FuzzConfigTest, SeedsRun) {
 TEST_F(FuzzConfigTest, WorkersAreFew) {
   EXPECT_EQ(run("parpool(4); s = 0; parfor k = 1:9, s = s + k; end, assert(s == 45)"), "");
   EXPECT_EQ(run("p = gcp; assert(p.NumWorkers == 2)"), "");
-  EXPECT_EQ(run("parpool(5)"), "EigenKleid:parpool:tooMany");
-  EXPECT_EQ(run("parpool(1); for k = 1:99, parfeval(@() pause(9), 0); end"), "EigenKleid:parfeval:tooMany");
+  EXPECT_EQ(run("parpool(5)"), "Eigenkleid:parpool:tooMany");
+  EXPECT_EQ(run("parpool(1); for k = 1:99, parfeval(@() pause(9), 0); end"), "Eigenkleid:parfeval:tooMany");
 }
 
 // Every other use of the host in the library would be a way around the shim.

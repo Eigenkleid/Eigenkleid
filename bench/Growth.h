@@ -1,7 +1,7 @@
 // Decides from the measured times of a benchmark whether it scales worse than its expected class.
 // SPDX-License-Identifier: MPL-2.0
-#ifndef EigenKleid_Growth_H
-#define EigenKleid_Growth_H
+#ifndef Eigenkleid_Growth_H
+#define Eigenkleid_Growth_H
 
 #include <algorithm>
 #include <cmath>
@@ -51,4 +51,4 @@ inline Growth growthOf(Order expected, const std::map<double, double>& timeBySiz
 
 }  // namespace bench
 
-#endif  // EigenKleid_Growth_H
+#endif  // Eigenkleid_Growth_H

@@ -1,4 +1,4 @@
-// EigenKleid: compiles elementwise functions, reductions, sorting, sets, statistics and bit functions.
+// Eigenkleid: compiles elementwise functions, reductions, sorting, sets, statistics and bit functions.
 // SPDX-License-Identifier: MPL-2.0
 #include "Instantiate.h"
 

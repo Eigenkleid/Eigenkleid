@@ -1,4 +1,4 @@
-// Tests of the operators new and delete of EigenKleid::small_blocks.
+// Tests of the operators new and delete of Eigenkleid::small_blocks.
 // SPDX-License-Identifier: MPL-2.0
 #include <gtest/gtest.h>
 
@@ -12,7 +12,7 @@
 #include <thread>
 #include <vector>
 
-#include "EigenKleid/SmallBlocks.h"
+#include "Eigenkleid/SmallBlocks.h"
 
 namespace {
 
@@ -45,10 +45,10 @@ void drop(const Piece& p) {
 
 TEST(SmallBlocks, ReportWhetherTheyWork) {
 #ifdef EIGENKLEID_SMALL_BLOCKS
-  EXPECT_TRUE(EigenKleid::smallBlocksActive());
-  EXPECT_TRUE(EigenKleid::smallBlocksActive());
+  EXPECT_TRUE(Eigenkleid::smallBlocksActive());
+  EXPECT_TRUE(Eigenkleid::smallBlocksActive());
 #else
-  EXPECT_FALSE(EigenKleid::smallBlocksActive());
+  EXPECT_FALSE(Eigenkleid::smallBlocksActive());
 #endif
 }
 
@@ -120,7 +120,7 @@ TEST(SmallBlocks, LimitForEachThread) {
     for (size_t n = 1; n < 400; ++n) {
       std::vector<std::vector<char>> v(300, std::vector<char>(n));
     }
-    kept = EigenKleid::smallBlocksKept();
+    kept = Eigenkleid::smallBlocksKept();
   }).join();
   EXPECT_LE(kept, 128u * 16u);
 #if defined(EIGENKLEID_SMALL_BLOCKS) && defined(__cpp_sized_deallocation)

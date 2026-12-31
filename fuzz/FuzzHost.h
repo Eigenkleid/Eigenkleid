@@ -1,9 +1,9 @@
-// EigenKleid::host of the fuzz build: it reads the files of one folder, and refuses what changes or starts something.
+// Eigenkleid::host of the fuzz build: it reads the files of one folder, and refuses what changes or starts something.
 // SPDX-License-Identifier: MPL-2.0
-#ifndef EigenKleid_FuzzHost_H
-#define EigenKleid_FuzzHost_H
+#ifndef Eigenkleid_FuzzHost_H
+#define Eigenkleid_FuzzHost_H
 
-#include "EigenKleid/Token.h"
+#include "Eigenkleid/Token.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -17,7 +17,7 @@
 #include <utility>
 #include <vector>
 
-namespace EigenKleid {
+namespace Eigenkleid {
 namespace host {
 
 constexpr bool mexFiles = false;
@@ -25,7 +25,7 @@ constexpr bool audioDevices = false;
 constexpr bool network = false;
 
 [[noreturn]] inline void refuse(const std::string& what) {
-  throw Error("The host does not let a program " + what, SourceLoc(), "EigenKleid:host:refused");
+  throw Error("The host does not let a program " + what, SourceLoc(), "Eigenkleid:host:refused");
 }
 
 // What programs can see. The program that uses the library sets it before the first interpreter exists.
@@ -237,6 +237,6 @@ inline int openFolder(const char* name) {
 [[noreturn]] inline char* mkdtemp(char*) { refuse("make a folder"); }
 
 }  // namespace host
-}  // namespace EigenKleid
+}  // namespace Eigenkleid
 
-#endif  // EigenKleid_FuzzHost_H
+#endif  // Eigenkleid_FuzzHost_H

@@ -3,7 +3,7 @@
 #include "InterpTest.h"
 
 #ifdef EIGENKLEID_EXTERN_TEMPLATES
-EIGENKLEID_EXTERN_INTERPRETER(EigenKleid::MinimalConfig)
+EIGENKLEID_EXTERN_INTERPRETER(Eigenkleid::MinimalConfig)
 #endif
 
 namespace {
@@ -32,7 +32,7 @@ TEST(Interp, StatisticsNotAsOctave) {
   EXPECT_EQ(run("movmin(int8([5 9 4]), 3, 'Endpoints', 'fill')"), "int8 1x3 5 4 4");
   EXPECT_EQ(run("[r, p] = corrcoef([1 2 3 4], [2 4 6 8]); p"), "double 2x2 1 0 0 1");
   EXPECT_EQ(run("rescale([1 2 5], 'inputmin', 3, 'inputmax', 2)"), "error");
-  EXPECT_EQ(run("try, quantile(1:3, 2.5); catch e, r = strcmp(e.identifier, 'EigenKleid:quantile:badInput'); end; r"),
+  EXPECT_EQ(run("try, quantile(1:3, 2.5); catch e, r = strcmp(e.identifier, 'Eigenkleid:quantile:badInput'); end; r"),
             "logical 1x1 1");
 }
 
@@ -76,7 +76,7 @@ TEST(Interp, NumericNotAsOctave) {
   EXPECT_EQ(run("cumsum(sparse([1 0 2]), 'reverse')"), "sparse double 1x3 3 2 2");
   EXPECT_EQ(run("max([1 2 3], 2, 2)"), "error");
   EXPECT_EQ(run("inv(int8(2))"), "error");
-  EXPECT_EQ(run("try, bitcmp(1, 65); catch e, r = strcmp(e.identifier, 'EigenKleid:bitcmp:badBit'); end; r"),
+  EXPECT_EQ(run("try, bitcmp(1, 65); catch e, r = strcmp(e.identifier, 'Eigenkleid:bitcmp:badBit'); end; r"),
             "logical 1x1 1");
 }
 
@@ -92,7 +92,7 @@ TEST(Interp, ImagesNotAsOctave) {
   EXPECT_EQ(run("f = im2frame(uint8([1 2]), [0 0 0; 1 1 1]); f.cdata"), "uint8 1x2 1 2");
   EXPECT_EQ(run("isequal(colormap(), parula(256), colormap('parula'))"), "logical 1x1 1");
   EXPECT_EQ(run("p = parula(); isequal(size(p), [256 3]) && all(p(:) >= 0 & p(:) <= 1)"), "logical 1x1 1");
-  EXPECT_EQ(run("try, bone('foo'); catch e, r = strcmp(e.identifier, 'EigenKleid:bone:badInput'); end; r"),
+  EXPECT_EQ(run("try, bone('foo'); catch e, r = strcmp(e.identifier, 'Eigenkleid:bone:badInput'); end; r"),
             "logical 1x1 1");
 }
 
@@ -124,8 +124,8 @@ TEST(Interp, SparseLarge) {
   try {
     q.in.eval("full(S)");
     ADD_FAILURE() << "full of a 10^12 element matrix must fail";
-  } catch (const EigenKleid::Error& e) {
-    EXPECT_EQ(e.identifier(), "EigenKleid:array:SizeLimitExceeded");
+  } catch (const Eigenkleid::Error& e) {
+    EXPECT_EQ(e.identifier(), "Eigenkleid:array:SizeLimitExceeded");
   }
 }
 
@@ -180,12 +180,12 @@ TEST(Interp, SparseErrors) {
                            "reshape(1:3, 3)",
                            "[a, b, c] = size(ones(2, 3), 1:4)"}) {
     Quiet q;
-    EXPECT_THROW(q.in.eval(code), EigenKleid::Error) << code;
+    EXPECT_THROW(q.in.eval(code), Eigenkleid::Error) << code;
   }
   Quiet q;
   q.in.eval("function f(x)\n  arguments\n    x {mustBeNonsparse}\n  end\nend\n");
   EXPECT_NO_THROW(q.in.eval("f(eye(2))"));
-  EXPECT_THROW(q.in.eval("f(speye(2))"), EigenKleid::Error);
+  EXPECT_THROW(q.in.eval("f(speye(2))"), Eigenkleid::Error);
 }
 
 // pcg and gmres: warnings, argument errors, singular preconditioners and complex function handles.
@@ -222,14 +222,14 @@ TEST(Interp, IterativeSolvers) {
         "pcg(eye(2), ones(2, 1), 1e-6, 5, [], [], ones(3, 1))", "pcg(@(v) [v; v], ones(2, 1))",
         "gmres(eye(3), ones(3, 1), 0)", "pcg({1}, ones(2, 1))", "pcg(eye(2))",
         "gmres(eye(2), ones(2, 1), [], 1e-6, 5, [], [], [], 1)", "[a, b, c, d, e, f] = pcg(eye(2), ones(2, 1))"})
-    EXPECT_THROW(in.eval(code), EigenKleid::Error) << code;
+    EXPECT_THROW(in.eval(code), Eigenkleid::Error) << code;
   try {
     in.eval("pcg(eye(3), ones(4, 1))");
-  } catch (const EigenKleid::Error& e) {
-    EXPECT_EQ(e.identifier(), "EigenKleid:pcg:nonSquareMatrix");
+  } catch (const Eigenkleid::Error& e) {
+    EXPECT_EQ(e.identifier(), "Eigenkleid:pcg:nonSquareMatrix");
   }
   // The minimal configuration has the solvers for real matrices.
-  EigenKleid::Interpreter<EigenKleid::MinimalConfig> m;
+  Eigenkleid::Interpreter<Eigenkleid::MinimalConfig> m;
   m.setOutput([](const std::string&, bool) {});
   EXPECT_NEAR(m.eval("x = pcg([4 1; 1 3], [1; 2], 1e-12, 10); x(2)").scalarDouble(), 7.0 / 11.0, 1e-10);
   EXPECT_NEAR(m.eval("x = gmres([4 1; 2 3], [1; 2], [], 1e-12); x(2)").scalarDouble(), 0.6, 1e-10);
@@ -261,8 +261,8 @@ TEST(Interp, Bicgstab) {
                            "bicgstab(eye(2), ones(2, 1), 1e-6, -1)", "bicgstab(eye(2), ones(2, 1), 'a')",
                            "bicgstab(eye(2), ones(2, 1), 1e-6, 5, [], [], ones(3, 1))",
                            "bicgstab(eye(2), ones(2, 1), 1e-6, 5, [], [], [], 1)"})
-    EXPECT_THROW(run_or_throw(code), EigenKleid::Error) << code;
-  EigenKleid::Interpreter<EigenKleid::MinimalConfig> m;
+    EXPECT_THROW(run_or_throw(code), Eigenkleid::Error) << code;
+  Eigenkleid::Interpreter<Eigenkleid::MinimalConfig> m;
   m.setOutput([](const std::string&, bool) {});
   EXPECT_NEAR(m.eval("x = bicgstab([4 1; 2 3], [1; 2], 1e-12, 10); x(2)").scalarDouble(), 0.6, 1e-10);
 }
@@ -313,17 +313,17 @@ TEST(Interp, Eigs) {
                            "eigs(speye(4), 2, 'lm', 'NotAnOption', 1)", "eigs(@(x) x)", "eigs(speye(4), ones(3), 2)",
                            "eigs(speye(4), 2, [1 2])", "eigs(speye(30), 2, 'lm', 'StartVector', ones(3, 1))",
                            "[a, b, c, d] = eigs(speye(4))", "eigs(speye(30), 2, 'lm', 'Tolerance', -1)"})
-    EXPECT_THROW(run_or_throw(code), EigenKleid::Error) << code;
+    EXPECT_THROW(run_or_throw(code), Eigenkleid::Error) << code;
   try {
     run_or_throw("eigs(eye(5), 6)");
-  } catch (const EigenKleid::Error& e) {
-    EXPECT_EQ(e.identifier(), "EigenKleid:eigs:kTooLarge");
+  } catch (const Eigenkleid::Error& e) {
+    EXPECT_EQ(e.identifier(), "Eigenkleid:eigs:kTooLarge");
   }
   // The minimal configuration solves real symmetric problems.
-  EigenKleid::Interpreter<EigenKleid::MinimalConfig> m;
+  Eigenkleid::Interpreter<Eigenkleid::MinimalConfig> m;
   m.setOutput([](const std::string&, bool) {});
   EXPECT_NEAR(m.eval("d = eigs([2 -1 0; -1 2 -1; 0 -1 2], 1); d").scalarDouble(), 2 + std::sqrt(2.0), 1e-12);
-  EXPECT_THROW(m.eval("d = eigs([1 2; 3 4], 1);"), EigenKleid::Error);
+  EXPECT_THROW(m.eval("d = eigs([1 2; 3 4], 1);"), Eigenkleid::Error);
 }
 
 // ilu: zero pivots, udiag, options.
@@ -351,7 +351,7 @@ TEST(Interp, Ilu) {
                            "ilu(speye(2), struct('droptol', -1))", "ilu(speye(2), struct('milu', 'diag'))",
                            "ilu(speye(2), struct('thresh', 2))", "ilu(speye(2), struct('udiag', 3))",
                            "ilu(speye(2), struct('bogus', 1))", "ilu(speye(2), 5)", "[a, b, c, d] = ilu(speye(2))"})
-    EXPECT_THROW(run_or_throw(code), EigenKleid::Error) << code;
+    EXPECT_THROW(run_or_throw(code), Eigenkleid::Error) << code;
 }
 
 // gallery: matrices and options that Octave does not have, and properties of the random families.
@@ -378,7 +378,7 @@ TEST(Interp, Gallery) {
   EXPECT_EQ(run("A = gallery('toeppd', 6); all(eig(A) > -1e-12)"), "logical 1x1 1");
   for (const char* code : {"gallery()", "gallery(4)", "gallery('orthog', 4, 6)", "gallery('randsvd', 4, 0.5)",
                            "gallery('house', [1 2])", "gallery('cauchy', 1:3, 1:2)", "[a, b] = gallery('minij', 3)"})
-    EXPECT_THROW(run_or_throw(code), EigenKleid::Error) << code;
+    EXPECT_THROW(run_or_throw(code), Eigenkleid::Error) << code;
 }
 
 // The generalized eigenvalue problem with a singular second matrix has infinite eigenvalues.
@@ -423,7 +423,7 @@ TEST(Interp, QrChol) {
        {"qr(magic(3), 2)", "qr(ones(2, 2, 2))", "[a, b, c, d] = qr(magic(3))", "chol(sparse([1 2; 3 4]))",
         "chol(sparse(ones(2, 3)))", "chol(speye(2), 'foo')", "isbanded(magic(3), 1.5, 0)", "isdiag(int32([1 0; 0 1]))",
         "istriu(int8(1))", "istril(uint16(1))"})
-    EXPECT_THROW(run_or_throw(code), EigenKleid::Error) << code;
+    EXPECT_THROW(run_or_throw(code), Eigenkleid::Error) << code;
 }
 
 // expm of a sparse matrix is sparse and equals the dense exponential.
@@ -436,7 +436,7 @@ TEST(Interp, SparseExpm) {
             "logical 1x1 1");
   EXPECT_EQ(run("P = expm(sparse(3, 3)); [issparse(P), isequal(full(P), eye(3))]"), "logical 1x2 1 1");
   for (const char* code : {"expm(sparse(2, 3))", "expm(int8(1))", "expm(1, 2)"})
-    EXPECT_THROW(run_or_throw(code), EigenKleid::Error) << code;
+    EXPECT_THROW(run_or_throw(code), Eigenkleid::Error) << code;
 }
 
 TEST(Interp, ConvexHull) {
@@ -454,9 +454,9 @@ TEST(Interp, ConvexHull) {
                  "all((G - t(1, :)) * n' < 1e-12) && t(1, :) * n' > 0; end; ok",
                  "isequal(sortrows(sort(convhulln([0 0; 1 0; 0 1; .2 .2]), 2)), [1 2; 1 3; 2 3])",
              });
-  EXPECT_EQ(c("convhull([0 1 2], [0 1 2])"), "error EigenKleid:convhull:degenerate");
-  EXPECT_EQ(c("convhull(zeros(9, 1), rand(9, 1), rand(9, 1))"), "error EigenKleid:convhull:degenerate");
-  EXPECT_EQ(c("convhull([0 1 NaN], [0 1 0])"), "error EigenKleid:convhull:badInput");
+  EXPECT_EQ(c("convhull([0 1 2], [0 1 2])"), "error Eigenkleid:convhull:degenerate");
+  EXPECT_EQ(c("convhull(zeros(9, 1), rand(9, 1), rand(9, 1))"), "error Eigenkleid:convhull:degenerate");
+  EXPECT_EQ(c("convhull([0 1 NaN], [0 1 0])"), "error Eigenkleid:convhull:badInput");
 }
 
 TEST(Interp, Decomposition) {
@@ -482,9 +482,9 @@ TEST(Interp, Decomposition) {
           "isa(decomposition(single(A)) \\ b, 'single')",
           "isIllConditioned(decomposition(hilb(15))) && ~isIllConditioned(decomposition(A))",
       });
-  EXPECT_EQ(c("decomposition(-H, 'chol')"), "error EigenKleid:decomposition:notPositiveDefinite");
-  EXPECT_EQ(c("decomposition(R, 'lu')"), "error EigenKleid:decomposition:notSquare");
-  EXPECT_EQ(c("decomposition(A) \\ [1; 2]"), "error EigenKleid:dimagree");
+  EXPECT_EQ(c("decomposition(-H, 'chol')"), "error Eigenkleid:decomposition:notPositiveDefinite");
+  EXPECT_EQ(c("decomposition(R, 'lu')"), "error Eigenkleid:decomposition:notSquare");
+  EXPECT_EQ(c("decomposition(A) \\ [1; 2]"), "error Eigenkleid:dimagree");
   EXPECT_EQ(c("decomposition(A, 'foo')").substr(0, 5), "error");
   EXPECT_EQ(c("decomposition(A) + 1").substr(0, 5), "error");
 }
@@ -525,9 +525,9 @@ TEST(Interp, SolversAndGeometry) {
           "near(round(fresnelc([0.5 1 2]), 4), [0.4923 0.7799 0.4883])",
       });
   EXPECT_EQ(c("delaunay([0 1], [0 1])").substr(0, 5), "error");
-  EXPECT_EQ(c("cast(1, 'foo', 2)"), "error EigenKleid:cast:badOption");
-  EXPECT_EQ(c("svd(1, 'foo')"), "error EigenKleid:svd:badOption");
-  EXPECT_EQ(c("orderfields(struct('a', 1), {'b'})"), "error EigenKleid:orderfields:badNames");
+  EXPECT_EQ(c("cast(1, 'foo', 2)"), "error Eigenkleid:cast:badOption");
+  EXPECT_EQ(c("svd(1, 'foo')"), "error Eigenkleid:svd:badOption");
+  EXPECT_EQ(c("orderfields(struct('a', 1), {'b'})"), "error Eigenkleid:orderfields:badNames");
 }
 
 TEST(Interp, SplineFunctions) {
@@ -574,7 +574,7 @@ TEST(Interp, SplineFunctions) {
                           "spapi([0 0 0 1 2 2 2], [0 .1 .2 .3], 1:4)", "spapi([0 0 0 1 1 1], [0 1 1], 1:2)",
                           "fnplt(mkpp([0 1], ones(4, 1), 4))"}) {
     const std::string code = bad;
-    EXPECT_EQ(c(code), "error EigenKleid:" + code.substr(0, code.find('(')) + ":badInput") << code;
+    EXPECT_EQ(c(code), "error Eigenkleid:" + code.substr(0, code.find('(')) + ":badInput") << code;
   }
 }
 
@@ -769,7 +769,7 @@ TEST(Interp, SparseLuFactors) {
   EXPECT_TRUE(isTrue("A = gallery('poisson', 30); [L, U, P, Q] = lu(A); [K, V, P] = lu(A); nnz(L) < 0.7 * nnz(K)"));
   for (const char* bad :
        {"lu(S, 2)", "lu(S, -1)", "lu(S, NaN)", "lu(S, [])", "lu(S, 1, 1)", "[a, b, c, d] = lu(eye(2))"})
-    EXPECT_THROW(in.eval(bad), EigenKleid::Error) << bad;
+    EXPECT_THROW(in.eval(bad), Eigenkleid::Error) << bad;
 }
 
 TEST(Interp, GraphicsWithoutDisplay) {
@@ -802,12 +802,12 @@ TEST(Interp, GraphicsWithoutDisplay) {
           "== 2",
           "try, x = 1:3; x(2) = containers.Map; ok = false; catch e, ok = true; end; ok",
           "try, quiver(1:2, 3, eye(2), eye(2)); ok = false; catch e, ok = strcmp(e.identifier, "
-          "'EigenKleid:quiver:badInput'); end; ok",
+          "'Eigenkleid:quiver:badInput'); end; ok",
           "n = figure(41); m = figure(42); set(groot, 'CurrentFigure', 41); ok = isequal(gcf, n); delete([n m]); ok",
           "try, set(groot, 'CurrentFigure', 77); ok = false; catch e, ok = true; end; ok",
           "close(f); ~ishandle(f) && isempty(findall(groot, 'Type', 'figure'))",
           "try, print('-dpng', 'x.png'); ok = false; catch e, ok = strcmp(e.identifier, "
-          "'EigenKleid:graphics:noDisplay'); end; ok",
+          "'Eigenkleid:graphics:noDisplay'); end; ok",
       });
 }
 
@@ -837,20 +837,24 @@ TEST(Interp, GraphicsInFiles) {
           "set(p(1), 'ButtonDownFcn', @(varargin) 1); lastwarn(''); hgsave(p(1), f); b = get(hgload(f), "
           "'ButtonDownFcn'); isempty(lastwarn) && b(2, 3) == 1",
           "function el_ownCallback(varargin), end; set(p(1), 'ButtonDownFcn', @el_ownCallback); hgsave(p(1), f); [~, "
-          "i] = lastwarn; strcmp(i, 'EigenKleid:hgsave:notStored') && isempty(get(hgload(f), 'ButtonDownFcn'))",
+          "i] = lastwarn; strcmp(i, 'Eigenkleid:hgsave:notStored') && isempty(get(hgload(f), 'ButtonDownFcn'))",
       });
-  EXPECT_EQ(c("save([f '.fig'], 'f', '-mat'); hgload(f)"), "error EigenKleid:hgload:badFile");
+  EXPECT_EQ(c("save([f '.fig'], 'f', '-mat'); hgload(f)"), "error Eigenkleid:hgload:badFile");
   // A figure file from before the project was renamed. old-name
   EXPECT_EQ(
       c("g = figure; plot(1:3, [4 5 6]); hgsave(g, f); s = load([f '.fig'], '-mat'); EigenLabObjects = "  // old-name
-        "s.EigenKleidObjects; save([f '.fig'], 'EigenLabObjects'); close(g); g = hgload(f); k = findobj(g, "  // old-name
+        "s.EigenkleidObjects; save([f '.fig'], 'EigenLabObjects'); close(g); g = hgload(f); k = findobj(g, "  // old-name
         "'Type', 'line'); r = isequal(k.YData, [4 5 6]); close(g); r"),
       "logical 1x1 1");
-  EXPECT_EQ(c("EigenKleidObjects = {struct('Type', 'line')}; save([f '.fig'], 'EigenKleidObjects'); hgload(f)"),
-            "error EigenKleid:hgload:badFile");
-  EXPECT_EQ(c("delete([f '.fig']); hgload(f)"), "error EigenKleid:hgload:fileNotFound");
-  EXPECT_EQ(c("hgsave(groot, f)"), "error EigenKleid:hgsave:badInput");
-  EXPECT_EQ(c("savefig(x, f)"), "error EigenKleid:savefig:badInput");
+  EXPECT_EQ(c("g = figure; plot(1:3, [4 5 6]); hgsave(g, f); s = load([f '.fig'], '-mat'); EigenKleidObjects = "
+              "s.EigenkleidObjects; save([f '.fig'], 'EigenKleidObjects'); close(g); g = hgload(f); k = findobj(g, "
+              "'Type', 'line'); r = isequal(k.YData, [4 5 6]); close(g); r"),
+            "logical 1x1 1");
+  EXPECT_EQ(c("EigenkleidObjects = {struct('Type', 'line')}; save([f '.fig'], 'EigenkleidObjects'); hgload(f)"),
+            "error Eigenkleid:hgload:badFile");
+  EXPECT_EQ(c("delete([f '.fig']); hgload(f)"), "error Eigenkleid:hgload:fileNotFound");
+  EXPECT_EQ(c("hgsave(groot, f)"), "error Eigenkleid:hgsave:badInput");
+  EXPECT_EQ(c("savefig(x, f)"), "error Eigenkleid:savefig:badInput");
 }
 
 // Octave has these functions only in a package. The numbers are from SciPy 1.18.1.
@@ -887,13 +891,13 @@ TEST(Interp, FilterDesign) {
           "isequal(zp2sos([], 0.5, 2), [2 0 0 1 -0.5 0]) && isequal(tf2sos(3, 1), [3 0 0 1 0 0])",
           "[b, a] = zp2tf([], [-1; -2], 3); isequal(b, [0 0 3]) && isequal(a, [1 3 2])",
       });
-  EXPECT_EQ(c("butter(uint16(1), 0.5)"), "error EigenKleid:butter:badInput");
-  EXPECT_EQ(c("butter(2, 1)"), "error EigenKleid:butter:badInput");
-  EXPECT_EQ(c("butter(2, [0.5 0.2])"), "error EigenKleid:butter:badInput");
-  EXPECT_EQ(c("butter(2, 0.5, 'stop')"), "error EigenKleid:butter:badInput");
-  EXPECT_EQ(c("buttord(uint8(1), 2, 1, 40, 's')"), "error EigenKleid:buttord:badInput");
-  EXPECT_EQ(c("buttord([0.1 0.4], [0.2 0.5], 1, 40)"), "error EigenKleid:buttord:badInput");
-  EXPECT_EQ(c("zp2sos([], [1i; 2], 1)"), "error EigenKleid:zp2sos:badInput");
+  EXPECT_EQ(c("butter(uint16(1), 0.5)"), "error Eigenkleid:butter:badInput");
+  EXPECT_EQ(c("butter(2, 1)"), "error Eigenkleid:butter:badInput");
+  EXPECT_EQ(c("butter(2, [0.5 0.2])"), "error Eigenkleid:butter:badInput");
+  EXPECT_EQ(c("butter(2, 0.5, 'stop')"), "error Eigenkleid:butter:badInput");
+  EXPECT_EQ(c("buttord(uint8(1), 2, 1, 40, 's')"), "error Eigenkleid:buttord:badInput");
+  EXPECT_EQ(c("buttord([0.1 0.4], [0.2 0.5], 1, 40)"), "error Eigenkleid:buttord:badInput");
+  EXPECT_EQ(c("zp2sos([], [1i; 2], 1)"), "error Eigenkleid:zp2sos:badInput");
 }
 
 TEST(Interp, SignalsAndSpectra) {
@@ -942,13 +946,13 @@ TEST(Interp, SignalsAndSpectra) {
           "[S, f] = spectrogram(x + 1i, 4, 2, 8, 10, 'yaxis', 'center'); isequal(size(S), [8 4]) && f(4) == 0",
           "[S, f, t, p] = spectrogram(x, 4, 2, 8, 10, 'MinThreshold', 0); all(p(:) == 0 | p(:) >= 1) && any(p(:) == 0)",
       });
-  EXPECT_EQ(c("filtfilt(b, a, 1:6)"), "error EigenKleid:filtfilt:badInput");
-  EXPECT_EQ(c("upsample(1:3, 2, 2)"), "error EigenKleid:upsample:badInput");
-  EXPECT_EQ(c("downsample(1:3, 1.5)"), "error EigenKleid:downsample:badInput");
-  EXPECT_EQ(c("findpeaks(x, 'No', 1)"), "error EigenKleid:findpeaks:badOption");
-  EXPECT_EQ(c("pwelch(x, 4, 4)"), "error EigenKleid:pwelch:badInput");
-  EXPECT_EQ(c("pwelch(x, 4, 2, 8, 10, 'yaxis')"), "error EigenKleid:pwelch:badOption");
-  EXPECT_EQ(c("spectrogram([x; x], 4)"), "error EigenKleid:spectrogram:badInput");
+  EXPECT_EQ(c("filtfilt(b, a, 1:6)"), "error Eigenkleid:filtfilt:badInput");
+  EXPECT_EQ(c("upsample(1:3, 2, 2)"), "error Eigenkleid:upsample:badInput");
+  EXPECT_EQ(c("downsample(1:3, 1.5)"), "error Eigenkleid:downsample:badInput");
+  EXPECT_EQ(c("findpeaks(x, 'No', 1)"), "error Eigenkleid:findpeaks:badOption");
+  EXPECT_EQ(c("pwelch(x, 4, 4)"), "error Eigenkleid:pwelch:badInput");
+  EXPECT_EQ(c("pwelch(x, 4, 2, 8, 10, 'yaxis')"), "error Eigenkleid:pwelch:badOption");
+  EXPECT_EQ(c("spectrogram([x; x], 4)"), "error Eigenkleid:spectrogram:badInput");
 }
 
 TEST(Interp, FirAndSamplingRates) {
@@ -991,11 +995,11 @@ TEST(Interp, FirAndSamplingRates) {
           "10)) && near(decimate(x, 3, 8, 'iir'), decimate(x, 3)) && isequal(decimate(x, 1), x)",
           "isa(decimate(single(x), 2), 'single') && isa(resample(single(x), 2, 3), 'single')",
       });
-  EXPECT_EQ(c("fir1(4, 0.3, ones(4, 1))"), "error EigenKleid:fir1:badInput");
-  EXPECT_EQ(c("fir1(4, [0.2 0.5], 'low')"), "error EigenKleid:fir1:badInput");
-  EXPECT_EQ(c("fir1(4, 0.3, 'no')"), "error EigenKleid:fir1:badOption");
-  EXPECT_EQ(c("resample(1:10, 1.5, 1)"), "error EigenKleid:resample:badInput");
-  EXPECT_EQ(c("decimate(1:24, 2)"), "error EigenKleid:decimate:badInput");
+  EXPECT_EQ(c("fir1(4, 0.3, ones(4, 1))"), "error Eigenkleid:fir1:badInput");
+  EXPECT_EQ(c("fir1(4, [0.2 0.5], 'low')"), "error Eigenkleid:fir1:badInput");
+  EXPECT_EQ(c("fir1(4, 0.3, 'no')"), "error Eigenkleid:fir1:badOption");
+  EXPECT_EQ(c("resample(1:10, 1.5, 1)"), "error Eigenkleid:resample:badInput");
+  EXPECT_EQ(c("decimate(1:24, 2)"), "error Eigenkleid:decimate:badInput");
 }
 
 // The behavior is that of RunMat; the numbers are exact or from SciPy 1.18.1.
@@ -1038,10 +1042,10 @@ TEST(Interp, ControlModels) {
           "P = ss(-1, 2, 1, 0.5); R = ss(-3, 1, 2, 0.25); w = [0 1 9]; near(freqresp(feedback(P, R), w), "
           "freqresp(feedback(tf(P), tf(R)), w)) && near(freqresp(inv(P) * P, w), ones(1, 1, 3))",
       });
-  EXPECT_EQ(c("tf(1, [1 1], 0.1) * H"), "error EigenKleid:mtimes:badInput");
-  EXPECT_EQ(c("ss([1 2], 1, 1, 0)"), "error EigenKleid:ss:badInput");
-  EXPECT_EQ(c("ss([0 1; -2 -3], [0; 1], [1 0], [0 0])"), "error EigenKleid:ss:badInput");
-  EXPECT_EQ(c("zero(M)"), "error EigenKleid:zero:badInput");
+  EXPECT_EQ(c("tf(1, [1 1], 0.1) * H"), "error Eigenkleid:mtimes:badInput");
+  EXPECT_EQ(c("ss([1 2], 1, 1, 0)"), "error Eigenkleid:ss:badInput");
+  EXPECT_EQ(c("ss([0 1; -2 -3], [0; 1], [1 0], [0 0])"), "error Eigenkleid:ss:badInput");
+  EXPECT_EQ(c("zero(M)"), "error Eigenkleid:zero:badInput");
 }
 
 TEST(Interp, ControlResponses) {
@@ -1082,10 +1086,10 @@ TEST(Interp, ControlResponses) {
           "f = figure('Visible', 'off'); step(H, 'b', tf(2, [1 2]), 'r--', 2); n = numel(findobj(f, 'Type', 'line')); "
           "bode(H); nyquist(H); rlocus(H); impulse(H); close(f); n == 2",
       });
-  EXPECT_EQ(c("step(tf([1 0 0], [1 1]))"), "error EigenKleid:step:badInput");
-  EXPECT_EQ(c("impulse(tf([1 0], [1 1]))"), "error EigenKleid:impulse:badInput");
-  EXPECT_EQ(c("impulse(H, uint8(1))"), "error EigenKleid:impulse:badInput");
-  EXPECT_EQ(c("lsim(tf([1 0 0], [1 1]), [0 1], [0 1])"), "error EigenKleid:lsim:badInput");
+  EXPECT_EQ(c("step(tf([1 0 0], [1 1]))"), "error Eigenkleid:step:badInput");
+  EXPECT_EQ(c("impulse(tf([1 0], [1 1]))"), "error Eigenkleid:impulse:badInput");
+  EXPECT_EQ(c("impulse(H, uint8(1))"), "error Eigenkleid:impulse:badInput");
+  EXPECT_EQ(c("lsim(tf([1 0 0], [1 1]), [0 1], [0 1])"), "error Eigenkleid:lsim:badInput");
 }
 
 TEST(Interp, RiccatiAndLyapunov) {
@@ -1108,8 +1112,8 @@ TEST(Interp, RiccatiAndLyapunov) {
           "isequal(ctrb([0 1; -2 -3], B), [0 1; 1 -3]) && isequal(obsv([0 1; -2 -3], [1 0]), eye(2))",
       });
   // Chebfun relies on the error for its own method.
-  EXPECT_EQ(c("lyap([1 0; 0 2], [-1 0; 0 3], ones(2))"), "error EigenKleid:lyap:noSolution");
-  EXPECT_EQ(c("lyap(eye(2), [NaN 0; 0 1], ones(2))"), "error EigenKleid:lyap:noSolution");
+  EXPECT_EQ(c("lyap([1 0; 0 2], [-1 0; 0 3], ones(2))"), "error Eigenkleid:lyap:noSolution");
+  EXPECT_EQ(c("lyap(eye(2), [NaN 0; 0 1], ones(2))"), "error Eigenkleid:lyap:noSolution");
   // Rounding errors hide that these have no unique solution; a sum of eigenvalues that is only small gives one.
   EXPECT_EQ(c("n = 0; randn('state', 3); for k = 1:20, [T, ~] = qr(randn(4)); M = T * diag([1.3 -1.3 2 -5]) * T'; try, "
               "lyap(M, eye(4)); catch e, n = n + endsWith(e.identifier, ':noSolution'); end, end, n"),
@@ -1121,20 +1125,20 @@ TEST(Interp, RiccatiAndLyapunov) {
   // The input hardly reaches one of two modes that are not stable.
   EXPECT_EQ(
       c("lastwarn(''); V = [1 2; 3 5]; [~, X] = dlqr(V * [1.2 0; 0 1.1] / V, V * [1e-3; 1], eye(2), 1); [~, id] = "
-        "lastwarn; strcmp(id, 'EigenKleid:dlqr:inaccurate')"),
+        "lastwarn; strcmp(id, 'Eigenkleid:dlqr:inaccurate')"),
       "logical 1x1 1");
   EXPECT_EQ(c("lastwarn(''); dlqr([1 1; 0 1], B, eye(2), 1); lqr(A, B, eye(2), 1); isempty(lastwarn)"),
             "logical 1x1 1");
-  EXPECT_EQ(c("lqr(A, B, eye(2), -1)"), "error EigenKleid:lqr:badInput");
-  EXPECT_EQ(c("lqr(A, B, [1 2; 3 4], 1)"), "error EigenKleid:lqr:badInput");
+  EXPECT_EQ(c("lqr(A, B, eye(2), -1)"), "error Eigenkleid:lqr:badInput");
+  EXPECT_EQ(c("lqr(A, B, [1 2; 3 4], 1)"), "error Eigenkleid:lqr:badInput");
   // Systems that no feedback makes stable, also with B that is not zero and with a pole on the boundary.
   for (const char* code : {"lqr(eye(2), [0; 0], eye(2), 1)", "lqr([1 0; 0 2], [1; 0], eye(2), 1)", "lqr(0, 1, 0, 1)",
                            "lqr([0 1; -1 0], [0; 0], eye(2), 1)"})
-    EXPECT_EQ(c(code), "error EigenKleid:lqr:noSolution") << code;
-  EXPECT_EQ(c("care([1 0; 0 2], [1; 0], eye(2))"), "error EigenKleid:care:noSolution");
-  EXPECT_EQ(c("dlqr(2 * eye(2), [1; 0], eye(2), 1)"), "error EigenKleid:dlqr:noSolution");
-  EXPECT_EQ(c("dlqr(1, 1, 0, 1)"), "error EigenKleid:dlqr:noSolution");
-  EXPECT_EQ(c("dare(2 * eye(2), [1; 0], eye(2))"), "error EigenKleid:dare:noSolution");
+    EXPECT_EQ(c(code), "error Eigenkleid:lqr:noSolution") << code;
+  EXPECT_EQ(c("care([1 0; 0 2], [1; 0], eye(2))"), "error Eigenkleid:care:noSolution");
+  EXPECT_EQ(c("dlqr(2 * eye(2), [1; 0], eye(2), 1)"), "error Eigenkleid:dlqr:noSolution");
+  EXPECT_EQ(c("dlqr(1, 1, 0, 1)"), "error Eigenkleid:dlqr:noSolution");
+  EXPECT_EQ(c("dare(2 * eye(2), [1; 0], eye(2))"), "error Eigenkleid:dare:noSolution");
   // Turned by an orthogonal matrix, such a system is only near to one without a solution, by rounding errors.
   EXPECT_EQ(
       c("n = 0; randn('state', 9); for k = 1:20, [T, ~] = qr(randn(3)); b = T * [0; 1; -1]; for f = {@() lqr(T * "
@@ -1203,11 +1207,11 @@ TEST(Interp, DiscreteModels) {
           "bode(tf(1, [1 1]), tf(1, [1 2]), [0.1 1 10], 'LineWidth', 2); isequal(get(findobj(gcf, 'Type', 'line'), "
           "'LineWidth'), {2; 2; 2; 2})",
       });
-  EXPECT_EQ(c("c2d(tf(1, [1 1]), 0.1, 'matched')"), "error EigenKleid:c2d:badInput");
-  EXPECT_EQ(c("c2d(c2d(s, 0.1), 0.1)"), "error EigenKleid:c2d:badInput");
-  EXPECT_EQ(c("d2c(tf(1, [1 0.5], 1))"), "error EigenKleid:d2c:badInput");
-  EXPECT_EQ(c("zpk(1, 2)"), "error EigenKleid:zpk:badInput");
-  EXPECT_EQ(c("modred(s, 3)"), "error EigenKleid:modred:badInput");
+  EXPECT_EQ(c("c2d(tf(1, [1 1]), 0.1, 'matched')"), "error Eigenkleid:c2d:badInput");
+  EXPECT_EQ(c("c2d(c2d(s, 0.1), 0.1)"), "error Eigenkleid:c2d:badInput");
+  EXPECT_EQ(c("d2c(tf(1, [1 0.5], 1))"), "error Eigenkleid:d2c:badInput");
+  EXPECT_EQ(c("zpk(1, 2)"), "error Eigenkleid:zpk:badInput");
+  EXPECT_EQ(c("modred(s, 3)"), "error Eigenkleid:modred:badInput");
 }
 
 // The short windows are those of FieldTrip's tests; the other numbers are from SciPy.
@@ -1234,7 +1238,7 @@ TEST(Interp, Windows) {
           "near(parzenwin(5), [0.016; 0.424; 1; 0.424; 0.016]) && near(bohmanwin(5), [0; 1 / pi; 1; 1 / pi; 0])",
           "near(barthannwin(5), [0; 0.5; 1; 0.5; 0]) && isequal(window(@tukeywin, 9, 0.2), tukeywin(9, 0.2))",
       });
-  EXPECT_EQ(c("triang(-1)"), "error EigenKleid:triang:badInput");
+  EXPECT_EQ(c("triang(-1)"), "error Eigenkleid:triang:badInput");
 }
 
 TEST(Interp, FiltersFromAnAmplitude) {
@@ -1262,8 +1266,8 @@ TEST(Interp, FiltersFromAnAmplitude) {
           "near(fir2(4, [0 0.5 1], [1 1 1]), [0 0 1 0 0], 1e-15)",
           "b = fir2(20, [0 0.4 0.4 1], [1 1 0 0], @rectwin); numel(b) == 21 && near(gain(b, 0.4), 0.5, 0.05)",
       });
-  EXPECT_EQ(c("firls(20, [0 0.5], [1 1 1])"), "error EigenKleid:firls:badInput");
-  EXPECT_EQ(c("fir2(20, [0 0.5], [1 1])"), "error EigenKleid:fir2:badInput");
+  EXPECT_EQ(c("firls(20, [0 0.5], [1 1 1])"), "error Eigenkleid:firls:badInput");
+  EXPECT_EQ(c("fir2(20, [0 0.5], [1 1])"), "error Eigenkleid:fir2:badInput");
 }
 
 TEST(Interp, FitOfAFrequencyResponse) {
@@ -1279,7 +1283,7 @@ TEST(Interp, FitOfAFrequencyResponse) {
                     "g = h + 0.01 * sin(17 * w); f = @(n) misfit(g, w, n); f(30) < f(0)",
                     "f(30) < 1.001 * norm(freqs(b, a, w) - g)",
                 });
-  EXPECT_EQ(c("invfreqs(h, w(1:3), 1, 3)"), "error EigenKleid:invfreqs:badInput");
+  EXPECT_EQ(c("invfreqs(h, w(1:3), 1, 3)"), "error Eigenkleid:invfreqs:badInput");
 }
 
 // Rounding errors in units of eps, against exact values.
@@ -1337,7 +1341,7 @@ TEST(Interp, MatchPairs) {
           "isequal(sort([M(:, 2); c]), (1:n)')); end; bad"),
       "double 1x1 0");
   EXPECT_EQ(run("try, matchpairs([1 NaN], 1); ok = false; catch e, ok = strcmp(e.identifier, "
-                "'EigenKleid:matchpairs:badInput'); end; "
+                "'Eigenkleid:matchpairs:badInput'); end; "
                 "ok"),
             "logical 1x1 1");
 }
@@ -1360,7 +1364,7 @@ TEST(Interp, LightOnSurfaces) {
           "isequal([diffuse(0, 0, -1, [1 1 1]), specular(0, 0, 1, [1 0 1], [1 0 1])], [0 0]) && near(specular(0, 0, 2, "
           "[1 0 1], [-1 0 1], 3), 1)",
       });
-  EXPECT_EQ(c("surfl(x, y, z, 'foo')"), "error EigenKleid:surfl:badInput");
+  EXPECT_EQ(c("surfl(x, y, z, 'foo')"), "error Eigenkleid:surfl:badInput");
 }
 
 // The limits, color limits and ticks of GNU Octave 11.3. The comments name the cases where it gives other values.
@@ -1513,7 +1517,7 @@ TEST(Interp, SlicesOfVolumes) {
   for (const char* code :
        {"slice(v)", "slice(v, 1, 1)", "slice(1, 1, 1, 1)", "slice(v, 1, 1, 1, 'none')", "slice(v, eye(2), 1, 1)",
         "slice(v, eye(2), eye(3), eye(2))", "alpha()", "alpha(2)", "alpha('none')", "alpha(NaN)"})
-    EXPECT_EQ(c(code), "error EigenKleid:" + std::string(code).substr(0, std::string(code).find('(')) + ":badInput")
+    EXPECT_EQ(c(code), "error Eigenkleid:" + std::string(code).substr(0, std::string(code).find('(')) + ":badInput")
         << code;
 }
 
@@ -1553,11 +1557,11 @@ TEST(Interp, Triangulations) {
                     "near(vertexNormal(s, 2), n(2, :))",
                 });
   for (const char* code : {"faceNormal(t)", "vertexNormal(t)", "faceNormal(triangulation([1 2 3 4], p))"})
-    EXPECT_EQ(c(code), "error EigenKleid:faceNormal:badInput") << code;
+    EXPECT_EQ(c(code), "error Eigenkleid:faceNormal:badInput") << code;
   for (const char* code : {"triangulation([1 2 3])", "triangulation([1 2 9], [0 0; 1 0; 0 1])",
                            "triangulation([1 2], [0 0; 1 0; 0 1])", "triangulation([1 2 3 4], [0 0; 1 0; 0 1; 1 1])",
                            "triangulation([1 2 3], [0 0; 1 0; 0 NaN])", "triangulation([1 2 3], 1:3, 1:2)"})
-    EXPECT_EQ(c(code), "error EigenKleid:" + std::string(code).substr(0, std::string(code).find('(')) + ":badInput")
+    EXPECT_EQ(c(code), "error Eigenkleid:" + std::string(code).substr(0, std::string(code).find('(')) + ":badInput")
         << code;
 }
 
@@ -1665,7 +1669,7 @@ TEST(Interp, FewerTriangles) {
                 });
   for (const char* code :
        {"reducepatch(s, -1)", "reducepatch(s, 'x')", "reducepatch(1)", "reducepatch([1 2 9], eye(3))"})
-    EXPECT_EQ(c(code), "error EigenKleid:reducepatch:badInput") << code;
+    EXPECT_EQ(c(code), "error Eigenkleid:reducepatch:badInput") << code;
 }
 
 TEST(Interp, GraphicsTools) {
@@ -1716,10 +1720,10 @@ TEST(Interp, GraphicsTools) {
           "aa = 1; openvar('aa'); true",
       });
   EXPECT_EQ(c("plot(1, 0, 'circle')").compare(0, 5, "error"), 0);
-  EXPECT_EQ(c("setAxesZoomMotion(zoom(gcf), gca, 'up')"), "error EigenKleid:setAxesZoomMotion:badInput");
-  EXPECT_EQ(c("openvar('nosuch')"), "error EigenKleid:openvar:badInput");
-  EXPECT_EQ(c("clf; plot(1:3); rticks"), "error EigenKleid:rticks:badInput");
-  EXPECT_EQ(c("viewmtx(0, 0, 20)"), "error EigenKleid:viewmtx:badInput");
+  EXPECT_EQ(c("setAxesZoomMotion(zoom(gcf), gca, 'up')"), "error Eigenkleid:setAxesZoomMotion:badInput");
+  EXPECT_EQ(c("openvar('nosuch')"), "error Eigenkleid:openvar:badInput");
+  EXPECT_EQ(c("clf; plot(1:3); rticks"), "error Eigenkleid:rticks:badInput");
+  EXPECT_EQ(c("viewmtx(0, 0, 20)"), "error Eigenkleid:viewmtx:badInput");
 }
 
 TEST(Interp, GraphicsGroups) {
@@ -1784,7 +1788,7 @@ TEST(Interp, BoundaryValueSolvers) {
       "-2 * log(cosh((x - 0.5) * t / 2) / cosh(t / 4)); q = linspace(0, 1, 101); ";
   for (const char* code : {
            // The order is 5, from two meshes that cannot be refined.
-           "w = warning('off', 'EigenKleid:bvp5c:RelTolNotMet'); e = []; for k = [8 16], s = bvp5c(f, g, "
+           "w = warning('off', 'Eigenkleid:bvp5c:RelTolNotMet'); e = []; for k = [8 16], s = bvp5c(f, g, "
            "bvpinit(linspace(0, "
            "1, k + 1), [0; 0]), bvpset('RelTol', 1e-13, 'AbsTol', 1e-13, 'NMax', k + 1)); e(end+1) = max(abs(deval(s, "
            "q, 1) - u(q))); "
@@ -1794,7 +1798,7 @@ TEST(Interp, BoundaryValueSolvers) {
            "max(abs(v(1, :) - u(q))) < 1e-9 && max(abs(d(1, :) - v(2, :))) < 1e-7 && s.stats.maxerr <= 1e-9 && "
            "strcmp(s.solver, 'bvp5c') && isequal(size(s.yp), size(s.y))",
            // bvp4c has the order 4. Its solutions also have continuous slopes, and no values at the midpoints.
-           "w = warning('off', 'EigenKleid:bvp4c:RelTolNotMet'); e = []; for k = [8 16], s = bvp4c(f, g, "
+           "w = warning('off', 'Eigenkleid:bvp4c:RelTolNotMet'); e = []; for k = [8 16], s = bvp4c(f, g, "
            "bvpinit(linspace(0, "
            "1, k + 1), [0; 0]), bvpset('RelTol', 1e-12, 'AbsTol', 1e-12, 'NMax', k + 1)); e(end+1) = max(abs(deval(s, "
            "q, 1) - u(q))); "
@@ -1840,10 +1844,10 @@ TEST(Interp, BoundaryValueSolvers) {
            "&& r.y(2, 1) < 0 && abs(s.y(2, 1) - 2 / sinh(4 - pi)) < 1e-3",
            // y'' = -y with y(0) = 0 and y(pi) = 1 has no solution.
            "try, bvp5c(@(x, y) [y(2); -y(1)], @(a, b) [a(1); b(1) - 1], bvpinit(linspace(0, pi, 5), [1; 1]), "
-           "bvpset('RelTol', 1e-8)); ok = false; catch e, ok = strncmp(e.identifier, 'EigenKleid:bvp5c:', 17); end; ok",
+           "bvpset('RelTol', 1e-8)); ok = false; catch e, ok = strncmp(e.identifier, 'Eigenkleid:bvp5c:', 17); end; ok",
            "try, bvp5c(@(x, y) y(1), @(a, b) a, bvpinit([0 1], [1; 1])); ok = false; catch e, ok = "
            "strcmp(e.identifier, "
-           "'EigenKleid:bvp5c:badInput'); end; ok",
+           "'Eigenkleid:bvp5c:badInput'); end; ok",
            "o = bvpset('RelTol', 1e-4, 'nmax', 7); o.NMax == 7 && bvpget(o, 'RelTol') == 1e-4 && isempty(bvpget(o, "
            "'AbsTol')) && bvpget(o, 'AbsTol', 3) == 3 && isequal(vdp1(0, [2; 1]), [1; -5])",
        })
@@ -1864,7 +1868,7 @@ TEST(Interp, SolversOnly) {
            "abs(s.x(end) - pi / 6) < 1e-6 && abs(deval(0.3, s, 1) - sin(0.3)) < 1e-6",
            "s = ode23(@(t, y) -y, [0 1], 1); isempty(s.extdata.options)",
            "s = ode23(@(t, y) -y, [0 1], 1); try, deval(s, 2); ok = false; catch e, ok = strcmp(e.identifier, "
-           "'EigenKleid:deval:outside'); end; ok",
+           "'Eigenkleid:deval:outside'); end; ok",
            // ode89: few steps at a small tolerance, with an interpolant of about the same error.
            "f = @(t, y) [y(2); -y(1)]; o = odeset('RelTol', 1e-11, 'AbsTol', 1e-13); s = ode89(f, [0 20], [0; 1], o); "
            "q = "
@@ -1908,10 +1912,10 @@ TEST(Interp, SolversOnly) {
            "s = evalc('[t, y] = ode45(@(t, y) -y, [0 1], 1, odeset(''Stats'', ''on''));'); strncmp(s, 'Number of "
            "successful steps:', 27)",
            "lastwarn(''); [t, y] = ode45(@(t, y) y^2, [0 2], 1); [m, id] = lastwarn; strcmp(id, "
-           "'EigenKleid:ode45:IntegrationTolNotMet') && t(end) < 1.01",
-           "lastwarn(''); quadgk(@(x) 1 ./ x, 0, 1); [m, id] = lastwarn; strncmp(id, 'EigenKleid:quadgk:', 18)",
+           "'Eigenkleid:ode45:IntegrationTolNotMet') && t(end) < 1.01",
+           "lastwarn(''); quadgk(@(x) 1 ./ x, 0, 1); [m, id] = lastwarn; strncmp(id, 'Eigenkleid:quadgk:', 18)",
            "try, quadgk(@(x) [1 2 3], 0, 1); ok = false; catch e, ok = strcmp(e.identifier, "
-           "'EigenKleid:quadgk:UnsupportedFunction'); end; ok",
+           "'Eigenkleid:quadgk:UnsupportedFunction'); end; ok",
        })
     EXPECT_EQ(run(code), "logical 1x1 1") << code;
 }
@@ -1949,7 +1953,7 @@ TEST(Interp, LinearAlgebraOnly) {
            "isreal(p(3:4)) && "
            "norm(b(end-2:end) - [2 1 5]) < 1e-12 && norm(a - conv([1 2 5], [1 2 1])) < 1e-12",
            "try, interp1([1 1 2], [1 2 3], 1); ok = false; catch e, ok = strcmp(e.identifier, "
-           "'EigenKleid:interp1:repeatedX'); "
+           "'Eigenkleid:interp1:repeatedX'); "
            "end; ok",
        })
     EXPECT_EQ(run(code), "logical 1x1 1") << code;
@@ -1990,7 +1994,7 @@ TEST(Interp, GeometryNotAsOctave) {
           "< c' * c - 1e-9); end, ok",
           "isequal(size(delaunay([0 1 0 0], [0 0 1 0], [0 0 0 1])), [1 4])",
           "try, delaunayn([0 0; 1 1; 2 2]); ok = false; catch e, ok = strcmp(e.identifier, "
-          "'EigenKleid:delaunayn:degenerate'); end; ok",
+          "'Eigenkleid:delaunayn:degenerate'); end; ok",
           "[k, d] = dsearchn([0 0; 1 0; 0 1], [1 2 3], [0.9 0.05; 5 5], -1); isequal(k, [2; -1]) && d(2) == -1",
           "[x, y, z] = ndgrid(0:1); v = griddata(x(:), y(:), z(:), x(:) + 2 * y(:) - z(:), 0.2, 0.3, 0.6); "
           "abs(v - 0.2) < 1e-12",
@@ -2049,7 +2053,7 @@ TEST(Interp, OptimizationNotAsOctave) {
           "k == -1 && o.iterations == 2",
           "p = struct('objective', @(x) x - 2, 'x0', [0 5], 'solver', 'fzero', 'options', optimset()); fzero(p) == 2",
           "try, fzero(@(x) x.^2 + 1, [0 1]); ok = false; catch e, ok = strcmp(e.identifier, "
-          "'EigenKleid:fzero:ValuesAtEndPtsSameSign'); end; ok",
+          "'Eigenkleid:fzero:ValuesAtEndPtsSameSign'); end; ok",
           "x = fzero(@(x) x^3 - 2, [0 2], optimset('TolX', 0)); abs(x - 2^(1/3)) <= eps",
           "[x, f, k, o] = fminbnd(@(x) (x - 1)^2, 0, 3, optimset('MaxIter', 2)); k == 0 && o.iterations == 2",
           "[x, f, k, o] = fminsearch(@(x) sum((x - [1 2]).^2), [0 0], optimset('MaxFunEvals', 10)); k == 0",
@@ -2061,7 +2065,7 @@ TEST(Interp, OptimizationNotAsOctave) {
           "[x, r, s, k, o, l] = lsqnonneg([1 0; 0 1], [1; -1]); isequal(l, [0; -1])",
           "o = optimset('fzero'); o.TolX == eps && isequal(optimset('maxi', 3), struct('MaxIter', 3))",
           "try, optimset('Max', 1); ok = false; catch e, ok = strcmp(e.identifier, "
-          "'EigenKleid:optimset:ambiguousOption'); "
+          "'Eigenkleid:optimset:ambiguousOption'); "
           "end; ok",
       });
 }
@@ -2203,7 +2207,7 @@ TEST(InterpNumeric, MatricesInToeplitzAndHankel) {
   yes("isequal(hankel([1 2], [2 3; 4 5]), hankel([1 2], [2 4 3 5]))");
   yes("isequal(gammaincinv([0 0.5 1], 0), [0 0 0]) && gammaincinv(0.5, 0, 'upper') == 0");
   for (const char* code : {"toeplitz([1 2; 3 4])", "toeplitz([1 2; 3 4], [1 2])", "hankel([1 2; 3 4])"})
-    EXPECT_THROW(q.in.eval(code), EigenKleid::Error) << code;
+    EXPECT_THROW(q.in.eval(code), Eigenkleid::Error) << code;
 }
 
 // All points are on one side of each facet, and the facets with a point inside fill the volume.
@@ -2241,14 +2245,14 @@ TEST(ExactSum, RoundsOnceForEachOrder) {
   for (Case c : cases) {
     std::sort(c.values.begin(), c.values.end());
     do {
-      const double s = EigenKleid::internal::ExactSum::of(c.values.size(), [&](size_t k) { return c.values[k]; });
+      const double s = Eigenkleid::internal::ExactSum::of(c.values.size(), [&](size_t k) { return c.values[k]; });
       EXPECT_EQ(s, c.sum);
       EXPECT_EQ(std::signbit(s), std::signbit(c.sum));
     } while (std::next_permutation(c.values.begin(), c.values.end()));
   }
   for (const double other : {-inf, std::numeric_limits<double>::quiet_NaN()}) {
     const double v[] = {inf, 1, other};
-    EXPECT_TRUE(std::isnan(EigenKleid::internal::ExactSum::of(3, [&](size_t k) { return v[k]; })));
+    EXPECT_TRUE(std::isnan(Eigenkleid::internal::ExactSum::of(3, [&](size_t k) { return v[k]; })));
   }
 }
 
@@ -2401,7 +2405,7 @@ TEST(InterpNumeric, SparseValuesInBlocks) {
   for (const char* f : {"round(x)", "fix(x)", "floor(x)", "x * 0", "k * (k * x)", "-(round(x))", "abs(round(x))",
                         "round(x) * 1i", "imag(x + 0 * x)", "1e-6 * round(x)"})
     EXPECT_EQ(interp::repr(q.in.eval("gone(@(x) " + std::string(f) + ")")), "logical 1x1 1") << f;
-  EXPECT_THROW(q.in.eval("s * single(2)"), EigenKleid::Error);
+  EXPECT_THROW(q.in.eval("s * single(2)"), Eigenkleid::Error);
 }
 
 // Parts of a complex array without imaginary values are real, as in GNU Octave 11.3. So sort uses their order as real
@@ -2552,7 +2556,7 @@ TEST(InterpNumeric, JoinTexts) {
   yes("isequal(join({'x', 'y'}, '/'), {'x/y'}) && isequal(join({'x', 'y'; 'z', 'w'}, '/'), {'x/y'; 'z/w'})");
   yes("isequal(join([\"a\" \"b\" \"c\"], {'+', '='}), \"a+b=c\") && isequal(join([\"a\" \"b\"], '\\n'), \"a\\nb\")");
   yes("isequal(join(strings(1, 0)), \"\") && isequal(join({}), {}) && isequal(join(\"abc\"), \"abc\")");
-  EXPECT_THROW(q.in.eval("join([\"a\" \"b\" \"c\"], [\"+\" \"=\" \"x\"])"), EigenKleid::Error);
+  EXPECT_THROW(q.in.eval("join([\"a\" \"b\" \"c\"], [\"+\" \"=\" \"x\"])"), Eigenkleid::Error);
 }
 
 // Programs make a window as large as the contents of its table.
@@ -2653,8 +2657,8 @@ TEST(InterpNumeric, ProductsThatAreNotWithTheOwnTranspose) {
   yes("A = [1 NaN; 2 3]; isequaln(A * A', [NaN NaN; NaN 13]) && isequal(zeros(3, 0) * zeros(3, 0)', zeros(3))");
   yes("A = ones(40, 0); isequal(A * A', zeros(40)) && isequal(size(A' * A), [0 0])");
   yes("A = ['ab'; 'cd']; isequal(A * A', double(A) * double(A)') && isequal(true(2) * true(2)', [2 2; 2 2])");
-  EXPECT_THROW(q.in.eval("A = int8([1 2; 3 4]); A * A'"), EigenKleid::Error);
-  EXPECT_THROW(q.in.eval("A = ones(2, 2, 2); A * A'"), EigenKleid::Error);
+  EXPECT_THROW(q.in.eval("A = int8([1 2; 3 4]); A * A'"), Eigenkleid::Error);
+  EXPECT_THROW(q.in.eval("A = ones(2, 2, 2); A * A'"), Eigenkleid::Error);
 }
 
 // Products of a real and a complex matrix, and of a transposed matrix and a vector, have ways of their own.
@@ -2688,7 +2692,7 @@ TEST(Interp, MixedAndTransposedProducts) {
   yes("isequaln([Inf 2; 1 3]' * [1 + 2i; 3 - 1i], [complex(Inf, Inf); 11 + 1i])");
   yes("isreal([1 0; 0 1] * complex([1; 2], [0; 0])) && isequal(size(zeros(3, 0) * complex(zeros(0, 2), 0)), [3 2])");
   yes("x = [1 2; 3 4]; y = x; y' * [1; 1]; isequal(x, y) && isequal((x' * x)', x' * x) && isequal(x' * x', (x * x)')");
-  EXPECT_THROW(in.eval("[1 2; 3 4]' * [1; 2; 3]"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("[1 2; 3 4]' * [1; 2; 3]"), Eigenkleid::Error);
 }
 
 }  // namespace
@@ -2731,10 +2735,10 @@ TEST(Interp, MaximumLikelihood) {
           "0.4",
           "[p, ci] = mle(single(x)); isa(p, 'single') && isa(ci, 'single')",
       });
-  EXPECT_EQ(c("mle([0 2], 'Distribution', 'Bernoulli')"), "error EigenKleid:mle:InvalidArgument");
-  EXPECT_EQ(c("mle(x, 'Distribution', 'poisson', 'Censoring', q)"), "error EigenKleid:mle:InvalidArgument");
-  EXPECT_EQ(c("mle([5 5 5], 'Distribution', 'gamma')"), "error EigenKleid:mle:Numerical");
-  EXPECT_EQ(c("mle(x, 'Distribution', 'stable')"), "error EigenKleid:mle:UnsupportedForm");
+  EXPECT_EQ(c("mle([0 2], 'Distribution', 'Bernoulli')"), "error Eigenkleid:mle:InvalidArgument");
+  EXPECT_EQ(c("mle(x, 'Distribution', 'poisson', 'Censoring', q)"), "error Eigenkleid:mle:InvalidArgument");
+  EXPECT_EQ(c("mle([5 5 5], 'Distribution', 'gamma')"), "error Eigenkleid:mle:Numerical");
+  EXPECT_EQ(c("mle(x, 'Distribution', 'stable')"), "error Eigenkleid:mle:UnsupportedForm");
 }
 
 // From cases of the Octave suite; RunMat gives the same for speye, magic, char arrays with integers and mean.
@@ -2782,11 +2786,11 @@ TEST(Interp, EmptyOfClassesPulsesAndDigits) {
           "r = struct('b', {1; 2}, 'a', {uint8(3); 4}); isequal(struct2array(r), uint8([1 3 2 4])) && "
           "isequal(struct2array(struct()), [])",
       });
-  EXPECT_EQ(c("double.empty(1, 2)"), "error EigenKleid:class:emptyMustBeZero");
+  EXPECT_EQ(c("double.empty(1, 2)"), "error Eigenkleid:class:emptyMustBeZero");
   EXPECT_EQ(c("mustBeSparse(sparse(1)); mustBeSparse(zeros(0, 3)); mustBeSparse(1)"),
-            "error EigenKleid:validators:mustBeSparse");
-  EXPECT_EQ(c("realsqrt(uint16(4))"), "error EigenKleid:realsqrt:InvalidInput");
-  EXPECT_EQ(c("realsqrt(-4)"), "error EigenKleid:realsqrt:ComplexResult");
+            "error Eigenkleid:validators:mustBeSparse");
+  EXPECT_EQ(c("realsqrt(uint16(4))"), "error Eigenkleid:realsqrt:InvalidInput");
+  EXPECT_EQ(c("realsqrt(-4)"), "error Eigenkleid:realsqrt:ComplexResult");
   EXPECT_EQ(c("de2bi(8, 3)").substr(0, 5), "error");
 }
 
@@ -2801,8 +2805,8 @@ TEST(Interp, DiscretizeWithManyBins) {
                     "m = uint64(9007199254740992); isequal(discretize(m + uint64([1 2]), m + uint64([1 2 3])), [1 2])",
                     "isequal(discretize(datetime(2024, 1, [1 3]), datetime(2024, 1, [1 2 4])), [1 2])",
                 });
-  EXPECT_EQ(c("discretize(1, [2 1])"), "error EigenKleid:discretize:badEdges");
-  EXPECT_EQ(c("discretize(1, [])"), "error EigenKleid:discretize:badEdges");
+  EXPECT_EQ(c("discretize(1, [2 1])"), "error Eigenkleid:discretize:badEdges");
+  EXPECT_EQ(c("discretize(1, [])"), "error Eigenkleid:discretize:badEdges");
 }
 
 // The results of RunMat.
@@ -2833,7 +2837,7 @@ TEST(Interp, FormsOfDiscretize) {
        {"discretize([1 2 3], 0)", "discretize([1 2 3], 2.5)", "discretize([], 3)",
         "discretize([1 2 3], [1 2 3], [10 20 30])", "discretize([1 2 3], [1 2 3], {[1 2], 'b'})",
         "discretize([1 2 3], [1 2 3], 'IncludedEdge', 'middle')", "discretize([1 2 3], [1 2 3], 'IncludedEdge')"})
-    EXPECT_EQ(c(bad), "error EigenKleid:discretize:badInput") << bad;
+    EXPECT_EQ(c(bad), "error Eigenkleid:discretize:badInput") << bad;
 }
 
 // The values of idct([1 2 3 4]) come from SciPy (idct with norm='ortho').

@@ -4,14 +4,14 @@
 #include "ZeroBased.h"
 
 #ifdef EIGENKLEID_EXTERN_TEMPLATES
-EIGENKLEID_EXTERN_INTERPRETER(EigenKleid::MinimalConfig)
+EIGENKLEID_EXTERN_INTERPRETER(Eigenkleid::MinimalConfig)
 EIGENKLEID_EXTERN_INTERPRETER(ZeroBased)
 #endif
 
 namespace {
 
 TEST(Interp, ZeroBasedConfig) {
-  EigenKleid::Interpreter<ZeroBased> in;
+  Eigenkleid::Interpreter<ZeroBased> in;
   in.setOutput([](const std::string&, bool) {});
   auto value = [&](const std::string& code) { return interp::repr(in.evalString(code, 1)[0]); };
   in.eval("a = [10 20 30; 40 50 60]; v = 5:9;");
@@ -27,8 +27,8 @@ TEST(Interp, ZeroBasedConfig) {
   EXPECT_EQ(value("strfind('abab', 'b')"), "double 1x2 1 3");
   in.eval("w = []; w(0) = 1; w(end + 1) = 2;");
   EXPECT_EQ(value("w"), "double 1x2 1 2");
-  EXPECT_THROW(in.eval("v(-1)"), EigenKleid::Error);
-  EXPECT_THROW(in.eval("v(5)"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("v(-1)"), Eigenkleid::Error);
+  EXPECT_THROW(in.eval("v(5)"), Eigenkleid::Error);
   in.eval("S = sparse([0 1 2], [1 0 2], [5 6 7]); [r, c] = find(S);");
   EXPECT_EQ(value("full(S(0, 1))"), "double 1x1 5");
   EXPECT_EQ(value("r'"), "double 1x3 1 0 2");
@@ -38,7 +38,7 @@ TEST(Interp, ZeroBasedConfig) {
 
 // With base 0 there are only builtins, because the library functions in the math language use subscripts from 1.
 TEST(Interp, ZeroBasedHasOnlyBuiltins) {
-  EigenKleid::Interpreter<ZeroBased> in;
+  Eigenkleid::Interpreter<ZeroBased> in;
   in.setOutput([](const std::string&, bool) {});
   for (const std::string& name : in.functionNames()) EXPECT_TRUE(in.isBuiltin(name)) << name;
   for (const char* name : {"size", "find", "sort", "cellfun", "regexprep", "sparse", "fopen", "parfeval"})
@@ -54,16 +54,16 @@ TEST(Interp, ZeroBasedHasOnlyBuiltins) {
 }
 
 TEST(Interp, MinimalConfig) {
-  EigenKleid::Interpreter<EigenKleid::MinimalConfig> in;
+  Eigenkleid::Interpreter<Eigenkleid::MinimalConfig> in;
   in.setOutput([](const std::string&, bool) {});
   EXPECT_EQ(in.eval("x = sum((1:4) .^ 2); x").scalarDouble(), 30);
-  EXPECT_THROW(in.eval("z = 1i;"), EigenKleid::Error);
-  EXPECT_THROW(in.eval("c = {1};"), EigenKleid::Error);
-  EXPECT_THROW(in.eval("s = 'abc';"), EigenKleid::Error);
-  EXPECT_THROW(in.eval("f = @(x) x;"), EigenKleid::Error);
-  EXPECT_THROW(in.eval("y = sqrt(-1);"), EigenKleid::Error);
-  EXPECT_THROW(in.eval("y = int8(1);"), EigenKleid::Error);
-  EXPECT_THROW(in.eval("y = sparse(1);"), EigenKleid::Error);
+  EXPECT_THROW(in.eval("z = 1i;"), Eigenkleid::Error);
+  EXPECT_THROW(in.eval("c = {1};"), Eigenkleid::Error);
+  EXPECT_THROW(in.eval("s = 'abc';"), Eigenkleid::Error);
+  EXPECT_THROW(in.eval("f = @(x) x;"), Eigenkleid::Error);
+  EXPECT_THROW(in.eval("y = sqrt(-1);"), Eigenkleid::Error);
+  EXPECT_THROW(in.eval("y = int8(1);"), Eigenkleid::Error);
+  EXPECT_THROW(in.eval("y = sparse(1);"), Eigenkleid::Error);
 }
 
 }  // namespace

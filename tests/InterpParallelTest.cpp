@@ -64,7 +64,7 @@ TEST(Interp, ParallelFutures) {
           "r1 = fetchOutputs(parfeval(@() rand(1, 3), 1)); ~isequal(r1, rand(1, 3))",
           "tic; L = parfeval(@() pause(1000), 0); cancel(L); delete(p); toc < 300 && isempty(gcp('nocreate'))",
       });
-  EXPECT_EQ(c("parpool(0)"), "error EigenKleid:parpool:badInput");
+  EXPECT_EQ(c("parpool(0)"), "error Eigenkleid:parpool:badInput");
 }
 
 TEST(Interp, ClassFromStructInWorkers) {
@@ -152,7 +152,7 @@ TEST(Interp, ParallelLoops) {
 
 TEST(Interp, ParallelHostFunctions) {
   Quiet q;
-  q.in.addFunction("twice", [](EigenKleid::Interpreter<>&, std::vector<Array>& a, int) {
+  q.in.addFunction("twice", [](Eigenkleid::Interpreter<>&, std::vector<Array>& a, int) {
     return std::vector<Array>{Array::scalar(2 * a[0].scalarDouble())};
   });
   q.in.eval("p = parpool(2); x = zeros(1, 5); parfor i = 1:5, x(i) = twice(i); end; delete(p);");
@@ -186,7 +186,7 @@ struct PoolEnd : ::testing::Test {
   std::string errorOf(const std::string& code) {
     try {
       q.in.eval(code);
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return e.identifier();
     }
     return "";
@@ -202,7 +202,7 @@ TEST_F(PoolEnd, CancelStopsEveryLoop) {
         "@() fminsearch(@(x) rand, 1, optimset('MaxIter', Inf, 'MaxFunEvals', Inf, 'TolX', 0, 'TolFun', 0))",
         "@() eval('for k = 1:9, parfeval(@() pause(1000), 0); end')", "@inner"}) {
     q.in.eval("F = parfeval(" + std::string(task) + ", 0); wait(F, 'running'); pause(0.05); cancel(F); wait(F);");
-    yes("strcmp(F.Error.identifier, 'EigenKleid:parallel:cancelled') && strcmp(F.State, 'finished')");
+    yes("strcmp(F.Error.identifier, 'Eigenkleid:parallel:cancelled') && strcmp(F.State, 'finished')");
     yes("fetchOutputs(parfeval(@() 7, 1)) == 7");  // the worker goes on
   }
   // Only the task of the future ends.
@@ -275,31 +275,31 @@ TEST_F(PoolEnd, InterruptOfTheClient) {
     user.join();
     return id;
   };
-  EXPECT_EQ(run("parfor k = 1:2, guarded(f); end", false), "EigenKleid:interrupted");
+  EXPECT_EQ(run("parfor k = 1:2, guarded(f); end", false), "Eigenkleid:interrupted");
   EXPECT_TRUE(std::filesystem::exists(file));
   const auto before = Clock::now();
-  EXPECT_EQ(run("spmd, stubborn(); end", true), "EigenKleid:interrupted");
+  EXPECT_EQ(run("spmd, stubborn(); end", true), "Eigenkleid:interrupted");
   EXPECT_LT(std::chrono::duration<double>(Clock::now() - before).count(), 9);  // less than the limit
   yes("s = 0; parfor k = 1:9, s = s + k; end, s == 45");
   q.in.eval("delete(p);");
 }
 
 TEST_F(PoolEnd, LimitsAtTheEnd) {
-  using Pool = EigenKleid::internal::WorkerPool<EigenKleid::DefaultConfig>;
+  using Pool = Eigenkleid::internal::WorkerPool<Eigenkleid::DefaultConfig>;
   struct Limits {
     const double cleanup = Pool::cleanupSeconds, answer = Pool::answerSeconds;
     ~Limits() { Pool::cleanupSeconds = cleanup, Pool::answerSeconds = answer; }
   } limits;
   Pool::cleanupSeconds = 0.3;
   q.in.eval("p = parpool(2); F = parfeval(@stubborn, 0); wait(F, 'running'); pause(0.05); delete(p);");
-  EXPECT_EQ(EigenKleid::Interpreter<>::lostWorkers(), 0);
+  EXPECT_EQ(Eigenkleid::Interpreter<>::lostWorkers(), 0);
   EXPECT_EQ(q.err, "");
   // A function of the host program that waits for something else. The other worker must answer in this time, also on a
   // busy computer.
   Pool::answerSeconds = 2;
   static std::atomic<bool> inside, go, over;
   inside = go = over = false;  // also when the test runs again
-  q.in.addFunction("block", [](EigenKleid::Interpreter<>&, std::vector<Array>&, int) {
+  q.in.addFunction("block", [](Eigenkleid::Interpreter<>&, std::vector<Array>&, int) {
     inside = true;
     while (!go) std::this_thread::sleep_for(std::chrono::milliseconds(5));
     over = true;
@@ -310,13 +310,13 @@ TEST_F(PoolEnd, LimitsAtTheEnd) {
   for (int k = 0; k < 6000 && !inside; ++k) std::this_thread::sleep_for(std::chrono::milliseconds(5));
   ASSERT_TRUE(inside);
   q.in.eval("delete(p); x = 1;");
-  EXPECT_EQ(EigenKleid::Interpreter<>::lostWorkers(), 1);
+  EXPECT_EQ(Eigenkleid::Interpreter<>::lostWorkers(), 1);
   EXPECT_NE(q.err.find("1 worker of the parallel pool does not answer"), std::string::npos) << q.err;
   yes("x == 1 && isempty(gcp('nocreate'))");
   go = true;
-  for (int k = 0; k < 1000 && (!over || EigenKleid::Interpreter<>::lostWorkers()); ++k)
+  for (int k = 0; k < 1000 && (!over || Eigenkleid::Interpreter<>::lostWorkers()); ++k)
     std::this_thread::sleep_for(std::chrono::milliseconds(5));
-  EXPECT_EQ(EigenKleid::Interpreter<>::lostWorkers(), 0);  // it ended after all
+  EXPECT_EQ(Eigenkleid::Interpreter<>::lostWorkers(), 0);  // it ended after all
 }
 
 // parfor and spmd leave a worker behind when a function of the host program does not return.
@@ -328,7 +328,7 @@ TEST_F(PoolEnd, LimitForFunctionsOfTheHost) {
   std::shared_ptr<Gate> gate;
   const auto renew = [&] {
     gate = std::make_shared<Gate>();
-    q.in.addFunction("block", [g = gate](EigenKleid::Interpreter<>&, std::vector<Array>&, int) {
+    q.in.addFunction("block", [g = gate](Eigenkleid::Interpreter<>&, std::vector<Array>&, int) {
       ++g->inside;
       while (!g->open) std::this_thread::sleep_for(std::chrono::milliseconds(2));
       ++g->left;
@@ -341,7 +341,7 @@ TEST_F(PoolEnd, LimitForFunctionsOfTheHost) {
     EXPECT_EQ(gate->left, calls);
     renew();
   };
-  q.in.addFunction("brief", [](EigenKleid::Interpreter<>&, std::vector<Array>& a, int) {
+  q.in.addFunction("brief", [](Eigenkleid::Interpreter<>&, std::vector<Array>& a, int) {
     std::this_thread::sleep_for(std::chrono::milliseconds(20));
     return a;
   });
@@ -351,15 +351,15 @@ TEST_F(PoolEnd, LimitForFunctionsOfTheHost) {
   yes("y = zeros(1, 30); parfor k = 1:30, y(k) = brief(x(k)); end, isequal(y, x)");
 
   const char* loop = "z = x; parfor k = 1:30, if k == 7, block(); end, z(k) = x(k) + 1; end";
-  EXPECT_EQ(errorOf(loop), "EigenKleid:parallel:hostFunction");
+  EXPECT_EQ(errorOf(loop), "Eigenkleid:parallel:hostFunction");
   yes("isequal(z, x) && contains(lasterr, 'block') && contains(lasterr, '0.2 s')");
   // The other workers go on; spmd needs all of them.
   yes("s = 0; parfor k = 1:30, s = s + brief(k); end, s == 465");
-  EXPECT_EQ(errorOf("spmd, w = 1; end"), "EigenKleid:parallel:hostFunction");
+  EXPECT_EQ(errorOf("spmd, w = 1; end"), "Eigenkleid:parallel:hostFunction");
   finish(1);
   yes("spmd, w = spmdPlus(1); end, w{1} == 3");
 
-  EXPECT_EQ(errorOf("spmd, if spmdIndex == 2, block(); end, spmdBarrier; end"), "EigenKleid:parallel:hostFunction");
+  EXPECT_EQ(errorOf("spmd, if spmdIndex == 2, block(); end, spmdBarrier; end"), "Eigenkleid:parallel:hostFunction");
   finish(1);
   yes("spmd, w = spmdPlus(1); end, w{1} == 3");
 
@@ -374,7 +374,7 @@ TEST_F(PoolEnd, LimitForFunctionsOfTheHost) {
     while (!g->inside) std::this_thread::sleep_for(std::chrono::milliseconds(1));
     q.in.requestInterrupt();
   });
-  EXPECT_EQ(errorOf("parfor k = 1:3, block(); end"), "EigenKleid:interrupted");
+  EXPECT_EQ(errorOf("parfor k = 1:3, block(); end"), "Eigenkleid:interrupted");
   user.join();
   finish(gate->inside);
 
@@ -383,17 +383,17 @@ TEST_F(PoolEnd, LimitForFunctionsOfTheHost) {
   const auto before = std::chrono::steady_clock::now();
   q.in.eval("delete(p);");
   EXPECT_LT(std::chrono::duration<double>(std::chrono::steady_clock::now() - before).count(), 5);
-  EXPECT_EQ(EigenKleid::Interpreter<>::lostWorkers(), 1);
+  EXPECT_EQ(Eigenkleid::Interpreter<>::lostWorkers(), 1);
   finish(1);
-  for (int k = 0; k < 1000 && EigenKleid::Interpreter<>::lostWorkers(); ++k)
+  for (int k = 0; k < 1000 && Eigenkleid::Interpreter<>::lostWorkers(); ++k)
     std::this_thread::sleep_for(std::chrono::milliseconds(5));
-  EXPECT_EQ(EigenKleid::Interpreter<>::lostWorkers(), 0);
+  EXPECT_EQ(Eigenkleid::Interpreter<>::lostWorkers(), 0);
 }
 
 // Nothing on a worker ends the program of the host.
 TEST_F(PoolEnd, ErrorsStayOnTheWorker) {
   q.in.addFunction("strange",
-                   [](EigenKleid::Interpreter<>&, std::vector<Array>&, int) -> std::vector<Array> { throw 42; });
+                   [](Eigenkleid::Interpreter<>&, std::vector<Array>&, int) -> std::vector<Array> { throw 42; });
   q.in.eval("p = parpool(2);");
   yes("F = parfeval(@() strange(), 0); wait(F); contains(F.Error.message, 'unknown exception')");
   yes("F = parfeval(@() eval('exit'), 0); wait(F); contains(F.Error.message, 'cannot end the program')");
@@ -407,15 +407,15 @@ TEST_F(PoolEnd, ErrorsStayOnTheWorker) {
 TEST_F(PoolEnd, FunctionsOnlyForTheClient) {
   const std::thread::id client = std::this_thread::get_id();
   for (const char* name : {"window", "anywhere"})
-    q.in.addFunction(name, [client](EigenKleid::Interpreter<>&, std::vector<Array>&, int) {
+    q.in.addFunction(name, [client](Eigenkleid::Interpreter<>&, std::vector<Array>&, int) {
       return std::vector<Array>{Array::logical(std::this_thread::get_id() == client)};
     });
   q.in.setClientOnly("window");
   q.in.eval("p = parpool(2);");
   yes("window() && anywhere() && ~fetchOutputs(parfeval(@anywhere, 1))");
-  yes("F = parfeval(@window, 1); wait(F); strcmp(F.Error.identifier, 'EigenKleid:parallel:clientOnly')");
+  yes("F = parfeval(@window, 1); wait(F); strcmp(F.Error.identifier, 'Eigenkleid:parallel:clientOnly')");
   q.in.setClientOnly("anywhere");  // also while the pool is open
-  EXPECT_EQ(errorOf("parfor k = 1:4, anywhere(); end"), "EigenKleid:parallel:clientOnly");
+  EXPECT_EQ(errorOf("parfor k = 1:4, anywhere(); end"), "Eigenkleid:parallel:clientOnly");
   yes("anywhere()");
   q.in.eval("delete(p);");
 }
@@ -441,8 +441,8 @@ TEST(Interp, GpuArrayMatchesCpu) {
 
 // Double values are computed on the device when it supports them, and otherwise on the CPU.
 TEST(Interp, GpuArrayDouble) {
-  using G = EigenKleid::internal::GpuArrayObject<EigenKleid::DefaultConfig>;
-  const EigenKleid::gpu::Backend* b = EigenKleid::gpu::backend();
+  using G = Eigenkleid::internal::GpuArrayObject<Eigenkleid::DefaultConfig>;
+  const Eigenkleid::gpu::Backend* b = Eigenkleid::gpu::backend();
   const bool device = b && b->supportsDouble();
   Quiet q;
   q.in.eval("g = gpuArray([1 2; 3 4]); z = gpuArray([1i 2; 3 4]); s = gpuArray(single([1 2; 3 4]));");
@@ -451,7 +451,7 @@ TEST(Interp, GpuArrayDouble) {
     const G* r = G::of(q.in.eval(code));
     ASSERT_TRUE(r) << code;
     EXPECT_EQ(r->onDevice(), device) << code;
-    EXPECT_EQ(r->cls == EigenKleid::ClassId::Double, std::string(code) != "g > 2") << code;
+    EXPECT_EQ(r->cls == Eigenkleid::ClassId::Double, std::string(code) != "g > 2") << code;
   }
   EXPECT_EQ(interp::repr(q.in.eval("underlyingType(g + s) == \"single\" && underlyingType(single(g)) == \"single\"")),
             "logical 1x1 1");
@@ -465,25 +465,25 @@ TEST(Interp, GpuArrayDouble) {
 // gives another error, and the device can be used after both.
 TEST(Interp, GpuArrayTooLarge) {
   struct Restore {
-    double limit = EigenKleid::maxElements();
-    ~Restore() { EigenKleid::setMaxElements(limit); }
+    double limit = Eigenkleid::maxElements();
+    ~Restore() { Eigenkleid::setMaxElements(limit); }
   } restore;
   Classes c;
   c("x = gpuArray(ones(1, 3e5, 'single'));");
   for (const char* code : {"x + x.';", "x.' * x;"}) {
-    EigenKleid::setMaxElements(restore.limit);
-    EXPECT_EQ(c(code), "error EigenKleid:array:SizeLimitExceeded") << code;
-    if (!EigenKleid::gpu::backend()) continue;
-    EigenKleid::setMaxElements(1e12);  // the 360 GB of the result are more than a device has
-    EXPECT_EQ(c(code), "error EigenKleid:gpuArray:oom") << code;
+    Eigenkleid::setMaxElements(restore.limit);
+    EXPECT_EQ(c(code), "error Eigenkleid:array:SizeLimitExceeded") << code;
+    if (!Eigenkleid::gpu::backend()) continue;
+    Eigenkleid::setMaxElements(1e12);  // the 360 GB of the result are more than a device has
+    EXPECT_EQ(c(code), "error Eigenkleid:gpuArray:oom") << code;
   }
   EXPECT_EQ(c("gather(sum(x))"), "single 1x1 300000");
 }
 
 // Products of a sparse and a dense matrix, and the tests in the loop of a series, keep the values on the device.
 TEST(Interp, GpuArraySparse) {
-  using G = EigenKleid::internal::GpuArrayObject<EigenKleid::DefaultConfig>;
-  const EigenKleid::gpu::Backend* b = EigenKleid::gpu::backend();
+  using G = Eigenkleid::internal::GpuArrayObject<Eigenkleid::DefaultConfig>;
+  const Eigenkleid::gpu::Backend* b = Eigenkleid::gpu::backend();
   const bool device = b && b->supportsDouble();
   Quiet q;
   q.in.eval("s = gpuArray(sparse([1 0 2; 0 0 3])); c = 1i * s; x = gpuArray([1; 2; 3]); y = [1 2; 3 4];");
@@ -500,7 +500,7 @@ TEST(Interp, GpuArraySparse) {
   EXPECT_EQ(interp::repr(q.in.eval("t = s; t(2, 1) = 5; gather([(t * x)' (s * x)'])")), "double 1x4 7 14 7 9");
   EXPECT_EQ(interp::repr(q.in.eval("u = s'; u(1, 2) = 5; gather([(u * [1; 1])' (s' * [1; 1])'])")),
             "double 1x6 6 0 5 1 0 5");
-  EXPECT_THROW(q.in.eval("s * y"), EigenKleid::Error);
+  EXPECT_THROW(q.in.eval("s * y"), Eigenkleid::Error);
   EXPECT_EQ(interp::repr(q.in.eval(
                 "n = s; n(1, 2) = NaN; gather([allfinite(c) allfinite(n) isnan(norm(n, 1)) isnan(norm(n, inf)) "
                 "norm(c, 1) == 5 norm(c, inf) == 3])")),
@@ -509,8 +509,8 @@ TEST(Interp, GpuArraySparse) {
 
 // Sparse results stay on the device, without their zeros, until the CPU needs them.
 TEST(Interp, GpuArraySparseResults) {
-  using G = EigenKleid::internal::GpuArrayObject<EigenKleid::DefaultConfig>;
-  const EigenKleid::gpu::Backend* b = EigenKleid::gpu::backend();
+  using G = Eigenkleid::internal::GpuArrayObject<Eigenkleid::DefaultConfig>;
+  const Eigenkleid::gpu::Backend* b = Eigenkleid::gpu::backend();
   const bool device = b && b->supportsDouble();
   Quiet q;
   q.in.eval(
@@ -530,12 +530,12 @@ TEST(Interp, GpuArraySparseResults) {
             "logical 1x1 1");
   EXPECT_EQ(interp::repr(q.in.eval("y = s * k; y(1, 1) = 7; isequal(gather(y), full(H * K) + [8 0; 0 0; 0 0; 0 0])")),
             "logical 1x1 1");
-  EXPECT_THROW(q.in.eval("s * s"), EigenKleid::Error);
+  EXPECT_THROW(q.in.eval("s * s"), Eigenkleid::Error);
 }
 
 // A copy to the CPU is made only when an operation needs it, and is kept.
 TEST(Interp, GpuArrayPlace) {
-  const EigenKleid::gpu::Backend* b = EigenKleid::gpu::backend();
+  const Eigenkleid::gpu::Backend* b = Eigenkleid::gpu::backend();
   const bool device = b && b->supportsDouble();
   Quiet q;
   q.in.eval("H = sparse([0 1 0.2; -1.7 0 0; 0 0 4]); s = gpuArray(H); d = gpuArray([1 2; 3 4]); r = 2 * s;");
@@ -578,8 +578,8 @@ TEST(Interp, GpuArrayReusedMemory) {
 }
 
 TEST(Interp, GpuArraySolve) {
-  const EigenKleid::gpu::Backend* b = EigenKleid::gpu::backend();
-  const bool device = b && b->has("solve", {EigenKleid::gpu::Type::Double});
+  const Eigenkleid::gpu::Backend* b = Eigenkleid::gpu::backend();
+  const bool device = b && b->has("solve", {Eigenkleid::gpu::Type::Double});
   Quiet q;
   q.in.eval("A = magic(9) + 1i * eye(9); b = (1:9)'; x = gpuArray(A) \\ b; y = b' / gpuArray(A);");
   for (const char* x : {"x", "y"})
@@ -589,11 +589,11 @@ TEST(Interp, GpuArraySolve) {
   // The warnings are those of the CPU.
   for (const char* code : {"gpuArray([1 2; 2 4]) \\ [1; 2]", "[1 2] / gpuArray(single([1 2; 2 4]))"}) {
     q.in.eval(std::string("lastwarn('', ''); x = ") + code + "; [~, id] = lastwarn();");
-    EXPECT_EQ(q.in.eval("id").text(), "EigenKleid:singularMatrix") << code;
+    EXPECT_EQ(q.in.eval("id").text(), "Eigenkleid:singularMatrix") << code;
     EXPECT_EQ(interp::repr(q.in.eval("any(isfinite(gather(x)))")), "logical 1x1 0") << code;
   }
   q.in.eval("lastwarn('', ''); x = gpuArray([1 2; 2 4 + 1e-15]) \\ [1; 2]; [~, id] = lastwarn();");
-  EXPECT_EQ(q.in.eval("id").text(), "EigenKleid:nearlySingularMatrix");
+  EXPECT_EQ(q.in.eval("id").text(), "Eigenkleid:nearlySingularMatrix");
   q.in.eval("lastwarn('', ''); x = gpuArray([1 2; 3 4]) \\ [1; 2]; [~, id] = lastwarn();");
   EXPECT_EQ(q.in.eval("id").text(), "");
 }
@@ -628,8 +628,8 @@ TEST(Interp, GpuArray) {
   EXPECT_EQ(c("gather(arrayfun(@(x) x + 1, g))"), "single 2x2 2 4 3 5");
   EXPECT_EQ(c("x = gpuArray(int8([100 100])) + 100; gather(x)"), "int8 1x2 127 127");
   EXPECT_EQ(c("gpuDeviceCount == canUseGPU && existsOnGPU(g) == canUseGPU"), "logical 1x1 1");
-  EXPECT_EQ(c("gpuArray({1})"), "error EigenKleid:gpuArray:badClass");
-  EXPECT_EQ(c("g(3, 3)"), "error EigenKleid:badsubscript");
+  EXPECT_EQ(c("gpuArray({1})"), "error Eigenkleid:gpuArray:badClass");
+  EXPECT_EQ(c("g(3, 3)"), "error Eigenkleid:badsubscript");
 }
 
 TEST(Interp, GpuArraySignedZero) {
@@ -666,7 +666,7 @@ TEST(Interp, PreferencesOnWorkers) {
   EXPECT_EQ(c("isequal({dir(d).name}, {'.', '..', 'preferences.mat'})"), "logical 1x1 1");
   // A cancel ends the wait for the lock of another thread or program.
   {
-    const EigenKleid::internal::FolderLock lock(c.q.in.eval("d").text());
+    const Eigenkleid::internal::FolderLock lock(c.q.in.eval("d").text());
     EXPECT_EQ(c("F = parfeval(@() setpref('g', 'late', 1), 0); y = wait(F, 'finished', 0.2)"), "logical 1x1 0");
     EXPECT_EQ(c("cancel(F); y = wait(F, 'finished', 5)"), "logical 1x1 1");
   }

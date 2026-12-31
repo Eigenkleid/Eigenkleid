@@ -1,4 +1,4 @@
-// EigenKleid: models of statistics. Octave does not have these functions; the values are from the definitions and agree
+// Eigenkleid: models of statistics. Octave does not have these functions; the values are from the definitions and agree
 // with RunMat, whose results converge less far.
 // SPDX-License-Identifier: MPL-2.0
 #include "InterpTest.h"
@@ -67,7 +67,7 @@ TEST(Models, DistributionObjects) {
                  "abs(var(p) - 2.4) < "
                  "1e-12",
              });
-  EXPECT_EQ(c("fitdist([1 2 3], 'nothing')"), "error EigenKleid:fitdist:badInput");
+  EXPECT_EQ(c("fitdist([1 2 3], 'nothing')"), "error Eigenkleid:fitdist:badInput");
 }
 
 TEST(Models, ClassifiersAndMaps) {
@@ -90,7 +90,7 @@ TEST(Models, ClassifiersAndMaps) {
           "[30 "
           "2]) && all(g(k(:, 2)) == g) && e > 0 && e < 1",
       });
-  EXPECT_EQ(c("fitclinear([1; 2], [1; 2])"), "error EigenKleid:fitclinear:badInput");
+  EXPECT_EQ(c("fitclinear([1; 2], [1; 2])"), "error Eigenkleid:fitclinear:badInput");
 }
 
 TEST(Models, PlotsOfSamples) {

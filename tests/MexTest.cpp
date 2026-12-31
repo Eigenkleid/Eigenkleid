@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #include <gtest/gtest.h>
 
-#include "EigenKleid.h"
+#include "Eigenkleid.h"
 #include <filesystem>
 #include <fstream>
 
@@ -41,19 +41,19 @@ class Mex : public ::testing::Test {
     return "void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[]) {\n" + body + "}\n";
   }
   bool isTrue(const std::string& code) {
-    EigenKleid::Array a = in.eval(code);
+    Eigenkleid::Array a = in.eval(code);
     return a.numel() == 1 && a.scalarDouble() == 1;
   }
   std::string errorId(const std::string& code) {
     try {
       in.eval(code);
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       message = e.message();
       return e.identifier();
     }
     return "no error";
   }
-  EigenKleid::Interpreter<> in;
+  Eigenkleid::Interpreter<> in;
   fs::path dir;
   std::string printed, message;
 };
@@ -117,14 +117,14 @@ TEST_F(Mex, BlasWithLargeCounts) {
     write(name + ext, "#include \"blas.h\"\n" + function(body));
     try {
       in.eval("mex('-outdir', '" + dir.string() + "', '" + (dir / (name + ext)).string() + "', '-lmwblas')");
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       GTEST_SKIP() << "no BLAS library here: " << e.message();
     }
     EXPECT_TRUE(
         isTrue("a = [1 -7 3; 4 5 6]; b = [1 2; 3 4; 5 6]; [c, r] = " + name +
                "(a, b); isequal(c, 2 * a * b) && isequal(r([1 3 4]), [136 3 -24 + 5 + 7]) && abs(r(2) - sqrt(136)) "
                "< 1e-14"));
-    EXPECT_EQ(errorId("[c, r] = " + name + "(a, b, 1);"), "EigenKleid:mex:blasSize");
+    EXPECT_EQ(errorId("[c, r] = " + name + "(a, b, 1);"), "Eigenkleid:mex:blasSize");
   }
 }
 
@@ -345,13 +345,13 @@ TEST_F(Mex, ErrorsAndWarnings) {
   EXPECT_EQ(message, "no input");
   EXPECT_EQ(errorId("bad(1)"), "my:id");
   EXPECT_EQ(message, "value 3 of x");
-  EXPECT_EQ(errorId("y = bad(1, 2);"), "EigenKleid:mex:outputNotAssigned");
+  EXPECT_EQ(errorId("y = bad(1, 2);"), "Eigenkleid:mex:outputNotAssigned");
   EXPECT_NE(printed.find("careful 5"), std::string::npos);
   EXPECT_NE(printed.find("printed 9"), std::string::npos);
   EXPECT_EQ(errorId("mex('-outdir', '" + dir.string() + "', '" + (dir / "none.c").string() + "')"),
-            "EigenKleid:mex:compileFailed");
+            "Eigenkleid:mex:compileFailed");
   write("junk.mexel", "not a library");
-  EXPECT_EQ(errorId("rehash; junk()"), "EigenKleid:mex:invalidFile");
+  EXPECT_EQ(errorId("rehash; junk()"), "Eigenkleid:mex:invalidFile");
 }
 
 TEST_F(Mex, CallsTheInterpreter) {
@@ -368,7 +368,7 @@ TEST_F(Mex, CallsTheInterpreter) {
                           "mexSetTrapFlag(nrhs);\n"
                           "plhs[0] = mxCreateDoubleScalar(mexCallMATLAB(1, plhs, 1, &in, \"no_such_function\"));\n"));
   EXPECT_TRUE(isTrue("direct(1) == 1"));
-  EXPECT_EQ(errorId("direct()"), "EigenKleid:UndefinedFunction");
+  EXPECT_EQ(errorId("direct()"), "Eigenkleid:UndefinedFunction");
   EXPECT_TRUE(isTrue("direct(1) == 1"));
 }
 
@@ -423,7 +423,7 @@ TEST_F(Mex, LockedFilesStay) {
                                                    "plhs[0] = mxCreateDoubleScalar(++n);\n"));
   EXPECT_TRUE(isTrue("hold(); clear hold; mislocked('hold') && hold() == 2"));
   EXPECT_EQ(errorId("mex('-outdir', '" + dir.string() + "', '" + (dir / "hold.c").string() + "')"),
-            "EigenKleid:mex:inUse");
+            "Eigenkleid:mex:inUse");
   EXPECT_TRUE(isTrue("hold(0); hold(0); ~mislocked('hold')"));
   EXPECT_TRUE(isTrue("clear hold; hold(0) == 1"));
 }
@@ -456,7 +456,7 @@ TEST_F(Mex, FoundLikeFunctionFiles) {
   write("private/inner.c", "#include \"mex.h\"\n" + two);
   in.eval("mex('" + (dir / "private/inner.c").string() + "', '-output', '" + (dir / "private/inner").string() + "')");
   EXPECT_TRUE(isTrue("outer() == 2"));
-  EXPECT_EQ(errorId("inner()"), "EigenKleid:UndefinedFunction");
+  EXPECT_EQ(errorId("inner()"), "Eigenkleid:UndefinedFunction");
   fs::create_directories(dir / "+pack");
   write("+pack/f.c", "#include \"mex.h\"\n" + two);
   in.eval("mex('" + (dir / "+pack/f.c").string() + "', '-output', '" + (dir / "+pack/f").string() + "')");
@@ -514,8 +514,8 @@ TEST_F(Mex, OptionsAndSeveralSources) {
   in.eval("mex -DVALUE=4 'CFLAGS=-DEXTRA=3' -output " + (dir / "sum7").string() + " " + (dir / "main.c").string() +
           " " + (dir / "helper.c").string());
   EXPECT_TRUE(isTrue("sum7() == 7"));
-  EXPECT_EQ(errorId("mex -nonsense x.c"), "EigenKleid:mex:unknownOption");
-  EXPECT_EQ(errorId("mex"), "EigenKleid:mex:noFiles");
+  EXPECT_EQ(errorId("mex -nonsense x.c"), "Eigenkleid:mex:unknownOption");
+  EXPECT_EQ(errorId("mex"), "Eigenkleid:mex:noFiles");
 }
 
 }  // namespace

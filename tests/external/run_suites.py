@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Local-only harness: run the test suites of GNU Octave and RunMat through EigenKleid.
+"""Local-only harness: run the test suites of GNU Octave and RunMat through Eigenkleid.
 
 Test cases are extracted from shallow clones (pinned in suites.txt) and run by the SuiteRunner tool in MATLAB mode.
 The clones hold the source code of Octave and RunMat, which nobody reads. They are in a folder of their own beside the
 package folder: .external-suites, or $EIGENKLEID_SUITES_DIR. The cases themselves can be read: each run writes those that it
 does not exclude to octave-cases.txt and runmat-cases.txt in the package folder.
 Cases that test behavior where Octave or RunMat differ from MATLAB are excluded and counted by reason.
-A case that must raise an error fails when the error only says that a function of the suite is missing in EigenKleid.
+A case that must raise an error fails when the error only says that a function of the suite is missing in Eigenkleid.
 A case that passed in the baseline (baseline/<suite>-pass.txt) and does not pass now is a regression.
 """
 import argparse

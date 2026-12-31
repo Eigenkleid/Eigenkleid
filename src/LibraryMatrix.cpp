@@ -1,4 +1,4 @@
-// EigenKleid: compiles the matrix function builtins.
+// Eigenkleid: compiles the matrix function builtins.
 // SPDX-License-Identifier: MPL-2.0
 #include "Instantiate.h"
 

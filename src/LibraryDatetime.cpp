@@ -1,4 +1,4 @@
-// EigenKleid: compiles the builtins for datetime, duration and categorical.
+// Eigenkleid: compiles the builtins for datetime, duration and categorical.
 // SPDX-License-Identifier: MPL-2.0
 #include "Instantiate.h"
 

@@ -6,7 +6,7 @@ run_jsonlab_test.m, run_jnifty_test.m and run_jsonlab_unit_test.m and the fuzz t
 end without a failed check. Each check that reports a result counts too, named <group>/<check>; the checks after an error
 do not run, so the total grows when an error is corrected. JSONLab has no base64 encoder of its own: without Java it uses
 ZMat (GPL-3.0), which users of JSONLab install too. The runner compiles the MEX function of ZMat in a copy, with the
-script of ZMat and the 'mex' command of EigenKleid. Nothing of ZMat becomes a part of EigenKleid. A test that passed in baseline/jsonlab-tests.txt and does not
+script of ZMat and the 'mex' command of Eigenkleid. Nothing of ZMat becomes a part of Eigenkleid. A test that passed in baseline/jsonlab-tests.txt and does not
 pass now is a regression.
 """
 import re

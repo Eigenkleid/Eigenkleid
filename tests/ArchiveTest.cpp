@@ -1,7 +1,7 @@
 // The gzip files and ZIP archives of src/Archive.cpp: all sizes and levels, damaged files, and archives of other kinds.
 // SPDX-License-Identifier: MPL-2.0
 #include "InterpTest.h"
-#include "EigenKleid/Archive.h"
+#include "Eigenkleid/Archive.h"
 #include <fstream>
 #include <random>
 #include <sstream>
@@ -11,8 +11,8 @@
 namespace {
 
 namespace fs = std::filesystem;
-using EigenKleid::archive::State;
-using EigenKleid::archive::ZipReader;
+using Eigenkleid::archive::State;
+using Eigenkleid::archive::ZipReader;
 
 class Archives : public ::testing::Test {
  protected:
@@ -21,7 +21,7 @@ class Archives : public ::testing::Test {
     fs::create_directories(dir);
   }
   void TearDown() override {
-    EigenKleid::setMaxUnpackedBytes(limit);
+    Eigenkleid::setMaxUnpackedBytes(limit);
     std::error_code ec;
     fs::remove_all(dir, ec);
   }
@@ -31,19 +31,19 @@ class Archives : public ::testing::Test {
   }
 
   fs::path dir;
-  const double limit = EigenKleid::maxUnpackedBytes();
+  const double limit = Eigenkleid::maxUnpackedBytes();
 };
 
 std::string gzip(const std::string& data, int level) {
   std::istringstream in(data);
   std::ostringstream out;
-  EigenKleid::archive::writeGzip(in, out, "name", 1, level);
+  Eigenkleid::archive::writeGzip(in, out, "name", 1, level);
   return out.str();
 }
 std::string gunzip(const std::string& packed) {
   std::istringstream in(packed);
   std::ostringstream out;
-  EigenKleid::archive::readGzip(in, out);
+  Eigenkleid::archive::readGzip(in, out);
   return out.str();
 }
 std::string little(uint64_t v, int bytes) {
@@ -70,7 +70,7 @@ Unpacked unpack(ZipReader& zip, size_t k) {
 std::string identifierOf(const std::function<void()>& f) {
   try {
     f();
-  } catch (const EigenKleid::Error& e) {
+  } catch (const Eigenkleid::Error& e) {
     return e.identifier();
   }
   return "";
@@ -78,7 +78,7 @@ std::string identifierOf(const std::function<void()>& f) {
 
 TEST_F(Archives, SizesAndLevels) {
   for (int level : {0, 1, 6, 9}) {
-    std::vector<EigenKleid::archive::ZipItem> items;
+    std::vector<Eigenkleid::archive::ZipItem> items;
     std::vector<std::string> all;
     for (int kind : {0, 1, 2})
       for (size_t n : {0, 1, 3, 4, 257, 258, 259, 32767, 32768, 32769, 65535, 65536, 65537, 300001}) {
@@ -88,7 +88,7 @@ TEST_F(Archives, SizesAndLevels) {
         items.push_back({name, file(std::to_string(all.size()), all.back()), 1000000000});
       }
     std::stringstream archive;
-    EigenKleid::archive::writeZip(items, archive, level);
+    Eigenkleid::archive::writeZip(items, archive, level);
     ZipReader zip(archive);
     ASSERT_EQ(zip.size(), all.size());
     for (size_t k = 0; k < all.size(); ++k) {
@@ -110,10 +110,10 @@ TEST_F(Archives, EndsNearTheLimitOfAPiece) {
 
 // Each damaged file gives an error, or data; the sanitizers check the rest.
 TEST_F(Archives, DamagedFiles) {
-  EigenKleid::setMaxUnpackedBytes(1e6);
+  Eigenkleid::setMaxUnpackedBytes(1e6);
   const std::string text = sample(1, 400);
   std::ostringstream made;
-  EigenKleid::archive::writeZip(
+  Eigenkleid::archive::writeZip(
       {{"a", file("a", text), 0}, {"b/c", file("c", sample(2, 90)), 0}, {"d", file("d", sample(0, 5000)), 0}}, made);
   const std::string whole = made.str(), gz = gzip(text, 6);
   const auto readZip = [](const std::string& s) {
@@ -122,12 +122,12 @@ TEST_F(Archives, DamagedFiles) {
     for (size_t k = 0; k < zip.size(); ++k) unpack(zip, k);
   };
   const auto allowed = [](const std::string& id) {
-    return id.empty() || id == "EigenKleid:archive:badData" || id == "EigenKleid:archive:tooLarge";
+    return id.empty() || id == "Eigenkleid:archive:badData" || id == "Eigenkleid:archive:tooLarge";
   };
   for (size_t k = 0; k < gz.size(); ++k)
-    EXPECT_EQ(identifierOf([&] { gunzip(gz.substr(0, k)); }), "EigenKleid:archive:badData") << k;
+    EXPECT_EQ(identifierOf([&] { gunzip(gz.substr(0, k)); }), "Eigenkleid:archive:badData") << k;
   for (size_t k = 0; k < whole.size(); ++k)
-    EXPECT_EQ(identifierOf([&] { readZip(whole.substr(0, k)); }), "EigenKleid:archive:badData") << k;
+    EXPECT_EQ(identifierOf([&] { readZip(whole.substr(0, k)); }), "Eigenkleid:archive:badData") << k;
   std::mt19937 random(5);
   for (int round = 0; round < 8000; ++round) {
     std::string s = round % 2 ? whole : gz;
@@ -141,9 +141,9 @@ TEST_F(Archives, DamagedFiles) {
 TEST_F(Archives, Limit) {
   std::stringstream made;
   const fs::path f = file("a", sample(0, 60000));
-  EigenKleid::archive::writeZip({{"a", f, 0}, {"b", f, 0}}, made);
-  const std::string gz = gzip(sample(0, 60000), 6), large = "EigenKleid:archive:tooLarge";
-  EigenKleid::setMaxUnpackedBytes(60000);
+  Eigenkleid::archive::writeZip({{"a", f, 0}, {"b", f, 0}}, made);
+  const std::string gz = gzip(sample(0, 60000), 6), large = "Eigenkleid:archive:tooLarge";
+  Eigenkleid::setMaxUnpackedBytes(60000);
   EXPECT_EQ(gunzip(gz).size(), 60000u);
   EXPECT_EQ(identifierOf([&] { gunzip(gz + gz); }), large);
   ZipReader zip(made);
@@ -154,31 +154,31 @@ TEST_F(Archives, Limit) {
 // The compressed parts of MAT-files.
 TEST_F(Archives, Zlib) {
   const std::string hello("\x78\x9c\xcb\x48\xcd\xc9\xc9\x07\x00\x06\x2c\x02\x15", 13);
-  EXPECT_EQ(EigenKleid::archive::inflateZlib(hello, 5), "hello");
-  EXPECT_EQ(identifierOf([&] { EigenKleid::archive::inflateZlib(hello, 4); }), "EigenKleid:array:SizeLimitExceeded");
+  EXPECT_EQ(Eigenkleid::archive::inflateZlib(hello, 5), "hello");
+  EXPECT_EQ(identifierOf([&] { Eigenkleid::archive::inflateZlib(hello, 4); }), "Eigenkleid:array:SizeLimitExceeded");
   std::string wrong = hello;
   wrong.back() = '\0';
   for (const std::string& s : {wrong, hello.substr(0, 12), hello.substr(0, 5), std::string()})
-    EXPECT_EQ(identifierOf([&] { EigenKleid::archive::inflateZlib(s, 5); }), "EigenKleid:archive:badData");
+    EXPECT_EQ(identifierOf([&] { Eigenkleid::archive::inflateZlib(s, 5); }), "Eigenkleid:archive:badData");
 }
 
 // The files that came before the limit go too, but not the other files of the folder.
 TEST_F(Archives, LimitOfUnzip) {
   const fs::path f = file("a", sample(0, 60000)), in = dir / "in";
   std::ofstream archive(dir / "x.zip", std::ios::binary);
-  EigenKleid::archive::writeZip({{"a", f, 0}, {"b/c", f, 0}, {"d", f, 0}}, archive);
+  Eigenkleid::archive::writeZip({{"a", f, 0}, {"b/c", f, 0}, {"d", f, 0}}, archive);
   archive.close();
   fs::create_directories(in);
   file("in/other", "text");
-  EigenKleid::setMaxUnpackedBytes(150000);
+  Eigenkleid::setMaxUnpackedBytes(150000);
   Classes c;
   const std::string call = "unzip('" + (dir / "x.zip").string() + "', '" + in.string() + "')";
-  EXPECT_EQ(c(call), "error EigenKleid:archive:tooLarge");
+  EXPECT_EQ(c(call), "error Eigenkleid:archive:tooLarge");
   std::vector<std::string> left;
   for (const auto& e : fs::recursive_directory_iterator(in))
     if (e.is_regular_file()) left.push_back(e.path().filename().string());
   EXPECT_EQ(left, std::vector<std::string>{"other"});
-  EigenKleid::setMaxUnpackedBytes(180000);
+  Eigenkleid::setMaxUnpackedBytes(180000);
   EXPECT_EQ(c("numel(" + call + ")"), "double 1x1 3");
 }
 
@@ -225,7 +225,7 @@ TEST_F(Archives, OtherKinds) {
   encrypted.flags = 1;
   method.method = 12;
   for (const Stored& s : {encrypted, method})
-    EXPECT_EQ(identifierOf([&] { s.unpacked(); }), "EigenKleid:archive:badData");
+    EXPECT_EQ(identifierOf([&] { s.unpacked(); }), "Eigenkleid:archive:badData");
 }
 
 // No name in an archive leads out of the folder, and a symbolic link becomes a file with the text of the link.
@@ -236,13 +236,13 @@ TEST_F(Archives, NamesAndLinks) {
     Stored s;
     s.name = name;
     file("x.zip", s.bytes());
-    EXPECT_EQ(c(call), "error EigenKleid:unzip:badName") << name;
+    EXPECT_EQ(c(call), "error Eigenkleid:unzip:badName") << name;
   }
   EXPECT_FALSE(fs::exists(dir / "a"));
   Stored null, link;
   null.name = std::string("a\0b", 3);
   file("x.zip", null.bytes());
-  EXPECT_EQ(c(call), "error EigenKleid:unzip:badName");
+  EXPECT_EQ(c(call), "error Eigenkleid:unzip:badName");
   link.attributes = 0120777u << 16;
   file("x.zip", link.bytes());
   EXPECT_EQ(c("numel(" + call + ")"), "double 1x1 1");
@@ -257,7 +257,7 @@ TEST(Interp, ArchivesNotAvailable) {
   Classes c;
   c("d = tempname; mkdir(d); f = [d '/a.gz']; h = fopen(f, 'w'); fwrite(h, 'x'); fclose(h);");
   for (const char* code : {"gzip(f)", "gunzip(f)", "zip([d '/z'], f)", "unzip(f, d)"})
-    EXPECT_EQ(c(code), "error EigenKleid:archive:notAvailable") << code;
+    EXPECT_EQ(c(code), "error Eigenkleid:archive:notAvailable") << code;
   EXPECT_EQ(c("n = sum(~[dir(d).isdir]); rmdir(d, 's'); n"), "double 1x1 1");
 }
 

@@ -1,4 +1,4 @@
-# Test suites of other MATLAB-language implementations, run locally through EigenKleid (never copied into EigenKleid).
+# Test suites of other MATLAB-language implementations, run locally through Eigenkleid (never copied into Eigenkleid).
 # Octave is GPL; RunMat is BSL 1.1 (non-production use, such as testing, is allowed).
 # name  url  commit
 octave  https://github.com/gnu-octave/octave        c1e6f60df44fb9ada8ffd77491c019db412b0d7f

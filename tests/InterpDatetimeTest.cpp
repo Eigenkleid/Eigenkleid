@@ -9,14 +9,14 @@ struct Datetimes : ::testing::Test {
   void yes(const std::string& code) {
     try {
       EXPECT_EQ(interp::repr(q.in.eval(code)), "logical 1x1 1") << code;
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       ADD_FAILURE() << code << "\n  " << e.message();
     }
   }
   std::string errorOf(const std::string& code) {
     try {
       q.in.eval(code);
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return e.identifier();
     }
     return "";
@@ -31,7 +31,7 @@ struct Datetimes : ::testing::Test {
 // The zones of the system; a computer without the files skips these tests.
 struct NamedZones : Datetimes {
   void SetUp() override {
-    if (EigenKleid::internal::dt::readZoneFile("America/New_York").empty()) GTEST_SKIP() << "no time zone files";
+    if (Eigenkleid::internal::dt::readZoneFile("America/New_York").empty()) GTEST_SKIP() << "no time zone files";
   }
 };
 
@@ -54,10 +54,10 @@ TEST_F(Datetimes, Construction) {
   yes("days(datetime('tomorrow') - datetime('yesterday')) >= 2");
   yes("exist('datetime', 'class') == 8 && exist('duration', 'class') == 8 && exist('datetime') == 5");
   yes("isa(datetime, 'datetime') && ~isa(datetime, 'handle') && strcmp(class(hours(1)), 'duration')");
-  EXPECT_EQ(errorOf("datetime(2024, 1, 1.5)"), "EigenKleid:datetime:notInteger");
-  EXPECT_EQ(errorOf("datetime([2024 2025], [1; 2], 1)"), "EigenKleid:datetime:sizeMismatch");
-  EXPECT_EQ(errorOf("datetime(2024, 1)"), "EigenKleid:datetime:badInput");
-  EXPECT_EQ(errorOf("datetime(1, 'ConvertFrom', 'foo')"), "EigenKleid:datetime:badOption");
+  EXPECT_EQ(errorOf("datetime(2024, 1, 1.5)"), "Eigenkleid:datetime:notInteger");
+  EXPECT_EQ(errorOf("datetime([2024 2025], [1; 2], 1)"), "Eigenkleid:datetime:sizeMismatch");
+  EXPECT_EQ(errorOf("datetime(2024, 1)"), "Eigenkleid:datetime:badInput");
+  EXPECT_EQ(errorOf("datetime(1, 'ConvertFrom', 'foo')"), "Eigenkleid:datetime:badOption");
 }
 
 TEST_F(Datetimes, TextsToTimes) {
@@ -77,10 +77,10 @@ TEST_F(Datetimes, TextsToTimes) {
   yes("d = datetime('20240102030405123456', 'InputFormat', 'yyyyMMddHHmmssSSSSSS'); "
       "strcmp(char(d, 'ss.SSSSSS'), '05.123456')");
   for (const char* s : {"foo", "2024-13-01", "2023-02-29", "2024-01-01x", "2024-01-01 25:00"})
-    EXPECT_EQ(errorOf("datetime('" + std::string(s) + "')"), "EigenKleid:datetime:badDate") << s;
-  EXPECT_EQ(errorOf("datetime({'2024-01-01', 'foo'})"), "EigenKleid:datetime:badDate");
-  EXPECT_EQ(errorOf("datetime('2024-01-02', 'InputFormat', 'dd-MM-yyyy')"), "EigenKleid:datetime:badDate");
-  EXPECT_EQ(errorOf("datetime('2024', 'InputFormat', 'qqqq')"), "EigenKleid:datetime:badFormat");
+    EXPECT_EQ(errorOf("datetime('" + std::string(s) + "')"), "Eigenkleid:datetime:badDate") << s;
+  EXPECT_EQ(errorOf("datetime({'2024-01-01', 'foo'})"), "Eigenkleid:datetime:badDate");
+  EXPECT_EQ(errorOf("datetime('2024-01-02', 'InputFormat', 'dd-MM-yyyy')"), "Eigenkleid:datetime:badDate");
+  EXPECT_EQ(errorOf("datetime('2024', 'InputFormat', 'qqqq')"), "Eigenkleid:datetime:badFormat");
 }
 
 TEST_F(Datetimes, Formats) {
@@ -99,7 +99,7 @@ TEST_F(Datetimes, Formats) {
   yes("isequal(char(datetime(2024, 1, 1:2)), ['01-Jan-2024'; '02-Jan-2024'])");
   yes("isequal(string(datetime(2024, 1, 1:2)), [\"01-Jan-2024\" \"02-Jan-2024\"])");
   yes("isequal(cellstr(datetime(2024, 1, 1:2)), {'01-Jan-2024', '02-Jan-2024'})");
-  EXPECT_EQ(errorOf("d.Format = 'foo';"), "EigenKleid:datetime:badFormat");
+  EXPECT_EQ(errorOf("d.Format = 'foo';"), "Eigenkleid:datetime:badFormat");
   EXPECT_EQ(shown("d = datetime(2024, 1, 1:2)"),
             "d =\n\n  1\xc3\x97"
             "2 datetime array\n\n   01-Jan-2024   02-Jan-2024\n\n");
@@ -223,8 +223,8 @@ TEST_F(Datetimes, Durations) {
       "seconds(seconds(int32(5))) == 5");
   yes("x = seconds(1.23456); x.Format = 'hh:mm:ss.SSS'; strcmp(char(x), '00:00:01.235')");
   yes("x = hours(30.5); strcmp(char(x, 'hh:mm'), '30:30') && strcmp(char(x, 'mm:ss'), '1830:00')");
-  EXPECT_EQ(errorOf("duration(1)"), "EigenKleid:duration:badInput");
-  EXPECT_EQ(errorOf("x = hours(1); x.Format = 'foo';"), "EigenKleid:duration:badFormat");
+  EXPECT_EQ(errorOf("duration(1)"), "Eigenkleid:duration:badInput");
+  EXPECT_EQ(errorOf("x = hours(1); x.Format = 'foo';"), "Eigenkleid:duration:badFormat");
 }
 
 TEST_F(Datetimes, CalendarDurations) {
@@ -256,12 +256,12 @@ TEST_F(Datetimes, FixedZones) {
   yes("strcmp(char(datetime(2024, 1, 1, 'TimeZone', '+02:00'), 'yyyy-MM-dd Z XXX'), '2024-01-01 +0200 +02:00')");
   yes("strcmp(char(datetime(2024, 1, 1, 'TimeZone', 'UTC'), 'XXX z'), 'Z UTC')");
   yes("u = datetime(2024, 1, 1, 'TimeZone', 'UTC'); v = [u NaT]; strcmp(v.TimeZone, 'UTC')");
-  EXPECT_EQ(errorOf("datetime(2024, 1, 1, 'TimeZone', 'Foo/Bar')"), "EigenKleid:datetime:unknownTimeZone");
-  EXPECT_EQ(errorOf("datetime(2024, 1, 1, 'TimeZone', '../../../etc/passwd')"), "EigenKleid:datetime:unknownTimeZone");
+  EXPECT_EQ(errorOf("datetime(2024, 1, 1, 'TimeZone', 'Foo/Bar')"), "Eigenkleid:datetime:unknownTimeZone");
+  EXPECT_EQ(errorOf("datetime(2024, 1, 1, 'TimeZone', '../../../etc/passwd')"), "Eigenkleid:datetime:unknownTimeZone");
   EXPECT_EQ(errorOf("datetime(2024, 1, 1, 'TimeZone', 'UTC') == datetime(2024, 1, 1)"),
-            "EigenKleid:datetime:mixedTimeZones");
+            "Eigenkleid:datetime:mixedTimeZones");
   EXPECT_EQ(errorOf("[datetime(2024, 1, 1, 'TimeZone', 'UTC') datetime(2024, 1, 1)]"),
-            "EigenKleid:datetime:mixedTimeZones");
+            "Eigenkleid:datetime:mixedTimeZones");
 }
 
 TEST_F(NamedZones, SummerTime) {
@@ -327,9 +327,9 @@ TEST_F(Datetimes, Categorical) {
   for (const char* s :
        {"c < 'b'", "max(c)", "c + 1", "c(1) = 3;", "categorical(3i)", "[o categorical({'lo'})]", "categories(3)"})
     EXPECT_NE(errorOf(s), "") << s;
-  EXPECT_EQ(errorOf("o(1) = 'q';"), "EigenKleid:categorical:notCategory");
-  EXPECT_EQ(errorOf("p = categorical({'a'}, 'Protected', true); p(1) = 'q';"), "EigenKleid:categorical:notCategory");
-  EXPECT_EQ(errorOf("categorical({'a', 'b'}, {'a', 'a'})"), "EigenKleid:categorical:repeatedValue");
+  EXPECT_EQ(errorOf("o(1) = 'q';"), "Eigenkleid:categorical:notCategory");
+  EXPECT_EQ(errorOf("p = categorical({'a'}, 'Protected', true); p(1) = 'q';"), "Eigenkleid:categorical:notCategory");
+  EXPECT_EQ(errorOf("categorical({'a', 'b'}, {'a', 'a'})"), "Eigenkleid:categorical:repeatedValue");
 }
 
 // An assignment to one element changes the array itself only when no other value has it.
@@ -372,7 +372,7 @@ TEST_F(Datetimes, LoadOfDamagedFiles) {
     std::ofstream(file, std::ios::binary) << s;
     try {
       q.in.eval("w = load(f); evalc('w'); evalc('w.d, w.c, w.h{1}');");
-    } catch (const EigenKleid::Error&) {
+    } catch (const Eigenkleid::Error&) {
     }
   }
   std::filesystem::remove(file);
@@ -455,11 +455,11 @@ TEST_F(Datetimes, SaveAndLoad) {
 
 // The rules of the POSIX form, and the extensions of RFC 8536, section 3.3.1.
 TEST(ZoneRule, Texts) {
-  using EigenKleid::internal::dt::ZoneRuleReader;
+  using Eigenkleid::internal::dt::ZoneRuleReader;
   const auto offset = [](const std::string& rule, double y, double m, double d, double h) {
     const auto r = ZoneRuleReader(rule).read();
     EXPECT_TRUE(r.valid) << rule;
-    return r.at(EigenKleid::internal::dt::fromParts(y, m, d, h, 0, 0).s).offset / 3600;
+    return r.at(Eigenkleid::internal::dt::fromParts(y, m, d, h, 0, 0).s).offset / 3600;
   };
   EXPECT_EQ(offset("UTC0", 2050, 7, 1, 0), 0);
   EXPECT_EQ(offset("<+0330>-3:30", 2050, 7, 1, 0), 3.5);
@@ -479,7 +479,7 @@ TEST(ZoneRule, Texts) {
 
 // Damaged zone files, and a configuration without files.
 TEST(Zones, Bytes) {
-  using EigenKleid::internal::dt::Zone;
+  using Eigenkleid::internal::dt::Zone;
   EXPECT_EQ(Zone::find("Test/Empty", [](const std::string&) { return std::string(); }), nullptr);
   EXPECT_EQ(Zone::find("Test/None", nullptr), nullptr);
   EXPECT_NE(Zone::find("-03:30", nullptr), nullptr);
@@ -507,7 +507,7 @@ TEST(Zones, Bytes) {
 
 // Each day of 800 years, and each part of a day, gives its parts again.
 TEST(Instants, PartsAndBack) {
-  namespace dt = EigenKleid::internal::dt;
+  namespace dt = Eigenkleid::internal::dt;
   for (double n = -20000; n < 272000; ++n) {
     const dt::Instant t{n * 86400 + 45296, 0.25};
     const dt::Parts p = dt::partsOf(t);

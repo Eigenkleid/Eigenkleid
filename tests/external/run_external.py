@@ -110,7 +110,7 @@ def checkout_suite(name, url, commit, external):
     return root
 
 
-NOTICE = """The source code of GNU Octave and RunMat. Nobody who works on EigenKleid, person or program, opens or searches
+NOTICE = """The source code of GNU Octave and RunMat. Nobody who works on Eigenkleid, person or program, opens or searches
 these files: see CLAUDE.md. Only tests/external/run_suites.py reads them, to extract the test cases. It writes the cases to
 octave-cases.txt and runmat-cases.txt in the package folder; read them there.
 """

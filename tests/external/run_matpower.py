@@ -3,8 +3,8 @@
 
 Works on a copy of .external/matpower, which it fetches at the commit of packages.txt. The tests are those that test_matpower.m and test_most.m
 name, without the ones for external solvers. When Ipopt is installed (pkg-config finds it), the runner also fetches
-mexIPOPT, compiles its MEX function 'ipopt' in the copy with the 'mex' command of EigenKleid, and runs the tests of
-MATPOWER's interface to it. Nothing of Ipopt or mexIPOPT becomes a part of EigenKleid. A test passes when MP-Test counts no failure and all planned checks ran; it
+mexIPOPT, compiles its MEX function 'ipopt' in the copy with the 'mex' command of Eigenkleid, and runs the tests of
+MATPOWER's interface to it. Nothing of Ipopt or mexIPOPT becomes a part of Eigenkleid. A test passes when MP-Test counts no failure and all planned checks ran; it
 is skipped when no check ran, or when it needs the solver c3sopf, which is not part of MATPOWER. The release is R2025b,
 because t_most_w_ds leaves quadprog out in R2026b for a fault of that release, and warnings have
 names with MATLAB:, because the tests switch some off. A test

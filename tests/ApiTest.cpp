@@ -4,13 +4,13 @@
 
 #include <Eigen/Core>
 
-#include "EigenKleid.h"
+#include "Eigenkleid.h"
 
 namespace {
 
-using EigenKleid::Array;
-using EigenKleid::ClassId;
-using Interp = EigenKleid::Interpreter<>;
+using Eigenkleid::Array;
+using Eigenkleid::ClassId;
+using Interp = Eigenkleid::Interpreter<>;
 
 TEST(Api, EigenDataInAndOut) {
   Interp in;
@@ -62,49 +62,49 @@ TEST(Api, ErrorsHaveLocationAndIdentifier) {
   try {
     in.eval("x = (1 + ");
     FAIL() << "expected a syntax error";
-  } catch (EigenKleid::SyntaxError& e) {
+  } catch (Eigenkleid::SyntaxError& e) {
     EXPECT_EQ(e.loc().line, 1);
   }
   try {
     in.eval("x = 1:3;\nx(9);");
     FAIL() << "expected an error";
-  } catch (EigenKleid::Error& e) {
-    EXPECT_EQ(e.identifier(), "EigenKleid:badsubscript");
+  } catch (Eigenkleid::Error& e) {
+    EXPECT_EQ(e.identifier(), "Eigenkleid:badsubscript");
     EXPECT_EQ(e.loc().line, 2);
   }
 }
 
-bool rejects(const char* src, void (*off)(EigenKleid::Features&)) {
-  using namespace EigenKleid::syntax;
+bool rejects(const char* src, void (*off)(Eigenkleid::Features&)) {
+  using namespace Eigenkleid::syntax;
   ParseOptions opt;
   Parser(opt).parseProgram(src);
   off(opt.features);
   try {
     Parser(opt).parseProgram(src);
-  } catch (EigenKleid::SyntaxError& e) {
+  } catch (Eigenkleid::SyntaxError& e) {
     return e.message().find("disabled") != std::string::npos;
   }
   return false;
 }
 
 TEST(Features, DisabledFeaturesAreSyntaxErrors) {
-  EXPECT_TRUE(rejects("x = 1i", [](EigenKleid::Features& f) { f.complex = false; }));
-  EXPECT_TRUE(rejects("x = {1}", [](EigenKleid::Features& f) { f.containers = false; }));
-  EXPECT_TRUE(rejects("x{1}", [](EigenKleid::Features& f) { f.containers = false; }));
-  EXPECT_TRUE(rejects("x = 'a'", [](EigenKleid::Features& f) { f.strings = false; }));
-  EXPECT_TRUE(rejects("f = @sin", [](EigenKleid::Features& f) { f.handles = false; }));
-  EXPECT_TRUE(rejects("s.a", [](EigenKleid::Features& f) {
+  EXPECT_TRUE(rejects("x = 1i", [](Eigenkleid::Features& f) { f.complex = false; }));
+  EXPECT_TRUE(rejects("x = {1}", [](Eigenkleid::Features& f) { f.containers = false; }));
+  EXPECT_TRUE(rejects("x{1}", [](Eigenkleid::Features& f) { f.containers = false; }));
+  EXPECT_TRUE(rejects("x = 'a'", [](Eigenkleid::Features& f) { f.strings = false; }));
+  EXPECT_TRUE(rejects("f = @sin", [](Eigenkleid::Features& f) { f.handles = false; }));
+  EXPECT_TRUE(rejects("s.a", [](Eigenkleid::Features& f) {
     f.containers = false;
     f.classdef = false;
   }));
-  EXPECT_TRUE(rejects("classdef A\nend", [](EigenKleid::Features& f) { f.classdef = false; }));
-  EXPECT_TRUE(rejects("x = ?A", [](EigenKleid::Features& f) { f.classdef = false; }));
-  EXPECT_TRUE(rejects("obj@Base(1)", [](EigenKleid::Features& f) { f.classdef = false; }));
+  EXPECT_TRUE(rejects("classdef A\nend", [](Eigenkleid::Features& f) { f.classdef = false; }));
+  EXPECT_TRUE(rejects("x = ?A", [](Eigenkleid::Features& f) { f.classdef = false; }));
+  EXPECT_TRUE(rejects("obj@Base(1)", [](Eigenkleid::Features& f) { f.classdef = false; }));
 }
 
 // Dimensions keep up to three numbers in the object and more on the heap; copies and moves cross that limit.
 TEST(Api, DimensionsOfAllCounts) {
-  using EigenKleid::Dims;
+  using Eigenkleid::Dims;
   std::vector<Dims> all;
   for (int n = 0; n < 9; ++n) {
     Dims d;

@@ -1,4 +1,4 @@
-# EigenKleid
+# Eigenkleid
 
 ## MathWorks code
 
@@ -48,12 +48,12 @@ C++17, Eigen 5 (a pinned Eigen master commit by default). The style follows Eige
   plain structs (tokens, AST nodes, options) have no prefix.
 - Compile-time constants: `static constexpr` members, not `enum` blocks.
 - Macros: `EIGENKLEID_UPPER_CASE`.
-- Error identifiers: `EigenKleid:<function>:<reason>` or `EigenKleid:<reason>`, never a `MATLAB:` prefix.
+- Error identifiers: `Eigenkleid:<function>:<reason>` or `Eigenkleid:<reason>`, never a `MATLAB:` prefix.
 - A template parameter that is also exposed  as a public alias gets a trailing underscore: `template
   <typename Scalar_> ... using Scalar = Scalar_;`.
 - Use `using` instead of `typedef`.
-- Public API goes in namespace `EigenKleid` (and `EigenKleid::syntax` for the parser). Implementation
-  details go in `EigenKleid::internal`.
+- Public API goes in namespace `Eigenkleid` (and `Eigenkleid::syntax` for the parser). Implementation
+  details go in `Eigenkleid::internal`.
 
 ### References
 
@@ -81,9 +81,9 @@ In library functions written in the math language, the comment starts with `% Re
 
 ### Differences from Eigen
 
-- EigenKleid requires C++17, so use `if constexpr` directly (Eigen uses `EIGEN_IF_CONSTEXPR` for C++14).
-- Header guards: `EigenKleid_<Name>_H`.
-- Headers are in `EigenKleid/`, and the namespace is `EigenKleid`. The second line of each C++ file is
+- Eigenkleid requires C++17, so use `if constexpr` directly (Eigen uses `EIGEN_IF_CONSTEXPR` for C++14).
+- Header guards: `Eigenkleid_<Name>_H`.
+- Headers are in `Eigenkleid/`, and the namespace is `Eigenkleid`. The second line of each C++ file is
   `// SPDX-License-Identifier: MPL-2.0`.
 
 ## Tests
@@ -108,5 +108,5 @@ In library functions written in the math language, the comment starts with `% Re
   octave --pattern scripts/statistics` (a regular expression on the case id). An error case that
   fails only because a function is missing is not a pass. Names that only Octave has go in
   `octave_only.txt`, after a check of its documentation.
-- Never copy code or tests from the external packages or suites into EigenKleid. Do not push to the
+- Never copy code or tests from the external packages or suites into Eigenkleid. Do not push to the
   old EigenLab remotes or open pull requests there.

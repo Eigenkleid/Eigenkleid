@@ -7,18 +7,18 @@
 #include <string>
 #include <thread>
 
-#include "EigenKleid.h"
-#include "EigenKleid/LibraryGraphics.h"
-#include "EigenKleid/UiMemory.h"
+#include "Eigenkleid.h"
+#include "Eigenkleid/LibraryGraphics.h"
+#include "Eigenkleid/UiMemory.h"
 #include "EvalValue.h"
 
 namespace {
 
-using EigenKleid::Array;
-using EigenKleid::ui::Event;
-using EigenKleid::ui::MemoryBackend;
-using EigenKleid::ui::Request;
-using Interp = EigenKleid::Interpreter<>;
+using Eigenkleid::Array;
+using Eigenkleid::ui::Event;
+using Eigenkleid::ui::MemoryBackend;
+using Eigenkleid::ui::Request;
+using Interp = Eigenkleid::Interpreter<>;
 using Kind = Event::Kind;
 
 class Ui : public ::testing::Test {
@@ -37,14 +37,14 @@ class Ui : public ::testing::Test {
   std::string errorOf(const std::string& code) {
     try {
       in.eval(code);
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return e.identifier();
     }
     return "";
   }
-  EigenKleid::internal::GraphicsPtr object(const std::string& code) {
+  Eigenkleid::internal::GraphicsPtr object(const std::string& code) {
     // A name is read without a program, so that it can also be used while one runs.
-    return EigenKleid::internal::graphicsOf(in.hasVar(code) ? in.var(code) : in.eval(code + ";"));
+    return Eigenkleid::internal::graphicsOf(in.hasVar(code) ? in.var(code) : in.eval(code + ";"));
   }
   uint64_t id(const std::string& code) { return object(code)->id; }
   void post(Event e) { in.uiQueue()->post(std::move(e)); }
@@ -62,7 +62,7 @@ class Ui : public ::testing::Test {
     };
   }
   void rectIs(const std::string& code, double x, double y, double w, double h) {
-    const EigenKleid::ui::Rect r = EigenKleid::ui::rect(*object(code));
+    const Eigenkleid::ui::Rect r = Eigenkleid::ui::rect(*object(code));
     EXPECT_NEAR(r.x, x, 1e-9) << code;
     EXPECT_NEAR(r.y, y, 1e-9) << code;
     EXPECT_NEAR(r.width, w, 1e-9) << code;
@@ -140,10 +140,10 @@ TEST_F(Ui, OldControls) {
   act(Event::changed(id("e"), Array::chars("ab\ncde")));
   EXPECT_TRUE(holds("isequal(e.String, ['ab '; 'cde'])"));
   act(Event::action(99999999));
-  EXPECT_EQ(errorOf("uicontrol(f, 'Style', 'nothing')"), "EigenKleid:uicontrol:badStyle");
+  EXPECT_EQ(errorOf("uicontrol(f, 'Style', 'nothing')"), "Eigenkleid:uicontrol:badStyle");
   EXPECT_TRUE(holds("numel(findobj(f, 'Type', 'uicontrol')) == 6 && isequal(findobj(f, 'Style', 'edit'), e)"));
-  const EigenKleid::ui::View v = EigenKleid::ui::view(*object("p"));
-  EXPECT_EQ(v.kind, EigenKleid::ui::View::Kind::Popup);
+  const Eigenkleid::ui::View v = Eigenkleid::ui::view(*object("p"));
+  EXPECT_EQ(v.kind, Eigenkleid::ui::View::Kind::Popup);
   EXPECT_EQ(v.items, (std::vector<std::string>{"one", "two", "three"}));
   EXPECT_EQ(v.selected, std::vector<int>{3});
 }
@@ -185,7 +185,7 @@ TEST_F(Ui, Menus) {
   EXPECT_TRUE(holds("n == 2 && q.Position == 1 && r.Position == 2 && isequal(f.ContextMenu, c)"));
   in.eval("r.Position = 1;");
   EXPECT_TRUE(holds("q.Position == 2 && r.Position == 1 && strcmp(q.Text, 'Quit')"));
-  EXPECT_EQ(errorOf("uicontrol(m)"), "EigenKleid:hg:badParent");
+  EXPECT_EQ(errorOf("uicontrol(m)"), "Eigenkleid:hg:badParent");
 }
 
 TEST_F(Ui, FigureCallbacks) {
@@ -262,8 +262,8 @@ TEST_F(Ui, ListenersOfProperties) {
       "q = addlistener(ax, 'FontSize', 'PostSet', @(s, e) set(ax, 'FontSize', get(ax, 'FontSize') + 1)); ax.FontSize = "
       "20;");
   EXPECT_EQ(number("ax.FontSize"), 21);
-  EXPECT_EQ(errorOf("addlistener(ax, 'XLim', 'PreSet', @(s, e) 1);"), "EigenKleid:addlistener:badEvent");
-  EXPECT_EQ(errorOf("addlistener(ax, 'Nothing', 'PostSet', @(s, e) 1);"), "EigenKleid:class:InvalidProperty");
+  EXPECT_EQ(errorOf("addlistener(ax, 'XLim', 'PreSet', @(s, e) 1);"), "Eigenkleid:addlistener:badEvent");
+  EXPECT_EQ(errorOf("addlistener(ax, 'Nothing', 'PostSet', @(s, e) 1);"), "Eigenkleid:class:InvalidProperty");
 }
 
 TEST_F(Ui, MarkedClean) {
@@ -320,7 +320,7 @@ TEST_F(Ui, DialogWithButtonsAndSlider) {
     return call("findobj", {call("gcf", {}), Array::chars(key), Array::chars(value)});
   };
   auto control = [&](const char* key, const char* value) {
-    return EigenKleid::internal::graphicsOf(found(key, value))->id;
+    return Eigenkleid::internal::graphicsOf(found(key, value))->id;
   };
   std::vector<std::string> values;
   auto note = [&] {
@@ -378,11 +378,11 @@ struct Interrupter {
 TEST_F(Ui, InterruptEndsAWait) {
   in.eval("f = figure; n = 0;");
   backend->onRequest = [&](const Request&) { in.requestInterrupt(); };
-  EXPECT_EQ(errorOf("inputdlg('x')"), "EigenKleid:interrupted");
+  EXPECT_EQ(errorOf("inputdlg('x')"), "Eigenkleid:interrupted");
   EXPECT_EQ(backend->cancelled(), std::vector<uint64_t>{backend->requests().at(0).id});
   Interrupter user(in);
   for (const char* code : {"uiwait(f)", "waitfor(f)", "ginput(1)", "pause(1000)"})
-    EXPECT_EQ(errorOf(code), "EigenKleid:interrupted") << code;
+    EXPECT_EQ(errorOf(code), "Eigenkleid:interrupted") << code;
 }
 
 TEST_F(Ui, InterruptEndsAProgram) {
@@ -390,7 +390,7 @@ TEST_F(Ui, InterruptEndsAProgram) {
   for (const char* code : {"while true, end", "while true, try, while true, n = 1; end, catch, end, end",
                            "cellfun(@(x) x, cell(1, 1e7), 'ErrorHandler', @(varargin) 0, 'UniformOutput', false);",
                            "try, eval('while true, end', 'k = 2;'); catch, while true, end, end"})
-    EXPECT_EQ(errorOf(code), "EigenKleid:interrupted") << code;
+    EXPECT_EQ(errorOf(code), "Eigenkleid:interrupted") << code;
 }
 
 TEST_F(Ui, ExitInACallback) {
@@ -399,7 +399,7 @@ TEST_F(Ui, ExitInACallback) {
   try {
     in.eval("uiwait(f);");
     ADD_FAILURE() << "exit did not end the program";
-  } catch (const EigenKleid::ExitRequest& e) {
+  } catch (const Eigenkleid::ExitRequest& e) {
     EXPECT_EQ(e.code(), 3);
   }
   EXPECT_EQ(number("1 + 1"), 2);
@@ -468,7 +468,7 @@ TEST_F(Ui, Ginput) {
   EXPECT_TRUE(holds("isequal(size(p), [1 2]) && isequal(gca, a)"));
   EXPECT_TRUE(shown.empty()) << shown;
   steps({[&] { post(Event::close(id("f"))); }});
-  EXPECT_EQ(errorOf("f.Name = 'end'; ginput(1);"), "EigenKleid:ginput:figureClosed");
+  EXPECT_EQ(errorOf("f.Name = 'end'; ginput(1);"), "Eigenkleid:ginput:figureClosed");
 }
 
 TEST_F(Ui, WaitForButtonPress) {
@@ -489,7 +489,7 @@ TEST_F(Ui, PauseWaitsForAKey) {
   EXPECT_EQ(number("n"), 1);
   in.eval("pause off; pause; pause on;");
   backend->onRefresh = [&] { in.requestInterrupt(); };
-  EXPECT_EQ(errorOf("f.Name = 'y'; pause"), "EigenKleid:interrupted");
+  EXPECT_EQ(errorOf("f.Name = 'y'; pause"), "Eigenkleid:interrupted");
   Interp bare;
   bare.eval("pause;");
 }
@@ -591,12 +591,12 @@ TEST_F(Ui, UnitsAndPlaces) {
       "p = uipanel(f, 'Units', 'pixels', 'Position', [101 51 202 102]); w = uicontrol(p, 'Units', 'normalized', "
       "'Position', [0 0.5 0.5 0.5]);");
   rectIs("w", 0, 50, 100, 50);
-  const EigenKleid::ui::Rect r = EigenKleid::ui::rectInFigure(*object("w"));
+  const Eigenkleid::ui::Rect r = Eigenkleid::ui::rectInFigure(*object("w"));
   EXPECT_EQ(r.x, 101);
   EXPECT_EQ(r.y, 101);
   EXPECT_TRUE(holds("isequal(getpixelposition(w, true), [102 102 100 50])"));
-  EXPECT_EQ(errorOf("u.Units = 'miles';"), "EigenKleid:hg:badUnits");
-  EXPECT_EQ(errorOf("u.Position = [1 2 3];"), "EigenKleid:hg:badPosition");
+  EXPECT_EQ(errorOf("u.Units = 'miles';"), "Eigenkleid:hg:badUnits");
+  EXPECT_EQ(errorOf("u.Position = [1 2 3];"), "Eigenkleid:hg:badPosition");
 }
 
 TEST_F(Ui, GridLayout) {
@@ -620,8 +620,8 @@ TEST_F(Ui, GridLayout) {
   // A component after the last cell makes a new row.
   in.eval("g = uigridlayout(uifigure, [1 1]); uilabel(g); z = uilabel(g);");
   EXPECT_TRUE(holds("z.Layout.Row == 2 && isequal(g.RowHeight, {'1x', '1x'})"));
-  EXPECT_EQ(errorOf("g.RowHeight = {'wide'};"), "EigenKleid:ui:badValue");
-  EXPECT_EQ(errorOf("z.Layout.Row = 0;"), "EigenKleid:ui:badValue");
+  EXPECT_EQ(errorOf("g.RowHeight = {'wide'};"), "Eigenkleid:ui:badValue");
+  EXPECT_EQ(errorOf("z.Layout.Row = 0;"), "Eigenkleid:ui:badValue");
 }
 
 TEST_F(Ui, NewControls) {
@@ -659,10 +659,10 @@ TEST_F(Ui, NewControls) {
   EXPECT_TRUE(holds("isequal(x.Value, {'one|1'; 'two'})"));
   in.eval("d.ItemsData = []; d.Items = {'u', 'v'};");
   EXPECT_TRUE(holds("strcmp(d.Value, 'u')"));
-  EXPECT_EQ(errorOf("n.Value = 500;"), "EigenKleid:ui:badValue");
-  EXPECT_EQ(errorOf("d.Value = 'none';"), "EigenKleid:ui:badValue");
-  EXPECT_EQ(errorOf("w.Limits = [3 1];"), "EigenKleid:ui:badValue");
-  EXPECT_EQ(EigenKleid::ui::view(*object("n")).text, "12.5");
+  EXPECT_EQ(errorOf("n.Value = 500;"), "Eigenkleid:ui:badValue");
+  EXPECT_EQ(errorOf("d.Value = 'none';"), "Eigenkleid:ui:badValue");
+  EXPECT_EQ(errorOf("w.Limits = [3 1];"), "Eigenkleid:ui:badValue");
+  EXPECT_EQ(Eigenkleid::ui::view(*object("n")).text, "12.5");
   EXPECT_TRUE(holds("isempty(findobj('Type', 'uibutton')) && numel(findall(f, 'Type', 'uibutton')) == 1"));
 }
 
@@ -684,7 +684,7 @@ TEST_F(Ui, WithoutADisplay) {
   auto error = [&](const std::string& code) {
     try {
       bare.eval(code);
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return e.identifier();
     }
     return std::string();
@@ -693,14 +693,14 @@ TEST_F(Ui, WithoutADisplay) {
   for (const char* code : {"uiwait(f)", "waitfor(f)", "ginput(1)", "waitforbuttonpress", "uigetfile", "uigetdir",
                            "uiputfile", "inputdlg('a')", "questdlg('a')", "listdlg('ListString', {'a'})",
                            "uiwait(msgbox('a'))", "x = uiconfirm(f, 'a', 'b');"})
-    EXPECT_EQ(error(code), "EigenKleid:ui:noDisplay") << code;
+    EXPECT_EQ(error(code), "Eigenkleid:ui:noDisplay") << code;
   EXPECT_NE(out.find("a\n"), std::string::npos);
   // Events that are already there, and a function that plays the user.
   EXPECT_EQ(error("el_uipost(b, 'Action'); uiwait(f, 1);"), "");
   EXPECT_EQ(error("el_uiuser(@(r) el_uipost(b, 'Action')); uiwait(f);"), "");
   EXPECT_EQ(error("el_uiuser(@(r) el_uipost(r.Id, 'Reply', r.Defaults)); q = questdlg('a', 'b', 'No');"), "");
   EXPECT_EQ(bare.eval("q;").text(), "No");
-  EXPECT_EQ(error("el_uiuser(@(r) el_uipost(f, 'KeyDown', 'a')); el_uiuser(); uiwait(f);"), "EigenKleid:ui:noDisplay");
+  EXPECT_EQ(error("el_uiuser(@(r) el_uipost(f, 'KeyDown', 'a')); el_uiuser(); uiwait(f);"), "Eigenkleid:ui:noDisplay");
 }
 
 TEST_F(Ui, WorkersHaveNoUser) {
@@ -721,7 +721,7 @@ TEST_F(Ui, PositionsOfTextsHaveNoSize) {
   in.eval("a = axes; t = text(1, 2, 'b'); l = line; addlistener(t, 'Position', 'PostSet', @(varargin) 0);");
   EXPECT_EQ(errorOf("t.Position = [3 4 0]; set(a.Title, 'Position', [0.5 1]);"), "");
   EXPECT_TRUE(holds("isequal(t.Position, [3 4 0])"));
-  EXPECT_EQ(errorOf("a.Position = [1 2 3];"), "EigenKleid:hg:badPosition");
+  EXPECT_EQ(errorOf("a.Position = [1 2 3];"), "Eigenkleid:hg:badPosition");
 }
 
 TEST_F(Ui, CloseRules) {
@@ -749,7 +749,7 @@ TEST_F(Ui, CloseRules) {
   // A function that does not delete the figure keeps it, but not against force.
   EXPECT_EQ(left("set([f d h u], 'CloseRequestFcn', 'n = n + 1;'); close all hidden"), "11114");
   EXPECT_EQ(left("set([f d h u], 'CloseRequestFcn', 'n = n + 1;'); close all force"), "00000");
-  EXPECT_EQ(errorOf("close all other"), "EigenKleid:close:badInput");
+  EXPECT_EQ(errorOf("close all other"), "Eigenkleid:close:badInput");
 }
 
 TEST_F(Ui, ClicksOnPlots) {
@@ -823,32 +823,32 @@ TEST_F(Ui, Scrolling) {
   in.eval(
       "f = uifigure('Position', [1 1 300 200]); g = uigridlayout(f, [4 1], 'RowHeight', {100, 100, 100, 100}, "
       "'Scrollable', 'on'); for k = 1:4, b(k) = uibutton(g); end");
-  EigenKleid::ui::Scrolling s = EigenKleid::ui::scrolling(*object("g"));
+  Eigenkleid::ui::Scrolling s = Eigenkleid::ui::scrolling(*object("g"));
   EXPECT_TRUE(s.on);
   EXPECT_EQ(s.area.height, 450);
   EXPECT_EQ(s.area.y, -250);
   EXPECT_EQ(s.area.width, 300);
   EXPECT_EQ(s.x, 0);
   EXPECT_EQ(s.y, 0);
-  EXPECT_EQ(EigenKleid::ui::rectInFigure(*object("b(4)")).y, -240);
+  EXPECT_EQ(Eigenkleid::ui::rectInFigure(*object("b(4)")).y, -240);
   act(Event::scrolled(id("g"), 0, -1000));
-  EXPECT_EQ(EigenKleid::ui::scrolling(*object("g")).y, -250);
-  EXPECT_EQ(EigenKleid::ui::rectInFigure(*object("b(4)")).y, 10);
+  EXPECT_EQ(Eigenkleid::ui::scrolling(*object("g")).y, -250);
+  EXPECT_EQ(Eigenkleid::ui::rectInFigure(*object("b(4)")).y, 10);
   in.eval("scroll(g, 'top');");
-  EXPECT_EQ(EigenKleid::ui::rectInFigure(*object("b(1)")).y, 90);
+  EXPECT_EQ(Eigenkleid::ui::rectInFigure(*object("b(1)")).y, 90);
   in.eval("scroll(g, 'bottom'); g.RowHeight = {20, 20, 20, 20};");
-  EXPECT_EQ(EigenKleid::ui::scrolling(*object("g")).y, 0);
+  EXPECT_EQ(Eigenkleid::ui::scrolling(*object("g")).y, 0);
   in.eval(
       "p = uipanel(uifigure, 'Position', [1 1 102 102], 'Scrollable', 'on'); "
       "q = uibutton(p, 'Position', [51 151 100 50]); scroll(p, 'top'); scroll(p, 'right')");
-  s = EigenKleid::ui::scrolling(*object("p"));
+  s = Eigenkleid::ui::scrolling(*object("p"));
   EXPECT_EQ(s.area.width, 150);
   EXPECT_EQ(s.area.height, 200);
   EXPECT_EQ(s.x, 50);
   EXPECT_EQ(s.y, 100);
-  EXPECT_EQ(EigenKleid::ui::rectInFigure(*object("q")).y, 51);
-  EXPECT_EQ(errorOf("scroll(q, 'top')"), "EigenKleid:scroll:badInput");
-  EXPECT_EQ(errorOf("scroll(p, 'middle')"), "EigenKleid:scroll:badInput");
+  EXPECT_EQ(Eigenkleid::ui::rectInFigure(*object("q")).y, 51);
+  EXPECT_EQ(errorOf("scroll(q, 'top')"), "Eigenkleid:scroll:badInput");
+  EXPECT_EQ(errorOf("scroll(p, 'middle')"), "Eigenkleid:scroll:badInput");
 }
 
 TEST_F(Ui, TablesShowData) {
@@ -856,10 +856,10 @@ TEST_F(Ui, TablesShowData) {
       "f = figure; t = uitable(f, 'Data', {1.5, 'ab', true; int8(-7), '', false; [], 'c', true}, 'ColumnName', {'x', "
       "'y', "
       "'z'}, 'ColumnEditable', [true false true], 'ColumnWidth', {50, 'auto', '2x'}, 'RowName', {'p', 'q'});");
-  using Column = EigenKleid::ui::TableColumn;
-  EXPECT_EQ(EigenKleid::ui::view(*object("t")).kind, EigenKleid::ui::View::Kind::Table);
+  using Column = Eigenkleid::ui::TableColumn;
+  EXPECT_EQ(Eigenkleid::ui::view(*object("t")).kind, Eigenkleid::ui::View::Kind::Table);
   {
-    const EigenKleid::ui::TableView v(*object("t"));
+    const Eigenkleid::ui::TableView v(*object("t"));
     ASSERT_EQ(v.columns.size(), 3u);
     EXPECT_EQ(v.rows, 3);
     EXPECT_EQ(v.columns[1].name, "y");
@@ -880,15 +880,15 @@ TEST_F(Ui, TablesShowData) {
   in.eval(
       "t.Data = table([1; 2], {'a'; 'b'}, 'VariableNames', {'N', 'S'}); t.ColumnName = 'numbered'; t.RowName = "
       "'numbered';");
-  const EigenKleid::ui::TableView v(*object("t"));
+  const Eigenkleid::ui::TableView v(*object("t"));
   ASSERT_EQ(v.columns.size(), 2u);
   EXPECT_EQ(v.columns[1].name, "S");
   EXPECT_EQ(v.text(2, 2), "b");
   EXPECT_EQ(v.rowNames, (std::vector<std::string>{"1", "2"}));
   EXPECT_TRUE(holds("isa(t, 'matlab.ui.control.Table') && isequal(t.Units, 'pixels') && isempty(t.Selection)"));
-  EXPECT_EQ(errorOf("t.Data = {1, struct()};"), "EigenKleid:ui:badValue");
-  EXPECT_EQ(errorOf("t.Data = 'abc';"), "EigenKleid:ui:badValue");
-  EXPECT_EQ(errorOf("t.ColumnEditable = 5;"), "EigenKleid:ui:badValue");
+  EXPECT_EQ(errorOf("t.Data = {1, struct()};"), "Eigenkleid:ui:badValue");
+  EXPECT_EQ(errorOf("t.Data = 'abc';"), "Eigenkleid:ui:badValue");
+  EXPECT_EQ(errorOf("t.ColumnEditable = 5;"), "Eigenkleid:ui:badValue");
 }
 
 TEST_F(Ui, TablesAreEdited) {
@@ -956,10 +956,10 @@ TEST_F(Ui, Tabs) {
       "x = axes(b, 'Position', [0 0 1 1]); y = axes(a, 'Position', [0 0 1 1]);");
   EXPECT_TRUE(holds("isequal(g.SelectedTab, a) && isequal(g.Children, [a; b; c]) && isequal(b.Parent, g)"));
   rectIs("a", 0, 0, 300, 200);
-  EigenKleid::ui::View v = EigenKleid::ui::view(*object("g"));
+  Eigenkleid::ui::View v = Eigenkleid::ui::view(*object("g"));
   EXPECT_EQ(v.items, (std::vector<std::string>{"A", "B", "C"}));
   EXPECT_EQ(v.selected, std::vector<int>{1});
-  EXPECT_TRUE(EigenKleid::ui::view(*object("a")).visible && !EigenKleid::ui::view(*object("b")).visible);
+  EXPECT_TRUE(Eigenkleid::ui::view(*object("a")).visible && !Eigenkleid::ui::view(*object("b")).visible);
   act(Event::mouse(Kind::ButtonDown, id("f"), 50, 50));
   EXPECT_TRUE(holds("isequal(gco, y)"));
   act(Event::changed(id("g"), Array::scalar(2)));
@@ -969,12 +969,12 @@ TEST_F(Ui, Tabs) {
   in.eval("ev = []; g.SelectedTab = c; delete(c);");
   EXPECT_TRUE(holds("isequal(g.SelectedTab, b) && isempty(ev)"));
   in.eval("g.TabLocation = 'bottom';");
-  EXPECT_EQ(EigenKleid::ui::rectInFigure(*object("a")).y, 24);
+  EXPECT_EQ(Eigenkleid::ui::rectInFigure(*object("a")).y, 24);
   in.eval("g.Children = [b; a];");
-  EXPECT_EQ(EigenKleid::ui::view(*object("g")).items, (std::vector<std::string>{"B", "A"}));
-  EXPECT_EQ(errorOf("g.SelectedTab = f;"), "EigenKleid:ui:badValue");
-  EXPECT_EQ(errorOf("uitab(f)"), "EigenKleid:hg:badParent");
-  EXPECT_EQ(errorOf("uicontrol(g)"), "EigenKleid:hg:badParent");
+  EXPECT_EQ(Eigenkleid::ui::view(*object("g")).items, (std::vector<std::string>{"B", "A"}));
+  EXPECT_EQ(errorOf("g.SelectedTab = f;"), "Eigenkleid:ui:badValue");
+  EXPECT_EQ(errorOf("uitab(f)"), "Eigenkleid:hg:badParent");
+  EXPECT_EQ(errorOf("uicontrol(g)"), "Eigenkleid:hg:badParent");
 }
 
 TEST_F(Ui, ListBoxAndSpinner) {
@@ -990,22 +990,22 @@ TEST_F(Ui, ListBoxAndSpinner) {
   EXPECT_TRUE(holds("isequal(l.Value, {'c'})"));
   act(Event::changed(id("l"), in.eval("[1 2];")));
   EXPECT_TRUE(holds("isequal(l.Value, {'a', 'b'}) && isequal(l.ValueIndex, [1 2])"));
-  EXPECT_EQ(EigenKleid::ui::view(*object("l")).selected, (std::vector<int>{1, 2}));
+  EXPECT_EQ(Eigenkleid::ui::view(*object("l")).selected, (std::vector<int>{1, 2}));
   act(Event::changed(id("l"), in.eval("[];")));
   EXPECT_TRUE(holds("isequal(l.Value, {})"));
   in.eval("l.ItemsData = [10 20 30]; l.Value = [30 10];");
   EXPECT_TRUE(holds("isequal(l.Value, [30 10])"));
-  EXPECT_EQ(errorOf("l.Value = 5;"), "EigenKleid:ui:badValue");
-  EXPECT_EQ(errorOf("l.Multiselect = 'off'; l.Value = [10 20];"), "EigenKleid:ui:badValue");
-  const EigenKleid::ui::View v = EigenKleid::ui::view(*object("s"));
-  EXPECT_EQ(v.kind, EigenKleid::ui::View::Kind::Spinner);
+  EXPECT_EQ(errorOf("l.Value = 5;"), "Eigenkleid:ui:badValue");
+  EXPECT_EQ(errorOf("l.Multiselect = 'off'; l.Value = [10 20];"), "Eigenkleid:ui:badValue");
+  const Eigenkleid::ui::View v = Eigenkleid::ui::view(*object("s"));
+  EXPECT_EQ(v.kind, Eigenkleid::ui::View::Kind::Spinner);
   EXPECT_EQ(v.smallStep, 2);
   EXPECT_EQ(v.text, "4");
   act(Event::changed(id("s"), Array::scalar(6)));
   EXPECT_TRUE(holds("s.Value == 6 && ev.PreviousValue == 4"));
   act(Event::changed(id("s"), Array::chars("12")));
   EXPECT_TRUE(holds("s.Value == 6"));
-  EXPECT_EQ(errorOf("s.Step = 0;"), "EigenKleid:ui:badValue");
+  EXPECT_EQ(errorOf("s.Step = 0;"), "Eigenkleid:ui:badValue");
 }
 
 TEST_F(Ui, RadioButtons) {
@@ -1022,8 +1022,8 @@ TEST_F(Ui, RadioButtons) {
   EXPECT_TRUE(holds("isempty(ev) && b.Value"));
   in.eval("b.Value = false;");
   EXPECT_TRUE(holds("a.Value && isequal(g.SelectedObject, a)"));
-  EXPECT_EQ(EigenKleid::ui::view(*object("a")).kind, EigenKleid::ui::View::Kind::Radio);
-  EXPECT_EQ(errorOf("uiradiobutton(f)"), "EigenKleid:hg:badParent");
+  EXPECT_EQ(Eigenkleid::ui::view(*object("a")).kind, Eigenkleid::ui::View::Kind::Radio);
+  EXPECT_EQ(errorOf("uiradiobutton(f)"), "Eigenkleid:hg:badParent");
 }
 
 TEST_F(Ui, Trees) {
@@ -1034,15 +1034,15 @@ TEST_F(Ui, Trees) {
   EXPECT_TRUE(holds("isequal(t.Children, [a; b]) && isequal(a.Children, c) && a.NodeData == 5"));
   act(Event::changed(id("t"), Array::scalar(double(id("c")))));
   EXPECT_TRUE(holds("isequal(t.SelectedNodes, c) && isequal(s.SelectedNodes, c) && isempty(s.PreviousSelectedNodes)"));
-  EXPECT_TRUE(EigenKleid::ui::view(*object("c")).on);
+  EXPECT_TRUE(Eigenkleid::ui::view(*object("c")).on);
   act(Event::changed(id("a"), Array::scalar(1)));
   EXPECT_TRUE(holds("isequal(o.Node, a)"));
-  EXPECT_TRUE(EigenKleid::ui::view(*object("a")).open);
+  EXPECT_TRUE(Eigenkleid::ui::view(*object("a")).open);
   in.eval("collapse(t); expand(t, 'all');");
-  EXPECT_TRUE(EigenKleid::ui::view(*object("c")).open);
+  EXPECT_TRUE(Eigenkleid::ui::view(*object("c")).open);
   in.eval("delete(a);");
   EXPECT_TRUE(holds("isempty(t.SelectedNodes)"));
-  EXPECT_EQ(errorOf("t.SelectedNodes = f;"), "EigenKleid:ui:badValue");
+  EXPECT_EQ(errorOf("t.SelectedNodes = f;"), "Eigenkleid:ui:badValue");
 }
 
 TEST_F(Ui, NewControlsInGrids) {
@@ -1078,7 +1078,7 @@ TEST_F(Ui, CyclesAreFreed) {
            "addlistener(f, 'Name', 'PostSet', @press); function press(varargin), n = n + 1; set(b, 'UserData', f); "
            "end, end",
        }) {
-    std::weak_ptr<EigenKleid::HandleObject> object;
+    std::weak_ptr<Eigenkleid::HandleObject> object;
     {
       Interp other;
       other.setUiBackend(std::make_shared<MemoryBackend>());
@@ -1126,8 +1126,8 @@ TEST_F(Ui, ValueOfEvalWithCallbacks) {
 }
 
 TEST_F(Ui, QueueAfterTheInterpreter) {
-  std::weak_ptr<EigenKleid::HandleObject> object;
-  std::shared_ptr<EigenKleid::ui::Queue> queue;
+  std::weak_ptr<Eigenkleid::HandleObject> object;
+  std::shared_ptr<Eigenkleid::ui::Queue> queue;
   {
     Interp other;
     other.eval("a = figure('Visible', 'off');");

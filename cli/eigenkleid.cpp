@@ -1,4 +1,4 @@
-// eigenkleid: command-line interpreter for EigenKleid.
+// eigenkleid: command-line interpreter for Eigenkleid.
 // SPDX-License-Identifier: MPL-2.0
 #include <algorithm>
 #include <cctype>
@@ -29,12 +29,12 @@
 #include "isocline.h"
 #endif
 
-#include "EigenKleid.h"
-#include "EigenKleid/FirstStart.h"
-#include "EigenKleid/LineEdit.h"
-#include "EigenKleid/Settings.h"
+#include "Eigenkleid.h"
+#include "Eigenkleid/FirstStart.h"
+#include "Eigenkleid/LineEdit.h"
+#include "Eigenkleid/Settings.h"
 
-using Interp = EigenKleid::Interpreter<>;
+using Interp = Eigenkleid::Interpreter<>;
 
 static void usage(const char* argv0) {
   std::cerr << "usage: " << argv0
@@ -44,7 +44,7 @@ static void usage(const char* argv0) {
                "  -p, --parse-only      only check the syntax of the scripts\n"
                "  -l, --limit <n>       maximum number of elements of one array\n"
                "  -P, --path <dir>      add a directory to the function search path\n"
-               "  --error-prefix <name> first part of error and warning names (default EigenKleid)\n"
+               "  --error-prefix <name> first part of error and warning names (default Eigenkleid)\n"
                "  --release <name>      release that version() and similar functions report (default R2026b)\n"
                "  --set <key=value>     change the settings file, and end; no value gives the usual one back\n"
                "  --no-config           do not use the settings file\n"
@@ -66,7 +66,7 @@ static bool readFile(const std::string& path, std::string& out) {
 
 struct Runner {
   Interp interp;
-  EigenKleid::Settings settings;
+  Eigenkleid::Settings settings;
   bool ended = false;  // by exit or quit
   int code = 0;
 
@@ -79,14 +79,14 @@ struct Runner {
       std::cerr << text;
       interp.toDiary(text);
       return false;
-    } catch (const EigenKleid::ExitRequest& e) {
+    } catch (const Eigenkleid::ExitRequest& e) {
       ended = true;
       this->code = e.code();
       return true;
     }
   }
   void configure() {
-    settings = EigenKleid::Settings::read();
+    settings = Eigenkleid::Settings::read();
     for (const std::string& w : settings.warnings) std::cerr << "warning: " << w << "\n";
     settings.apply(interp);
   }
@@ -96,18 +96,18 @@ struct Runner {
     std::string text;
     if (!file.empty() && readFile(file, text)) run(text, file);
   }
-  std::string prompt() const { return shown(settings.prompt, EigenKleid::promptText()); }
+  std::string prompt() const { return shown(settings.prompt, Eigenkleid::promptText()); }
   std::string continuationPrompt() const {
-    return shown(settings.continuationPrompt, EigenKleid::continuationPrompt());
+    return shown(settings.continuationPrompt, Eigenkleid::continuationPrompt());
   }
   // The usual prompt when the terminal cannot show the own one.
   static std::string shown(const std::string& own, const char* usual) {
     const bool plain = std::all_of(own.begin(), own.end(), [](char c) { return static_cast<unsigned char>(c) < 128; });
-    return own.empty() || !(plain || EigenKleid::usesUtf8()) ? usual : own;
+    return own.empty() || !(plain || Eigenkleid::usesUtf8()) ? usual : own;
   }
   void whos() {
     for (const auto& n : interp.varNames()) {
-      const EigenKleid::Array& v = interp.var(n);
+      const Eigenkleid::Array& v = interp.var(n);
       std::string dims;
       for (size_t k = 0; k < v.dims().size(); ++k) dims += (k ? "x" : "") + std::to_string(v.dims()[k]);
       std::cout << "  " << n << "  " << dims << "  " << v.className() << (v.isComplex() ? " (complex)" : "") << "\n";
@@ -117,18 +117,18 @@ struct Runner {
 
 #ifdef EIGENKLEID_ISOCLINE
 // isocline asks with these functions for the word at the cursor, and removes what is already after the cursor.
-static EigenKleid::Completion g_completion;
+static Eigenkleid::Completion g_completion;
 static const char* g_wordStart = nullptr;
 static void completer(ic_completion_env_t* cenv, const char* prefix) {
   Runner* r = static_cast<Runner*>(ic_completion_arg(cenv));
   try {
-    g_completion = EigenKleid::complete(r->interp, prefix, std::strlen(prefix));
+    g_completion = Eigenkleid::complete(r->interp, prefix, std::strlen(prefix));
   } catch (const std::exception&) {
     return;  // a file that changes, or a class with an error in it
   }
   g_wordStart = prefix + g_completion.start;
   const auto add = [](ic_completion_env_t* env, const char*) {
-    for (const EigenKleid::Candidate& x : g_completion.candidates)
+    for (const Eigenkleid::Candidate& x : g_completion.candidates)
       if (!ic_add_completion(env, x.text.c_str())) return;
   };
   ic_complete_word(cenv, prefix, add, [](const char* s, long) { return s >= g_wordStart; });
@@ -211,7 +211,7 @@ static void repl(Runner& r) {
   g_interp = &r.interp;
   std::signal(SIGINT, &onInterrupt);
   std::string code, line;
-  EigenKleid::History history(EigenKleid::History::defaultFile(), r.settings.historySize);
+  Eigenkleid::History history(Eigenkleid::History::defaultFile(), r.settings.historySize);
   bool editing = EIGENKLEID_ISATTY(0) && EIGENKLEID_ISATTY(1);
 #ifdef EIGENKLEID_ISOCLINE
   if (editing) {
@@ -234,7 +234,7 @@ static void repl(Runner& r) {
     }
     r.interp.toDiary((code.empty() ? r.prompt() : r.continuationPrompt()) + " " + line + "\n");
     code += line + "\n";
-    if (EigenKleid::isIncomplete(code)) continue;
+    if (Eigenkleid::isIncomplete(code)) continue;
     r.run(code, "");
     code.clear();
   }
@@ -242,12 +242,12 @@ static void repl(Runner& r) {
 }
 
 static bool parses(const std::string& code, const std::string& where) {
-  EigenKleid::syntax::ParseOptions opt;
-  opt.lex.commandSyntax = EigenKleid::syntax::CommandSyntax::Auto;
+  Eigenkleid::syntax::ParseOptions opt;
+  opt.lex.commandSyntax = Eigenkleid::syntax::CommandSyntax::Auto;
   try {
-    EigenKleid::syntax::Parser(opt).parseProgram(code);
+    Eigenkleid::syntax::Parser(opt).parseProgram(code);
     return true;
-  } catch (EigenKleid::Error& e) {
+  } catch (Eigenkleid::Error& e) {
     std::cerr << (where.empty() ? "" : where + ": ") << "error: " << e.what() << "\n";
     return false;
   }
@@ -259,13 +259,13 @@ static int change(const std::string& text) {
   std::vector<std::string> values;
   if (at != std::string::npos && text.compare(0, at, "path") == 0) {
     std::istringstream folders(text.substr(at + 1));
-    for (std::string f; std::getline(folders, f, ':');) values.push_back(EigenKleid::Settings::unquoted(f));
+    for (std::string f; std::getline(folders, f, ':');) values.push_back(Eigenkleid::Settings::unquoted(f));
   } else if (at != std::string::npos) {
-    values.push_back(EigenKleid::Settings::unquoted(text.substr(at + 1)));
+    values.push_back(Eigenkleid::Settings::unquoted(text.substr(at + 1)));
   }
   values.erase(std::remove(values.begin(), values.end(), ""), values.end());
   const std::string error =
-      at == std::string::npos ? "--set needs key=value" : EigenKleid::Settings::set(text.substr(0, at), values);
+      at == std::string::npos ? "--set needs key=value" : Eigenkleid::Settings::set(text.substr(0, at), values);
   if (error.empty()) return 0;
   std::cerr << "error: " << error << "\n";
   return 2;
@@ -286,7 +286,7 @@ static int runProgram(int argc, char** argv) {
   std::error_code noFolder;
   r.interp.setFolder(std::filesystem::current_path(noFolder).string());
   // The options come after the file, so that they go first.
-  for (const std::string& w : EigenKleid::Settings::oldVariables()) std::cerr << "warning: " << w << "\n";
+  for (const std::string& w : Eigenkleid::Settings::oldVariables()) std::cerr << "warning: " << w << "\n";
   const bool config = std::none_of(argv + 1, argv + argc, [](const char* a) { return !std::strcmp(a, "--no-config"); });
   if (config) r.configure();
   for (int i = 1; i < argc; ++i) {
@@ -315,17 +315,17 @@ static int runProgram(int argc, char** argv) {
         std::cerr << "error: " << a << " needs a positive whole number, not '" << text << "'\n";
         return 2;
       }
-      EigenKleid::setMaxElements(n);
+      Eigenkleid::setMaxElements(n);
     } else if (a == "--error-prefix") {
       try {
-        EigenKleid::setErrorPrefix(value());
+        Eigenkleid::setErrorPrefix(value());
       } catch (const std::invalid_argument& e) {
         std::cerr << "error: " << a << ": " << e.what() << "\n";
         return 2;
       }
     } else if (a == "--release") {
       try {
-        EigenKleid::setRelease(value());
+        Eigenkleid::setRelease(value());
       } catch (const std::invalid_argument& e) {
         std::cerr << "error: " << a << ": " << e.what() << "\n";
         return 2;
@@ -360,21 +360,21 @@ static int runProgram(int argc, char** argv) {
     }
     if (r.ended) return r.code;
   }
-  const std::string waiting = config && didWork ? EigenKleid::FirstStart::waiting() : "";
+  const std::string waiting = config && didWork ? Eigenkleid::FirstStart::waiting() : "";
   if (!waiting.empty())
     std::cerr << "note: the settings in " << waiting << " are not used; start " << argv[0]
               << " in a terminal without a script to move them\n";
   if (!didWork) {
     if (config && EIGENKLEID_ISATTY(0) && EIGENKLEID_ISATTY(1)) {
-      EigenKleid::FirstStart first = EigenKleid::FirstStart::look();
+      Eigenkleid::FirstStart first = Eigenkleid::FirstStart::look();
       if (first.needed()) {
         const bool fresh = first.makesConfig || !first.oldFolder.empty();
         if (!first.ask(std::cin, std::cout)) return 0;
         if (fresh) r.configure();
       }
-      const std::string unused = EigenKleid::FirstStart::unused();
+      const std::string unused = Eigenkleid::FirstStart::unused();
       if (!unused.empty())
-        std::cerr << "note: " << EigenKleid::userFolder() << " is used; the older folder " << unused << " is not\n";
+        std::cerr << "note: " << Eigenkleid::userFolder() << " is used; the older folder " << unused << " is not\n";
     }
     start();
     repl(r);
@@ -385,7 +385,7 @@ static int runProgram(int argc, char** argv) {
 int main(int argc, char** argv) {
   const int code = runProgram(argc, argv);
   // A thread that still runs must not see the end of the static objects.
-  if (EigenKleid::Interpreter<>::lostWorkers()) {
+  if (Eigenkleid::Interpreter<>::lostWorkers()) {
     std::fflush(nullptr);
     std::_Exit(code);
   }

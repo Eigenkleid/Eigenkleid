@@ -1,4 +1,4 @@
-// EigenKleid: compiles file, data, image file and archive builtins.
+// Eigenkleid: compiles file, data, image file and archive builtins.
 // SPDX-License-Identifier: MPL-2.0
 #include "Instantiate.h"
 

@@ -1,4 +1,4 @@
-// EigenKleid: tests of big integers, fractions, and symbolic expressions.
+// Eigenkleid: tests of big integers, fractions, and symbolic expressions.
 // SPDX-License-Identifier: MPL-2.0
 //
 // Octave has no class sym without a package, so that the expected values come from arithmetic, from RunMat 0.7.8 (the
@@ -7,9 +7,9 @@
 
 namespace {
 
-using EigenKleid::internal::BigInt;
-using EigenKleid::internal::Fraction;
-namespace sym = EigenKleid::internal::sym;
+using Eigenkleid::internal::BigInt;
+using Eigenkleid::internal::Fraction;
+namespace sym = Eigenkleid::internal::sym;
 
 BigInt digits(const std::string& s) { return s[0] == '-' ? -BigInt::fromDigits(s.substr(1)) : BigInt::fromDigits(s); }
 
@@ -24,8 +24,8 @@ TEST(BigInt, Arithmetic) {
   EXPECT_EQ(BigInt::power(BigInt(-3), 101).text(), "-1546132562196033993109383389296863818106322566003");
   EXPECT_EQ(BigInt::root(digits("1000000000000000000000000000000"), 3).text(), "10000000000");
   EXPECT_EQ(BigInt(std::numeric_limits<int64_t>::min()).text(), "-9223372036854775808");
-  EXPECT_THROW(a / BigInt(0), EigenKleid::Error);
-  EXPECT_THROW(BigInt::power(BigInt(10), 1u << 30), EigenKleid::Error);
+  EXPECT_THROW(a / BigInt(0), Eigenkleid::Error);
+  EXPECT_THROW(BigInt::power(BigInt(10), 1u << 30), Eigenkleid::Error);
   std::mt19937_64 g(7);
   const auto random = [&](int words) {
     BigInt r;
@@ -107,7 +107,7 @@ TEST(Symbolic, FormsHaveTheSameValue) {
     shorter += sym::operations(s) < sym::operations(e);
     const double h = 1e-5, slope = (at(e, h) - at(e, -h)) / (2 * h);
     EXPECT_NEAR(at(sym::derivative(e, v[0]), 0), slope, 1e-4 * (1 + std::abs(slope) + std::abs(x))) << text;
-    EXPECT_TRUE(sym::equal(EigenKleid::internal::SymObject<EigenKleid::DefaultConfig>::parse(text), e)) << text;
+    EXPECT_TRUE(sym::equal(Eigenkleid::internal::SymObject<Eigenkleid::DefaultConfig>::parse(text), e)) << text;
   }
   EXPECT_GT(shorter, 3);
 }
@@ -115,7 +115,7 @@ TEST(Symbolic, FormsHaveTheSameValue) {
 // The text of an expression, read again, is the same expression, with all digits of its numbers.
 TEST(Symbolic, TextsKeepTheExpression) {
   std::mt19937_64 g(10);
-  using S = EigenKleid::internal::SymObject<EigenKleid::DefaultConfig>;
+  using S = Eigenkleid::internal::SymObject<Eigenkleid::DefaultConfig>;
   const sym::Expr v[] = {sym::symbol("x"), sym::symbol("y"), sym::pi()};
   const auto whole = [&](int words) {
     BigInt n(int64_t(g() % 1000));
@@ -151,7 +151,7 @@ TEST(Symbolic, TextsKeepTheExpression) {
     try {
       e = random(3);
       if (k % 10 == 0) e = sym::relation("eq", e, random(2));
-    } catch (const EigenKleid::Error&) {
+    } catch (const Eigenkleid::Error&) {
       continue;  // a division by zero, or a number that is too large
     }
     const std::string text = sym::Printer::text(e);
@@ -164,7 +164,7 @@ TEST(Symbolic, TextsKeepTheExpression) {
 // Random expressions with complex numbers and with symbols that are complex (x), real (y) and complex (z).
 TEST(Symbolic, ComplexFormsHaveTheSameValue) {
   using C = std::complex<double>;
-  using EigenKleid::internal::ComplexFraction;
+  using Eigenkleid::internal::ComplexFraction;
   std::mt19937 g(11);
   const sym::Expr v[] = {sym::symbol("x"), sym::symbol("y", sym::Assumption::Real), sym::symbol("z")};
   const auto number = [&] {
@@ -208,7 +208,7 @@ TEST(Symbolic, ComplexFormsHaveTheSameValue) {
     EXPECT_TRUE(sym::equal(sym::conjugate(sym::conjugate(e)), e)) << text;
     EXPECT_LT(std::abs(value(sym::function("real", {e})) - x.real()), size) << text;
     EXPECT_LT(std::abs(value(sym::function("imag", {e})) - x.imag()), size) << text;
-    EXPECT_TRUE(sym::equal(EigenKleid::internal::SymObject<EigenKleid::DefaultConfig>::parse(text), e)) << text;
+    EXPECT_TRUE(sym::equal(Eigenkleid::internal::SymObject<Eigenkleid::DefaultConfig>::parse(text), e)) << text;
     // A number in front of a sum in a product has one form.
     const ComplexFraction c = number();
     if (c.isZero()) continue;
@@ -220,14 +220,14 @@ TEST(Symbolic, ComplexFormsHaveTheSameValue) {
 
 // The common divisor of a * g and b * g has the divisor g, and divides both.
 TEST(Symbolic, CommonDivisorsOfPolynomials) {
-  using EigenKleid::internal::ComplexFraction;
-  using EigenKleid::internal::Polynomial;
+  using Eigenkleid::internal::ComplexFraction;
+  using Eigenkleid::internal::Polynomial;
   std::mt19937 g(12);
   int compared = 0;
   for (int k = 0; k < 300; ++k) try {
       const size_t n = 1 + g() % 3;
       const bool complex = k % 4 == 0;
-      EigenKleid::internal::PolynomialWork w{300000};
+      Eigenkleid::internal::PolynomialWork w{300000};
       const auto random = [&] {
         Polynomial p;
         for (int terms = 1 + int(g() % 4); terms > 0; --terms) {
@@ -248,7 +248,7 @@ TEST(Symbolic, CommonDivisorsOfPolynomials) {
       EXPECT_TRUE(Polynomial::gcd(x, y, w).isNumber()) << k;
       EXPECT_TRUE(Polynomial::gcd(q, p, w) == d) << k;
       ++compared;
-    } catch (const EigenKleid::internal::PolynomialWork::Exceeded&) {
+    } catch (const Eigenkleid::internal::PolynomialWork::Exceeded&) {
       continue;  // a few of these need more steps, and the compiler decides which cases there are
     }
   EXPECT_GT(compared, 250);
@@ -256,10 +256,10 @@ TEST(Symbolic, CommonDivisorsOfPolynomials) {
 
 // The factors of random products give the product again, and each has only itself as a factor.
 TEST(Symbolic, FactorsOfPolynomials) {
-  using EigenKleid::internal::ComplexFraction;
-  using EigenKleid::internal::Polynomial;
-  using EigenKleid::internal::PolynomialFactors;
-  using EigenKleid::internal::PolynomialWork;
+  using Eigenkleid::internal::ComplexFraction;
+  using Eigenkleid::internal::Polynomial;
+  using Eigenkleid::internal::PolynomialFactors;
+  using Eigenkleid::internal::PolynomialWork;
   std::mt19937 g(15);
   int counted = 0, stopped = 0;
   for (int k = 0; k < 200; ++k) {
@@ -351,7 +351,7 @@ TEST(Symbolic, SimplifiedQuotientsHaveTheSameValue) {
     sym::Expr e;
     try {
       e = random(3);
-    } catch (const EigenKleid::Error&) {
+    } catch (const Eigenkleid::Error&) {
       continue;  // a division by zero
     }
     const sym::Expr s = sym::simplify(e);
@@ -372,7 +372,7 @@ TEST(Symbolic, SimplifiedQuotientsHaveTheSameValue) {
 // The derivative of each integral has the values of the integrand, for a list and for random functions.
 TEST(Symbolic, IntegralsHaveTheirDerivatives) {
   using C = std::complex<double>;
-  using S = EigenKleid::internal::SymObject<EigenKleid::DefaultConfig>;
+  using S = Eigenkleid::internal::SymObject<Eigenkleid::DefaultConfig>;
   const sym::Expr x = sym::symbol("x", sym::Assumption::Real), a = sym::symbol("a", sym::Assumption::Real);
   // The number of places where both have the same finite value, or -1.
   const auto checked = [&](const sym::Expr& e, const sym::Expr& f) {
@@ -387,7 +387,7 @@ TEST(Symbolic, IntegralsHaveTheirDerivatives) {
         if (!(std::abs(p) < 1e6)) continue;
         if (!(std::abs(p - q) < 1e-7 * (1 + std::abs(p)))) return -1;
         ++good;
-      } catch (const EigenKleid::Error&) {
+      } catch (const Eigenkleid::Error&) {
       }
     }
     return good;
@@ -478,7 +478,7 @@ TEST(Symbolic, IntegralsHaveTheirDerivatives) {
     try {
       e = random(int(1 + g() % 3));
       f = sym::Integral::of(e, x);
-    } catch (const EigenKleid::Error&) {
+    } catch (const Eigenkleid::Error&) {
       continue;  // no rule, or a division by zero
     }
     ++found;
@@ -496,7 +496,7 @@ struct Symbols : ::testing::Test {
   std::string text(const std::string& code) {
     try {
       return q.in.eval("char(" + code + ")").text();
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return "error " + e.identifier();
     }
   }
@@ -715,7 +715,7 @@ TEST_F(Symbols, NumbersInTexts) {
       {"str2sym('0xffffffffffffffff')", "18446744073709551615"},
       {"str2sym('2.*x + 3.^2')", "2*x + 9"},
       {"str2sym(sprintf('x + ...\\n  12345678901234567891'))", "x + 12345678901234567891"},
-      {"sym('1e999999999')", "error EigenKleid:symbolic:tooLarge"},
+      {"sym('1e999999999')", "error Eigenkleid:symbolic:tooLarge"},
   };
   for (const auto& c : cases) EXPECT_EQ(text(c.first), c.second) << c.first;
   yes("isequal(sym('1e400'), sym(10)^400) && isequal(str2sym(char(sym(3)^50)), sym(3)^50)");
@@ -778,8 +778,8 @@ TEST_F(Symbols, IntegralsAndEquations) {
       {"solve(a*x + b == 0, x)", "-b/a"},
       {"solve(x^2 - 2*x + 1)", "1"},
       {"solve(1/x == 3)", "1/3"},
-      {"solve(sin(x) + x == 3, x)", "error EigenKleid:symbolic:notSolved"},
-      {"solve(x == x, x)", "error EigenKleid:symbolic:notSolved"},
+      {"solve(sin(x) + x == 3, x)", "error Eigenkleid:symbolic:notSolved"},
+      {"solve(x == x, x)", "error Eigenkleid:symbolic:notSolved"},
       {"collect(x*y + x*a + 3, x)", "x*(a + y) + 3"},
       {"children(collect(a*cos(q) + b*sin(q) - y*cos(q) + 2, cos(q)))", "[(a - y)*cos(q), b*sin(q) + 2]"},
       {"children(collect(a*b*x^2 + x, x))", "[a*b*x^2, x]"},
@@ -807,12 +807,12 @@ TEST_F(Symbols, DefiniteIntegrals) {
       {"sin(100*x), x, 0, 1", "1/100 - cos(100)/100"},
       {"1/x^2, x, 1, 1e8", "99999999/100000000"},
       {"x^2, x, 0, a", "a^3/3"},
-      {"1/x, x, -1, 1", "error EigenKleid:symbolic:notFinite"},
-      {"1/x^2, x, -1, 1", "error EigenKleid:symbolic:notFinite"},
-      {"tan(x), x, 0, 2", "error EigenKleid:symbolic:notFinite"},
-      {"1/(x - 0.3), x, 0, 1", "error EigenKleid:symbolic:notFinite"},
-      {"1/(2 + cos(x)), x, 0, 2*pi", "error EigenKleid:symbolic:notIntegrated"},
-      {"exp(x)/x, x, 1, 2", "error EigenKleid:symbolic:notIntegrated"},
+      {"1/x, x, -1, 1", "error Eigenkleid:symbolic:notFinite"},
+      {"1/x^2, x, -1, 1", "error Eigenkleid:symbolic:notFinite"},
+      {"tan(x), x, 0, 2", "error Eigenkleid:symbolic:notFinite"},
+      {"1/(x - 0.3), x, 0, 1", "error Eigenkleid:symbolic:notFinite"},
+      {"1/(2 + cos(x)), x, 0, 2*pi", "error Eigenkleid:symbolic:notIntegrated"},
+      {"exp(x)/x, x, 1, 2", "error Eigenkleid:symbolic:notIntegrated"},
       {"sin(3*x)/x, x, 0, 1", "sinint(3)"},
   };
   for (const auto& c : cases) EXPECT_EQ(text(std::string("int(") + c.first + ")"), c.second) << c.first;
@@ -846,8 +846,8 @@ TEST_F(Symbols, Equations) {
       {"(x^2 - 1)/(x - 1), x", "-1"},
       {"1/(x - 1) == 1/(x^2 - 1), x", "0"},
       {"atan(x) == 1, x", "tan(1)"},
-      {"x^5 - x + 1, x", "error EigenKleid:symbolic:notSolved"},
-      {"x < 1, x", "error EigenKleid:symbolic:badInput"},
+      {"x^5 - x + 1, x", "error Eigenkleid:symbolic:notSolved"},
+      {"x < 1, x", "error Eigenkleid:symbolic:badInput"},
       // One unknown and two equations
       {"x^2 == 4, x == 2, x", "2"},
       {"x == 1, x == 2, x", "[]"},
@@ -871,7 +871,7 @@ TEST_F(Symbols, SystemsOfEquations) {
                 "); f = fieldnames(s)'; r = ''; for k = 1:numel(f), r = [r f{k} '=' "
                 "char(s.(f{k})) ';']; end, r")
           .text();
-    } catch (const EigenKleid::Error& e) {
+    } catch (const Eigenkleid::Error& e) {
       return "error " + e.identifier();
     }
   };
@@ -886,7 +886,7 @@ TEST_F(Symbols, SystemsOfEquations) {
        "x=[1; 1; 2; 2; 3; 3];y=[2; 3; 1; 3; 1; 2];z=[3; 2; 3; 1; 2; 1];"},
       {"x + y == 1, 2*x + 2*y == 3, x, y", "x=[];y=[];"},
       {"x + y == 1, x, y", "x=1 - y;y=y;"},
-      {"sin(x) == 0, y == 1, x, y", "error EigenKleid:symbolic:notSolved"},
+      {"sin(x) == 0, y == 1, x, y", "error Eigenkleid:symbolic:notSolved"},
   };
   for (const auto& c : cases) EXPECT_EQ(fields(c.first), c.second) << c.first;
   yes("[u, v] = solve(x + y == 3, x - y == 1, x, y); isequal(u, sym(2)) && isequal(v, sym(1))");
@@ -931,7 +931,7 @@ TEST_F(Symbols, DecimalNumbers) {
       {"vpa(sin(x + sym(1)/3), 5)", "sin(x + 1/3)"},
       {"vpa(sin(sym(1))^2 + cos(sym(1))^2 - 1, 20)", "0.0"},
       {"vpa(erf(sym(1)), 40)", "0.8427007929497148693412206350826092592961"},
-      {"vpa(sinint(sym(1)))", "error EigenKleid:symbolic:noDecimals"},
+      {"vpa(sinint(sym(1)))", "error Eigenkleid:symbolic:noDecimals"},
   };
   for (const auto& c : cases) EXPECT_EQ(text(c.first), c.second) << c.first;
   yes("old = digits(20); s = char(vpa(sym(2)/3)); digits(old); strcmp(s, '0.66666666666666666667') && old == 32");
@@ -1026,11 +1026,11 @@ TEST_F(Symbols, ArraysOfSymbols) {
       {"sym('xL%dR', [2 1], 'real')", "[xL1R; xL2R]"},
       {"sym('b%d_%dc', [1 2])", "[b1_1c, b1_2c]"},
       {"sym('T', [1 1 2])(2)", "T1_1_2"},
-      {"sym('x%d%d%d', [2 2])", "error EigenKleid:symbolic:badInput"},
-      {"sym('2x', [2 1])", "error EigenKleid:symbolic:badInput"},
-      {"sym('x', [2 0.5])", "error EigenKleid:symbolic:badInput"},
-      {"sym('x', [1e6 1e6])", "error EigenKleid:symbolic:tooLarge"},
-      {"sym('x', [2 1], 'odd')", "error EigenKleid:symbolic:badInput"},
+      {"sym('x%d%d%d', [2 2])", "error Eigenkleid:symbolic:badInput"},
+      {"sym('2x', [2 1])", "error Eigenkleid:symbolic:badInput"},
+      {"sym('x', [2 0.5])", "error Eigenkleid:symbolic:badInput"},
+      {"sym('x', [1e6 1e6])", "error Eigenkleid:symbolic:tooLarge"},
+      {"sym('x', [2 1], 'odd')", "error Eigenkleid:symbolic:badInput"},
   };
   for (const auto& c : cases) EXPECT_EQ(text(c.first), c.second) << c.first;
   yes("isequal(size(sym('y', [0 1])), [0 1]) && isequal(size(sym('H', [0 0 0])), [0 0 0])");
@@ -1050,11 +1050,11 @@ TEST_F(Symbols, GeneratedFunctions) {
   EXPECT_EQ(code("sym(2)"), "@()2");
   EXPECT_EQ(code("sym([])"), "@()zeros(0,0)");
   EXPECT_EQ(code("x*sym(2)^70/3"), "@(x)3.935305402391371e+20.*x");
-  EXPECT_EQ(text("matlabFunction(x + y, 'Vars', {x})"), "error EigenKleid:symbolic:badInput");
-  EXPECT_EQ(text("matlabFunction(x, 'Vars', {x, x})"), "error EigenKleid:symbolic:badInput");
-  EXPECT_EQ(text("matlabFunction(x, 'Vars', {x + 1})"), "error EigenKleid:symbolic:badInput");
-  EXPECT_EQ(text("matlabFunction(x, 'Colour', 1)"), "error EigenKleid:symbolic:badInput");
-  EXPECT_EQ(text("matlabFunction(piecewise(x < 0, 1, 2))"), "error EigenKleid:symbolic:badInput");
+  EXPECT_EQ(text("matlabFunction(x + y, 'Vars', {x})"), "error Eigenkleid:symbolic:badInput");
+  EXPECT_EQ(text("matlabFunction(x, 'Vars', {x, x})"), "error Eigenkleid:symbolic:badInput");
+  EXPECT_EQ(text("matlabFunction(x, 'Vars', {x + 1})"), "error Eigenkleid:symbolic:badInput");
+  EXPECT_EQ(text("matlabFunction(x, 'Colour', 1)"), "error Eigenkleid:symbolic:badInput");
+  EXPECT_EQ(text("matlabFunction(piecewise(x < 0, 1, 2))"), "error Eigenkleid:symbolic:badInput");
   // As a function and as a file, with the values of subs. A further column of an input is a further point.
   q.in.eval(R"(
 folder = tempname; mkdir(folder); addpath(folder); rng(3);
@@ -1094,8 +1094,8 @@ TEST_F(Symbols, DerivativesAndCoefficients) {
       {"coeffs(x^2*y + 3*x*y + 2)", "[2, 3, 1]"},
       {"coeffs(x^2 + 2, x, 'All')", "[1, 0, 2]"},
       {"coeffs(sym(0))", "0"},
-      {"coeffs(sin(x), x)", "error EigenKleid:symbolic:badInput"},
-      {"hessian([x; y], x)", "error EigenKleid:symbolic:badInput"},
+      {"coeffs(sin(x), x)", "error Eigenkleid:symbolic:badInput"},
+      {"hessian([x; y], x)", "error Eigenkleid:symbolic:badInput"},
       {"poly2sym([1 0 -2])", "x^2 - 2"},
       {"poly2sym([y 1], z)", "y*z + 1"},
       {"unique([y x x*2 - x y])", "[x, y]"},
@@ -1115,7 +1115,7 @@ TEST_F(Symbols, DerivativesAndCoefficients) {
   yes("isequal(string([x x + 1]), [\"x\", \"x + 1\"]) && abs(ellipticK(0.5) - ellipke(0.5)) < 1e-15");
   // Without a rule, this form gives an empty result and a warning.
   yes("lastwarn(''); [s, p, c] = solve(sin(x) + x == 3, x, 'ReturnConditions', true); [~, id] = lastwarn; "
-      "isempty(s) && isempty(c) && strcmp(id, 'EigenKleid:symbolic:notSolved')");
+      "isempty(s) && isempty(c) && strcmp(id, 'Eigenkleid:symbolic:notSolved')");
   yes("[s, p, c] = solve(x^2 == 4, x, 'ReturnConditions', true); isequal(s, [-2; 2]) && all(logical(c)) && isempty(p)");
 }
 
@@ -1140,8 +1140,8 @@ TEST_F(Symbols, Factors) {
       {"sym(3)/4", "[3, 1/2, 1/2]"},
       {"sym(1)", "1"},
       {"sym(6)^30/6^30*97", "97"},
-      {"vpa(x/3, 5) + 1", "error EigenKleid:symbolic:tooLarge"},
-      {"[x y]", "error EigenKleid:symbolic:badInput"},
+      {"vpa(x/3, 5) + 1", "error Eigenkleid:symbolic:tooLarge"},
+      {"[x y]", "error Eigenkleid:symbolic:badInput"},
   };
   for (const auto& c : cases) EXPECT_EQ(text(std::string("factor(") + c.first + ")"), c.second) << c.first;
   yes("f = factor(sym(2)^70*3); numel(f) == 71 && isequal(prod(f), sym(2)^70*3)");
@@ -1186,9 +1186,9 @@ TEST_F(Symbols, LinearAlgebra) {
       {"taylor(exp(x), x, 0, 'Order', 4)", "x^3/6 + x^2/2 + x + 1"},
       {"taylor(sin(x))", "x^5/120 - x^3/6 + x"},
       {"taylor(log(x), x, 1, 'Order', 3)", "x - (x - 1)^2/2 - 1"},
-      {"norm([x y; 1 2])", "error EigenKleid:symbolic:badInput"},
-      {"cross([x y], [1 2])", "error EigenKleid:cross:badSize"},
-      {"dot([x y], [1 2 3])", "error EigenKleid:dot:sizeMismatch"},
+      {"norm([x y; 1 2])", "error Eigenkleid:symbolic:badInput"},
+      {"cross([x y], [1 2])", "error Eigenkleid:cross:badSize"},
+      {"dot([x y], [1 2 3])", "error Eigenkleid:dot:sizeMismatch"},
   };
   for (const auto& c : cases) EXPECT_EQ(text(c.first), c.second) << c.first;
   yes("rank([x y; 2*x 2*y]) == 1 && rank([x y; y x]) == 2 && ~any(isnan([x y])) && all(isfinite([x y]))");
@@ -1204,7 +1204,7 @@ TEST_F(Symbols, NumbersInNumericArrays) {
   yes("J = int8([1 2]); J(1) = sym(5)/2; isa(J, 'int8') && isequal(J, [3 2])");
   yes("J = []; J(:, 1) = [x; 1]; isa(J, 'sym') && isequal(J, [x; 1])");
   EXPECT_EQ(interp::repr(q.in.eval("J = zeros(2); try, J(1) = x; id = ''; catch e, id = e.identifier; end, "
-                                   "strcmp(id, 'EigenKleid:symbolic:notNumeric') && isequal(J, zeros(2))")),
+                                   "strcmp(id, 'Eigenkleid:symbolic:notNumeric') && isequal(J, zeros(2))")),
             "logical 1x1 1");
 }
 
@@ -1216,7 +1216,7 @@ TEST_F(Symbols, CCode) {
   EXPECT_EQ(code("-x/(2*y) + sqrt(x)*pi"), "  t0 = M_PI*sqrt(x) - (1.0/2.0)*x/(y);");
   EXPECT_EQ(code("1/(x + y)^2 - abs(x)"), "  t0 = -fabs(x) + 1.0/pow(x + y, 2.0);");
   EXPECT_EQ(q.in.eval("T = [x 0; y^a 1]; ccode(T)").text(), "  T[0][0] = x;\n  T[1][0] = pow(y, a);\n  T[1][1] = 1.0;");
-  EXPECT_EQ(text("ccode(x + 1i)"), "error EigenKleid:symbolic:noCode");
+  EXPECT_EQ(text("ccode(x + 1i)"), "error Eigenkleid:symbolic:noCode");
 }
 
 TEST_F(Symbols, SavedValues) {
@@ -1243,7 +1243,7 @@ end)");
     if (g() % 4 == 0) d.resize(g() % d.size());
     try {
       sym::StoredReader::read(d);
-    } catch (const EigenKleid::Error&) {
+    } catch (const Eigenkleid::Error&) {
       ++bad;
     }
   }
@@ -1274,8 +1274,8 @@ TEST_F(Symbols, Piecewise) {
       "strcmp(s, 'piecewise(lt(abs(t), 2), 1, gt(abs(t), 2), 0)')");
   yes("isequal([subs(f, t, 1), subs(f, t, -3)], sym([1 0]))");
   yes("isequal(subs(piecewise(t < 2, t, 7), t, 5), sym(7))");
-  EXPECT_EQ(text("subs(f, t, 2)"), "error EigenKleid:symbolic:noValue");
-  EXPECT_EQ(text("piecewise(t, 1)"), "error EigenKleid:symbolic:badInput");
+  EXPECT_EQ(text("subs(f, t, 2)"), "error Eigenkleid:symbolic:noValue");
+  EXPECT_EQ(text("piecewise(t, 1)"), "error Eigenkleid:symbolic:badInput");
 }
 
 TEST_F(Symbols, ArraysAndFunctionsOfOneArgument) {
@@ -1288,18 +1288,18 @@ TEST_F(Symbols, ArraysAndFunctionsOfOneArgument) {
 }
 
 TEST_F(Symbols, Errors) {
-  EXPECT_EQ(text("sym(1)/0"), "error EigenKleid:symbolic:divideByZero");
-  EXPECT_EQ(text("sym(NaN)"), "error EigenKleid:symbolic:notFinite");
-  EXPECT_EQ(text("sym(1i) < 2 && true"), "error EigenKleid:symbolic:notReal");
-  EXPECT_EQ(text("str2sym('1 +')"), "error EigenKleid:symbolic:badText");
-  EXPECT_EQ(text("double(x)"), "error EigenKleid:symbolic:notNumeric");
-  EXPECT_EQ(text("inv([x x; 1 1])"), "error EigenKleid:symbolic:singular");
-  EXPECT_EQ(text("[x y]*[x y]"), "error EigenKleid:innerdim");
-  EXPECT_EQ(text("sym(10)^(sym(10)^10)"), "error EigenKleid:symbolic:tooLarge");
-  EXPECT_THROW(q.in.eval("if x, end"), EigenKleid::Error);
-  EXPECT_THROW(q.in.eval("if x < y, end"), EigenKleid::Error);
+  EXPECT_EQ(text("sym(1)/0"), "error Eigenkleid:symbolic:divideByZero");
+  EXPECT_EQ(text("sym(NaN)"), "error Eigenkleid:symbolic:notFinite");
+  EXPECT_EQ(text("sym(1i) < 2 && true"), "error Eigenkleid:symbolic:notReal");
+  EXPECT_EQ(text("str2sym('1 +')"), "error Eigenkleid:symbolic:badText");
+  EXPECT_EQ(text("double(x)"), "error Eigenkleid:symbolic:notNumeric");
+  EXPECT_EQ(text("inv([x x; 1 1])"), "error Eigenkleid:symbolic:singular");
+  EXPECT_EQ(text("[x y]*[x y]"), "error Eigenkleid:innerdim");
+  EXPECT_EQ(text("sym(10)^(sym(10)^10)"), "error Eigenkleid:symbolic:tooLarge");
+  EXPECT_THROW(q.in.eval("if x, end"), Eigenkleid::Error);
+  EXPECT_THROW(q.in.eval("if x < y, end"), Eigenkleid::Error);
   for (const char* bad : {"syms 1", "syms('a b')", "syms f()", "syms f(1)"})
-    EXPECT_THROW(q.in.eval(bad), EigenKleid::Error) << bad;
+    EXPECT_THROW(q.in.eval(bad), Eigenkleid::Error) << bad;
 }
 
 }  // namespace

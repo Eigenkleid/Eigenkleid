@@ -1,4 +1,4 @@
-// EigenKleid: compiles the audio builtins.
+// Eigenkleid: compiles the audio builtins.
 // SPDX-License-Identifier: MPL-2.0
 #include "Instantiate.h"
 

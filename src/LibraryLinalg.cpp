@@ -1,4 +1,4 @@
-// EigenKleid: compiles dense linear algebra builtins.
+// Eigenkleid: compiles dense linear algebra builtins.
 // SPDX-License-Identifier: MPL-2.0
 #include "Instantiate.h"
 

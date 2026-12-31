@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #include "InterpTest.h"
 
-namespace net = EigenKleid::net;
+namespace net = Eigenkleid::net;
 
 namespace {
 
@@ -117,8 +117,8 @@ TEST(Network, Answers) {
   EXPECT_EQ(c("webread('http://s/utf', weboptions('ContentType', 'binary'))"), "uint8 2x1 195 169");
   EXPECT_EQ(c("webread('http://s/json', weboptions('ContentReader', @(f) numel(fileread(f))))"), "double 1x1 13");
   EXPECT_EQ(c("urlread('http://s/empty')"), "char 0x0");
-  EXPECT_EQ(c("webread('http://s/none')"), "error EigenKleid:webread:status");
-  EXPECT_EQ(c("urlread('http://s/none')"), "error EigenKleid:urlread:status");
+  EXPECT_EQ(c("webread('http://s/none')"), "error Eigenkleid:webread:status");
+  EXPECT_EQ(c("urlread('http://s/none')"), "error Eigenkleid:urlread:status");
   EXPECT_EQ(c("[s, ok, m] = urlread('http://s/none'); isempty(s) && ok == 0 && contains(m, '404')"), "logical 1x1 1");
 }
 
@@ -130,13 +130,13 @@ TEST(Network, Files) {
   c.server->answer("http://s/data", "text/plain", "data");
   EXPECT_EQ(c("g = websave(f, 'http://s/data'); isequal(f, g) && isequal(fileread(f), 'data')"), "logical 1x1 1");
   // A failed request leaves the old file and no part of a new one.
-  EXPECT_EQ(c("websave(f, 'http://s/none')"), "error EigenKleid:websave:status");
+  EXPECT_EQ(c("websave(f, 'http://s/none')"), "error Eigenkleid:websave:status");
   EXPECT_EQ(c("[g, ok] = urlwrite('http://s/none', f); isempty(g) && ok == 0 && isequal(fileread(f), 'data') && "
               "numel(dir(d)) == 3"),
             "logical 1x1 1");
   EXPECT_EQ(c("[g, ok] = urlwrite('http://s/data', fullfile(d, 'b')); ok == 1 && isequal(fileread(g), 'data')"),
             "logical 1x1 1");
-  EXPECT_EQ(c("urlwrite('http://s/data', fullfile(d, 'no', 'b'))"), "error EigenKleid:urlwrite:badInput");
+  EXPECT_EQ(c("urlwrite('http://s/data', fullfile(d, 'no', 'b'))"), "error Eigenkleid:urlwrite:badInput");
   // Local files need no network.
   c.q.in.setNetworkAllowed(false);
   EXPECT_EQ(c("urlread(['file://' f])"), chars("data"));
@@ -144,7 +144,7 @@ TEST(Network, Files) {
             "logical 1x1 1");
   EXPECT_EQ(c("urlread(['file://' d '/a%20b%25c'])"), chars("data"));
   EXPECT_EQ(c("[s, ok] = urlread(['file://' d '/none']); ok"), "double 1x1 0");
-  EXPECT_EQ(c("urlread('http://s/data')"), "error EigenKleid:network:disabled");
+  EXPECT_EQ(c("urlread('http://s/data')"), "error Eigenkleid:network:disabled");
 }
 
 TEST(Network, Redirects) {
@@ -170,11 +170,11 @@ TEST(Network, Redirects) {
   // Only http and https, so that no server can name a local file.
   for (const char* to : {"file:///etc/passwd", "ftp://s/x", "gopher://s"}) {
     c.server->answer("http://s/f", "", "", 301, to);
-    EXPECT_EQ(c("urlread('http://s/f')"), "error EigenKleid:network:badProtocol") << to;
+    EXPECT_EQ(c("urlread('http://s/f')"), "error Eigenkleid:network:badProtocol") << to;
   }
   c.server->answer("http://s/loop", "", "", 302, "/loop");
   c.server->requests.clear();
-  EXPECT_EQ(c("urlread('http://s/loop')"), "error EigenKleid:network:tooManyRedirects");
+  EXPECT_EQ(c("urlread('http://s/loop')"), "error Eigenkleid:network:tooManyRedirects");
   EXPECT_EQ(c.server->requests.size(), 6u);
   c.server->answer("http://s/p", "", "", 303, "/q");
   c("webwrite('http://s/p', 'a=1')");
@@ -188,21 +188,21 @@ TEST(Network, WrongInput) {
   Online c;
   for (const char* s : {"urlread(3)", "urlread('http://s', 'get', {'a'})", "urlread('http://s', 'get', {'a', 1})",
                         "urlread('http://s', 'get')"})
-    EXPECT_EQ(c(s), "error EigenKleid:urlread:badInput") << s;
-  EXPECT_EQ(c("[s, ok] = urlread('http://s', 'foo', 1)"), "error EigenKleid:urlread:badOption");
+    EXPECT_EQ(c(s), "error Eigenkleid:urlread:badInput") << s;
+  EXPECT_EQ(c("[s, ok] = urlread('http://s', 'foo', 1)"), "error Eigenkleid:urlread:badOption");
   for (const char* s : {"webread('/etc/passwd')", "webread('http://')", "webread('http://a b/')",
                         "webread(['http://a/' char(10) 'x'])", "webread('http://a:x/')"})
-    EXPECT_EQ(c(s), "error EigenKleid:network:badAddress") << s;
-  EXPECT_EQ(c("webread('foo://x')"), "error EigenKleid:network:badProtocol");
+    EXPECT_EQ(c(s), "error Eigenkleid:network:badAddress") << s;
+  EXPECT_EQ(c("webread('foo://x')"), "error Eigenkleid:network:badProtocol");
   EXPECT_EQ(c("webread('http://s', weboptions('HeaderFields', {'A', ['1' char([13 10]) 'B: 2']}))"),
-            "error EigenKleid:network:badHeader");
-  EXPECT_EQ(c("webread('http://s', 'a')"), "error EigenKleid:webread:badInput");
+            "error Eigenkleid:network:badHeader");
+  EXPECT_EQ(c("webread('http://s', 'a')"), "error Eigenkleid:webread:badInput");
   EXPECT_EQ(c("webwrite('http://s', struct(), weboptions('MediaType', 'text/plain'))"),
-            "error EigenKleid:webwrite:badInput");
+            "error Eigenkleid:webwrite:badInput");
   for (const char* s : {"'Timeout', 0", "'Timeout', 'a'", "'UserAgent', 3", "'RequestMethod', 'bad'", "'KeyValue', 3",
                         "'ContentReader', 3", "'HeaderFields', {'a'}", "'CertificateFilename', 'x'", "'Timeout'", "''"})
-    EXPECT_EQ(c("weboptions(" + std::string(s) + ")"), "error EigenKleid:weboptions:badInput") << s;
-  EXPECT_EQ(c("weboptions('Foo', 1)"), "error EigenKleid:weboptions:badOption");
+    EXPECT_EQ(c("weboptions(" + std::string(s) + ")"), "error Eigenkleid:weboptions:badInput") << s;
+  EXPECT_EQ(c("weboptions('Foo', 1)"), "error Eigenkleid:weboptions:badOption");
   EXPECT_TRUE(c.server->requests.empty());
 }
 
@@ -230,7 +230,7 @@ TEST(Network, WorkersUseTheNetworkOfTheClient) {
   EXPECT_EQ(c("p = parpool(2); f = parfeval(@() webread('http://s/w'), 1); fetchOutputs(f)"), chars("ok"));
   c.q.in.setNetworkAllowed(false);
   EXPECT_EQ(c("f = parfeval(@() urlread('http://s/w'), 1); try, fetchOutputs(f); catch, end, f.Error.identifier"),
-            c("'EigenKleid:network:disabled'"));
+            c("'Eigenkleid:network:disabled'"));
   EXPECT_EQ(c.server->requests.size(), 1u);
 }
 

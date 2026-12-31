@@ -1,7 +1,7 @@
-// EigenKleid: the CUDA backend for single and double precision arrays on NVIDIA GPUs.
+// Eigenkleid: the CUDA backend for single and double precision arrays on NVIDIA GPUs.
 // SPDX-License-Identifier: MPL-2.0
-#include "EigenKleid/Gpu.h"
-#include "EigenKleid/Ops.h"
+#include "Eigenkleid/Gpu.h"
+#include "Eigenkleid/Ops.h"
 
 #include <cuda.h>
 #include <cublas_v2.h>
@@ -37,7 +37,7 @@ extern "C" const char* __lsan_default_options() { return "print_suppressions=0";
 extern "C" const char* __lsan_default_suppressions() { return "leak:libcuda.so\n"; }
 #endif
 
-namespace EigenKleid {
+namespace Eigenkleid {
 namespace gpu {
 namespace {
 
@@ -285,9 +285,9 @@ const char* typeText(Type t) {
 }
 
 [[noreturn]] void fail(const std::string& what, const std::string& why) {
-  raise("CUDA: " + what + ": " + why, "EigenKleid:gpuArray:deviceError");
+  raise("CUDA: " + what + ": " + why, "Eigenkleid:gpuArray:deviceError");
 }
-[[noreturn]] void outOfMemory() { raise("Out of memory on the GPU device", "EigenKleid:gpuArray:oom"); }
+[[noreturn]] void outOfMemory() { raise("Out of memory on the GPU device", "Eigenkleid:gpuArray:oom"); }
 
 #define EIGENKLEID_CUDA_DRIVER(X) \
   X(cuInit)                       \
@@ -549,7 +549,7 @@ struct CudaBackend : Backend, Driver {
 
   void launch(CUfunction f, int64_t total, void** args) {
     const int64_t blocks = (total + kBlock - 1) / kBlock;
-    if (blocks > INT_MAX) raise("The array is too large for the GPU", "EigenKleid:gpuArray:tooLarge");
+    if (blocks > INT_MAX) raise("The array is too large for the GPU", "Eigenkleid:gpuArray:tooLarge");
     check(cuLaunchKernel(f, unsigned(blocks), 1, 1, unsigned(kBlock), 1, 1, 0, m_stream, args, nullptr),
           "an operation cannot start");
   }
@@ -590,7 +590,7 @@ struct CudaBackend : Backend, Driver {
       n.push_back(1);
       for (auto& s : st) s.push_back(0);
     }
-    if (n.size() > 8) raise("Arrays on the GPU can have 8 dimensions at most", "EigenKleid:gpuArray:tooManyDimensions");
+    if (n.size() > 8) raise("Arrays on the GPU can have 8 dimensions at most", "Eigenkleid:gpuArray:tooManyDimensions");
     GridParams p = {};
     p.total = (unsigned long long)total;
     p.dims = unsigned(n.size());
@@ -652,7 +652,7 @@ struct CudaBackend : Backend, Driver {
   // ---- libraries ----
 
   BufferPtr multiply(const BufferPtr& a, const BufferPtr& b, Type type, int64_t m, int64_t k, int64_t n) override {
-    if (std::max({m, k, n}) > INT_MAX) raise("The matrix is too large for the GPU", "EigenKleid:gpuArray:tooLarge");
+    if (std::max({m, k, n}) > INT_MAX) raise("The matrix is too large for the GPU", "Eigenkleid:gpuArray:tooLarge");
     Scope scope(*this);
     if (!m_blas) {
       withMemory([&] {
@@ -716,7 +716,7 @@ struct CudaBackend : Backend, Driver {
   }
 
   BufferPtr solve(const BufferPtr& a, const BufferPtr& b, Type type, int64_t n, int64_t m, double& rcond) override {
-    if (std::max(n, m) > INT_MAX) raise("The matrix is too large for the GPU", "EigenKleid:gpuArray:tooLarge");
+    if (std::max(n, m) > INT_MAX) raise("The matrix is too large for the GPU", "Eigenkleid:gpuArray:tooLarge");
     Scope scope(*this);
     if (!m_solver) {
       withMemory([&] {
@@ -916,7 +916,7 @@ struct CudaBackend : Backend, Driver {
                                  work->data, &bytes, pointer(second)));
     int64_t rows = 0, cols = 0;
     checkSparse(cusparseSpMatGetSize(C.matrix, &rows, &cols, &c.count), what);
-    if (c.count >= INT_MAX) raise("The matrix is too large for the GPU", "EigenKleid:gpuArray:tooLarge");
+    if (c.count >= INT_MAX) raise("The matrix is too large for the GPU", "Eigenkleid:gpuArray:tooLarge");
     c.columns = allocate(size_t(c.count) * sizeof(int32_t));
     c.values = allocate(size_t(c.count) * sizeOf(c.type));
     checkSparse(cusparseCsrSetPointers(C.matrix, pointer(c.starts), pointer(c.columns), pointer(c.values)), what);
@@ -1016,7 +1016,7 @@ struct CudaBackend : Backend, Driver {
     c.cols = a->cols;
     c.starts = allocate(size_t(c.rows + 1) * sizeof(int32_t));
     const int m = int(a->rows), n = int(a->cols), p = int(a->count), q = int(b->count);
-    if (a->count + b->count > INT_MAX) raise("The matrix is too large for the GPU", "EigenKleid:gpuArray:tooLarge");
+    if (a->count + b->count > INT_MAX) raise("The matrix is too large for the GPU", "Eigenkleid:gpuArray:tooLarge");
     auto run = [&](auto sizes, auto sum, auto one) {
       using S = decltype(one);
       const S first = one, second = signedOne(one, subtract);
@@ -1156,4 +1156,4 @@ Backend* cudaBackend() {
 }
 
 }  // namespace gpu
-}  // namespace EigenKleid
+}  // namespace Eigenkleid

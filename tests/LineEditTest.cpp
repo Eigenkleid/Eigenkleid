@@ -1,11 +1,11 @@
 // LineEdit.h: completion, incomplete input and the history file.
 // SPDX-License-Identifier: MPL-2.0
-#include "EigenKleid/LineEdit.h"
+#include "Eigenkleid/LineEdit.h"
 #include "InterpTest.h"
 
 namespace fs = std::filesystem;
-using EigenKleid::Candidate;
-using EigenKleid::History;
+using Eigenkleid::Candidate;
+using Eigenkleid::History;
 
 namespace {
 
@@ -33,13 +33,13 @@ struct Folder {
 std::string completed(Interp& in, std::string line) {
   const size_t bar = line.find('|');
   if (bar != std::string::npos) line.erase(bar, 1);
-  const EigenKleid::Completion c = EigenKleid::complete(in, line, bar == std::string::npos ? line.size() : bar);
+  const Eigenkleid::Completion c = Eigenkleid::complete(in, line, bar == std::string::npos ? line.size() : bar);
   std::string s = std::to_string(c.start) + " " + c.prefix + ":";
   for (const Candidate& x : c.candidates) s += " " + x.text + "(" + x.kindName() + ")";
   return s;
 }
 bool offers(Interp& in, const std::string& line, const std::string& text) {
-  const EigenKleid::Completion c = EigenKleid::complete(in, line, line.size());
+  const Eigenkleid::Completion c = Eigenkleid::complete(in, line, line.size());
   return std::any_of(c.candidates.begin(), c.candidates.end(), [&](const Candidate& x) { return x.text == text; });
 }
 
@@ -54,7 +54,7 @@ TEST(LineEdit, Names) {
   EXPECT_EQ(completed(q.in, "nosuchname"), "0 :");
   EXPECT_EQ(completed(q.in, "x = 12"), "4 :");
   EXPECT_EQ(completed(q.in, "2."), "2 :");
-  const EigenKleid::Completion c = EigenKleid::complete(q.in, "sin", 3);
+  const Eigenkleid::Completion c = Eigenkleid::complete(q.in, "sin", 3);
   ASSERT_FALSE(c.candidates.empty());
   EXPECT_EQ(c.candidates[0].text, "sin");
   EXPECT_EQ(c.candidates[0].kind, Candidate::Variable);
@@ -129,9 +129,9 @@ TEST(LineEdit, Files) {
 
 TEST(LineEdit, Incomplete) {
   for (const char* s : {"for k = 1:3\n", "x = [1 2\n", "if a, b\n", "f(1, ...\n"})
-    EXPECT_TRUE(EigenKleid::isIncomplete(s)) << s;
+    EXPECT_TRUE(Eigenkleid::isIncomplete(s)) << s;
   for (const char* s : {"", "x = 1\n", "for k = 1:3, k, end\n", "x = )\n"})
-    EXPECT_FALSE(EigenKleid::isIncomplete(s)) << s;
+    EXPECT_FALSE(Eigenkleid::isIncomplete(s)) << s;
 }
 
 using Lines = std::vector<std::string>;
