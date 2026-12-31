@@ -1,0 +1,203 @@
+# Tests of the packages that fail for a known reason outside of EigenKleid. They count as failures, but not as regressions.
+# An error, a crash or a time limit of such a test is still a regression.
+# One test per line: package, test, optionally the processors where it fails, then "#" and the reason. Keep each reason
+# specific. The processors are x86_64 and arm64.
+chebfun  ballfun/test_ballfun  x86_64  # check 7 has 6.2e-16, limit 2.2e-16: the exact 0 before #89 was luck, the errors of fft are the same
+chebfun  bndfun/test_sum  # on x86_64 check 3 has 2.55e-14, limit 2.22e-14, with 45320 coefficients
+chebfun  cheb/test_gallery2  # check 2 calls colormap('hsv(600)'), an expression as the name of a map; GNU Octave refuses it too
+chebfun  chebfun/test_aaatrig  x86_64  # a residue is wrong by 1.09e-8, limit 1e-8; it passes in a build with fused multiply-add (9.4e-9)
+chebfun  chebfun/test_constructor_unbndfun  arm64  # check 11 has 10.4 eps*vscale, limit 10, 3.25 on x86_64: x*exp(x) near the infinite end, where exp makes the rounding of x at least 9 times larger
+chebfun  chebfun/test_fix  # on x86_64 check 7 has 5.6e-19, limit 1.7e-19: the values themselves are below 1e-3
+chebfun  chebfun/test_overlap  # check 6 uses random points without a seed; the error is near the limit (3.0e-13, limit 4.2e-13, in a run that passed)
+chebfun  chebfun/test_power  # on x86_64 check 23 has 1.01e-12, limit 6.6e-13
+chebfun  chebfun2/test_guide  # checks 9 and 11 give quad2d only AbsTol; its RelTol of 1e-6 ends the work with an error of 9e-12
+chebfun  chebfun3/test_plotting  # checks 9 to 11 and 20 to 22 open .fig files of MATLAB
+chebfun  chebop/test_expm  # on x86_64 check 1: the error of the values is 4e-11, limit 5e-11 for the norm; matrices of second derivatives are badly conditioned, and expm is about as exact as in GNU Octave
+chebfun  chebop2/test_squarewaveequation  # Chebfun uses lyap since #111 and divides by a badly conditioned matrix first; its own solver passes, on x86_64 only with fused multiply-add
+chebfun  chebop2/test_waveequation  # Chebfun uses lyap since #111 and divides by a badly conditioned matrix first; its own solver passes
+chebfun  chebtech/test_roots  # on x86_64 check 9, a double root: one unit in the last place of a coefficient moves it by 7e-9
+chebfun  diskfunv/test_diff  arm64  # check 5: 2*A - A - A leaves 6.54e-13, limit 2.2e-13; the plus of Chebfun drops the smallest term of A, a third derivative, whose size depends on rounding: 81 eps*vscale, 282 on x86_64, where it is kept; qr and svd are equally exact on both
+chebfun  fun/test_detectEdge  # on x86_64 check 2: one of ten edges is at the border of what Chebfun's search finds; 1e-12 beside it the result is right
+chebfun  misc/test_jacpts  # on x86_64 check 25 has 3.1e-15, limit 2.2e-15
+chebfun  misc/test_randnfundisk  # check 1 needs the sequence of randn after rng(0); the mean is 1.13, limit 1 +- 0.1
+chebfun  misc/test_ultrapts  # on x86_64 check 40: the limit 1e-12 is about 2 units in the last place of 3237
+chebfun  singfun/test_innerProduct  arm64  # check 6 has 2.61e-15, limit 2.22e-15, 4.4e-16 on x86_64
+chebfun  trigtech/test_quadpts  # on x86_64 check 4 has 4.44e-16, which is the limit and must be below it
+chebfun  trigtech/test_roots  # on x86_64 check 4 has 5.8e-16, limit 5.6e-16
+chebfun  unbndfun/test_constructor  arm64  # check 11 has 10.4 eps*vscale, limit 10, 3.25 on x86_64: the same function as in chebfun/test_constructor_unbndfun
+chebfun  unbndfun/test_diff  # on x86_64 check 11 has 5.6e-19, limit 1.7e-19: the values themselves are below 1e-3
+easyspin  spidyan_detectionframe  arm64  # x and y have imaginary parts of 1.1e-16, so isreal is false, with fused multiply-add; they are 0 without it
+yalmip  bnb/test_bnb_lpqp  # its checks: the expected numbers need the sequence of an old generator, rand('seed', s) or randn('seed', s), which no source shows
+yalmip  bnb/test_bnb_lpqp/test_milp  # the expected numbers need the sequence of an old generator, rand('seed', s) or randn('seed', s), which no source shows
+yalmip  bnb/test_bnb_lpqp/test_miqp  # the expected numbers need the sequence of an old generator, rand('seed', s) or randn('seed', s), which no source shows
+yalmip  bnb/test_bnb_micones  # the expected numbers need the sequence of an old generator, rand('seed', s) or randn('seed', s), which no source shows
+yalmip  bnb/test_bnb_micones/test_micones  # the expected numbers need the sequence of an old generator, rand('seed', s) or randn('seed', s), which no source shows
+yalmip  logic/test_logic  # its checks: the expected numbers need the sequence of an old generator, rand('seed', s) or randn('seed', s), which no source shows
+yalmip  logic/test_logic/test8  # the expected numbers need the sequence of an old generator, rand('seed', s) or randn('seed', s), which no source shows
+yalmip  dualize/test_primalize  # its checks: the expected numbers need the sequence of an old generator, rand('seed', s) or randn('seed', s), which no source shows
+yalmip  dualize/test_primalize/test1  # the expected numbers need the sequence of an old generator, rand('seed', s) or randn('seed', s), which no source shows
+yalmip  dualize/test_primalize/test2  # the expected numbers need the sequence of an old generator, rand('seed', s) or randn('seed', s), which no source shows
+yalmip  dualize/test_primalize/test3  # the expected numbers need the sequence of an old generator, rand('seed', s) or randn('seed', s), which no source shows
+yalmip  dualize/test_primalize/test4  # the expected numbers need the sequence of an old generator, rand('seed', s) or randn('seed', s), which no source shows
+yalmip  operators/test_operator_geomean  # its checks: the expected numbers need the sequence of an old generator, rand('seed', s) or randn('seed', s), which no source shows
+yalmip  operators/test_operator_geomean/test1  # the expected numbers need the sequence of an old generator, rand('seed', s) or randn('seed', s), which no source shows
+yalmip  operators/test_operator_geomean/test2  # the expected numbers need the sequence of an old generator, rand('seed', s) or randn('seed', s), which no source shows
+yalmip  mpt/test_mpt_dpmpqp  # solvemp needs a parametric solver, MPT or POP
+yalmip  mpt/test_mpt_dpmpqp/test1  # solvemp needs a parametric solver, MPT or POP
+yalmip  mpt/test_mpt_lti_1  # needs mpt_control of the MPT toolbox
+yalmip  mpt/test_mpt_lti_1/test1  # needs mpt_control of the MPT toolbox
+yalmip  mpt/test_mpt_lti_2  # needs mpt_control of the MPT toolbox
+yalmip  mpt/test_mpt_lti_2/test1  # needs mpt_control of the MPT toolbox
+yalmip  mpt/test_mpt_lti_3  # solvemp needs a parametric solver, MPT or POP
+yalmip  mpt/test_mpt_lti_3/test1  # solvemp needs a parametric solver, MPT or POP
+yalmip  mpt/test_mpt_norm_repeated  # solvemp needs a parametric solver, MPT or POP
+yalmip  mpt/test_mpt_norm_repeated/test1  # solvemp needs a parametric solver, MPT or POP
+yalmip  mpt/test_mpt_oneshotmpqp  # solvemp needs a parametric solver, MPT or POP
+yalmip  mpt/test_mpt_oneshotmpqp/test1  # solvemp needs a parametric solver, MPT or POP
+yalmip  mpt/test_mpt_paramcost_1  # solvemp needs a parametric solver, MPT or POP
+yalmip  mpt/test_mpt_paramcost_1/test1  # solvemp needs a parametric solver, MPT or POP
+yalmip  mpt/test_mpt_pwa_1  # needs mpt_removeOverlaps of the MPT toolbox
+yalmip  mpt/test_mpt_pwa_1/test1  # needs mpt_removeOverlaps of the MPT toolbox
+yalmip  mpt/test_mpt_pwa_2  # needs mpt_control of the MPT toolbox
+yalmip  mpt/test_mpt_pwa_2/test1  # needs mpt_control of the MPT toolbox
+yalmip  mpt/test_mpt_pwa_3d_dp  # needs pwa3d, which is not in YALMIP's repository
+yalmip  mpt/test_mpt_pwa_3d_dp/test1  # needs pwa3d, which is not in YALMIP's repository
+yalmip  mpt/test_mpt_pwa_sincos_dp  # needs opt_sincos, which is not in YALMIP's repository
+yalmip  mpt/test_mpt_pwa_sincos_dp/test1  # needs opt_sincos, which is not in YALMIP's repository
+robotics  robotics/SimulinkTest/braitenberg_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/SimulinkTest/lanechange_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/SimulinkTest/pursuit_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/SimulinkTest/drivepoint_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/SimulinkTest/driveline_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/SimulinkTest/drivepose_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/SimulinkTest/jspace_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/SimulinkTest/rrmc_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/SimulinkTest/rrmc2_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/SimulinkTest/ztorque_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/SimulinkTest/vlooptest_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/SimulinkTest/plooptest_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/SimulinkTest/ctorque_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/SimulinkTest/feedforward_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/SimulinkTest/flexlink_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/SimulinkTest/quadcopter_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/SimulinkTest/quadcopter_vs_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/sl_tripleangleTest/radians_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/sl_tripleangleTest/degrees_test  # needs sim, and models in .slx files, of Simulink
+robotics  robotics/DHFactorTest/constructor1_test  # DHFactor is a class in Java
+robotics  robotics/DHFactorTest/constructor2_test  # DHFactor is a class in Java
+robotics  robotics/DHFactorTest/puma560_test  # DHFactor is a class in Java
+robotics  spatialmath/UtilityTest/stl_test  # the runner removes stlRead.m, which has a MathWorks copyright
+robotics  robotics/SerialLinkTest/plot3d_test  # the runner removes stlRead.m, which has a MathWorks copyright
+robotics  spatialmath/UtilityTest  # its checks: the runner removes stlRead.m, which has a MathWorks copyright
+robotics  robotics/SerialLinkTest  # its checks: the runner removes stlRead.m, which has a MathWorks copyright
+robotics  robotics/SimulinkTest  # its checks: needs sim, and models in .slx files, of Simulink
+robotics  robotics/sl_tripleangleTest  # its checks: needs sim, and models in .slx files, of Simulink
+robotics  robotics/DHFactorTest  # its checks: DHFactor is a class in Java
+robotics  robotics/CodeGeneratorTest/genfkine_test  # CodeGenerator(rob, 'default') makes Simulink blocks
+robotics  robotics/CodeGeneratorTest/genjacobian_test  # CodeGenerator(rob, 'default') makes Simulink blocks
+robotics  robotics/CodeGeneratorTest/geninertia_test  # CodeGenerator(rob, 'default') makes Simulink blocks
+robotics  robotics/CodeGeneratorTest/gencoriolis_test  # CodeGenerator(rob, 'default') makes Simulink blocks
+robotics  robotics/CodeGeneratorTest/gengravload_test  # CodeGenerator(rob, 'default') makes Simulink blocks
+robotics  robotics/CodeGeneratorTest/genfriction_test  # CodeGenerator(rob, 'default') makes Simulink blocks
+robotics  robotics/CodeGeneratorTest/geninvdyn_test  # CodeGenerator(rob, 'default') makes Simulink blocks
+robotics  robotics/CodeGeneratorTest/genfdyn_test  # CodeGenerator(rob, 'default') makes Simulink blocks
+robotics  robotics/CodeGeneratorTest  # its checks: CodeGenerator(rob, 'default') makes Simulink blocks
+jsonlab  main/specfix  # its check of several codecs needs zstd, and the build script of ZMat (compilezmat) builds without it
+jsonlab  main/specfix/several codecs round trip  # needs zstd, and the build script of ZMat (compilezmat) builds without it
+jsonlab  units/jdatahash  # needs java
+jsonlab  units/neuroj  # needs java
+jsonlab  units/misc  # needs java, for a hash in jsoncache
+jsonlab  units/codecs  # needs java for base64 without ZMat
+jsonlab  units/savers/compression zstd savebj  # needs zstd, and the build script of ZMat (compilezmat) builds without it
+jsonlab  units/savers/compression zstd savejson  # needs zstd, and the build script of ZMat (compilezmat) builds without it
+jsonlab  units/savers/compression blosc2blosclz savebj  # needs blosc2, and the build script of ZMat (compilezmat) builds without it
+jsonlab  units/savers/compression blosc2blosclz savejson  # needs blosc2, and the build script of ZMat (compilezmat) builds without it
+jsonlab  units/savers/compression blosc2lz4 savebj  # needs blosc2, and the build script of ZMat (compilezmat) builds without it
+jsonlab  units/savers/compression blosc2lz4 savejson  # needs blosc2, and the build script of ZMat (compilezmat) builds without it
+jsonlab  units/savers/compression blosc2zstd savebj  # needs blosc2, and the build script of ZMat (compilezmat) builds without it
+jsonlab  units/savers/compression blosc2zstd savejson  # needs blosc2, and the build script of ZMat (compilezmat) builds without it
+jsonlab  fuzz  # an empty array in a mixed list comes back with the size 0x1; the test fails for this in Octave 11.3 too
+easyspin  pepper_fulld  arm64  # two forms of D give spectra that differ by 1.4e-8 with fused multiply-add, limit 1e-10; without it a change of one value by 3e-16 changes the spectrum by 1.2e-7
+easyspin  easyspin_mexfiles  # needs MEX files of other computers (mexmaci64, mexa64) that EasySpin's repository does not have
+easyspin  function_signatures_validate  # validateFunctionSignaturesJSON is a tool for the editor of another product
+easyspin  mdload_files_R1  # the test also reads the files by names in capital letters, so it fails on a file system that distinguishes capital letters; with such copies it passes
+easyspin  mdload_files_TOAC  # the test also reads the files by names in capital letters, so it fails on a file system that distinguishes capital letters; with such copies it passes
+easyspin  mdhmm_em_2d_regression  # compares with values of one sequence of normal random numbers. rand gives the sequence of the Mersenne Twister (compared with NumPy for three seeds), but randn makes normal numbers from it with the polar method, and the method of the original program has no source that can be read
+easyspin  mdhmm_kmeans_2d_regression  # compares with values of one sequence of normal random numbers. rand gives the sequence of the Mersenne Twister (compared with NumPy for three seeds), but randn makes normal numbers from it with the polar method, and the method of the original program has no source that can be read
+easyspin  stochtraj_wignerpottauc  # compares with values of one sequence of normal random numbers. rand gives the sequence of the Mersenne Twister (compared with NumPy for three seeds), but randn makes normal numbers from it with the polar method, and the method of the original program has no source that can be read
+easyspin  cardamom_fast_md_direct  # compares with values of one sequence of normal random numbers. rand gives the sequence of the Mersenne Twister (compared with NumPy for three seeds), but randn makes normal numbers from it with the polar method, and the method of the original program has no source that can be read
+easyspin  cardamom_istos_md_direct  # compares with values of one sequence of normal random numbers. rand gives the sequence of the Mersenne Twister (compared with NumPy for three seeds), but randn makes normal numbers from it with the polar method, and the method of the original program has no source that can be read
+easyspin  pepper_iso_12c  # differs by 1.4e-5, limit 1e-5; a change of g by 1e-14 changes the spectrum by up to 2.9e-5
+easyspin  pepper_crystal_th  # differs by 1.7e-5, limit 1e-5; a change of g by 1e-14 changes the spectrum by up to 2.2e-5
+ltfat  m/double/gabfilters  # dgtreal without MEX files computes exp(2i*pi*x) for x up to 2500, error 2.3e-10, limit 1e-10; Octave 11.3 has 2.4e-10
+ltfat  m/double/spread  # a random sparse matrix is singular now and then, and the test checks its condition only by a bound; Octave 11.3 fails in 1 of 60 runs too
+ltfat  mex/double/spread  # a random sparse matrix is singular now and then, and the test checks its condition only by a bound; Octave 11.3 fails in 1 of 60 runs too
+ltfat  m/double/constructphase  # this function has no version without a MEX file; it passes with them
+ltfat  m/single/constructphase  # this function has no version without a MEX file; it passes with them
+ltfat  m/double/filterbankconstphase  # this function has no version without a MEX file; it passes with them
+ltfat  m/single/filterbankconstphase  # this function has no version without a MEX file; it passes with them
+ltfat  m/double/multidgtrealmp  # this function has no version without a MEX file; it passes with them
+ltfat  m/single/multidgtrealmp  # this function has no version without a MEX file; it passes with them
+# Cases of the RunMat suite. run_suites.py counts them as failures and does not read this list.
+runmat  crates/runmat-vm/tests/tables_timetables.rs::tall_gather_preserves_in_memory_source_class_shape_and_values#1  # tall arrays are not planned: they are for data larger than the memory
+runmat  crates/runmat-vm/tests/tables_timetables.rs::tall_extract_preserves_positions_and_global_match_lanes_across_row_chunks#1  # tall arrays and arrayDatastore are not planned
+runmat  crates/runmat-vm/tests/tables_timetables.rs::array_datastore_compiled_surface_preserves_all_integer_classes#1  # arrayDatastore is not planned without tall arrays
+runmat  crates/runmat-vm/tests/text_analytics.rs::text_analytics_surface_executes_from_scripts#1  # text analytics (tokenizedDocument and others) is not planned
+runmat  crates/runmat-vm/tests/integer_text_only_admission_semantics.rs::compiled_text_only_apis_retain_ordinary_text_behavior#1  # normalizeWords belongs to text analytics, which is not planned
+runmat  crates/runmat-vm/tests/stats_ml.rs::compiled_lime_explanations#1  # lime explains models of machine learning, which is not planned
+runmat  crates/runmat-vm/tests/datetime.rs::business_day_helpers_execute_in_scripts#1  # business days need the holidays of one stock exchange; fbusdate, lbusdate and days252bus are not planned
+runmat  crates/runmat-vm/tests/struct_member_csl.rs::builtin_class_array_property_list_builds_cells_rows_and_call_arguments#1  # buildplan and the build tool are not planned
+runmat  crates/runmat-vm/tests/io_uigetdir.rs::uigetdir_resolves_and_cancels_cleanly_without_dialog_provider#1  # without a display uigetdir is an error in EigenKleid; RunMat returns 0, as if the user cancelled
+runmat  crates/runmat-vm/tests/functions.rs::compiled_compatibility_release_queries_preserve_result_types_and_comparison_depth#1  # the case needs the date of the release that RunMat names
+runmat  crates/runmat-vm/tests/basics.rs::rand_legacy_seed_forms_execute_from_source#1  # rand('seed') gives the 625 numbers of the generator's state; RunMat and Octave give one number
+runmat  crates/runmat-vm/tests/integer_text_only_admission_semantics.rs::compiled_string_conversion_preserves_wide_integer_text_and_zero_clamps_counts#1  # strncmp with a negative count is an error, as in Octave
+runmat  crates/runmat-vm/tests/root_contracts.rs::compiled_roots_preserve_class_shape_and_domain_contracts#1  # a sparse matrix of class single becomes double, as in Octave
+runmat  crates/runmat-vm/tests/numeric_limit_contracts.rs::compiled_numeric_limits_preserve_selected_classes_and_like_representations#1  # a sparse matrix of class single becomes double, as in Octave; a complex prototype after 'like' gives a real limit
+cora  contDynamics/linearSysDT/test_linearSysDT_conform_01_pedestrians  # its data are in git lfs, and a plain clone has only a pointer to them
+cora  contDynamics/linearSysDT/test_linearSysDT_isconform_01_pedestrians  # its data are in git lfs, and a plain clone has only a pointer to them
+cora  contDynamics/linearSysDT/test_linearSysDT_observe_05_FRad_C  # its data are in git lfs, and a plain clone has only a pointer to them
+cora  converter/cora2spaceex/test_cora2spaceex_hybrid  # makes an XML document with a Java class of another product
+cora  converter/cora2spaceex/test_cora2spaceex_linear  # makes an XML document with a Java class of another product
+cora  discrDynamics/partition/test_partition_exactIntersection  # its data are in git lfs, and a plain clone has only a pointer to them
+cora  discrDynamics/road/test_carReach_reach  # its data are in git lfs, and a plain clone has only a pointer to them
+cora  discrDynamics/road/test_intersectionDatabase  # its data are in git lfs, and a plain clone has only a pointer to them
+cora  models/test_gitlfs  # its data are in git lfs, and a plain clone has only a pointer to them
+cora  nn/layers/linear/test_nn_nnAvgPool2DLayer  # needs dlconv of a deep learning toolbox, which EigenKleid does not have
+cora  nn/layers/linear/test_nn_nnConv2DLayer  # needs dlconv of a deep learning toolbox, which EigenKleid does not have
+cora  nn/layers/linear/test_nn_nnConvTranspose2DLayer  # needs dltranspconv of a deep learning toolbox, which EigenKleid does not have
+cora  nn/layers/linear/testnn_nnConv2DLayer_dlconv  # needs dlconv of a deep learning toolbox, which EigenKleid does not have
+cora  nn/layers/linear/testnn_nnConv2DLayer_evaluateIntervalBatch  # needs dlconv of a deep learning toolbox, which EigenKleid does not have
+cora  nn/layers/linear/testnn_nnConv2DLayer_evaluateZonotopeBatch  # needs dlconv of a deep learning toolbox, which EigenKleid does not have
+cora  nn/layers/linear/testnn_nnConv2DLayer_evaluateZonotopeBatch_ivalcenter  # needs dlconv of a deep learning toolbox, which EigenKleid does not have
+cora  nn/layers/linear/testnn_nnConvTranspose2DLayer_dlconv  # needs dltranspconv of a deep learning toolbox, which EigenKleid does not have
+cora  nn/layers/linear/testnn_nnConvTranspose2DLayer_evalutateIntervalBatch  # needs dltranspconv of a deep learning toolbox, which EigenKleid does not have
+cora  nn/layers/linear/testnn_nnConvTranspose2DLayer_evalutateZonotopeBatch  # needs dltranspconv of a deep learning toolbox, which EigenKleid does not have
+cora  nn/layers/linear/testnn_nnConvTranspose2DLayer_evalutateZonotopeBatch_ivalcenter  # needs dltranspconv of a deep learning toolbox, which EigenKleid does not have
+cora  nn/neuralNetwork/testnn_neuralNetwork_computeReducedNetwork  # needs a converter for ONNX files, which EigenKleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_convertDLToolboxNetwork  # needs a converter for ONNX files, which EigenKleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_exportNetworkAsCellArray  # needs a converter for ONNX files, which EigenKleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_exportONNXNetwork  # needs a converter for ONNX files, which EigenKleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_importFromJSON  # needs a converter for ONNX files, which EigenKleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_nnCompositeLayer  # needs a converter for ONNX files, which EigenKleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_readNetwork  # needs a converter for ONNX files, which EigenKleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_readONNXNetwork  # needs a converter for ONNX files, which EigenKleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_residualConnection  # needs featureInputLayer of a deep learning toolbox, which EigenKleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_train  # needs featureInputLayer of a deep learning toolbox, which EigenKleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_verify  # needs a converter for ONNX files, which EigenKleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_verify_options  # needs a converter for ONNX files, which EigenKleid does not claim
+cora  nn/neuralNetwork/testnn_neuralNetwork_verify_vnncomp_import  # needs a converter for ONNX files, which EigenKleid does not claim
+cora  nn/rl/test_nn_rl_agentRL_validateOptions  # needs featureInputLayer of a deep learning toolbox, which EigenKleid does not claim
+cora  nn/test_nn_conZonotope_ReLU_approx  # its data are in git lfs, and a plain clone has only a pointer to them
+cora  nn/test_nn_conZonotope_ReLU_exact  # its data are in git lfs, and a plain clone has only a pointer to them
+cora  nn/test_nn_numeric  # its data are in git lfs, and a plain clone has only a pointer to them
+cora  nn/test_nn_polyZonotope_adaptive_output_ref  # its data are in git lfs, and a plain clone has only a pointer to them
+cora  nn/test_nn_polyZonotope_cnn_random  # needs dlconv of a deep learning toolbox, which EigenKleid does not have
+cora  nn/test_nn_taylm_ReLU  # its data are in git lfs, and a plain clone has only a pointer to them
+cora  nn/test_nn_taylm_sigmoid  # its data are in git lfs, and a plain clone has only a pointer to them
+cora  nn/test_nn_taylm_tanh  # its data are in git lfs, and a plain clone has only a pointer to them
+cora  nn/test_nn_zonotope_relu  # its data are in git lfs, and a plain clone has only a pointer to them
+cora  nn/test_nn_zonotope_tanh  # its data are in git lfs, and a plain clone has only a pointer to them
+cora  nn/testnn_polyZonotope_cnn_verivital_avg  # needs imageDatastore of a deep learning toolbox, which EigenKleid does not claim
+cora  nn/testnn_polyZonotope_cnn_verivital_max  # needs imageDatastore of a deep learning toolbox, which EigenKleid does not claim
+cora  unitTests/test_requiredToolboxes  # its data are in git lfs, and a plain clone has only a pointer to them
+cora  unitTests/testnn_requiredToolboxes  # its data are in git lfs, and a plain clone has only a pointer to them

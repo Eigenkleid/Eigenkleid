@@ -1,0 +1,58 @@
+L2 double 1x2 0 8
+L3 double 1x2 0 8
+L4 double 1x2 0 8
+L5 double 1x2 8 0
+L6 double 1x2 0 8
+L7 double 1x2 2 8
+L8 double 1x2 2 7
+L9 double 1x2 2 3
+L10 sparse double 2x1 1 -3
+L11 sparse double 1x3 1 0 -2
+L12 sparse double 2x1 -2 3
+L13 sparse double 1x3 1 0 -2
+L14 sparse double 2x1 0 NaN
+L15 sparse double 2x1 -1 NaN
+L16 sparse double 1x1 -1
+L17 sparse double 1x1 -1
+L18 sparse double 3x1 0 0 0
+L19 sparse double 0x1
+L20 sparse double 0x3
+L21 sparse double 3x0
+L22 sparse double 1x0
+L23 sparse double 0x0
+L24 double 2x1 1 1
+L25 sparse logical 1x2 1 1
+L26 sparse double 1x3 1 0 -2
+L27 double 3x1 3 7 3
+L28 char 1x6 115 105 110 103 108 101
+L29 double 2x3 7 -1 -1 -1 -1 3
+L30 doublec 2x2 0,0 7,1 8,0 0,0
+L31 double 2x1 NaN NaN
+L33 double 3x4 1 0 6 2 4 0 0 0 0 0 5 0
+L34 double 3x3 1 0 0 7 0 8 0 0 1
+L35 doublec 3x3 1,0 0,0 0,0 0,0 1,0 0,1 3,0 0,0 2,0
+L36 cell 1x2 {char 1x7 108 111 103 105 99 97 108 ; logical 3x3 1 0 0 1 0 0 0 0 1}
+L37 cell 1x2 {char 1x7 108 111 103 105 99 97 108 ; logical 2x2 1 0 0 1}
+L38 double 2x2 1 0 0 2
+L39 error
+L40 double 1x1 2
+L41 sparse double 1x2 70000 2
+L42 sparse double 1x4 140001 140001 140001 3
+L43 sparse double 1x2 1 3
+L44 double 4x4 0 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0
+L45 logical 1x6 1 1 1 1 1 1
+L46 logical 1x6 0 1 0 0 1 0
+L47 logical 1x6 1 0 1 0 1 1
+L48 cell 1x3 {logical 1x1 1 ; double 6x2 -1 -1 0 0 0 0 0 5 -3 0 2 2 ; double 6x1 2 6 4 5 1 3}
+L49 cell 1x2 {logical 1x1 1 ; double 4x2 -1 0 0 0 0 -3 0 2}
+L50 cell 1x3 {char 1x7 108 111 103 105 99 97 108 ; logical 1x1 1 ; logical 2x3 0 1 1 0 0 1}
+L51 cell 1x3 {logical 1x1 1 ; double 2x3 3 1 1 0 0 0 ; double 2x3 1 3 3 1 2 2}
+L52 cell 1x3 {char 1x7 108 111 103 105 99 97 108 ; logical 1x1 1 ; logical 2x3 1 0 0 1 0 0}
+L53 cell 1x3 {char 1x7 108 111 103 105 99 97 108 ; logical 1x1 1 ; logical 2x3 1 0 0 1 0 0}
+L54 logical 2x3 0 0 0 1 1 0
+L55 cell 1x4 {logical 2x3 1 0 0 1 0 0 ; logical 2x3 1 0 0 1 0 1 ; double 2x3 2 0 0 15 4 0 ; logical 2x3 1 1 0 1 1 1}
+L56 cell 1x10 {logical 1x1 1 ; logical 1x1 1 ; logical 1x1 1 ; logical 1x1 1 ; double 3x3 -1 0 3 0 0 0 0 1 1 ; double 1x3 -1 0 0 ; double 2x3 0 3 0 0 1 1 ; double 2x1 2 1 ; double 2x1 1 2 ; double 1x3 -1 0 0}
+L57 cell 1x7 {logical 1x1 1 ; logical 1x1 1 ; logical 1x1 0 ; double 2x3 0 3 0 0 1 1 ; double 3x3 -1 0 3 0 0 0 0 1 1 ; logical 4x1 1 1 1 0 ; double 4x1 2 1 2 0}
+L58 cell 1x6 {char 1x7 108 111 103 105 99 97 108 ; logical 1x1 1 ; logical 4x3 0 0 1 1 0 1 0 1 0 0 1 1 ; char 1x7 108 111 103 105 99 97 108 ; logical 1x1 1 ; logical 2x3 0 1 0 0 0 1}
+L59 cell 1x6 {logical 1x1 0 ; double 4x1 -1 0 1 3 ; logical 1x1 1 ; double 4x1 -1 0 1 3 ; double 4x1 4 2 9 1 ; double 12x1 4 2 4 1 2 2 2 2 3 3 3 2}
+L60 cell 1x3 {logical 1x1 1 ; double 1x1 2 ; double 1x2 2 1}

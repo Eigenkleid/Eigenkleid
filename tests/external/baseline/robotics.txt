@@ -1,0 +1,8 @@
+# Expected parse failures of robotics @ 06fddf5228cbfa1132fa63b8e336b43c5ed04899
+# path<TAB>line:col<TAB>message
+Octave/@Link/sigma.m	21:2	Unexpected 'end'
+Octave/@Quaternion/Quaternion.m	45:50	Invalid character '#'
+Octave/@SerialLink/subsref.m	166:17	Unexpected '='
+distrib/make.m	3:7	Unexpected identifier 'clean'
+interfaces/EV3/wfBrickIO.m	77:26	Unexpected newline
+unit_test/old/quaternion.m	81:1	Missing 'end' for 'if' started at line 9

@@ -1,0 +1,5 @@
+# Expected parse failures of mtex @ b29aff9359cfc0f4527c7f838a8456d0a1752e54
+# path<TAB>line:col<TAB>message
+S2Fun/@S2FunHarmonicSym/plot.m	24:33	Unexpected '@'
+doc/makeDoc/makeDoc.m	23:11	Unexpected './'
+tools/misc_tools/cprintf.m	210:15	Unexpected '''

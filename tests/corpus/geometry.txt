@@ -1,0 +1,253 @@
+# Geometry, sets, optimization, differences on grids, number text and the data of plots.
+# ---- sets ----
+[c,a,b]=intersect([1 2;3 4;5 6;3 4;7 8],[3 4;7 8;9 10],'rows','legacy'); {c,a,b}
+[c,a,b]=union([1 2;3 4;5 6;3 4;7 8],[3 4;7 8;9 10],'rows','legacy'); {c,a,b}
+[c,a,b]=uniquetol([.1 .2 .3 10],.1,'OutputAllIndices',true); {c,a,b}
+[c,ia,ib]=intersect([3 1 1 2],[1 1 3],'legacy'); {c,ia,ib}
+[c,ia,ib]=intersect([3;1;1;2],[1 1 3],'legacy'); {c,ia,ib}
+[c,ia,ib]=intersect([3;1;1;2],[1;1;3],'legacy'); {c,ia,ib}
+[c,ia,ib]=intersect([5 1 3 3 3],[3 1 9],'stable'); {c,ia,ib}
+[c,ia,ib]=intersect({'a','b','a'},{'b','c','a'}); {c,ia,ib}
+[c,ia,ib]=setxor([3 1 1 2],[1 1 5],'legacy'); {c,ia,ib}
+[c,ia,ib]=setxor([3;1;1;2],[1;1;5],'legacy'); {c,ia,ib}
+[c,ia,ib]=setxor({'a','b'},{'b','c'}); {c,ia,ib}
+[c,ia,ib]=union([3 1 1 2],[1 1 5],'legacy'); {c,ia,ib}
+[c,ia,ib]=union([3;1;1;2],[1;1;5],'legacy'); {c,ia,ib}
+[c,ia,ib]=union([5 1 3],[4 1 2 2],'stable'); {c,ia,ib}
+[c,ia,ic]=uniquetol([1 2;1 2+1e-14;0 5],'ByRows',true); {c,ia,ic}
+[c,ia,ic]=uniquetol([3 1 1+1e-13 2]); {c,ia,ic}
+[c,ia]=setdiff([3;1;1;2],[1;1;5],'legacy'); {c,ia}
+[c,ia]=setdiff([7 9 7;0 0 0;7 9 7;5 5 5;1 4 5],[0 0 0;5 5 5],'rows','legacy'); {c,ia}
+[c,ia]=setdiff({'a','b','c'},{'b'}); {c,ia}
+[c,i,j]=unique([3 1;1 2],'legacy'); {c,i,j}
+[c,i,j]=unique([3;1;1;2],'legacy'); {c,i,j}
+[c,i,j]=unique([7 9 7;0 0 0;7 9 7;5 5 5;1 4 5],'rows','legacy'); {c,i,j}
+[c,i,j]=unique({'b','a','b'}); {c,i,j}
+[c,i,j]=unique({'b','a','b'},'legacy'); {c,i,j}
+intersect([1 2],[3 4])
+intersect([1;2],[3 4])
+intersect([1;2],[3;4])
+intersect({'a','b'},{'b','c'})
+ismember([1 2;3 4],[3 4;9 9],'rows')
+ismember([1 2 3],[NaN NaN 3 1])
+ismember([1 NaN],[NaN 1])
+ismember('a',{'a','b'})
+ismember({'a','q';'b','c'},{'a','b'})
+setdiff([1 2],[1 2])
+setdiff([1;2],[1;2])
+setdiff([1 NaN 2],[NaN 1])
+setdiff({'a'},{'a'})
+setxor([1 2;3 4],[3 4;5 6],'rows')
+setxor({'a','b'},{'b','c'})
+size(setdiff((1:5)',2:3,'legacy'))
+size(setxor((1:3)',2:5,'legacy'))
+size(union((1:3)',(2:5)','legacy'))
+[t,l]=ismember({'a','x'},{'x','y'}); {t,l}
+[t,l]=ismembertol([0.9 1.9 3.1 4.2],[1 2 3],0.1); {t,l}
+[t,l]=ismembertol([1.1 1.2 1.3;2.1 2.2 2.3;10 11 12],[1.1 1.2 1.3;10 11 12;2.12 2.22 2.32],'ByRows',true); {t,l}
+[t,l]=ismembertol([5 4-3i 3+4i],[3+4i 5]); {t,l}
+union([1 2],[2;3])
+union({'a'},'b')
+union(zeros(1,0),[3;1])
+unique([])
+unique({})
+unique({'b','a','b'},'stable')
+unique('hello')
+uniquetol(1:0.045:1.6,0.1,'DataScale',1)
+uniquetol([1 1.05 1.1 2],0.1)
+uniquetol([NaN 1 NaN Inf Inf -Inf])
+unique(zeros(0,3))
+unique(zeros(1,0))
+# ---- polygons, triangulations and scattered data ----
+griddata([0 1 0 1],[0 0 1 1],[1 2 3 4],.25,.5)
+griddata([0 1 0 1 .4],[0 0 1 1 .3],[1 2 3 4 9],[.25 .5],[.5 .6],'nearest')
+griddata([0 1 0 1 .4],[0 0 1 1 .3],[1 2 3 4 9],[.25 .5],[.5 .6],'v4')
+griddatan([0 0 0;1 0 0;0 1 0;0 0 1],[1;2;3;4],[.1 .2 .3;1 1 1])
+griddatan([0 0;1 0;0 1;1 1;.4 .3],[1;2;3;4;9],[.25 .5;.5 .6;3 3])
+[in,on]=inpolygon([1.5 2 5 2],[1.5 1 5 2.5],[1 3 3 1],[1 1 3 3]); {in,on}
+[i,p]=tsearchn([0 0;1 0;0 1;1 1],[1 2 3;2 4 3],[.2 .3;.9 .8;5 5]); {i,p}
+[k,d]=dsearchn([0 0;1 1;2 0],[0.9 0.8;2 .1]); {k,d}
+polyarea([0 4 4 0;0 1 1 0],[0 0 3 3;0 0 1 1],2)
+polyarea([1 3 3 1],[1 1 3 3])
+rectint([0 0 2 2;1 1 3 3],[1 1 1 1;0 0 4 1])
+rotx(30)
+roty(30)
+rotz(30)
+size(delaunayn(rand(5,3)),2)
+sortrows(sort(delaunayn([0 0 0 0;1 0 0 0;1 1 0 0;0 0 1 0;0 0 0 1;0 0 0 2]),2))
+sortrows(sort(delaunayn([-1 0;0 1;1 0;0 -1;0 0]),2))
+[t,p,r]=cart2sph([1 2 3;4 5 6]); {t,p,r}
+[t,r]=cart2pol([1 2;4 5]); {t,r}
+[t,r,z]=cart2pol([1 2],3,4); {t,r,z}
+[x,y]=pol2cart([0.5 1;1 2]); {x,y}
+[x,y,z]=sph2cart(0.5,[0.1 0.2],3); {x,y,z}
+# ---- differences, sums and grids ----
+[c,l]=contourc(0:3,0:2,[0 1 2 3;1 2 3 4;2 3 4 5],[1.5 3.25]); {c(1,1),c(2,1),l}
+cumtrapz([1 2;3 5;4 9],[1 2;3 4;5 9])
+cumtrapz([1 2 4],[1 2 3;4 5 6],2)
+curl([1 2;3 4],[5 6;7 9])
+[c,v]=curl([1 2 4;3 4 9;1 1 2],[5 6 1;7 9 3;2 2 8]); {c,v}
+del2([1 2;3 4])
+del2((1:3).^2)
+del2([1 4])
+del2((1:5)'.^3)
+del2((1:6).^2)
+del2((1:6)'.^2,2)
+del2(5)
+del2(magic(4))
+del2(magic(4),[1 2 4 5],[1 3 4 8])
+del2(reshape((1:27).^2,3,3,3))
+del2(reshape((1:27).^2,3,3,3),2,3,4)
+del2(reshape((1:60).^2,3,4,5),1:4,[1 2 4],1:5)
+divergence([1 2;3 4],[5 6;7 9])
+f=shrinkfaces([1 2 3],[0 0;1 0;1 1]); {f.faces,f.vertices}
+f=shrinkfaces([1 2 3;1 3 4],[0 0;1 0;1 1;0 1],0.25); {f.faces,f.vertices}
+gradient([1 4 9 16],2)
+interp2([1 2 3;4 5 9;7 8 9],1.5,2.5,'*linear')
+interp2(1:4,[1 3 4 7],magic(4),[1.3 2.7 3.9],[3.1 1.2 6.2],'pchip')
+interp2(magic(4),[1.3 2.7 3.9],[3.1 1.2 2.2],'pchip')
+interp2(magic(4),1,'linear')
+interp2(magic(4),1,'pchip')
+interp2(magic(4),2.5,1.5,'cubic')
+interp2(magic(4),2.5,1.5,'pchip')
+interpft([1 2 3 2],8)
+isuniform(0:0.1:1)
+isuniform(0:0.1:100)
+isuniform([0 1 2+1e-15])
+isuniform([0 1 2+4e-14])
+isuniform([0 1 2+4e-15])
+isuniform([1000 1001 1002+1e-12])
+isuniform([1 1 1])
+isuniform([1 2 3.0000001])
+isuniform(linspace(0,1,7))
+[l,c,m]=colstyle('r--o'); [l c m]
+ndgrid(1:3)
+peaks(4)
+smooth3(reshape(1:27,3,3,3))
+smooth3(reshape(1:27,3,3,3),'gaussian')
+smooth3(reshape((1:60).^2,3,4,5),'box',[3 1 3])
+[t,d]=isuniform([1 2 3]); {t,d}
+[t,d]=isuniform([3 1]); {t,d}
+[t,d]=isuniform(4); {t,d}
+[t,d]=isuniform([]); {t,d}
+trapz([1 2;3 5;4 9],[1 2;3 4;5 9])
+trapz([1 2 4],[1 2 3;4 5 6],2)
+trapz([1 2 4]',[1 2;3 4;5 9])
+[t,r]=rose([0.1 1 2 3 5],[0 1 2]); [t r]
+[t,r]=rose([0.1 1 2 3 5]); {size(t),r(2:4:end)'}
+[t,r]=rose([0 1 2 3],4); [t r]
+u=reshape((1:27).^2,3,3,3); [a,b,c,d]=curl(u,u.^0.5,u+1); {round(a*1e6),round(b*1e6),round(c*1e6),round(d*1e6)}
+u=reshape((1:27).^2,3,3,3); divergence(u,u.^0.5,u+1)
+v=reshape(1:192,6,8,4); [a,b,c,w]=reducevolume(1:3:22,-14:5:11,linspace(16,18,4),v,[4 3 2]); {a,b,c,w}
+v=reshape(1:192,6,8,4); reducevolume(v,[4 3 2])
+v=reshape((1:27).^2,3,3,3); isocolors(v,[1.5 1.5 1.5;2 2 2;1 2 3])
+v=reshape(1:27,3,3,3); isocolors(v,v+1,v*2,[1.5 1.5 1.5;2 2 2])
+[xb,yb]=bar([1 2;3 4]); {size(xb),xb,yb}
+[xb,yb]=bar([1 2;3 4],'stacked'); {xb,yb}
+[xb,yb]=bar([1 2 3]); {xb,yb}
+[xb,yb]=barh([1 2 3]); {xb,yb}
+[x,y]=bar([1 3 7],[1 2 3]); x
+[x,y]=bar([1 3 7],ones(3,2)); squeeze(x([1 3],1,:))
+[x,y]=bar(ones(1,3),0.5); x
+[x,y]=bar(ones(2,2),1); squeeze(x([1 3],1,:))
+[x,y]=bar(ones(2,2),'histc'); squeeze(x([1 3],1,:))
+[x,y]=bar(ones(2,2),'hist'); squeeze(x([1 3],1,:))
+[x,y]=bar(ones(2,2)); squeeze(x([1 3],1,:))
+[x,y]=bar(ones(2,3),0.5); squeeze(x([1 3],1,:))
+[x,y]=bar(ones(2,3),1); squeeze(x([1 3],1,:))
+[x,y]=bar(ones(2,3)); squeeze(x([1 3],1,:))
+[x,y]=bar(ones(2,4),'hist'); squeeze(x([1 3],1,:))
+[x,y]=bar(ones(2,4)); squeeze(x([1 3],1,:))
+[x,y]=bar(ones(2,5),'histc'); squeeze(x([1 3],1,:))
+[x,y]=bar(ones(2,5)); squeeze(x([1 3],1,:))
+[x,y]=bar(ones(2,8)); squeeze(x([1 3],1,:))
+[x,y]=meshgrid(1:3); interp2(x+1i*y,1.5,2.25,'linear')
+# ---- optimization ----
+fzero(@(x) x-0.5,0)
+fzero(@(x) x^3-2,[0 2])
+o=optimset(optimset('TolX',1),optimset('TolFun',2)); [o.TolX o.TolFun]
+optimget(optimset('MaxIter',5),'TolFun',7)
+optimget(optimset('tolx',1e-2),'TOLX')
+optimget(struct('TolX',3),'tolx')
+optimset('nosuch',1)
+round(1e3*fminsearch(@(x) (x(1)-1)^2+(x(2)+2)^2,[0 0]))
+round(1e6*fminbnd(@(x) (x-1)^2,0,3))
+[x,f,i]=fzero(@sin,[-2 1],optimset('MaxIter',1)); i
+[x,f,i]=fzero(@(x) 1./x,[-1 1]); i
+[x,f,i]=fzero(@(x) x.^2+1,0); i
+x=fsolve(@(p) [p(1)^2+p(2)^2-4;exp(p(1))+p(2)-1],[1;-1.7]); round(x*1e5)
+x=fsolve(@(x) x.^2-[4 9],[1 1]); round(x*1e5)
+[x,r,s,e,o,l]=lsqnonneg([1 0;0 1;2 1],[1 -1 1]'); round(1e10*[x;r;s;l])'
+# ---- numbers, text and arrays ----
+accumarray([1;2;4],[1;2;3],[1 5])
+accumarray(zeros(0,1),[],[0 1],@(x){x})
+cell2mat([])
+cell2mat(cell(2,0))
+eps([0 2^-1074 2^-1060 realmin 1e-310])
+eps(single([0 1e-44 1]))
+int2str([1 2 3;4 5 6])
+int2str([1.4 -2.6;30 4])
+isequal('abcd',{'a','b','c','d'})
+logspace(0,2,3)
+logspace(0,pi,3)
+logspace(1,2,0)
+logspace(-Inf,0,3)
+[n,d]=rat(0.123456789); {n,d}
+[n,d]=rat([0.5;0.3]); {n,d}
+[n,d]=rat([1e-12 1e8+0.5 sqrt(2)]); {n,d}
+[n,d]=rat(NaN); {n,d}
+[n,d]=rat([pi 0.1 -2.5 1e10]); {n,d}
+[n,d]=rat(pi,1e-10); {n,d}
+nextpow2([3 0.3 1025 -7 0])
+nextpow2(int8([3 100 -128]))
+num2str([0.1 0.22 0.333])
+num2str(-0.5)
+num2str([10000.5 2])
+num2str([1 -2 3])
+num2str([1 2 3;3 4 5],'%d %d\n')
+num2str([1 -2;3 4])
+num2str([1 2;3 4]/3)
+num2str([1 2;3 4],'%5.1f %d')
+num2str(123456789.123)
+num2str([1 2;3 4],'%d')
+num2str([1 2;3 4],'%d,')
+num2str([1 2],'%5.1f')
+num2str([1.25 3+1i])
+num2str(1+2.5i,3)
+num2str([1;2],' %d')
+num2str([1+2i 3])
+num2str([1.5 -2 3])
+num2str([1.5 Inf])
+num2str([1e10 1])
+num2str(1e5)
+num2str([1e-5 1])
+num2str(3,'a%db ')
+num2str(99999.5)
+num2str([Inf -Inf])
+num2str([Inf NaN -Inf 1])
+num2str(int8([1 -2;3 4]))
+num2str([NaN 2 3])
+num2str(pi,'%10.4f')
+num2str([pi 2;100 5],4)
+num2str([pi 2],4)
+num2str(pi,8)
+num2str(true)
+rat([])
+rat([0.1 0.25])
+rat(0.75)
+rat(1.5,0.4)
+rat([pi 0.5;-1.25 3])
+rats([])
+rats([0.1 0.2;0.3 0.4])
+rats(-0.123)
+rats(0.333)
+rats([0.5 0.25;1/3 2])
+rats([0.5 100.25 -1/3],20)
+rats([1 2])
+rats(1234567890123456)
+rats(1.5)
+rats([1.5;2.25])
+rats(1e13)
+rats(-5)
+rats(5)
+rat(single(pi))

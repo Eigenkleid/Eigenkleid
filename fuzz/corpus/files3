@@ -1,0 +1,1 @@
+im = imread('image.png'); i = imfinfo('gray.bmp'); [y, fs] = audioread('sound.wav'); m = readmatrix('table.csv');

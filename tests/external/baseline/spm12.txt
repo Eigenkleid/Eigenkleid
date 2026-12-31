@@ -1,0 +1,4 @@
+# Expected parse failures of spm12 @ 03ac9473cad402407b6472228377c0167fdc54b8
+# path<TAB>line:col<TAB>message
+external/fieldtrip/preproc/ft_preproc_online_downsample_init.m	27:18	Unexpected identifier 'factor'
+spm_eeg_review_callbacks.m	749:30	Unexpected identifier 'off'

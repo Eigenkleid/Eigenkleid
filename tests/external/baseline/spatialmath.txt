@@ -1,0 +1,3 @@
+# Expected parse failures of spatialmath @ 6eeff4a79f14286705560b84f1fe72e0b7e0e7f7
+# path<TAB>line:col<TAB>message
+unit_test/old/quaternion.m	81:1	Missing 'end' for 'if' started at line 9

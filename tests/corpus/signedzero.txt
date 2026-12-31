@@ -1,0 +1,396 @@
+# Negative zero and branch cuts. For this file only, the comparison of a zero includes its sign. A sparse matrix does not store a zero.
+
+# negation
+1 / -0
+x = 0; 1 / -x
+atan2(-0, -1)
+1 ./ -[0 1 0]
+-single(0)
+-[0 0; 1 0]
+-single([0 2])
+-complex(0, 0)
+-complex([0 1], [0 2])
+-(1i)
+-2i
+-[1i 2]
+uminus([0 1])
+uminus(single(0))
+-int8(0)
+-int8(-128)
+-int64(0)
+-false
+-true
+-'a'
+-[]
+-zeros(0, 3)
+-(-0)
+- - 0
+-0.0
+-0e5
+[1 -0]
+[1 - 0]
+[0 -0]
+-(0:2)
+r = 0:2; 1 ./ -r
+-triu(ones(2))
+-0 ^ 2
+-0'
+x = 0; x = -x; 1 / x
+x = [1 2]; x(1) = -0; x
+x = zeros(1, 2); x(2) = -0; 1 ./ x
+f = @() -0; 1 / f()
+f = @(x) -x; f(0)
+eval('-0')
+{-0}
+struct('a', -0)
+num2cell([-0 1])
+
+# sparse matrices
+-sparse([0 1 2])
+-sparse([1i 0 2])
+sparse([-0 1])
+nnz(sparse([-0 1]))
+full(-sparse([0 1]))
+full(sparse([-0 1]))
+sparse([1 2]) * -0
+sparse([0 1]) * -1
+round(sparse([-0.4 1]))
+s = sparse([1 2]); s(1) = -0; s
+
+# arithmetic
+0 * -1
+-1 * 0
+0 .* [-1 1]
+0 / -1
+0 / -5
+-0 + 0
+-0 - 0
+-0 + -0
+0 - 0
+-0 * -0
+-ones(1, 2) * 0
+5 / -0
+[1 -1] / -0
+-0 \ 5
+2 \ -0
+0 / -0
+0 * -Inf
+1 - 2i - 1
+x = complex([1 2], [-0 1]); x
+x = complex([1 2], [-0 1]); x + 1
+x = complex([1 2], [-0 1]); x - 1
+x = complex([1 2], [0 1]); 1 - x
+(-0) .^ [1 2 3]
+(-0) ^ -1
+(-0) ^ -2
+(-0) ^ 0.5
+(-0) ^ 0
+prod([-0 1])
+prod([-1 0])
+cumprod([-1 0 -1])
+cumsum([-0 -0 1])
+sum([-0 -0])
+sum([-0 -0; -0 -0], 2)
+mean([-0 -0])
+diff([-0 0])
+kron([-1 1], [0 1])
+
+# ranges and rearrangement
+-0:1
+-0:0
+-1:1:1
+1:-1:-1
+linspace(-0, 1, 3)
+repmat(-0, 1, 2)
+fliplr([-0 1])
+circshift([-0 1], 1)
+[-0 1]'
+[-0 1i]'
+[1i -0]
+[single(-0) 0]
+[-0, int8(0)]
+diag([-0 1])
+sort([0 -0 0])
+sort([-0 0 -0], 'descend')
+sort([complex(-2, -0) 2i -2i complex(-2, 0)])
+
+# comparison
+isequal(0, -0)
+0 == -0
+-0 < 0
+-0 >= 0
+isequal([0 1], [-0 1])
+isequal({-0}, {0})
+isequal(-0, int8(0))
+any(-0)
+~(-0)
+find([-0 1])
+nnz([-0 0])
+ismember(0, [-0 1])
+r = 0; switch -0, case 0, r = 1; end; r
+
+# elementwise functions
+abs([-0 0 -1])
+abs(single(-0))
+abs(complex(-0, -0))
+sign([-0 0 -2])
+sign(single(-0))
+sign(complex(-0, 0))
+sqrt([-0 4])
+sqrt(single(-0))
+sqrt([-0 -4])
+sqrt(complex(-0, -0))
+round([-0.4 0.4 -0.5 -0.6])
+round(single(-0.4))
+round(-0)
+fix([-0.4 0.4])
+floor([-0 0.3])
+ceil([-0.4 -0.9 -1])
+round(complex([-0.4 1], [2 -0.4]))
+fix(complex([-0.4 1], [2 -0.4]))
+sin([-0 0])
+tan(-0)
+asin(-0)
+atan(-0)
+sinh(-0)
+tanh(-0)
+asinh(-0)
+atanh(-0)
+expm1(-0)
+log1p(-0)
+exp(-0)
+log(-0)
+log2(-0)
+log10(-0)
+nthroot(-0, 3)
+nthroot(-0, 2)
+nthroot(-0, -3)
+gamma(-0)
+gamma(0)
+erf(-0)
+real(-0)
+imag(-0)
+imag(complex(1, -0))
+real(complex(-0, 1))
+conj(complex(-0, 1))
+complex(1, -0)
+complex(-0, -0)
+isreal(complex(1, -0) * 1)
+angle(-0)
+angle(complex(-1, -0))
+angle(complex(-0, -0))
+atan2(-0, 1)
+atan2(0, -1)
+atan2(-0, -0)
+atan2(0, -0)
+atan2(-0, 0)
+atan2([-0 0], -1)
+gcd(-0, 0)
+tand([-180 0 180])
+hypot(-0, -0)
+pow2(-0, 3)
+
+# max and min keep the first of equal elements
+max(0, -0)
+max(-0, 0)
+min(0, -0)
+min(-0, 0)
+max([0 -0])
+max([-0 0])
+min([0 -0])
+min([-0 0])
+[m, i] = min([0 -0]); {m, i}
+max([0 0], [-0 -0])
+min([-0 -0], [0 0])
+max(-0, [0 0])
+min([0 0], -0)
+max(single(-0), 0)
+max([-0 0; 0 -0], [], 2)
+max(NaN, -0)
+min(NaN, -0)
+
+# a zero of mod has the sign of the divisor, and a zero of rem has the sign of the dividend
+mod(-0, 3)
+mod(0, -3)
+mod(-3, 3)
+mod(3, -3)
+mod(-3, -3)
+mod(6, -3)
+mod(-0, 0)
+mod(0, 0)
+mod(-0, -3)
+mod([-6 -5 6 0 -0], 3)
+mod([-6 -5 6 0 -0], -3)
+mod(single(-3), 3)
+mod(int8(-3), int8(3))
+rem(-0, 3)
+rem(0, -3)
+rem(-3, 3)
+rem(3, -3)
+rem(-3, -3)
+rem(6, -3)
+rem([-6 -5 6 0 -0], 3)
+rem(single(-3), 3)
+rem(int8(-3), int8(3))
+
+# conversion
+int8(-0)
+1 ./ double(int8([-0 0.2 -0.2]))
+1 / double(int32(-0.3))
+double(int8(0) * -1)
+int8(5) / int8(0)
+int8(-0) + -0
+single(-0)
+double(single(-0))
+logical([-0 1])
+double(char(-0))
+
+# text
+sprintf('%g', -0)
+sprintf('%d', -0)
+sprintf('%i', -0)
+sprintf('%f', -0)
+sprintf('%e', -0)
+sprintf('%5.2f|', [-0 0])
+sprintf('%d', [-0 1])
+sprintf('%x', -0)
+sprintf('%u', -0)
+sprintf('%+d', -0)
+sprintf('%05d', -0)
+sprintf('%d', int8(-0))
+num2str(-0)
+num2str(-0, 5)
+num2str(-0, '%g')
+num2str(-0, '%d')
+num2str(single(-0))
+num2str(complex(-0, -0))
+num2str(complex(-0, 1))
+num2str(complex(1, -0))
+int2str(-0)
+int2str(-0.4)
+mat2str(-0)
+mat2str([-0 0 1])
+mat2str(single(-0))
+mat2str(complex(-0, -0))
+mat2str(complex(1, -0))
+strtrim(evalc('disp(-0)'))
+strtrim(evalc('disp(round(-0.4))'))
+strtrim(evalc('disp(single(-0))'))
+numel(strfind(evalc('disp([-0 1])'), '-'))
+numel(strfind(evalc('disp([-0 1.5])'), '-'))
+numel(strfind(evalc('x = -0'), '-'))
+str2double('-0')
+str2num('-0')
+sscanf('-0', '%f')
+sscanf('-0', '%d')
+
+# branch cuts: real input
+asin(2)
+asin(-2)
+asin([0.5 2])
+asin([-2 -0.5])
+asin(1.5)
+asin(Inf)
+acos(2)
+acos(-2)
+acos([0.5 2])
+acos([-2 -0.5])
+acos(1.5)
+acosh(-2)
+acosh(0.5)
+acosh(-0.5)
+acosh(0)
+atanh(2)
+atanh(-2)
+atanh(1.5)
+asec(0.5)
+asec(-0.5)
+asec(-0)
+acsc(0.5)
+acsc(-0.5)
+acsc(-0)
+acot(-0)
+acot(0)
+acot(-2)
+asech(2)
+asech(-2)
+asech(-0.5)
+asech(-0)
+acsch(-0)
+acsch(-2)
+acoth(0.5)
+acoth(-0.5)
+acoth(0)
+acoth(-0)
+log([-0 -1])
+log([0.5 -1])
+acosh([2 -2])
+atanh([-0 2])
+log(-2)
+log2(-2)
+log10(-2)
+log1p(-2)
+sqrt(-2)
+(-8) ^ (1/3)
+(-8) .^ [0.5 -0.5 1.5]
+[-0 -8] .^ (1/3)
+
+# branch cuts: a zero imaginary part of either sign
+asin(complex(2, 0))
+asin(complex(2, -0))
+asin(complex(-2, 0))
+asin(complex(-2, -0))
+asin(complex([2 -2], [0 -0]))
+asin(complex(-0, 2))
+acos(complex(2, 0))
+acos(complex(2, -0))
+acos(complex(-2, 0))
+acos(complex(-2, -0))
+acos(complex([2 -2], [0 -0]))
+atan(complex(0, 2))
+atan(complex(-0, 2))
+atan(complex(0, -2))
+atan(complex(-0, -2))
+asinh(complex(0, 2))
+asinh(complex(-0, 2))
+asinh(complex(0, -2))
+asinh(complex(-0, -2))
+acosh(complex(-2, 0))
+acosh(complex(-2, -0))
+acosh(complex(0.5, 0))
+acosh(complex(0.5, -0))
+atanh(complex(2, 0))
+atanh(complex(2, -0))
+atanh(complex(-2, 0))
+atanh(complex(-2, -0))
+asec(complex(0.5, 0))
+asec(complex(0.5, -0))
+asec(complex(-0.5, 0))
+asec(complex(-0.5, -0))
+acsc(complex(0.5, 0))
+acsc(complex(0.5, -0))
+acsc(complex(-0.5, -0))
+acot(complex(0, 0.5))
+acot(complex(-0, 0.5))
+acot(complex(-0, -0.5))
+asech(complex(-0.5, 0))
+asech(complex(-0.5, -0))
+asech(complex(2, -0))
+acsch(complex(0, 0.5))
+acsch(complex(-0, 0.5))
+acsch(complex(-0, -0.5))
+acoth(complex(0.5, 0))
+acoth(complex(0.5, -0))
+acoth(complex(-0.5, -0))
+log(complex(-2, 0))
+log(complex(-2, -0))
+log(complex(-0, 0))
+log(complex(-0, -0))
+log2(complex(-2, -0))
+log10(complex(-2, -0))
+log1p(complex(-2, -0))
+sqrt(complex([-2 3], [0 4]))
+sqrt(complex([-2 3], [-0 4]))
+complex(-8, 0) ^ (1/3)
+complex(-8, -0) ^ (1/3)
+complex(-8, -0) .^ [0.5 1.5]

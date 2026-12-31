@@ -1,0 +1,70 @@
+L5 logical 1x1 1
+L6 logical 1x1 1
+L7 logical 1x1 1
+L8 logical 1x1 1
+L9 logical 1x1 1
+L10 logical 1x1 1
+L11 logical 1x1 1
+L12 logical 1x1 1
+L13 logical 1x1 1
+L14 double 1x1 0
+L15 double 1x1 -0.33333333333333331
+L16 double 1x2 9 1
+L17 char 1x6 115 105 110 103 108 101
+L18 double 1x2 2 2
+L19 error
+L20 error
+L21 error
+L22 error
+L23 error
+L24 logical 1x1 1
+L25 logical 1x1 1
+L26 double 2x2 0.5 1.5 1 2
+L27 double 1x1 0
+L28 logical 1x1 1
+L29 logical 1x1 1
+L30 logical 2x2 1 1 1 1
+L31 error
+L32 logical 1x1 1
+L35 logical 1x1 1
+L36 logical 1x1 1
+L37 logical 1x1 1
+L38 logical 1x1 1
+L39 logical 1x1 1
+L40 logical 1x1 1
+L41 logical 1x1 1
+L42 logical 1x1 1
+L43 logical 1x1 1
+L44 error
+L45 error
+L46 error
+L47 logical 2x2 1 1 1 1
+L50 double 1x1 22
+L51 cell 1x3 {double 1x1 0.0001 ; double 2x2 1 0 0 1 ; double 0x0}
+L52 double 1x2 1.0000000000000001e-05 2
+L53 error
+L54 error
+L55 double 1x1 3
+L56 double 1x1 7
+L57 double 0x0
+L58 error
+L61 double 3x3 0 1 5 1 1 1 1 1 1
+L62 double 3x3 0 1 5 1 1 1 1 1 1
+L63 double 3x2 0 1 2 1 1 1
+L64 double 3x2 0 1 2 1 1 1
+L65 double 1x3 0 -1 1
+L66 char 1x5 111 100 101 50 51
+L67 logical 1x1 1
+L68 double 1x6 1 1 1 1 1 1
+L69 logical 4x1 1 1 1 1
+L70 logical 3x1 1 1 1
+L71 logical 3x2 1 1 1 1 1 1
+L72 logical 1x1 1
+L73 logical 3x1 1 1 1
+L74 logical 1x1 1
+L75 error
+L76 error
+L77 error
+L78 error
+L79 logical 3x1 1 1 1
+L80 error

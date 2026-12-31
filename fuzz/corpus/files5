@@ -1,0 +1,1 @@
+c = Counter.ten; c.add(2); q = Pair(1, 2) + Pair(3, 4); delete(c); t = textscan(fopen('table.csv'), '%f %f %q', 'Delimiter', ',');

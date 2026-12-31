@@ -1,0 +1,1 @@
+f = parfeval(@(x) x + 1, 1, 2); r = fetchOutputs(f); g = parfeval(@() pause(5), 0); cancel(g); wait(g)

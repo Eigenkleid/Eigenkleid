@@ -1,0 +1,1 @@
+load values.mat; v = load('object.mat'); w = v.x.Double; q = whos; save('new.mat', 'a')

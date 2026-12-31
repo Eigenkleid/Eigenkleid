@@ -1,0 +1,6 @@
+---
+# Same base settings as Eigen's .clang-format (Google style, 120 columns, includes not sorted).
+Language:     Cpp
+BasedOnStyle: Google
+ColumnLimit:  120
+SortIncludes: false

@@ -1,0 +1,12 @@
+# Expected parse failures of fieldtrip @ 1dc3bf1d56f7641564e4dc2e9427fd2fd3140c80
+# path<TAB>line:col<TAB>message
+external/afni/MATVEC_to_WARP.m	1:6	Unexpected 'function'
+external/afni/MatAFNI_Demo.m	215:6	Unexpected identifier 'Demo1_func'
+external/afni/New_input.m	33:1	Unexpected '.'
+external/fileexchange/vtkwrite.m	260:27	Invalid assignment target
+external/npmk/NEV Utilities/openNEVTracking.m	563:25	Unexpected identifier 'trackingPacketID'
+external/npmk/Other tools/settingsManager.m	41:57	Invalid assignment target
+external/npmk/openNEV.m	696:25	Unexpected identifier 'trackingPacketID'
+external/sqdproject/@acqparam/subsasgn.m	10:15	Unexpected '='
+test/inspect_ft_sourcemovie.m	155:1	Missing 'end' for 'if' started at line 108
+test/invalid/failed_tutorial_headmodel_meg.m	9:90	Unbalanced ']'

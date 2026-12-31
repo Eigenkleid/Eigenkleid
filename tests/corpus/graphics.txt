@@ -1,0 +1,6 @@
+# Properties of charts. Each line makes its own figure, which is not shown.
+f = figure('visible', 'off'); b = bar([1 2; 3 4], 'stacked'); r = {numel(b), get(b(2), 'barlayout'), get(b(2), 'ydata')(:)', get(b(2), 'barwidth'), get(b(2), 'horizontal')}; close(f); r
+f = figure('visible', 'off'); b = bar([2 4], [1 2; 3 4], 0.5, 'stacked'); r = {get(b(1), 'barlayout'), get(b(1), 'barwidth'), get(b(1), 'xdata')(:)', get(b(1), 'ydata')(:)'}; close(f); r
+f = figure('visible', 'off'); b = bar([1 2; 3 4], 'grouped', 'barwidth', 0.6, 'linewidth', 2); r = {get(b(1), 'barlayout'), get(b(1), 'barwidth'), get(b(2), 'linewidth')}; close(f); r
+f = figure('visible', 'off'); b = bar([1 2 3], 'r', 'stacked'); c = bar([1 2 3], 'stacked', 'r'); d = bar([4 5 6]); r = {get(d, 'barlayout'), get(d, 'barwidth'), get(d, 'ydata')(:)'}; close(f); r
+f = figure('visible', 'off'); b = barh([1 2; 3 4], 0.75, 'stacked', 'linewidth', 2); r = {numel(b), get(b(1), 'barlayout'), get(b(1), 'barwidth'), get(b(1), 'horizontal'), get(b(1), 'linewidth')}; close(f); r

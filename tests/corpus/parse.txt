@@ -1,0 +1,182 @@
+# Parser corpus: "<source> => <s-expression>". "\n" in the source is a newline. "error" expects a syntax error.
+# Statements print "!" when not terminated by ';'.
+
+# precedence
+1 + 2 * 3 => {(+ 1 (* 2 3))!}
+-2^2 => {(unary- (^ 2 2))!}
+2^-2 => {(^ 2 (unary- 2))!}
+2^3^2 => {(^ (^ 2 3) 2)!}
+2^-2^2 => {(^ (^ 2 (unary- 2)) 2)!}
+a^b' => {(postfix' (^ a b))!}
+-a' => {(unary- (postfix' a))!}
+~a == b => {(== (unary~ a) b)!}
+a | b & c => {(| a (& b c))!}
+a || b && c => {(|| a (&& b c))!}
+a < b == c => {(== (< a b) c)!}
+1:3 + 1 => {(range 1 (+ 3 1))!}
+1:2:10 => {(range 1 2 10)!}
+a:b == c => {(== (range a b) c)!}
+a .* b ./ c .\ d => {(.\ (./ (.* a b) c) d)!}
+a \ b => {(\ a b)!}
+a .+ b .- c => {(- (+ a b) c)!}
+x.^.5 => {(.^ x 0.5)!}
+1.*2 => {(.* 1 2)!}
+1./x => {(./ 1 x)!}
+1.e3 => {1000!}
+12.34e05 => {1234000!}
+1.5d2 => {150!}
+0x1F => {31!}
+0b101 => {5!}
+3i + 2j => {(+ 3i 2i)!}
+
+# transpose and quotes
+a' => {(postfix' a)!}
+a'' => {(postfix' (postfix' a))!}
+a.' => {(postfix.' a)!}
+x = 'it''s' => {(= x 'it's')!}
+x = "say ""hi""" => {(= x "say "hi"")!}
+a(1)' => {(postfix' (call a 1))!}
+[a' b'] => {[(row (postfix' a) (postfix' b))]!}
+[a 'str'] => {[(row a 'str')]!}
+[a', 'str'] => {[(row (postfix' a) 'str')]!}
+x = a '; => {(= x (postfix' a))}
+
+# whitespace in matrices
+[1 -2] => {[(row 1 (unary- 2))]!}
+[1 - 2] => {[(row (- 1 2))]!}
+[1 -2 + 3] => {[(row 1 (+ (unary- 2) 3))]!}
+[a -b] => {[(row a (unary- b))]!}
+[a - b] => {[(row (- a b))]!}
+[a- b] => {[(row (- a b))]!}
+[f (1)] => {[(row f 1)]!}
+[f(1) 2] => {[(row (call f 1) 2)]!}
+[1, 2; 3, 4] => {[(row 1 2);(row 3 4)]!}
+[1 2\n3 4] => {[(row 1 2);(row 3 4)]!}
+[1 2 % comment\n 3 4] => {[(row 1 2);(row 3 4)]!}
+[1 2 ...\n 3] => {[(row 1 2 3)]!}
+[1 2;] => {[(row 1 2)]!}
+[] => {[]!}
+[a(1, 2) 3] => {[(row (call a 1 2) 3)]!}
+[x{1} 2] => {[(row (brace x 1) 2)]!}
+[x {1}] => {[(row x {(row 1)})]!}
+{1, 'a'; [1 2], {}} => {{(row 1 'a');(row [(row 1 2)] {})}!}
+[1 ~a] => {[(row 1 (unary~ a))]!}
+[a ~= b] => {[(row (~= a b))]!}
+[1 .5] => {[(row 1 0.5)]!}
+
+# indexing
+a(1, :) => {(call a 1 :)!}
+a(end) => {(call a end)!}
+a(end-1, 2:end) => {(call a (- end 1) (range 2 end))!}
+a(:) => {(call a :)!}
+x([1 end]) => {(call x [(row 1 end)])!}
+s.a.b(2).c{3} => {(brace (field (call (field (field s a) b) 2) c) 3)!}
+s.(name) => {(dynfield s name)!}
+s.end => {(field s end)!}
+f() => {(call f)!}
+end => error
+a(1) = [] => {(= (call a 1) [])!}
+
+# assignment
+x = 1; => {(= x 1)}
+x = 1, y = 2 => {(= x 1)! (= y 2)!}
+[a, b] = f(x) => {(= [a b] (call f x))!}
+[a b] = size(x); => {(= [a b] (call size x))}
+[~, i] = max(x) => {(= [~ i] (call max x))!}
+[s.a, c{2}] = deal(1, 2) => {(= [(field s a) (brace c 2)] (call deal 1 2))!}
+1 = 3 => error
+(a) = 3 => error
+f(x) + 1 = 2 => error
+x == 1 => {(== x 1)!}
+x = y = 1 => error
+
+# anonymous functions and handles
+f = @(x, y) x + y => {(= f (@ (x y) (+ x y)))!}
+g = @sin => {(= g @sin)!}
+h = @pkg.fn => {(= h @pkg.fn)!}
+f = @() disp(1); => {(= f (@ () (call disp 1)))}
+f = @(~, y) y => {(= f (@ (~ y) y))!}
+
+# control flow
+if x, y = 1, end => {(if x {(= y 1)!})}
+if x\n y = 1;\nelseif z\n y = 2;\nelse\n y = 3;\nend => {(if x {(= y 1)} z {(= y 2)} else {(= y 3)})}
+for i = 1:3, disp(i); end => {(for i (range 1 3) {(call disp i)})}
+for (i = 1:3) x = i; end => {(for i (range 1 3) {(= x i)})}
+for i = v\n if i > 2, break; end\n continue\nend => {(for i v {(if (> i 2) {(break)}) (continue)})}
+parfor i = 1:4, x(i) = i; end => {(parfor i (range 1 4) {(= (call x i) i)})}
+while k < 3\n k = k + 1;\nend => {(while (< k 3) {(= k (+ k 1))})}
+switch x\n case 1\n y = 1;\n case {2, 3}\n y = 2;\n otherwise\n y = 0;\nend => {(switch x (case 1 {(= y 1)}) (case {(row 2 3)} {(= y 2)}) (otherwise {(= y 0)}))}
+try\n x = 1;\ncatch err\n y = 2;\nend => {(try {(= x 1)} (catch err {(= y 2)}))}
+try, x = 1; catch, y = 2; end => {(try {(= x 1)} (catch {(= y 2)}))}
+global a b => {(global a b)}
+persistent n; => {(persistent n)}
+return => {(return)}
+if x\n y = 1; => error
+while 1 => error
+
+# command syntax (format, clear, hold, disp ... are command words in the test driver)
+format long => {(command format 'long')!}
+format long; => {(command format 'long')}
+clear a b c => {(command clear 'a' 'b' 'c')!}
+clear('a') => {(call clear 'a')!}
+clear = 3 => {(= clear 3)!}
+hold on, x = 1; => {(command hold 'on')! (= x 1)}
+disp 'hello world' => {(command disp 'hello world')!}
+x = format => {(= x format)!}
+
+# comments
+x = 1 % comment => {(= x 1)!}
+%{\nblock\ncomment\n%}\nx = 1; => {(= x 1)}
+%{\nouter\n%{\ninner\n%}\n%}\nx = 2; => {(= x 2)}
+x = 1 ... continued\n + 2; => {(= x (+ 1 2))}
+
+# functions
+function y = f(x)\n y = x + 1;\nend => {} (function [y] f (x) {(= y (+ x 1))})
+function [a, b] = g(x, ~)\n a = x; b = x;\nend => {} (function [a b] g (x ~) {(= a x) (= b x)})
+function h\n disp(1)\n => {} (function [] h () {(call disp 1)!})
+x = 1;\nfunction y = f(x)\n y = 2*x;\nend => {(= x 1)} (function [y] f (x) {(= y (* 2 x))})
+function a()\n x = 1;\nfunction b()\n y = 2;\n => {} (function [] a () {(= x 1)}) (function [] b () {(= y 2)})
+function a()\n x = 1;\n function b()\n  y = 2;\n end\nend => {} (function [] a () {(= x 1)} (function [] b () {(= y 2)}))
+if x\nfunction f\nend\nend => error
+
+# errors
+1 + => error
+(1 + 2 => error
+1 + 2) => error
+[1 2 => error
+x = 'abc => error
+a(1,,2) => error
+x = 1 2 => error
+%{\nunterminated => error
+x = $ => error
+
+# name=value arguments
+f(x, Name=1, Other="a") => {(call f x "Name" 1 "Other" "a")!}
+y = lookup(m, k, FallbackValue=0); => {(= y (call lookup m k "FallbackValue" 0))}
+x(a == 1) => {(call x (== a 1))!}
+
+# classdef
+classdef A\nend => {} (classdef A)
+classdef (Sealed, ~Hidden, InferiorClasses = {?gpuArray, ?pkg.B}) A < handle & pkg.Base\n properties (Access = private, Constant)\n  x\n  y = 3;\n  z (1,:) double {mustBePositive, mustBeFinite} = [1 2]\n  w matlab.lang.OnOffSwitchState\n end\nend => {} (classdef (attrs Sealed ~Hidden InferiorClasses={(row ?gpuArray ?pkg.B)}) A <handle <pkg.Base (properties (attrs Access=private Constant) (x) (y = 3) (z (dims 1 :) double { mustBePositive mustBeFinite } = [(row 1 2)]) (w matlab.lang.OnOffSwitchState)))
+classdef C\n methods\n  function obj = C(x)\n   obj@Base(x);\n   obj.x = x;\n  end\n  function r = get.Value(obj)\n   r = obj.x;\n  end\n end\n methods (Static, Abstract)\n  r = make(n)\n  [a, b] = pair(x, ~)\n  reset\n end\nend => {} (classdef C (methods (function [obj] C (x) {(call obj@Base x) (= (field obj x) x)}) (function [r] get.Value (obj) {(= r (field obj x))})) (methods (attrs Static Abstract) (signature [r] make (n)) (signature [a b] pair (x ~)) (signature [] reset ())))
+classdef E < uint8\n enumeration\n  Red (1, 0, 0)\n  Green(0, 1, 0), Blue\n end\n events (ListenAccess = protected)\n  Changed\n  Deleted\n end\nend => {} (classdef E <uint8 (events (attrs ListenAccess=protected) Changed Deleted) (enumeration Red( 1 0 0 ) Green( 0 1 0 ) Blue))
+classdef A\nend\nfunction helper\nend => {} (classdef A) (function [] helper () {})
+x = ?pkg.Class; => {(= x ?pkg.Class)}
+disp(A@B) => {(call disp A@B)!}
+if x\nclassdef A\nend\nend => error
+
+# arguments blocks
+function f(x, opts)\n arguments\n  x (1,:) double {mustBeNumeric} = 5\n  opts.Name (1,1) string = "a"\n  opts.?matlab.graphics.Line\n end\n disp(x)\nend => {} (function [] f (x opts) (arguments (x (dims 1 :) double { mustBeNumeric } = 5) (opts.Name (dims 1 1) string = "a") (opts.?matlab.graphics.Line)) {(call disp x)!})
+function f(varargin)\n arguments (Repeating)\n  varargin double\n end\nend => {} (function [] f (varargin) (arguments (attrs Repeating) (varargin double)) {})
+function f(x)\n arguments = 3;\nend => {} (function [] f (x) {(= arguments 3)})
+
+# spmd
+spmd\n x = labindex;\nend => {(spmd {(= x labindex)})}
+spmd (2, 4)\n x = 1;\nend => {(spmd 2 4 {(= x 1)})}
+# anonymous functions inside brackets: no element break after the parameter list
+c = {@(x) x + 1, 2}; => {(= c {(row (@ (x) (+ x 1)) 2)})}
+c = {@() 1 2}; => {(= c {(row (@ () 1) 2)})}
+c = [f(1) @(x) x 3]; => {(= c [(row (call f 1) (@ (x) x) 3)])}
+# a class can overload end
+function e = end(A, k, n)\n e = 1;\nend => {} (function [e] end (A k n) {(= e 1)})
+classdef C\n methods\n  function e = end(obj, k, n)\n   e = 2;\n  end\n end\nend => {} (classdef C (methods (function [e] end (obj k n) {(= e 2)})))

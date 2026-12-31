@@ -1,0 +1,3 @@
+# Expected parse failures of yalmip @ 4a9a99747cf850bc3234e1d7e4a98670d91ad5a8
+# path<TAB>line:col<TAB>message
+dev/tests/robust/test_robust_13.m	19:15	Unexpected ')'

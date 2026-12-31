@@ -1,0 +1,153 @@
+# Matrix functions, least squares, special matrices, sparse solvers, polynomials and interpolation, compared with GNU
+# Octave. Results of iterations and of random methods are compared with exact values in the line.
+
+# structure, eigenvalues and matrix functions
+[l, u] = bandwidth([1 2 0; 3 4 5; 6 0 7]); [l, u]
+[bandwidth(speye(5), 'lower'), bandwidth(triu(ones(4)), 'upper'), bandwidth([])]
+bandwidth(ones(2), 'both')
+condeig([1 2; 3 4])
+[v, d, c] = condeig([2 1 0; 0 3 1; 0 0 5]); c
+condeig(ones(2, 3))
+issymmetric([1 2.1; 2 1.1], 0.2)
+[issymmetric([0 2; -2 0], 'skew'), issymmetric([1 2i; 2i 1]), ishermitian([1 2i; 2i 1]), ishermitian([1 2i; -2i 1])]
+funm([1 2; 3 4], @sin)
+funm([1 2; 3 4], @log)
+funm([2 0 0; 4 2 0; 6 0 2], @cos)
+funm([1 0.05 0; 0 1.05 1; 0 0 3], @exp)
+funm(magic(4) / 10, @cosh)
+class(funm(single([1 2; 3 4]), @exp))
+funm(ones(2, 3), @exp)
+funm(eye(2), 3)
+funm(eye(2), @exp, struct('TolBlk', -1))
+
+# systems, least squares and norms
+linsolve([4 1; 2 3], [1; 2])
+linsolve([4 1; 0 3], [1; 2], struct('UT', true, 'TRANSA', true))
+[x, r] = linsolve([4 1; 2 3], [1; 2]); r
+linsolve(1, 2, 3)
+[x, s, m, C] = lscov([1 1; 1 2; 1 3; 1 5], [2; 3; 5; 8]); [x s C [m; 0]]
+lscov([1 1; 1 2; 1 3; 1 5], [2; 3; 5; 8], [1 2 3 1])
+[x, s, m] = lscov([1 1; 1 2; 1 3], [2; 3; 5], [2 1 0; 1 2 1; 0 1 2]); [x s]
+lscov([1 1; 1 2], [1; 2; 3])
+[g, y] = planerot([3; 4]); [g y]
+[r, k] = rref([1 2 3; 2 4 6; 7 2 0]); [r; k 0]
+subspace([1 0 1]', [1 1 0; 1 -1 0]')
+abs(subspace([1; 1e-9], [1; 0]) - 1e-9) < 1e-15
+subspace([1 5 0 0; -3 2 0 0]', [0 0 4 2; 0 0 4 3]')
+normest1(reshape((1:16) - 8, 4, 4))
+abs(normest1(magic(30)) - norm(magic(30), 1)) < 1e-6
+[n, v, w] = normest1([1 -3; 2 4]); [n v' w']
+abs(condest(hilb(5)) / cond(hilb(5), 1) - 1) < 1e-8
+condest([1 2; 2 4])
+abs(normest(toeplitz([-2 1 0 0])) - norm(toeplitz([-2 1 0 0]))) < 1e-4
+tensorprod([1 2; 3 4], [1 2 3; 4 5 6], 1)
+tensorprod([1 2; 3 4], [1; 2], 2, 1)
+size(tensorprod([1 2], [1 2], 'NumDimensionsA', 3))
+tensorprod([1 2; 3 4], [1 2 3], 1)
+
+# special matrices
+{pascal(4), pascal(4, 1), pascal(3, 2), pascal(4, 2), pascal(4, -1)}
+pascal(3, 5)
+vander([2 3 5])
+vander([2 3], 4)
+{wilkinson(1), wilkinson(4), wilkinson(5)}
+invhilb(5)
+rosser()
+hadamard(4)
+arrayfun(@(n) norm(hadamard(n) * hadamard(n)' - n * eye(n)), [12 20 24 28 40 56])
+hadamard(6)
+
+# sparse matrices
+colperm(sparse([1 1 0; 0 1 0; 1 1 1]))
+A = sprandsym(20, 0.3); [issparse(A), isequal(A, A'), nnz(A)]
+sprandsym(3, 2)
+A = sparse([4 1 0 1; 1 5 2 0; 0 2 6 1; 1 0 1 7]); full(ichol(A))
+A = sparse([4 1 0 1; 1 5 2 0; 0 2 6 1; 1 0 1 7]); full(ichol(A, struct('michol', 'on')))
+A = sparse([4 1 0 1; 1 5 2 0; 0 2 6 1; 1 0 1 7]); full(ichol(A, struct('type', 'ict', 'droptol', 0.05, 'shape', 'upper')))
+A = sparse([4 1i 0; -1i 5 2; 0 2 6]); full(ichol(A, struct('diagcomp', 0.1)))
+ichol(sparse(-1))
+ichol(sparse(4), struct('type', 'other'))
+ichol(4)
+A = spdiags(ones(40, 1) * [-2 4 -1], -1:1, 40, 40); [x, f] = qmr(A, sum(A, 2), 1e-8, 60); [f, norm(x - 1) < 1e-6]
+A = spdiags(ones(40, 1) * [-2 4 -1], -1:1, 40, 40); [x, f] = tfqmr(A, sum(A, 2), 1e-8, 60); [f, norm(x - 1) < 1e-6]
+A = [1+1i 1+1i; 2-1i 2+1i]; [x, f] = qmr(A, A * [1; 1]); [f, norm(x - 1) < 1e-5]
+[x, y, h, s] = treelayout([0 1 2 2]); {x, y, h, s}
+
+# polynomials
+compan([2 3 4])
+compan([1 2; 3 4])
+polyvalm([1 2 3], [1 2; 3 4])
+[m, i] = mpoles([2 3 1 1 2]); [m i]
+[r, p, k, e] = residue([1 1 1], [1 -5 8 -4]); [r p e]
+[r, p, k, e] = residue([1 0 0 0 1], [1 3 2]); {r, p, k, e}
+[b, a] = residue([-2; 7; 3], [2; 2; 1], [1 0]); {b, a}
+[n, d] = padecoef(0.25, 3); [n; d]
+sort(polyeig([8 0; 0 4], [1 0; 0 1]))
+sort(real(polyeig([6 0; 0 20], [-5 0; 0 -9], eye(2))))
+polyder([1 2 3], [2 2])
+[q, d] = polyder([1 2], [1 3]); {q, d}
+polyfit(0:5, [4 9 36 103 228 429], logical([1 0 1 1]))
+[p, s, m] = polyfit(1:6, [2 3 5 4 6 9], 2); [p, s.df, s.normr, m(:).']
+[p, s] = polyfit(1:6, [2 3 5 4 6 9], 1); [y, d] = polyval(p, [2 7], s); [y; d]
+roots([1 -6 11 -6])
+conv([1; 2; 3], [1 1])
+
+# interpolation and piecewise polynomials
+interp1([1 3 5 7], [1 3 2 5], [1 1.5 2 3.9 7], '*linear')
+interp1([1 3 5 7], [1 3 2 5], [1 1.5 2 3.9 7], '*nearest')
+interp1([1 2 4 7], [1 3 2 5], [1 1.5 2 3.9 7], 'spline')
+interp1([1 3 5 7], [1 3 2 5], [1 1.5 2 3.9 7], '*pchip')
+interp1([1 2 4 7], [1 3 2 5], [0 8], 'previous', 'extrap')
+interp1(1:3, 1:3, 2, '*none')
+ppval(interp1([1 2 4 7], [1 3 2 5], 'linear', 'pp'), [1 1.5 2 3.9 7])
+ppval(interp1([1 2 4 7], [1 3 2 5], 'next', 'pp'), [1 1.5 2 3.9 7])
+p = spline([0 1 2 4], [1 2 0 3]); {p.breaks, p.coefs, p.order, p.pieces, p.dim}
+spline([0 1 2], [0 0 1 0 0], [0.5 1 1.5])
+spline(0:4, [(0:4).^3; (0:4).^2], [0.5 2.5])
+pchip([0 1 3 4], [0 1 1 5], [0.5 2 3.5])
+ppval(ppder(mkpp([0 1 3], [1 2 3; 4 5 6])), [0.5 2])
+ppval(ppint(mkpp([0 1 3], [1 2 3; 4 5 6])), [0 0.5 1 2])
+
+# NaN, Inf and very large numbers
+eig([NaN 1; 1 2])
+[v, d] = eig([Inf 1; 3 2]); v
+[NaN 1; 1 2] ^ 0.5
+schur([NaN 1; 1 2])
+chol(Inf)
+diag(1:2, NaN)
+diag([1 2; 3 4], 1.5)
+isempty(diag([1 2; 3 4], 1e99))
+triu([1 2; 3 4], Inf)
+triu([1 2; 3 4], -Inf)
+tril([1 2; 3 4], 1.5)
+rcond([1 2; 3 4])
+rcond([])
+rcond(zeros(3))
+rcond([1 2; 3 Inf])
+rcond(logical([1 0; 1 1]))
+rcond([1 2i; 3 4-1i])
+rcond(diag([1 2 4]) + 0)
+class(rcond(single([1 2; 3 4])))
+inv(pascal(6))
+[x, r] = inv([4 1; 1 3]); r
+
+# products with the own transpose are exactly symmetric or Hermitian
+A = sin((1:5)' * (1:7)); P = A * A'; [isequal(P, P'), issorted(eig(P)), isreal(eig(P))]
+A = sin((1:7)' * (1:5)); P = A' * A; [isequal(P, P'), issorted(eig(P)), isreal(eig(P))]
+A = sin((1:5)' * (1:7)) + 1i * cos((1:5)' * (2:8)); P = A * A'; [isequal(P, P'), isreal(diag(P)), issorted(eig(P)), isreal(eig(P))]
+A = sin((1:5)' * (1:7)) + 1i * cos((1:5)' * (2:8)); P = A * A.'; Q = A.' * A; [isequal(P, P.'), isequal(Q, Q.')]
+A = sin((1:5)' * (1:7)); B = A'; P = -A * A'; [isequal(P, P'), isequal(A * B, (A * B)'), isequal(B * A, (B * A)')]
+A = single(sin((1:5)' * (1:7))); P = A * A'; [isequal(P, P'), isa(P, 'single')]
+A = sparse(sin((1:5)' * (1:7)) + 1i); P = A * A'; [isequal(P, P'), issparse(P)]
+A = sin((1:3)' * (1:4)); A * A'
+A = sin((1:3)' * (1:4)) + 1i * (1:3)'; A * A'
+z = [1+2i; 3-4i; 0.1+0.3i]; [z' * z, isreal(z' * z), isreal(z * z')]
+A = sparse([1 2 0; 2 4 1; 3 6 0]); [Q, R] = qr(A); {abs(R), issparse(Q), norm(Q * R - A) < 1e-14, norm(Q' * Q - eye(3)) < 1e-14}
+abs(qr(sparse([1 0 0 0; 0 0 0 0; 0 2 0 0; 0 0 0 0; 0 0 3 1]')))
+abs(qr(sparse([1 2 3; 2 4 6])))
+abs(qr(sparse([1 1 1; 1 1+1e-13 2; 1 1 3])))
+[Q, R] = qr(sparse([1 2; 1i 2i; 0 0])); {abs(R), norm(Q * R - [1 2; 1i 2i; 0 0]) < 1e-14}
+[C, R] = qr(sparse([1 2; 2 4; 3 6]), [1; 2; 3]); {abs(C) > 1e-9, abs(R)}
+A = sparse([1 0; 0 0; 0 2]); [Q, R] = qr(A); isequal(Q * R, A) && nnz(R) == 2 && istriu(R)
+A = sparse([1 2 0; 2 4 1; 3 6 0]); [Q, R, E] = qr(A); {any(full(R), 2), norm(full(Q * R - A * E)) < 1e-14}
+isreal(qr(sparse([1 2; 1i 2i; 0 0])))

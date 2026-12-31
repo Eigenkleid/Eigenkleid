@@ -1,0 +1,1 @@
+s = fileread('text.txt'); d = dir('*.m'); f = fopen('numbers.dat'); a = fscanf(f, '%g'); fclose(f);

@@ -1,0 +1,5 @@
+# Expected parse failures of ltfat @ d0ee87778a1cbda9fdd401ade1c022b0c9607023
+# path<TAB>line:col<TAB>message
+reference/ref_idgt_fb.m	66:20	Unexpected '='
+reference/ref_pconv_ola_fir2long.m	20:24	Unexpected '='
+reference/ref_pconv_ola_postpad.m	20:26	Unexpected '='

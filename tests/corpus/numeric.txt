@@ -1,0 +1,203 @@
+# Core numeric functions: bits and bytes, options of the reductions, factorizations, orderings, convolution.
+# ---- bit functions ----
+bitand(2^60, 2^60)
+bitor(2^60, 2^63)
+bitshift(1, 60, 53)
+bitshift(3, 0, 1)
+bitshift(int8(64), 1)
+bitshift(uint64(18446744073709551615), -60)
+bitcmp(uint8([0 3 255]))
+bitcmp(uint8(3), 4)
+bitcmp([16 17 31], 4)
+bitcmp(uint64(34))
+bitcmp(34, 53)
+bitcmp(true)
+bitcmp(1, 65)
+bitcmp(1, 0)
+bitget(uint8(5), 9)
+bitget(5, 0)
+bitset([1 2 3], 1, 0)
+bitset(5, 2, NaN)
+flintmax(single(1))
+# ---- bytes and digits ----
+typecast(single(1), 'uint32')
+typecast(uint8([0 0 128 63]), 'single')
+typecast(uint8([0 0 128 63])', 'single')
+typecast(int16([1 -1]), 'uint8')
+typecast(1:2, 'uint8')
+typecast([], 'double')
+typecast(int8(0), 'double')
+typecast(1, 'foo')
+typecast(uint8([72 105]), 'char')
+typecast(int64([0 0]), 'double complex')
+typecast(1+2i, 'double')
+swapbytes(uint16(1:4))
+swapbytes(int32([1; 2]))
+swapbytes(swapbytes(pi)) == pi
+swapbytes({1})
+num2hex(-2:2)
+num2hex(single(pi))
+num2hex(intmax('uint8'))
+num2hex(int8([-1 5]))
+num2hex([1 2], 'cell')
+num2hex(1i)
+hex2num('4005bf0a8b145769')
+hex2num({'4005bf0a8b145769', '4024'})
+hex2num(['c00'; 'bff'; '000'])
+hex2num('ffff', 'uint16')
+hex2num('ff', 'int8')
+hex2num('3f8', 'single')
+hex2num('xyz')
+hex2num('00000000000000000')
+# ---- sum, prod, cumsum, cumprod ----
+sum(single([0.5 0.25]), 'double')
+prod(single([1 2]), 'double')
+cumsum([1 2; 3 4], [1 2])
+cumsum(reshape(1:8, 2, 2, 2), [2 3])
+cumsum([1 2 3], 'all')
+cumsum([1 2 3], 'reverse', 'omitnan')
+cumsum([1 NaN 3], 'omitnan')
+cumsum([1 NaN 3], 'includenan')
+cumsum([1 2 3], 2, 'foo')
+cumsum(int8([100 100]), 'reverse')
+cumsum(ones(2), [4 5])
+cumprod(int8([100 2 3]), 'reverse')
+cumprod([1 2; 3 4], 2, 'reverse')
+cumprod([2 NaN 3], 'omitnan')
+cumprod([true false], 'reverse')
+# ---- max and min ----
+[m, i] = max([1 5; 7 2], [], 'all'); i
+[m, i] = max(reshape([1 5 2 8 3 9 4 7], 2, 2, 2), [], [1 3]); {m, i}
+[m, i] = max(reshape([1 5 2 8 3 9 4 7], 2, 2, 2), [], [1 3], 'linear'); {m, i}
+[m, i] = min([1 2 3; 4 5 6], [], 2, 'linear'); {m, i}
+max([-3 1], 'ComparisonMethod', 'abs')
+max(-3, 2, 'ComparisonMethod', 'abs')
+max(int8([1 -5]), [], 'ComparisonMethod', 'abs')
+min(2+1i, 1+10i, 'ComparisonMethod', 'real')
+min(2+1i, 1+10i)
+min([1 2 3 4], 2i)
+max([1 2 3 4], -2i)
+min([2+2i 2-2i])
+[m, i] = max([2-2i 2+2i]); {m, i}
+max(NaN, 1i)
+min([NaN 1i 2 1])
+max([1 2], [2 1], 'ComparisonMethod', 'foo')
+max([1 NaN], [2 1], 'includenan')
+# ---- remainders and small functions ----
+mod(5.3, 0.1)
+mod(0.94, 0.01)
+mod(5, 0.3)
+mod(-1.05, 0.25)
+rem(0.94, 0.01)
+rem(-1, 0.3)
+mod([5 -5], 3)
+rem(single(2.1), single(0.1))
+eps([1e-310 0 1])
+linspace(0, 1, [])
+linspace(-Inf, 0, 4)
+linspace(2, 2, 3)
+plus(1, 2, 3)
+times(2, 3, 4)
+minus(1, 2, 3)
+sort([3 1; 2 5], 3)
+[s, i] = sort([3 1; 2 5], 100); i
+sort({'b', 'a'; 'a', 'c'})
+sort({'b', 'a'; 'a', 'c'}, 2, 'descend')
+issorted([3 2; 1 1], 'rows', 'descend')
+issorted([3 2 1], 'either')
+norm([1 0 3], 0)
+norm([1 2; 3 4], 'rows')
+norm([1 2; 3 4], 1, 'cols')
+norm([1 2; 3 4], 'fro', 'columns')
+norm(1, 'cols', 'rows')
+diag([1 2], 2, 3)
+diag([1 2 3], 2, 2)
+diag({1}, 2, 2)
+diag([1 2; 3 4], 2, 3)
+diag(1:3, -1, 2)
+isreal({})
+all(sparse([NaN 1; 0 1]))
+any(sparse([NaN 0; 0 0]))
+atan2(sparse([0 1 2]), 1)
+sparse(single([1 0 2]))
+# ---- factorizations ----
+[x, r] = inv([2 0; 0 4]); {x, r}
+[x, r] = inv([1 2; 2 4]); {x, r}
+[x, r] = inv(0); {x, r}
+[x, r] = inv(Inf); {x, r}
+[d, r] = det([2 0; 0 4]); {d, r}
+[l, u, p] = lu([1 3 5; 2 4 6]); {l, u, p}
+[l, u, p] = lu([1 2; 3 4; 6 8]); {l, u, p}
+[l, u] = lu([1 3 5; 2 4 6]); {l, u}
+[l, u, p] = lu([1 2; 3 4], 'vector'); p
+[v, d, w] = eig([2 0; 0 1]); w
+[v, d, w] = eig([1 2; 3 4]); norm(w' * [1 2; 3 4] - d * w') < 1e-12
+[v, d, w] = eig([1 2; -3 4]); norm(w' * [1 2; -3 4] - d * w') < 1e-12
+[v, d, w] = eig([1 2; 3 8], [8 3; 4 3]); norm(w' * [1 2; 3 8] - d * w' * [8 3; 4 3]) < 1e-12
+[c, r] = qr([1 2; 3 4; 5 7], [1; 2; 3]); {size(c), size(r)}
+[c, r] = qr([1 2; 3 4; 5 7], [1; 2; 3], 0); abs(r \ c - [1 2; 3 4; 5 7] \ [1; 2; 3]) < 1e-12
+[u, s, v] = svd([1 1 1], 0); size(v)
+[u, s, v] = svd([1 1 1], 'econ'); size(v)
+[p, h] = hess([1 2 3; 5 4 6; 8 7 9]); {norm(p * h * p' - [1 2 3; 5 4 6; 8 7 9]) < 1e-13, h(3, 1) == 0}
+hess([1 2; 3 4])
+hess([1 2 3; 4 5 6])
+sylvester([1 0; 0 2], [3 0; 0 4], [4 5; 5 6])
+sylvester(1, [1 2; 3 4], [1 2 3])
+[u, t] = rsf2csf(eye(2), [0 1; -1 0]); norm(u * t * u' - [0 1; -1 0]) < 1e-14
+cholupdate(chol([4 1; 1 3]), [1; 1])
+[r, e] = cholupdate(chol([4 1; 1 3]), [3; 1], '-'); e
+cholupdate(chol([5 2; 2 4]), [1; 1], '-')
+cholupdate(chol([4 1; 1 3]), [3; 1], '-')
+etree(sparse([4 1 0; 1 3 1; 0 1 5]))
+etree(sparse([4 0 1; 0 3 1; 1 1 5]))
+[p, q] = etree(sparse([4 0 0 1; 0 3 1 0; 0 1 5 1; 1 0 1 5])); {p, q}
+etree(speye(2, 3))
+symrcm(sparse(3, 3))
+tsearch([0 1 0]', [0 0 1]', [1 2 3], [0.2; 2], [0.2; 2])
+gsvd([1 2; 3 4], [1 0; 0 2])
+gsvd([1 1], [10 0])
+gsvd(1, [1 2])
+gsvd(1, Inf)
+[aa, bb, q, z] = qz([1 2; 3 4], [5 6; 7 8]); [norm(q * [1 2; 3 4] * z - aa) < 1e-12, norm(q * [5 6; 7 8] * z - bb) < 1e-12]
+qz(1, 2, 3)
+ordeig([1 2; 0 3])
+ordeig([1 2 3; 0 0 1; 0 -1 0])
+ordeig([1 2; 0 3], [2 0; 0 4])
+[aa, bb, q, z] = qz([1 2; 3 4], [5 6; 7 9]); [a, b] = ordqz(aa, bb, q, z, 'lhp'); real(ordeig(a, b)) < 0
+# ---- permutations, convolution, cellfun ----
+perms([1 1 2], 'unique')
+perms('abb', 'unique')
+perms({1, 'a'})
+perms([1 2], 'foo')
+perms({})
+convn([1 2; 3 4], [1 1])
+convn(ones(2, 2, 2), ones(2, 2, 2))
+convn(reshape(1:27, 3, 3, 3), ones(2, 2, 2), 'valid')
+convn(reshape(1:27, 3, 3, 3), reshape(1:4, 2, 2), 'same')
+convn([1 2 3], [1 1i])
+convn(ones(2), ones(3), 'valid')
+convn(1, 2, 'foo')
+conv2([1 2], [1 2; 3 4], 'valid')
+conv2(magic(4), [1 2; 3 4], 'same')
+conv2(single([1 2]), [1 1])
+cellfun('size', {zeros(2, 3), 1}, 2)
+cellfun('isclass', {1, 'a'}, 'char')
+cellfun(@(x) error('my:id', 'msg'), {1, 2}, 'ErrorHandler', @(e, x) e)
+arrayfun(@(x, y) [x y], 'ab', 'cd', 'UniformOutput', false)
+arrayfun(@(x, y) x > y, 'adc', 'cbc')
+x = [1 1 5; 1 2 6; 1 3 8; 1 4 1]; {fft(x), fft(x, [], 2), fft(x, 6), fft(x, 3, 1), fft(x(:, 1))}
+x = reshape(1:24, 2, 3, 4) .^ 2; {fft(x, [], 3), fft(x, 5, 3), fft(x, [], 2), size(fft(x, 0))}
+x = zeros(3, 20); x(2, :) = 1:20; x(3, 4) = 1; y = fft(x, [], 2); {isreal(y), isreal(fft(x(1, :))), y(2, 1:4), max(max(abs(ifft(y, [], 2) - x))) < 1e-14, isreal(ifft(y, [], 2))}
+{fft(1:20)(1:3), fft(int8([1 2 3])), fft([true false true]), fft(single([1 2 3; 4 5 7])), class(fft(single([1 2 3; 4 5 7])))}
+{fft2([1 2; 3 5; 7 9]), ifft2(fft2([1 2; 3 5; 7 9])), size(fft(zeros(0, 3))), size(fft(zeros(3, 0), 4)), fft(sparse([1 0; 0 2]))}
+
+# numbers that no integer type can hold
+permute([1 2; 3 4], [Inf 1])
+permute([1 2; 3 4], [NaN 1])
+circshift(1:3, 1e99)
+randperm(1e99)
+speye(1e99)
+sparse(1, 2^53)
+toc([])
+fprintf(1e99, 'a')
+sscanf('1 2 3', '%d', -1)

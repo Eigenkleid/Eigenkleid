@@ -1,0 +1,4260 @@
+main/bj/-inf
+main/bj/2d array
+main/bj/3d (column-major) nested array
+main/bj/3d (row-major) nested array
+main/bj/3d annotated array
+main/bj/a char in a list is not joined as a number
+main/bj/band matrix
+main/bj/boolean as 01
+main/bj/byte 1D vector
+main/bj/char array
+main/bj/column vector
+main/bj/complex number
+main/bj/complex sparse matrix
+main/bj/containers.Map with char keys
+main/bj/diag matrix
+main/bj/dictionary with cell keys
+main/bj/dictionary with string keys
+main/bj/empty array
+main/bj/empty cell
+main/bj/empty name
+main/bj/empty name with map
+main/bj/empty sparse matrix
+main/bj/empty string
+main/bj/encoded fieldnames
+main/bj/encoded fieldnames without decoding
+main/bj/gzip compression (level 6)
+main/bj/heterogeneous cell
+main/bj/inf
+main/bj/int16 integer
+main/bj/int32 integer
+main/bj/int64 negative integer
+main/bj/int8 integer
+main/bj/key longer than 63
+main/bj/lower band matrix
+main/bj/lower triangular matrix
+main/bj/lzma compression (level 5)
+main/bj/maps
+main/bj/mixed array
+main/bj/nan
+main/bj/nested lists as a 2D array
+main/bj/nested lists as a 3D array
+main/bj/nested lists as a 3x2 array
+main/bj/nested lists of mixed types
+main/bj/nested one-number lists as a column
+main/bj/object with byte key
+main/bj/optimized 2D column-major array
+main/bj/optimized 2D row-major array
+main/bj/optimized byte 1D vector
+main/bj/optimized object with byte key
+main/bj/real sparse matrix
+main/bj/row vector
+main/bj/simple table
+main/bj/single byte
+main/bj/single float
+main/bj/skip no-op before marker and after value
+main/bj/string escape
+main/bj/struct array
+main/bj/symmetric band matrix
+main/bj/uint16 integer
+main/bj/uint32 integer
+main/bj/uint64 integer
+main/bj/uint8 integer
+main/bj/upper band matrix
+main/bj/upper triangular matrix
+main/bj/zlib/zip compression (level 6)
+main/bjext
+main/bjext/complex128 array
+main/bjext/complex128 scalar
+main/bjext/complex64 array
+main/bjext/complex64 scalar
+main/bjext/date round-trip
+main/bjext/datetime NaT
+main/bjext/datetime array
+main/bjext/datetime date only
+main/bjext/datetime epoch_s
+main/bjext/datetime epoch_us negative
+main/bjext/datetime round-trip
+main/bjext/datetime with subsec
+main/bjext/duration NaN
+main/bjext/duration array
+main/bjext/duration round-trip
+main/bjext/duration simple
+main/bjext/duration subsec
+main/bjext/raw ext round-trip
+main/bjext/raw extension
+main/bjext/struct with extensions
+main/bjext/uuid
+main/bjext/uuid round-trip
+main/bjo
+main/bjo/H marker for out of bound integer
+main/bjo/do not downcast integer array to the shortest format
+main/bjo/do not downcast integers to the shortest format
+main/bjo/limit to ubjson integer markers
+main/bjo/limit to ubjson signed integer
+main/bjo/remove ubjson optimized array header
+main/bjo/test big endian double
+main/bjo/test big endian uint32
+main/bjo/test default float endian for savebj
+main/bjo/test default float endian for saveubjson
+main/bjo/test default int endian for savebj
+main/bjo/test default int endian for saveubjson
+main/bjo/test little endian double
+main/bjo/test little endian uint32
+main/bjsoa
+main/bjsoa/SOA 2D array roundtrip
+main/bjsoa/SOA col-major roundtrip uint8
+main/bjsoa/SOA int64/uint64 roundtrip
+main/bjsoa/SOA mixed types roundtrip
+main/bjsoa/SOA row-major roundtrip uint8
+main/bjsoa/SOA single with nan/inf roundtrip
+main/bjsoa/Table SOA roundtrip
+main/bjsoa/struct array SOA 10 elements
+main/bjsoa/struct array SOA 2D count
+main/bjsoa/struct array SOA 4 fields
+main/bjsoa/struct array SOA all logical
+main/bjsoa/struct array SOA col-major double
+main/bjsoa/struct array SOA col-major int16
+main/bjsoa/struct array SOA col-major int32
+main/bjsoa/struct array SOA col-major int64
+main/bjsoa/struct array SOA col-major int8
+main/bjsoa/struct array SOA col-major logical
+main/bjsoa/struct array SOA col-major single
+main/bjsoa/struct array SOA col-major uint16
+main/bjsoa/struct array SOA col-major uint32
+main/bjsoa/struct array SOA col-major uint64
+main/bjsoa/struct array SOA col-major uint8
+main/bjsoa/struct array SOA long field names
+main/bjsoa/struct array SOA mixed int types
+main/bjsoa/struct array SOA row-major double
+main/bjsoa/struct array SOA row-major int32
+main/bjsoa/struct array SOA row-major logical
+main/bjsoa/struct array SOA row-major uint8
+main/bjsoa/struct array no SOA - formatversion 2
+main/bjsoa/struct array no SOA - formatversion 3
+main/bjsoa/struct array no SOA - non-scalar field
+main/bjsoa/struct array no SOA - single element
+main/bjsoa/struct array no SOA - string field
+main/bjsoa/struct array no SOA - ubjson
+main/bjsoa/table SOA auto type int8 (becomes uint8)
+main/bjsoa/table SOA auto type uint8
+main/bjsoa/table SOA col-major logical
+main/bjsoa/table SOA col-major uint8
+main/bjsoa/table SOA mixed types
+main/bjsoa/table SOA row-major uint8
+main/bjsoa/typed array starting with byte N roundtrip
+main/bjsoaadv
+main/bjsoaadv/SOA 256 records (uint16 count)
+main/bjsoaadv/SOA 2D nested with string roundtrip
+main/bjsoaadv/SOA 2x2 with string roundtrip
+main/bjsoaadv/SOA 2x2x2 array roundtrip
+main/bjsoaadv/SOA 2x3 array roundtrip
+main/bjsoaadv/SOA 3-level nested struct
+main/bjsoaadv/SOA 3x2 array roundtrip
+main/bjsoaadv/SOA 8 fields
+main/bjsoaadv/SOA col-major payload order
+main/bjsoaadv/SOA column-major 2x3 array field
+main/bjsoaadv/SOA column-major ragged array field
+main/bjsoaadv/SOA dict 256 unique roundtrip
+main/bjsoaadv/SOA dict payload indices
+main/bjsoaadv/SOA dict string 3 unique in 6
+main/bjsoaadv/SOA dict string all empty (ratio=0.5)
+main/bjsoaadv/SOA dict string empty only
+main/bjsoaadv/SOA dict string exactly at threshold
+main/bjsoaadv/SOA dict uint8 index marker
+main/bjsoaadv/SOA double Inf roundtrip
+main/bjsoaadv/SOA double NaN roundtrip
+main/bjsoaadv/SOA double zero roundtrip
+main/bjsoaadv/SOA empty strings various positions roundtrip
+main/bjsoaadv/SOA field name with digits
+main/bjsoaadv/SOA fixed array 2-elem int16
+main/bjsoaadv/SOA fixed array 2-elem int32
+main/bjsoaadv/SOA fixed array 3-double roundtrip
+main/bjsoaadv/SOA fixed array 3-elem double
+main/bjsoaadv/SOA fixed array 3-elem logical
+main/bjsoaadv/SOA fixed array 4-elem uint8
+main/bjsoaadv/SOA fixed array payload
+main/bjsoaadv/SOA fixed string 255 chars roundtrip
+main/bjsoaadv/SOA fixed string 300 chars roundtrip
+main/bjsoaadv/SOA int16 extremes roundtrip
+main/bjsoaadv/SOA int8 extremes roundtrip
+main/bjsoaadv/SOA long field name roundtrip
+main/bjsoaadv/SOA minimum 2 records
+main/bjsoaadv/SOA mixed string encodings auto roundtrip
+main/bjsoaadv/SOA mixed string encodings roundtrip
+main/bjsoaadv/SOA nested mixed types roundtrip
+main/bjsoaadv/SOA nested struct numeric only (col-major recursive)
+main/bjsoaadv/SOA nested struct string roundtrip
+main/bjsoaadv/SOA nested struct with array
+main/bjsoaadv/SOA nested struct with logical
+main/bjsoaadv/SOA offset payload structure
+main/bjsoaadv/SOA offset string all same roundtrip
+main/bjsoaadv/SOA offset string varying lengths roundtrip
+main/bjsoaadv/SOA offset uint16 roundtrip
+main/bjsoaadv/SOA offset uint32 roundtrip
+main/bjsoaadv/SOA offset uint8 roundtrip
+main/bjsoaadv/SOA row-major 3 fields
+main/bjsoaadv/SOA row-major fixed array
+main/bjsoaadv/SOA row-major fixed string 3char
+main/bjsoaadv/SOA row-major mixed types roundtrip
+main/bjsoaadv/SOA row-major nested
+main/bjsoaadv/SOA row-major nested - id(1)
+main/bjsoaadv/SOA row-major nested - id(2)
+main/bjsoaadv/SOA row-major nested - info.name(1) bytes
+main/bjsoaadv/SOA row-major nested - info.name(2) bytes
+main/bjsoaadv/SOA row-major nested - info.val(1)
+main/bjsoaadv/SOA row-major nested - info.val(2)
+main/bjsoaadv/SOA row-major nested - numel
+main/bjsoaadv/SOA row-major payload order
+main/bjsoaadv/SOA scalar + fixed array mixed
+main/bjsoaadv/SOA single char strings roundtrip
+main/bjsoaadv/SOA single field
+main/bjsoaadv/SOA single special values roundtrip
+main/bjsoaadv/Table SOA dict string roundtrip
+main/bjsoaadv/Table SOA fixed array - id(1)
+main/bjsoaadv/Table SOA fixed array - id(2)
+main/bjsoaadv/Table SOA fixed array - numel
+main/bjsoaadv/Table SOA fixed array - pair(1)
+main/bjsoaadv/Table SOA fixed array - pair(2)
+main/bjsoaadv/Table SOA fixed string roundtrip
+main/bjsoaadv/Table SOA multi-numeric roundtrip
+main/bjsoaadv/loadbj SOA 2D count
+main/bjsoaadv/loadbj SOA boolean field
+main/bjsoaadv/loadbj SOA fixed string
+main/bjsoaadv/loadbj SOA nested struct
+main/bjsoaadv/loadbj minimal SOA col-major
+main/bjsoaadv/loadbj minimal SOA row-major
+main/bjsoastr
+main/bjsoastr/SOA 2D array roundtrip
+main/bjsoastr/SOA dict string 3 values
+main/bjsoastr/SOA dict string all same
+main/bjsoastr/SOA dict string col-major
+main/bjsoastr/SOA dict string roundtrip
+main/bjsoastr/SOA empty string roundtrip
+main/bjsoastr/SOA fixed array + fixed string (ratio > threshold)
+main/bjsoastr/SOA fixed array roundtrip
+main/bjsoastr/SOA fixed array uint8 2-elem
+main/bjsoastr/SOA fixed string col-major diff len
+main/bjsoastr/SOA fixed string col-major same len
+main/bjsoastr/SOA fixed string diff len roundtrip
+main/bjsoastr/SOA fixed string roundtrip
+main/bjsoastr/SOA fixed string row-major
+main/bjsoastr/SOA fixed string row-major (ratio > threshold)
+main/bjsoastr/SOA fixed string with empty
+main/bjsoastr/SOA fixed string with logical (ratio > threshold)
+main/bjsoastr/SOA fixed string with numeric
+main/bjsoastr/SOA logical + fixed string roundtrip
+main/bjsoastr/SOA nested struct roundtrip
+main/bjsoastr/SOA nested struct with string (col-major)
+main/bjsoastr/SOA offset string col-major
+main/bjsoastr/SOA offset string roundtrip
+main/bjsoastr/SOA offset string row-major
+main/bjsoastr/SOA offset string with empty
+main/bjsoastr/SOA row-major fixed string roundtrip
+main/bjsoastr/SOA row-major fixed string roundtrip 2
+main/bjsoastr/SOA row-major offset string roundtrip
+main/bjsoastr/SOA scalar double (typecast)
+main/bjsoastr/SOA scalar double + fixed string
+main/bjsoastr/Table SOA string roundtrip
+main/bmap
+main/bmap/mmap of a 1D mixed array
+main/bmap/mmap of a 1D numerical array
+main/bmap/mmap of a 2D array
+main/bmap/mmap of an array with an object
+main/bmap/mmap of an object
+main/bmap/mmapexclude option
+main/bmap/mmapinclude option
+main/bmap/test multiple root objects with N padding
+main/bugs
+main/bugs/simplify cell arrays mixing numbers and chars
+main/bugs/simplify cell arrays with string elements
+main/jdata4
+main/jdata4/1-D _ArraySize_ column-major is a row
+main/jdata4/1-D _ArraySize_ compressed is a row
+main/jdata4/1-D _ArraySize_ from JSON is a row
+main/jdata4/1-D _ArraySize_ uncompressed is a row
+main/jdata4/arraycoords attr is struct
+main/jdata4/arraycoords decode creates jdict
+main/jdata4/arraycoords roundtrip via json
+main/jdata4/arrayunits attr value
+main/jdata4/arrayunits decode creates jdict
+main/jdata4/arrayunits raw data preserved
+main/jdata4/arrayunits roundtrip via json
+main/jdata4/asymmetric nd chunks _ArrayChunks_ stored in ArraySize order
+main/jdata4/asymmetric nd chunks roundtrip
+main/jdata4/asymmetric nd chunks tile count correct
+main/jdata4/auto chunks complex counts both parts
+main/jdata4/auto chunks leave a small matrix native
+main/jdata4/auto chunks matrix via savebj/loadbj
+main/jdata4/auto chunks roundtrip
+main/jdata4/auto chunks tile a large matrix
+main/jdata4/auto chunks tile count
+main/jdata4/auto chunks tile shape
+main/jdata4/auto chunks via savebj/loadbj
+main/jdata4/auto chunks: other strings refused
+main/jdata4/auto chunks: small array one payload
+main/jdata4/bit-wise shuffle refused
+main/jdata4/byte alias compressed
+main/jdata4/byte alias shaped
+main/jdata4/byte alias yields uint8
+main/jdata4/char data are UTF-8 bytes
+main/jdata4/char data compressed
+main/jdata4/char data, UTF-16 units
+main/jdata4/char data, earlier MATLAB bytes
+main/jdata4/char data, no code point
+main/jdata4/chunks chunklen stored correctly
+main/jdata4/chunks count 600/200=3
+main/jdata4/chunks count ceil(600/350)=2
+main/jdata4/chunks not applied for formatversion 2
+main/jdata4/chunks roundtrip 3 even chunks
+main/jdata4/chunks roundtrip partial last chunk
+main/jdata4/chunks roundtrip via savejson/loadjson
+main/jdata4/chunks single chunk count=1
+main/jdata4/chunks single chunk roundtrip
+main/jdata4/chunks v2 zipdata is not cell
+main/jdata4/chunks x_ArrayChunks_ field exists
+main/jdata4/chunks zipdata is cell array
+main/jdata4/circulant 3x3 single decode
+main/jdata4/circulant 4x4 decode
+main/jdata4/complex 1d chunks chunklen
+main/jdata4/complex 1d chunks field exists
+main/jdata4/complex 1d chunks roundtrip
+main/jdata4/complex 1d chunks roundtrip via savejson/loadjson
+main/jdata4/complex nd chunks _ArrayZipSize_ is [2,60]
+main/jdata4/complex nd chunks chunkshape
+main/jdata4/complex nd chunks field exists
+main/jdata4/complex nd chunks roundtrip
+main/jdata4/complex nd chunks roundtrip via savejson/loadjson
+main/jdata4/complex sparse 1d chunks IsSparse+IsComplex
+main/jdata4/complex sparse 1d chunks _ArrayZipSize_ preserved
+main/jdata4/complex sparse 1d chunks roundtrip
+main/jdata4/compressed char matrix round trip
+main/jdata4/compressed char matrix, rows of other byte lengths
+main/jdata4/compressed string round trip
+main/jdata4/compressed string round trip, BJData
+main/jdata4/compressed string: UTF-8 size
+main/jdata4/dataschema decode wraps in jdict
+main/jdata4/dataschema encode-decode is jdict
+main/jdata4/dataschema encode-decode schema non-empty
+main/jdata4/dataschema not emitted for v2
+main/jdata4/dataschema stored in schema property
+main/jdata4/enum index 0 is undefined
+main/jdata4/enum ordered encode
+main/jdata4/enum ordered roundtrip is categorical
+main/jdata4/enum ordered roundtrip is ordinal
+main/jdata4/enum ordered roundtrip values match
+main/jdata4/enum raw decode first elem
+main/jdata4/enum raw decode is categorical
+main/jdata4/enum raw decode third elem
+main/jdata4/enum unordered categories match
+main/jdata4/enum unordered encode
+main/jdata4/enum unordered roundtrip is categorical
+main/jdata4/enum unordered roundtrip not ordinal
+main/jdata4/enum unordered roundtrip values match
+main/jdata4/enum v2 fallback is cell
+main/jdata4/fillvalue float becomes NaN
+main/jdata4/fillvalue integer stays unchanged
+main/jdata4/fillvalue replaces all matches
+main/jdata4/fillvalue result is float
+main/jdata4/float32 alias compressed value
+main/jdata4/float32 alias compressed yields single
+main/jdata4/float32 alias value correct
+main/jdata4/float32 alias yields single
+main/jdata4/float64 alias value correct
+main/jdata4/float64 alias yields double
+main/jdata4/hankel 3x4 decode
+main/jdata4/hankel 4x4 decode
+main/jdata4/identity matrix encode
+main/jdata4/identity no encode for formatversion 2
+main/jdata4/identity roundtrip
+main/jdata4/nd chunks _ArrayChunks_ is vector
+main/jdata4/nd chunks _ArrayZipSize_ is [1,600]
+main/jdata4/nd chunks roundtrip
+main/jdata4/nd chunks roundtrip via savejson/loadjson
+main/jdata4/nd chunks zipdata is 1D cell
+main/jdata4/range double row vector encode
+main/jdata4/range int16 col vector encode
+main/jdata4/range int8 row vector encode
+main/jdata4/range no encode for formatversion 2
+main/jdata4/range roundtrip col vector
+main/jdata4/range roundtrip int8
+main/jdata4/range with a one-element _ArraySize_ (the specification example)
+main/jdata4/shuffled column-major tiles decoded
+main/jdata4/shuffled payload decoded
+main/jdata4/sparse 1d chunks IsSparse set
+main/jdata4/sparse 1d chunks _ArrayChunks_ set
+main/jdata4/sparse 1d chunks _ArrayZipSize_ preserved
+main/jdata4/sparse 1d chunks roundtrip
+main/jdata4/sparse 1d chunks roundtrip via savejson/loadjson
+main/jdata4/sparse nd chunks IsSparse set
+main/jdata4/sparse nd chunks _ArrayChunks_ in ZipSize order
+main/jdata4/sparse nd chunks _ArrayZipSize_ = [3,5]
+main/jdata4/sparse nd chunks roundtrip
+main/jdata4/sparse nd chunks roundtrip via savejson/loadjson
+main/jdata4/sparse nd chunks tile count
+main/jdata4/tableindex decode from struct
+main/jdata4/tableindex encode-decode roundtrip
+main/jdata4/tableindex not encoded for v2
+main/jdata4/tablesortorder decode from struct
+main/jdata4/tablesortorder encode-decode roundtrip
+main/jdata4/unit identity matrix encode
+main/jdata4/zero matrix encode
+main/jdata4/zero no encode for formatversion 2
+main/jdata4/zero roundtrip
+main/jdata4/zero uint8 matrix encode
+main/jdict
+main/jdict/jd.('$..subkey2')
+main/jdict/jd.('$..subkey2').v(2)
+main/jdict/jd.('$.key1').subkey1
+main/jdict/jd.('$.key1.subkey1')
+main/jdict/jd.('$.key1.subkey1').newkey
+main/jdict/jd.('$.key1.subkey2')()
+main/jdict/jd.('$.key1.subkey2')().v(1)
+main/jdict/jd.('$.key1.subkey2').v()
+main/jdict/jd.('$.key1.subkey3[2].subsubkey1
+main/jdict/jd.('key1').('subkey1')
+main/jdict/jd.('key1').('subkey2')
+main/jdict/jd.('key1').('subkey2').len()
+main/jdict/jd.('key1').('subkey2').size()
+main/jdict/jd.('key1').('subkey3')
+main/jdict/jd.('key1').('subkey3')()
+main/jdict/jd.('key1').('subkey3').v()
+main/jdict/jd.('key1').('subkey3').v(1)
+main/jdict/jd.('key1').('subkey3').v(2).v()
+main/jdict/jd.('key1').('subkey3').v(3).('subsubkey1')
+main/jdict/jd.('key1').isKey('subkey3')
+main/jdict/jd.('key1').isKey('subkey4')
+main/jdict/jd.('key1').keys()
+main/jdict/jd.key1.('$.subkey1')
+main/jdict/person.(1) = struct(...)
+main/jdict/person.(1).name = ...
+main/jdict/person.(2) = struct(...)
+main/jdict/person.(3).name/age/gender
+main/jdictadv
+main/jdictadv/Map access key1
+main/jdictadv/Map access key2
+main/jdictadv/Map add new key
+main/jdictadv/Map modify nested
+main/jdictadv/add to empty jdict
+main/jdictadv/curly bracket setattr
+main/jdictadv/dim range slice size
+main/jdictadv/dim slice x size
+main/jdictadv/dim slice y size
+main/jdictadv/dim slice z size
+main/jdictadv/dims attribute set
+main/jdictadv/empty constructor
+main/jdictadv/getattr all for path
+main/jdictadv/getattr list paths
+main/jdictadv/getattr numeric
+main/jdictadv/getattr single
+main/jdictadv/isKey exists
+main/jdictadv/isKey in range
+main/jdictadv/isKey not exists
+main/jdictadv/isKey on Map exists
+main/jdictadv/isKey on Map not exists
+main/jdictadv/isKey out of range
+main/jdictadv/jdict copy attr
+main/jdictadv/jdict copy data
+main/jdictadv/jsonpath array index
+main/jdictadv/jsonpath assignment
+main/jdictadv/jsonpath deep access
+main/jdictadv/jsonpath deep scan
+main/jdictadv/key with dots
+main/jdictadv/keys on Map
+main/jdictadv/keys on array
+main/jdictadv/keys on cell
+main/jdictadv/keys on struct
+main/jdictadv/len on 2D array
+main/jdictadv/len on Map
+main/jdictadv/len on array
+main/jdictadv/len on cell
+main/jdictadv/len on struct
+main/jdictadv/mixed struct/map nested
+main/jdictadv/mixed with cell
+main/jdictadv/nested nonexistent attr
+main/jdictadv/nested v() access
+main/jdictadv/nonexistent attr empty
+main/jdictadv/numel array data
+main/jdictadv/numel with indexing
+main/jdictadv/numel without indexing
+main/jdictadv/size on 2D array
+main/jdictadv/size on row vector
+main/jdictadv/special key _DataInfo_
+main/jdictadv/struct array field ages
+main/jdictadv/struct array field indexed
+main/jdictadv/struct array field names
+main/jdictadv/tojson compact
+main/jdictadv/tojson no space
+main/jdictadv/tojson with nestarray
+main/jdictadv/v() on cell
+main/jdictadv/v() returns data
+main/jdictadv/v(idx) on cell
+main/jdictadv/v(idx) single
+main/jdictadv/v(range)
+main/jdictcorner
+main/jdictcorner/3D slice by string coord
+main/jdictcorner/_DataInfo_ key
+main/jdictcorner/add to empty Map
+main/jdictcorner/attr inherited in subsref
+main/jdictcorner/cell v(2)
+main/jdictcorner/cell v(2) assignment
+main/jdictcorner/chained v() access
+main/jdictcorner/clear schema
+main/jdictcorner/constructor invalid url stays string
+main/jdictcorner/curly attr set dims
+main/jdictcorner/curly attr set units
+main/jdictcorner/deep path creation
+main/jdictcorner/dim-based assignment
+main/jdictcorner/empty Map keys
+main/jdictcorner/empty cell array
+main/jdictcorner/empty double array
+main/jdictcorner/empty jdict becomes struct
+main/jdictcorner/empty string
+main/jdictcorner/empty struct
+main/jdictcorner/escaped dot in key set
+main/jdictcorner/extend cell array
+main/jdictcorner/extend struct array
+main/jdictcorner/fieldnames returns keys
+main/jdictcorner/frombuffer restores data
+main/jdictcorner/fromjson parses string
+main/jdictcorner/fromjson parses string 2
+main/jdictcorner/getattr lists paths
+main/jdictcorner/getschema as json
+main/jdictcorner/invalid field converts to Map
+main/jdictcorner/isKey numeric in range
+main/jdictcorner/isKey numeric out of range
+main/jdictcorner/isfield existing
+main/jdictcorner/isfield missing
+main/jdictcorner/jdict copy preserves attr
+main/jdictcorner/jdict copy preserves data
+main/jdictcorner/jdict copy preserves schema
+main/jdictcorner/jsonpath array index 0
+main/jdictcorner/jsonpath array index 2
+main/jdictcorner/jsonpath assignment
+main/jdictcorner/jsonpath deep scan
+main/jdictcorner/kind binType double schema
+main/jdictcorner/kind binType uint8 schema
+main/jdictcorner/kind date formatted ()
+main/jdictcorner/kind date raw v()
+main/jdictcorner/kind datetime frac sec
+main/jdictcorner/kind uri full
+main/jdictcorner/len on Map
+main/jdictcorner/len on cell
+main/jdictcorner/len on struct
+main/jdictcorner/newkey creates nested struct
+main/jdictcorner/numeric index assignment
+main/jdictcorner/root attr source
+main/jdictcorner/root attr units
+main/jdictcorner/schema attr :maximum
+main/jdictcorner/schema attr :minimum
+main/jdictcorner/schema attr :type
+main/jdictcorner/schema with $ref fails
+main/jdictcorner/schema with $ref validates
+main/jdictcorner/setschema from json string
+main/jdictcorner/size on 2D array
+main/jdictcorner/size on 3D array
+main/jdictcorner/struct array numeric index
+main/jdictcorner/struct array numeric index 2
+main/jdictcorner/struct containing Map
+main/jdictcorner/subsref returns jdict
+main/jdictcorner/tobuffer returns bytes
+main/jdictcorner/tojson nestarray option
+main/jdictcorner/v() range 2:4
+main/jdictcorner/v() range 3:5
+main/jdictcorner/validate with schema arg fail
+main/jdictcorner/validate with schema arg pass
+main/jdictedge
+main/jdictedge/additionalProperties allows defined
+main/jdictedge/additionalProperties blocks extra
+main/jdictedge/additionalProperties true allows extra
+main/jdictedge/combined schema add optional
+main/jdictedge/combined schema allows rmfield optional
+main/jdictedge/combined schema blocks extra
+main/jdictedge/combined schema blocks rmfield required
+main/jdictedge/deep additionalProperties allows defined
+main/jdictedge/deep additionalProperties blocks extra
+main/jdictedge/kind allows defined property
+main/jdictedge/kind blocks additional property
+main/jdictedge/kind blocks subfield of primitive
+main/jdictedge/kind email blocks additional
+main/jdictedge/kind time blocks additional
+main/jdictedge/kind uuid blocks additional
+main/jdictedge/nested additionalProperties allows defined
+main/jdictedge/nested additionalProperties blocks extra
+main/jdictedge/nested blocks subfield of integer
+main/jdictedge/nested blocks subfield of string
+main/jdictedge/no additionalProperties allows extra
+main/jdictedge/rmfield all keys
+main/jdictedge/rmfield another required fail
+main/jdictedge/rmfield deep nested key
+main/jdictedge/rmfield deep non-required pass
+main/jdictedge/rmfield deep required fail
+main/jdictedge/rmfield nested key
+main/jdictedge/rmfield nested non-required pass
+main/jdictedge/rmfield nested required fail
+main/jdictedge/rmfield no schema allows removal
+main/jdictedge/rmfield non-required pass
+main/jdictedge/rmfield removes key
+main/jdictedge/rmfield required field fail
+main/jdreplace
+main/jdreplace/DataReplace 0 keeps the stub
+main/jdreplace/a record naming another place is an error
+main/jdreplace/list item put back
+main/jdreplace/member put back
+main/jdreplace/member with a dot in its name
+main/jdreplace/number in a list put back
+main/jdreplace/record not returned as a root
+main/jdreplace/two records, in either order
+main/jmap
+main/jmap/json with indentation
+main/jmap/mmap of a 1D mixed array
+main/jmap/mmap of a 1D numerical array
+main/jmap/mmap of a 2D array
+main/jmap/mmap of an array with an object
+main/jmap/mmap of an object
+main/jmap/mmap of concatenated json
+main/jmap/mmap of concatenated json objects
+main/jmap/mmap of object with white-space
+main/jmap/mmapexclude option
+main/jmap/mmapinclude option
+main/jpath
+main/jpath/jsonpath encoded field name after .
+main/jpath/jsonpath encoded field name after ..
+main/jpath/jsonpath encoded field name in []
+main/jpath/jsonpath escape . using []
+main/jpath/jsonpath escape . using \.
+main/jpath/jsonpath multiple encoded field name between []
+main/jpath/jsonpath multiple encoded field name between quotes
+main/jpath/jsonpath of ..key
+main/jpath/jsonpath of ..key cross objects
+main/jpath/jsonpath of .key
+main/jpath/jsonpath of [*] after deep scan
+main/jpath/jsonpath of [*] and deep scan
+main/jpath/jsonpath of [-index]
+main/jpath/jsonpath of [-start:-end]
+main/jpath/jsonpath of [-start:]
+main/jpath/jsonpath of [:-end]
+main/jpath/jsonpath of [:end]
+main/jpath/jsonpath of [index]
+main/jpath/jsonpath of [start:]
+main/jpath/jsonpath of [start:end]
+main/jpath/jsonpath of element after [index]
+main/jpath/jsonpath of object with [index]
+main/jpath/jsonpath scan struct array
+main/jpath/jsonpath use . after [start:end]
+main/jpath/jsonpath use ['*'] and ["*"]
+main/jpath/jsonpath use [] instead of .
+main/jpath/jsonpath use [] with [start:end]
+main/jpath/jsonpath use combinations
+main/js/-inf
+main/js/boolean as 01
+main/js/empty array
+main/js/empty cell
+main/js/empty string
+main/js/empty struct
+main/js/empty struct with fields
+main/js/inf
+main/js/large integer
+main/js/large negative integer
+main/js/nan
+main/js/single float
+main/js/single integer
+main/js/string escape
+main/jso
+main/jso/boolean
+main/jso/inf option
+main/jso/keep singlet array
+main/jso/make null object roundtrip
+main/jso/nan option
+main/jso/output float format
+main/jso/output int format
+main/jso/remove singlet array
+main/jso/test maxlinklevel
+main/jso/test no datalink
+main/kind
+main/kind/kind custom with schema
+main/kind/kind date attr set
+main/kind/kind date day max fail
+main/kind/kind date format output
+main/kind/kind date format output 2
+main/kind/kind date le() assign
+main/kind/kind date le() fail
+main/kind/kind date month max fail
+main/kind/kind date month min fail
+main/kind/kind date schema set
+main/kind/kind date subkey day
+main/kind/kind date subkey month
+main/kind/kind date subkey year
+main/kind/kind date valid assign
+main/kind/kind date validate assign
+main/kind/kind date validate pass
+main/kind/kind date year min fail
+main/kind/kind datetime format
+main/kind/kind datetime format frac
+main/kind/kind datetime hour min fail
+main/kind/kind datetime schema set
+main/kind/kind datetime valid assign
+main/kind/kind email domain fail
+main/kind/kind email format output
+main/kind/kind email schema set
+main/kind/kind email user empty fail
+main/kind/kind email valid assign
+main/kind/kind time format frac
+main/kind/kind time format output
+main/kind/kind time hour max fail
+main/kind/kind time min max fail
+main/kind/kind time schema set
+main/kind/kind time sec max fail
+main/kind/kind time sec min fail
+main/kind/kind time valid assign
+main/kind/kind unknown fail
+main/kind/kind uri format basic
+main/kind/kind uri format frag
+main/kind/kind uri format path
+main/kind/kind uri format port
+main/kind/kind uri format query
+main/kind/kind uri port max fail
+main/kind/kind uri port min fail
+main/kind/kind uri schema set
+main/kind/kind uri scheme fail
+main/kind/kind uri valid assign
+main/kind/kind uuid format output
+main/kind/kind uuid schema set
+main/kind/kind uuid time_low max fail
+main/kind/kind uuid time_low min fail
+main/kind/kind uuid time_mid max fail
+main/kind/kind uuid valid assign
+main/kind/kind with valid init
+main/labelac
+main/labelac/labelac decode
+main/labelac/labelac jdataencode tiles
+main/labelac/labelac known stream
+main/labelac/labelac one value
+main/labelac/labelac savebj/loadbj
+main/labelac/labelac savejson/loadjson
+main/labelac/labelac savemsgpack/loadmsgpack
+main/labelac/slabelac decode
+main/labelac/slabelac jdataencode tiles
+main/labelac/slabelac known stream
+main/labelac/slabelac savebj/loadbj
+main/labelac/slabelac savejson/loadjson
+main/labelac/slabelac savemsgpack/loadmsgpack
+main/msgpack
+main/msgpack/msgpack cell
+main/msgpack/msgpack char matrix
+main/msgpack/msgpack column vector
+main/msgpack/msgpack decoded field name
+main/msgpack/msgpack empty cell
+main/msgpack/msgpack empty string
+main/msgpack/msgpack file round trip
+main/msgpack/msgpack float32
+main/msgpack/msgpack float64
+main/msgpack/msgpack int8
+main/msgpack/msgpack logical array
+main/msgpack/msgpack long array header
+main/msgpack/msgpack long string header
+main/msgpack/msgpack matrix rows
+main/msgpack/msgpack negative fixint
+main/msgpack/msgpack nil
+main/msgpack/msgpack one type per array
+main/msgpack/msgpack packed column
+main/msgpack/msgpack packed float32
+main/msgpack/msgpack packed matrix
+main/msgpack/msgpack packed row
+main/msgpack/msgpack positive fixint
+main/msgpack/msgpack read 3-D nesting
+main/msgpack/msgpack read SimplifyCell 0
+main/msgpack/msgpack read UseMap
+main/msgpack/msgpack read array of unknown length
+main/msgpack/msgpack read bin
+main/msgpack/msgpack read column
+main/msgpack/msgpack read empty list
+main/msgpack/msgpack read empty map
+main/msgpack/msgpack read extension
+main/msgpack/msgpack read fixint
+main/msgpack/msgpack read float32
+main/msgpack/msgpack read int16
+main/msgpack/msgpack read key names
+main/msgpack/msgpack read list of typed rows
+main/msgpack/msgpack read map
+main/msgpack/msgpack read map of unknown length
+main/msgpack/msgpack read matrix
+main/msgpack/msgpack read mixed cell
+main/msgpack/msgpack read mixed classes
+main/msgpack/msgpack read negative fixint
+main/msgpack/msgpack read nil
+main/msgpack/msgpack read one-element list
+main/msgpack/msgpack read repeated key
+main/msgpack/msgpack read row
+main/msgpack/msgpack read several values
+main/msgpack/msgpack read typed 1-D array
+main/msgpack/msgpack read typed 3-D array
+main/msgpack/msgpack read typed N-D array
+main/msgpack/msgpack read uint64
+main/msgpack/msgpack record templates refused
+main/msgpack/msgpack root name
+main/msgpack/msgpack round trip 1 (packed 0)
+main/msgpack/msgpack round trip 1 (packed 1)
+main/msgpack/msgpack round trip 10 (packed 0)
+main/msgpack/msgpack round trip 10 (packed 1)
+main/msgpack/msgpack round trip 11 (packed 0)
+main/msgpack/msgpack round trip 11 (packed 1)
+main/msgpack/msgpack round trip 12 (packed 0)
+main/msgpack/msgpack round trip 12 (packed 1)
+main/msgpack/msgpack round trip 2 (packed 0)
+main/msgpack/msgpack round trip 2 (packed 1)
+main/msgpack/msgpack round trip 3 (packed 0)
+main/msgpack/msgpack round trip 3 (packed 1)
+main/msgpack/msgpack round trip 4 (packed 0)
+main/msgpack/msgpack round trip 4 (packed 1)
+main/msgpack/msgpack round trip 5 (packed 0)
+main/msgpack/msgpack round trip 5 (packed 1)
+main/msgpack/msgpack round trip 6 (packed 0)
+main/msgpack/msgpack round trip 6 (packed 1)
+main/msgpack/msgpack round trip 7 (packed 0)
+main/msgpack/msgpack round trip 7 (packed 1)
+main/msgpack/msgpack round trip 8 (packed 0)
+main/msgpack/msgpack round trip 8 (packed 1)
+main/msgpack/msgpack round trip 9 (packed 0)
+main/msgpack/msgpack round trip 9 (packed 1)
+main/msgpack/msgpack row vector
+main/msgpack/msgpack string
+main/msgpack/msgpack struct
+main/msgpack/msgpack true
+main/msgpack/msgpack truncated input refused
+main/msgpack/msgpack uint16
+main/msgpack/msgpack uint32
+main/msgpack/msgpack uint8
+main/msgpack/msgpack uint8 row is bin
+main/schema
+main/schema/$ref validation
+main/schema/<= casts 2D to single
+main/schema/<= casts double to int32
+main/schema/<= casts double to int64
+main/schema/<= casts double to logical
+main/schema/<= casts double to single
+main/schema/<= casts double to uint16
+main/schema/<= casts double to uint8
+main/schema/<= casts int8 to uint8
+main/schema/<= casts then fails minDims
+main/schema/<= casts with binType+minDims
+main/schema/<= validates non-binType schema
+main/schema/<= with correct uint8 unchanged
+main/schema/= does not cast (stays double)
+main/schema/attr2schema integer constraints
+main/schema/attr2schema multi-field
+main/schema/attr2schema roundtrip validate
+main/schema/attr2schema string constraint
+main/schema/attr2schema with constraints
+main/schema/attr2schema with enum
+main/schema/attr2schema with title
+main/schema/binType list fail
+main/schema/binType list invalid name
+main/schema/binType list pass
+main/schema/clear schema / getschema empty
+main/schema/deep nested <= casts to uint8
+main/schema/empty array validates
+main/schema/empty object validates
+main/schema/errorformat struct keywords
+main/schema/errorformat struct no error
+main/schema/errorformat struct one error
+main/schema/errorformat struct paths
+main/schema/errorformat struct property
+main/schema/errorformat struct same messages
+main/schema/errorformat struct skipped
+main/schema/generate all fields
+main/schema/generate array minItems
+main/schema/generate boolean
+main/schema/generate date format
+main/schema/generate email format
+main/schema/generate empty array
+main/schema/generate empty object
+main/schema/generate int with exclusiveMin
+main/schema/generate int with minimum
+main/schema/generate int with multipleOf
+main/schema/generate integer
+main/schema/generate nested default
+main/schema/generate nested object
+main/schema/generate null
+main/schema/generate number
+main/schema/generate obj required fields
+main/schema/generate obj skips optional
+main/schema/generate obj uses default
+main/schema/generate required only
+main/schema/generate string
+main/schema/generate string minLength
+main/schema/generate uri format
+main/schema/generate with $ref
+main/schema/generate with allOf
+main/schema/generate with const
+main/schema/generate with default
+main/schema/generate with enum
+main/schema/generated data validates
+main/schema/getschema as json
+main/schema/header with data is an object
+main/schema/if decided on loaded value
+main/schema/if undecided as error
+main/schema/if undecided on virtual array
+main/schema/if/then validation
+main/schema/items cell string enum via ref
+main/schema/items element by element fallback
+main/schema/items vector enum
+main/schema/items vector integer
+main/schema/items vector minimum/maximum
+main/schema/jdict binType list casts to first
+main/schema/jdict binType list keeps listed type
+main/schema/jdict validate virtual array
+main/schema/multiple type validation
+main/schema/not undecided on virtual array
+main/schema/numeric array validation
+main/schema/numeric enum from JSON fail
+main/schema/numeric enum from JSON pass
+main/schema/root <= casts to uint8
+main/schema/setschema from json string
+main/schema/setschema from struct
+main/schema/validate additionalProperties fail
+main/schema/validate additionalProperties pass
+main/schema/validate allOf fail
+main/schema/validate allOf pass
+main/schema/validate anyOf fail
+main/schema/validate anyOf pass
+main/schema/validate array fail
+main/schema/validate array pass
+main/schema/validate binType int32 fail
+main/schema/validate binType int32 pass
+main/schema/validate binType logical fail
+main/schema/validate binType logical pass
+main/schema/validate binType single fail
+main/schema/validate binType single pass
+main/schema/validate binType uint8 fail
+main/schema/validate binType uint8 pass
+main/schema/validate binType+dims fail max
+main/schema/validate binType+dims fail min
+main/schema/validate binType+dims fail type
+main/schema/validate binType+dims pass
+main/schema/validate boolean fail
+main/schema/validate boolean pass
+main/schema/validate const fail
+main/schema/validate const pass
+main/schema/validate contains fail
+main/schema/validate contains pass
+main/schema/validate deep nested dims fail
+main/schema/validate deep nested pass
+main/schema/validate deep nested type fail
+main/schema/validate enum fail
+main/schema/validate enum pass
+main/schema/validate exclusiveMaximum fail
+main/schema/validate exclusiveMaximum pass
+main/schema/validate exclusiveMinimum fail
+main/schema/validate exclusiveMinimum pass
+main/schema/validate format fail
+main/schema/validate format pass
+main/schema/validate integer fail
+main/schema/validate integer pass
+main/schema/validate items fail
+main/schema/validate items pass
+main/schema/validate maxDims fail dim1
+main/schema/validate maxDims fail dim2
+main/schema/validate maxDims pass
+main/schema/validate maxDims vector fail
+main/schema/validate maxDims vector pass
+main/schema/validate maxItems fail
+main/schema/validate maxItems pass
+main/schema/validate maxLength fail
+main/schema/validate maxLength pass
+main/schema/validate maxProperties fail
+main/schema/validate maxProperties pass
+main/schema/validate maximum fail
+main/schema/validate maximum pass
+main/schema/validate minDims fail dim1
+main/schema/validate minDims fail dim2
+main/schema/validate minDims pass
+main/schema/validate minDims vector fail
+main/schema/validate minDims vector pass
+main/schema/validate minDims+maxDims fail max
+main/schema/validate minDims+maxDims fail min
+main/schema/validate minDims+maxDims pass
+main/schema/validate minItems fail
+main/schema/validate minItems pass
+main/schema/validate minLength fail
+main/schema/validate minLength pass
+main/schema/validate minProperties fail
+main/schema/validate minProperties pass
+main/schema/validate minimum fail
+main/schema/validate minimum pass
+main/schema/validate multipleOf fail
+main/schema/validate multipleOf pass
+main/schema/validate nested binType fail
+main/schema/validate nested binType pass
+main/schema/validate nested minDims fail
+main/schema/validate nested object fail
+main/schema/validate nested object pass
+main/schema/validate not fail
+main/schema/validate not pass
+main/schema/validate null fail
+main/schema/validate null pass
+main/schema/validate number fail
+main/schema/validate number pass
+main/schema/validate object fail
+main/schema/validate object pass
+main/schema/validate oneOf fail
+main/schema/validate oneOf pass
+main/schema/validate pattern fail
+main/schema/validate pattern pass
+main/schema/validate properties fail
+main/schema/validate properties pass
+main/schema/validate required fail
+main/schema/validate required pass
+main/schema/validate string fail
+main/schema/validate string pass
+main/schema/validate subkey binType pass
+main/schema/validate subkey maxDims fail
+main/schema/validate uniqueItems fail
+main/schema/validate uniqueItems pass
+main/schema/validate with schema arg
+main/schema/virtual array binType fail
+main/schema/virtual array binType/dims pass
+main/schema/virtual array from loadjson
+main/schema/virtual array from loadjson usemap
+main/schema/virtual array is an array
+main/schema/virtual array is not an object
+main/schema/virtual array maxDims fail
+main/schema/virtual array maxItems fail
+main/schema/virtual array minItems pass
+main/schema/virtual array same result as real array
+main/schema/virtual array skipped check as error
+main/schema/virtual array value checks skipped
+main/schema/virtual complex scalar is not integer
+main/schema/virtual double scalar integer undecided
+main/schema/virtual int32 scalar is integer
+main/schema/virtual int32 scalar is not a string
+main/schemaadv
+main/schemaadv/<= $ref minimum fail
+main/schemaadv/<= $ref pass
+main/schemaadv/<= additionalProperties fail
+main/schemaadv/<= additionalProperties pass
+main/schemaadv/<= allOf fail
+main/schemaadv/<= allOf pass
+main/schemaadv/<= anyOf fail
+main/schemaadv/<= anyOf integer pass
+main/schemaadv/<= anyOf string pass
+main/schemaadv/<= array items fail
+main/schemaadv/<= array length pass
+main/schemaadv/<= array pass
+main/schemaadv/<= const fail
+main/schemaadv/<= const pass
+main/schemaadv/<= contains fail
+main/schemaadv/<= contains pass
+main/schemaadv/<= enum fail
+main/schemaadv/<= enum pass
+main/schemaadv/<= exclusive range pass
+main/schemaadv/<= exclusiveMaximum fail
+main/schemaadv/<= exclusiveMinimum fail
+main/schemaadv/<= format uri fail
+main/schemaadv/<= format uri pass
+main/schemaadv/<= maxItems fail
+main/schemaadv/<= maxLength fail
+main/schemaadv/<= maxProperties fail
+main/schemaadv/<= minItems fail
+main/schemaadv/<= minLength fail
+main/schemaadv/<= minProperties fail
+main/schemaadv/<= multipleOf fail
+main/schemaadv/<= multipleOf pass
+main/schemaadv/<= nested subkey integer pass
+main/schemaadv/<= nested subkey minLength fail
+main/schemaadv/<= nested subkey minimum fail
+main/schemaadv/<= nested subkey pass
+main/schemaadv/<= no schema allows assignment
+main/schemaadv/<= no subschema allows assignment
+main/schemaadv/<= not fail
+main/schemaadv/<= not pass
+main/schemaadv/<= oneOf fail (matches none)
+main/schemaadv/<= oneOf pass (first)
+main/schemaadv/<= oneOf pass (second)
+main/schemaadv/<= pattern fail
+main/schemaadv/<= pattern pass
+main/schemaadv/<= properties count pass
+main/schemaadv/<= required fail
+main/schemaadv/<= required pass
+main/schemaadv/<= root integer fail
+main/schemaadv/<= root integer pass
+main/schemaadv/<= root string minLength fail
+main/schemaadv/<= root string pass
+main/schemaadv/<= string length pass
+main/schemaadv/<= subkey integer maximum fail
+main/schemaadv/<= subkey integer minimum fail
+main/schemaadv/<= subkey integer pass
+main/schemaadv/<= subkey string pass
+main/schemaadv/<= subkey type mismatch fail
+main/schemaadv/<= uniqueItems fail
+main/schemaadv/<= uniqueItems pass
+main/schemaadv/validate allOf fail
+main/schemaadv/validate allOf pass
+main/schemaadv/validate anyOf fail
+main/schemaadv/validate anyOf integer pass
+main/schemaadv/validate anyOf string pass
+main/schemaadv/validate enum fail
+main/schemaadv/validate enum pass
+main/schemaadv/validate nested person fail
+main/schemaadv/validate nested person pass
+main/schemaadv/validate nested person.age fail
+main/schemaadv/validate nested person.name pass
+main/schemaadv/validate nested person.name still pass
+main/schemaadv/validate nested root fail
+main/schemaadv/validate nested root pass
+main/schemaadv/validate not fail
+main/schemaadv/validate not pass
+main/schemaadv/validate oneOf fail
+main/schemaadv/validate oneOf pass
+main/schemaadv/validate pattern fail
+main/schemaadv/validate pattern pass
+main/schemaadv/validate root fail
+main/schemaadv/validate root pass
+main/schemaadv/validate subkey age fail
+main/schemaadv/validate subkey age pass
+main/schemaadv/validate subkey name pass
+main/schemaadv/validate subkey name still pass
+main/schemaadv/validate subkey no schema pass
+main/specfix/1x1x2 struct array keeps both elements
+main/specfix/ArrayChunks longer than a sparse array's dims
+main/specfix/ArrayChunks longer than the array's dims
+main/specfix/ArrayShuffle by the element size
+main/specfix/ArrayShuffle with chunks
+main/specfix/BJData strings are UTF-8 and round trip
+main/specfix/SingletArray sparse decodes
+main/specfix/\uXXXX decoded in names, values and lists (escaped backslash kept)
+main/specfix/_ArraySize_ [1,3,2] keeps its leading 1
+main/specfix/_ArrayZipEndian_ big
+main/specfix/_MapData_ of mixed keys
+main/specfix/_MapData_ of names
+main/specfix/_MapData_ of numbers
+main/specfix/_TableData_ columns as a table
+main/specfix/_TableData_ records as a table
+main/specfix/_TableRecords_ as an annotated array
+main/specfix/a label codec only applied first
+main/specfix/a symmetric matrix round trip (lowersymm)
+main/specfix/a zero matrix without _ArrayData_
+main/specfix/band matrix of the spec
+main/specfix/base64 codec is Base64 once in JSON
+main/specfix/base64 payload encoded twice (accepted)
+main/specfix/compressed _EnumValue_ decodes
+main/specfix/compressed complex payload is all real parts, then all imaginary
+main/specfix/compressed logical stays logical
+main/specfix/compressed sparse and complex round trip (row-major payload)
+main/specfix/constant, null and raw tiles
+main/specfix/identity codec is Base64 once
+main/specfix/identity codec round trip
+main/specfix/jdatadecode text payloads without Base64
+main/specfix/jsave usemmap .jdt loads back
+main/specfix/jsave usemmap .pmat loads back
+main/specfix/loadbj [$B is bytes
+main/specfix/loadbj binary _ByteStream_
+main/specfix/loadbj complex64 is single
+main/specfix/loadbj empty counted object and array
+main/specfix/loadbj half-precision values
+main/specfix/loadbj keeps a list of [] as a cell
+main/specfix/loadbj mmap
+main/specfix/loadbj typed object
+main/specfix/loadbj/savebj unknown extension keeps its type id
+main/specfix/loadjson "+_Inf_"
+main/specfix/loadjson _ByteStream_
+main/specfix/loadjson int64 beyond 2^53
+main/specfix/loadjson mmap
+main/specfix/loadjson uint64 beyond 2^53
+main/specfix/lowersymm mirrors the lower triangle
+main/specfix/non-square lower matrix round trip
+main/specfix/non-square upper matrix
+main/specfix/raw flat tiles
+main/specfix/savebj _ByteStream_ as [$B
+main/specfix/savebj keeps a uint64 scalar beyond 2^63
+main/specfix/savebj keeps uint64 beyond 2^63 (marker M)
+main/specfix/savebj logical N-D array
+main/specfix/savebj logical vector
+main/specfix/savebj of an empty struct array keeps its name
+main/specfix/savejson prints int64 beyond 2^53 exactly
+main/specfix/savejson prints uint64 beyond 2^63 exactly
+main/specfix/several codecs: the list and Base64 once
+main/specfix/typed _TableCols_
+main/specfix/unwritten tile of the fill value
+main/specfix/uppersymm mirrors the upper triangle
+main/xarray
+main/xarray/3D cascade all three dims
+main/xarray/3D cascade two dims
+main/xarray/3D coord select dim1
+main/xarray/3D coord select dim2
+main/xarray/3D coord select dim3
+main/xarray/cascade in nested struct
+main/xarray/cascade multi then single
+main/xarray/cascade numeric coords
+main/xarray/cascade numeric multi then single
+main/xarray/cascade single then multi
+main/xarray/cascade x then y
+main/xarray/cascade y then x
+main/xarray/dims attribute in level 1
+main/xarray/dims without coords still works
+main/xarray/direct index with string coords
+main/xarray/getattr get one attr
+main/xarray/getattr list top attr key
+main/xarray/getattr return all attributes
+main/xarray/getattr returns coords struct
+main/xarray/loadjson with _ArrayLabel_
+main/xarray/numeric coord multi select x
+main/xarray/numeric coord multi select y
+main/xarray/numeric coord single select x
+main/xarray/numeric coord single select y
+main/xarray/other attribute in level 1
+main/xarray/savejson with _ArrayLabel_
+main/xarray/second level numeric coord
+main/xarray/second level string coord
+main/xarray/sibling coord select exp1
+main/xarray/sibling coord select exp2
+main/xarray/string coord multi select x
+main/xarray/string coord multi select y
+main/xarray/string coord single select x
+main/xarray/string coord single select y
+main/xarray/string coord slice x
+main/xarray/string coord slice y
+main/xarray/test attribute for second level on key a
+main/xarray/test attribute for second level on key b
+main/xarray/test attribute independence
+main/xarray/test attribute overwrite
+main/xarray/test multiple attributes different types
+main/xarray/test multiple attrs on same object
+main/xarray/test nested struct with sibling attributes
+main/xarray/test non-existent attribute returns empty
+main/xarray/test root level attributes
+main/xarray/test root level dims
+main/xarray/test third level nested attribute
+main/xarray/third level coord select i
+main/xarray/third level coord select j
+main/yaml
+main/yaml/2d array
+main/yaml/NaN
+main/yaml/a mapping as a key refused
+main/yaml/anchors, aliases and tags on keys
+main/yaml/block scalar key, compact list value
+main/yaml/boolean false
+main/yaml/boolean true
+main/yaml/cell array
+main/yaml/cell with empty
+main/yaml/char array
+main/yaml/column vector
+main/yaml/deeply nested struct
+main/yaml/empty array
+main/yaml/empty cell
+main/yaml/empty string
+main/yaml/empty struct nested
+main/yaml/escape backslash
+main/yaml/escape bell code
+main/yaml/escape carriage return
+main/yaml/escape hex
+main/yaml/escape newline
+main/yaml/escape null code
+main/yaml/escape quote
+main/yaml/escape tab
+main/yaml/escape unicode
+main/yaml/escape vtab code
+main/yaml/explicit keys
+main/yaml/geojson coords is cell
+main/yaml/geojson coords size
+main/yaml/geojson geom type
+main/yaml/geojson type
+main/yaml/inline 2d array
+main/yaml/inline number array
+main/yaml/load +.inf
+main/yaml/load anchor alias
+main/yaml/load apostrophe in flow
+main/yaml/load array of objects
+main/yaml/load block chomping
+main/yaml/load boolean False
+main/yaml/load boolean TRUE
+main/yaml/load boolean false
+main/yaml/load boolean no
+main/yaml/load boolean off
+main/yaml/load boolean on
+main/yaml/load boolean true
+main/yaml/load boolean yes
+main/yaml/load deeply nested
+main/yaml/load double quoted string
+main/yaml/load empty double quoted
+main/yaml/load empty inline array
+main/yaml/load empty inline object
+main/yaml/load empty single quoted
+main/yaml/load empty value
+main/yaml/load float
+main/yaml/load folded block
+main/yaml/load hash in quoted string
+main/yaml/load hex number
+main/yaml/load inline array
+main/yaml/load inline mixed array
+main/yaml/load inline object age
+main/yaml/load inline object name
+main/yaml/load inline string array
+main/yaml/load integer
+main/yaml/load list at key indentation
+main/yaml/load literal block
+main/yaml/load merge key
+main/yaml/load mixed list
+main/yaml/load multi-document
+main/yaml/load multi-line flow
+main/yaml/load multi-line plain
+main/yaml/load multi-line quoted
+main/yaml/load nan
+main/yaml/load negative inf
+main/yaml/load negative integer
+main/yaml/load nested inline array
+main/yaml/load nested object
+main/yaml/load not a number
+main/yaml/load null
+main/yaml/load numeric list
+main/yaml/load octal
+main/yaml/load positive inf
+main/yaml/load quoted key
+main/yaml/load root scalar
+main/yaml/load scientific
+main/yaml/load simple key-value
+main/yaml/load simple list
+main/yaml/load single quote escape
+main/yaml/load single quoted string
+main/yaml/load tags
+main/yaml/load tilde null
+main/yaml/load unquoted string
+main/yaml/load with comment
+main/yaml/load with full line comment
+main/yaml/logical array
+main/yaml/mixed cell array
+main/yaml/negative float
+main/yaml/negative infinity
+main/yaml/negative integer
+main/yaml/nested cell array
+main/yaml/nested seq is cell
+main/yaml/nested seq length
+main/yaml/nested seq polygon 1
+main/yaml/nested seq polygon 2
+main/yaml/nested struct
+main/yaml/positive infinity
+main/yaml/properties before a list
+main/yaml/roundtrip boolean
+main/yaml/roundtrip complex scalar
+main/yaml/roundtrip float
+main/yaml/roundtrip integer
+main/yaml/roundtrip matrix
+main/yaml/roundtrip nested struct
+main/yaml/roundtrip row vector
+main/yaml/roundtrip struct
+main/yaml/roundtrip struct with array
+main/yaml/row vector
+main/yaml/scientific notation
+main/yaml/simple string
+main/yaml/simple struct
+main/yaml/single element array
+main/yaml/single float
+main/yaml/single integer
+main/yaml/small scientific
+main/yaml/string looks like bool
+main/yaml/string looks like null
+main/yaml/string looks like number
+main/yaml/string with at sign
+main/yaml/string with braces
+main/yaml/string with brackets
+main/yaml/string with colon
+main/yaml/string with dash
+main/yaml/string with hash
+main/yaml/string with newline
+main/yaml/string with quotes
+main/yaml/string with spaces
+main/yaml/struct array
+main/yaml/struct with array value
+main/yaml/struct with cell value
+main/yaml/tab after a block scalar's indentation
+main/yaml/zero
+main/yamledge/deep array length
+main/yamledge/extra spaces after colon
+main/yamledge/leading spaces
+main/yamledge/quoted key has field
+main/yamledge/quoted key value
+main/yamledge/trailing spaces
+main/yamlopt
+main/yamlopt/fast array parser match
+main/yamlopt/float format option
+main/yamlopt/indent option
+main/yamlopt/int format option
+main/yamlopt/save multi-document
+main/yamlopt/simplify cell off
+main/yamlopt/simplify cell option
+nifti/affine
+nifti/affine/affine from the qform
+nifti/affine/neither: diag(pixdim)
+nifti/affine/niiaffine on a raw header
+nifti/affine/qform, 180 degrees about x
+nifti/affine/sform wins over the qform
+nifti/affine/signed short read as int16
+nifti/analyze
+nifti/analyze/header from .img.gz
+nifti/analyze/read from .hdr
+nifti/analyze/read from .img
+nifti/analyze/read from .img.gz
+nifti/bigendian/big-endian double be.nii data
+nifti/bigendian/big-endian double be.nii endian
+nifti/bigendian/big-endian double be.nii extension
+nifti/bigendian/big-endian double be.nii.gz data
+nifti/bigendian/big-endian double be.nii.gz endian
+nifti/bigendian/big-endian double be.nii.gz extension
+nifti/bigendian/big-endian int16 be.nii data
+nifti/bigendian/big-endian int16 be.nii endian
+nifti/bigendian/big-endian int16 be.nii extension
+nifti/bigendian/big-endian int16 be.nii.gz data
+nifti/bigendian/big-endian int16 be.nii.gz endian
+nifti/bigendian/big-endian int16 be.nii.gz extension
+nifti/bigendian/big-endian int32 be.nii data
+nifti/bigendian/big-endian int32 be.nii endian
+nifti/bigendian/big-endian int32 be.nii extension
+nifti/bigendian/big-endian int32 be.nii.gz data
+nifti/bigendian/big-endian int32 be.nii.gz endian
+nifti/bigendian/big-endian int32 be.nii.gz extension
+nifti/bigendian/big-endian single be.nii data
+nifti/bigendian/big-endian single be.nii endian
+nifti/bigendian/big-endian single be.nii extension
+nifti/bigendian/big-endian single be.nii.gz data
+nifti/bigendian/big-endian single be.nii.gz endian
+nifti/bigendian/big-endian single be.nii.gz extension
+nifti/bigendian/big-endian uint16 be.nii data
+nifti/bigendian/big-endian uint16 be.nii endian
+nifti/bigendian/big-endian uint16 be.nii extension
+nifti/bigendian/big-endian uint16 be.nii.gz data
+nifti/bigendian/big-endian uint16 be.nii.gz endian
+nifti/bigendian/big-endian uint16 be.nii.gz extension
+nifti/create
+nifti/create/nifti1 datatype single
+nifti/create/nifti1 dim
+nifti/create/nifti1 header is 348+4 bytes
+nifti/create/nifti1 sizeof_hdr
+nifti/create/nifti1 srow
+nifti/create/nifti2 datatype int32
+nifti/create/nifti2 dim
+nifti/create/nifti2 header is 540+4 bytes
+nifti/create/nifti2 magic
+nifti/create/nifti2 pixdim double
+nifti/create/nifti2 sizeof_hdr
+nifti/extension
+nifti/extension/data after extension: le.nii
+nifti/extension/data after extension: le.nii.gz
+nifti/extension/extension bytes: le.nii
+nifti/extension/extension bytes: le.nii.gz
+nifti/extension/extension parsed: le.nii
+nifti/extension/extension parsed: le.nii.gz
+nifti/extension/extension type/size: le.nii
+nifti/extension/extension type/size: le.nii.gz
+nifti/extension/nifti2 .nii.gz
+nifti/extension/savenifti extension flag and vox_offset
+nifti/extension/savenifti extension read back
+nifti/extension/truncated header is an error
+nifti/extension/truncated payload is an error
+nifti/extension/zero esize does not hang
+nifti/header
+nifti/header/4D float on a uint8 header
+nifti/header/DataType follows the data
+nifti/header/affine read back
+nifti/header/all voxel sizes, qfac +1
+nifti/header/data read back
+nifti/header/extension flag set
+nifti/header/extension read back
+nifti/header/jnifticreate DataType
+nifti/header/jnifticreate written and read
+nifti/header/magic n+1
+nifti/header/no extension
+nifti/header/stale vox_offset not copied
+nifti/header/vox_offset past the extension
+nifti/header/voxel sizes kept
+nifti/jnii2nii
+nifti/jnii2nii/NIIFormat ni2 writes nifti-2
+nifti/jnii2nii/jnifticreate Description
+nifti/jnii2nii/jnifticreate Dim
+nifti/jnii2nii/jnifticreate double BitDepth
+nifti/jnii2nii/jnii2nii data
+nifti/jnii2nii/jnii2nii extension
+nifti/jnii2nii/jnii2nii from a .jnii file
+nifti/jnii2nii/jnii2nii returns a nii struct
+nifti/jnii2nii/savejnifti/loadjnifti .bnii
+nifti/jnii2nii/savejnifti/loadjnifti .jnii
+nifti/order
+nifti/order/column-major payload [11 13]
+nifti/order/column-major payload [2 3 4]
+nifti/order/column-major payload [2 7 3]
+nifti/order/column-major payload [3 4 5 6]
+nifti/order/column-major payload [3 4 5]
+nifti/order/x is the fastest axis
+nifti/readers
+nifti/readers/loadjnifti .nii
+nifti/readers/loadjnifti .nii.gz
+nifti/readers/loadjnifti rejects a .txt file
+nifti/readers/loadnifti .nii
+nifti/readers/loadnifti .nii.gz
+nifti/readers/nii format .nii
+nifti/readers/nii format .nii.gz
+nifti/readers/nii2jnii .nii
+nifti/readers/nii2jnii .nii.gz
+nifti/readers/nii2jnii rejects a .txt file
+nifti/readers/nii2jnii rejects an empty file
+nifti/readers/niiheader .nii
+nifti/readers/niiheader .nii.gz
+nifti/roundtrip
+nifti/roundtrip/double [11 13] .nii
+nifti/roundtrip/double [11 13] .nii.gz
+nifti/roundtrip/double [2 3 4] .nii
+nifti/roundtrip/double [2 3 4] .nii.gz
+nifti/roundtrip/double [5 6 7 8] .nii
+nifti/roundtrip/double [5 6 7 8] .nii.gz
+nifti/roundtrip/int16 [11 13] .nii
+nifti/roundtrip/int16 [11 13] .nii.gz
+nifti/roundtrip/int16 [2 3 4] .nii
+nifti/roundtrip/int16 [2 3 4] .nii.gz
+nifti/roundtrip/int16 [5 6 7 8] .nii
+nifti/roundtrip/int16 [5 6 7 8] .nii.gz
+nifti/roundtrip/int32 [11 13] .nii
+nifti/roundtrip/int32 [11 13] .nii.gz
+nifti/roundtrip/int32 [2 3 4] .nii
+nifti/roundtrip/int32 [2 3 4] .nii.gz
+nifti/roundtrip/int32 [5 6 7 8] .nii
+nifti/roundtrip/int32 [5 6 7 8] .nii.gz
+nifti/roundtrip/int64 [11 13] .nii
+nifti/roundtrip/int64 [11 13] .nii.gz
+nifti/roundtrip/int64 [2 3 4] .nii
+nifti/roundtrip/int64 [2 3 4] .nii.gz
+nifti/roundtrip/int64 [5 6 7 8] .nii
+nifti/roundtrip/int64 [5 6 7 8] .nii.gz
+nifti/roundtrip/int8 [11 13] .nii
+nifti/roundtrip/int8 [11 13] .nii.gz
+nifti/roundtrip/int8 [2 3 4] .nii
+nifti/roundtrip/int8 [2 3 4] .nii.gz
+nifti/roundtrip/int8 [5 6 7 8] .nii
+nifti/roundtrip/int8 [5 6 7 8] .nii.gz
+nifti/roundtrip/nifti2 round trip
+nifti/roundtrip/single [11 13] .nii
+nifti/roundtrip/single [11 13] .nii.gz
+nifti/roundtrip/single [2 3 4] .nii
+nifti/roundtrip/single [2 3 4] .nii.gz
+nifti/roundtrip/single [5 6 7 8] .nii
+nifti/roundtrip/single [5 6 7 8] .nii.gz
+nifti/roundtrip/uint16 [11 13] .nii
+nifti/roundtrip/uint16 [11 13] .nii.gz
+nifti/roundtrip/uint16 [2 3 4] .nii
+nifti/roundtrip/uint16 [2 3 4] .nii.gz
+nifti/roundtrip/uint16 [5 6 7 8] .nii
+nifti/roundtrip/uint16 [5 6 7 8] .nii.gz
+nifti/roundtrip/uint32 [11 13] .nii
+nifti/roundtrip/uint32 [11 13] .nii.gz
+nifti/roundtrip/uint32 [2 3 4] .nii
+nifti/roundtrip/uint32 [2 3 4] .nii.gz
+nifti/roundtrip/uint32 [5 6 7 8] .nii
+nifti/roundtrip/uint32 [5 6 7 8] .nii.gz
+nifti/roundtrip/uint64 [11 13] .nii
+nifti/roundtrip/uint64 [11 13] .nii.gz
+nifti/roundtrip/uint64 [2 3 4] .nii
+nifti/roundtrip/uint64 [2 3 4] .nii.gz
+nifti/roundtrip/uint64 [5 6 7 8] .nii
+nifti/roundtrip/uint64 [5 6 7 8] .nii.gz
+nifti/roundtrip/uint8 [11 13] .nii
+nifti/roundtrip/uint8 [11 13] .nii.gz
+nifti/roundtrip/uint8 [2 3 4] .nii
+nifti/roundtrip/uint8 [2 3 4] .nii.gz
+nifti/roundtrip/uint8 [5 6 7 8] .nii
+nifti/roundtrip/uint8 [5 6 7 8] .nii.gz
+nifti/scale
+nifti/scale/header follows: DataType
+nifti/scale/header follows: slope 1, intercept 0
+nifti/scale/loadnifti(file, 'ApplyScale', 1)
+nifti/scale/nii format scaled
+nifti/scale/scaled int16 is single
+nifti/scale/scaled int32 is double
+nifti/scale/scaled result written and read
+nifti/scale/scaled values
+nifti/scale/slope 0: no scaling
+nifti/scale/stored values by default
+units/bidstsv
+units/bidstsv/a .tsv.gz file
+units/bidstsv/an empty file
+units/bidstsv/another delimiter
+units/bidstsv/columns
+units/bidstsv/mixed column (n/a)
+units/bidstsv/numeric column
+units/bidstsv/text column
+units/bjdata
+units/bjdata/SoA 1 col through the general parser
+units/bjdata/SoA 1 row through the general parser
+units/bjdata/SoA 2 col through the general parser
+units/bjdata/SoA 2 row through the general parser
+units/bjdata/SoA 3 col through the general parser
+units/bjdata/SoA 3 row through the general parser
+units/bjdata/SoA 4 col through the general parser
+units/bjdata/SoA 4 row through the general parser
+units/bjdata/SoA 5 col through the general parser
+units/bjdata/SoA 5 row through the general parser
+units/bjdata/SoA 6 col through the general parser
+units/bjdata/SoA 6 row through the general parser
+units/bjdata/SoA 7 col through the general parser
+units/bjdata/SoA 7 row through the general parser
+units/bjdata/SoA col UseMap
+units/bjdata/SoA col with an mmap
+units/bjdata/SoA col with string columns
+units/bjdata/SoA of 300 records
+units/bjdata/SoA of a 2x3 struct array
+units/bjdata/SoA of no records
+units/bjdata/SoA row UseMap
+units/bjdata/SoA row with an mmap
+units/bjdata/SoA row with string columns
+units/bjdata/loadbj MmapOnly with MMapExclude
+units/bjdata/loadbj MmapOnly with MMapInclude
+units/bjdata/loadbj ObjectID 2
+units/bjdata/loadbj a JData annotation in a cell
+units/bjdata/loadbj a JData annotation in an object of arrays
+units/bjdata/loadbj a bad root marker
+units/bjdata/loadbj a bracketed typed array (no count)
+units/bjdata/loadbj a byte stream (H)
+units/bjdata/loadbj a file URL
+units/bjdata/loadbj a half float
+units/bjdata/loadbj a key-value object with a long name
+units/bjdata/loadbj a malformed SoA ([${ is a row-major struct array)
+units/bjdata/loadbj a name length as int16
+units/bjdata/loadbj a name length as int32
+units/bjdata/loadbj a sized array
+units/bjdata/loadbj a string length as int32
+units/bjdata/loadbj a string length as uint16
+units/bjdata/loadbj a truncated name
+units/bjdata/loadbj a truncated string
+units/bjdata/loadbj a truncated typed array
+units/bjdata/loadbj a typed object
+units/bjdata/loadbj an ND size with embedding
+units/bjdata/loadbj an ND typed array
+units/bjdata/loadbj an empty key
+units/bjdata/loadbj an empty number
+units/bjdata/loadbj deep nesting
+units/bjdata/loadbj duplicate keys
+units/bjdata/loadbj general parser on the hand-built inputs
+units/bjdata/loadbj high-precision number
+units/bjdata/loadbj many roots
+units/bjdata/loadbj no-ops
+units/bjdata/loadbj two roots
+units/bjdata/loadbj typed array of T
+units/bjdata/loadbj typed array of an unknown type
+units/bjdata/loadbj typed array of chars
+units/bjdata/loadbj typed array of strings
+units/bjdata/loadbj uint64 beyond 2^53
+units/bjdata/loadjson a file URL
+units/bjdata/loadjson a mixed array (JSON-Mmap)
+units/bjdata/loadjson no eval of a bare name in an array
+units/bjdata/loadjson no eval of a name after a quote (JSON-Mmap)
+units/bjdata/loadjson no eval of a name after a quote in a string
+units/codecs/base64 char NO_ZMAT=0: bytes round trip
+units/codecs/base64 double NO_ZMAT=0: bytes round trip
+units/codecs/base64 int16 NO_ZMAT=0: bytes round trip
+units/codecs/base64 logical NO_ZMAT=0: bytes round trip
+units/codecs/base64 single NO_ZMAT=0: bytes round trip
+units/codecs/base64 uint8 NO_ZMAT=0: bytes round trip
+units/codecs/gzip char NO_ZMAT=0: bytes round trip
+units/codecs/gzip char NO_ZMAT=0: round trip with info
+units/codecs/gzip char NO_ZMAT=1: bytes round trip
+units/codecs/gzip char NO_ZMAT=1: round trip with info
+units/codecs/gzip double NO_ZMAT=0: bytes round trip
+units/codecs/gzip double NO_ZMAT=0: round trip with info
+units/codecs/gzip double NO_ZMAT=1: bytes round trip
+units/codecs/gzip double NO_ZMAT=1: round trip with info
+units/codecs/gzip int16 NO_ZMAT=0: bytes round trip
+units/codecs/gzip int16 NO_ZMAT=0: round trip with info
+units/codecs/gzip int16 NO_ZMAT=1: bytes round trip
+units/codecs/gzip int16 NO_ZMAT=1: round trip with info
+units/codecs/gzip logical NO_ZMAT=0: bytes round trip
+units/codecs/gzip logical NO_ZMAT=0: round trip with info
+units/codecs/gzip logical NO_ZMAT=1: bytes round trip
+units/codecs/gzip logical NO_ZMAT=1: round trip with info
+units/codecs/gzip single NO_ZMAT=0: bytes round trip
+units/codecs/gzip single NO_ZMAT=0: round trip with info
+units/codecs/gzip single NO_ZMAT=1: bytes round trip
+units/codecs/gzip single NO_ZMAT=1: round trip with info
+units/codecs/gzip uint8 NO_ZMAT=0: bytes round trip
+units/codecs/gzip uint8 NO_ZMAT=0: round trip with info
+units/codecs/gzip uint8 NO_ZMAT=1: bytes round trip
+units/codecs/gzip uint8 NO_ZMAT=1: round trip with info
+units/codecs/zlib char NO_ZMAT=0: bytes round trip
+units/codecs/zlib char NO_ZMAT=0: round trip with info
+units/codecs/zlib char NO_ZMAT=1: bytes round trip
+units/codecs/zlib char NO_ZMAT=1: round trip with info
+units/codecs/zlib double NO_ZMAT=0: bytes round trip
+units/codecs/zlib double NO_ZMAT=0: round trip with info
+units/codecs/zlib double NO_ZMAT=1: bytes round trip
+units/codecs/zlib double NO_ZMAT=1: round trip with info
+units/codecs/zlib int16 NO_ZMAT=0: bytes round trip
+units/codecs/zlib int16 NO_ZMAT=0: round trip with info
+units/codecs/zlib int16 NO_ZMAT=1: bytes round trip
+units/codecs/zlib int16 NO_ZMAT=1: round trip with info
+units/codecs/zlib logical NO_ZMAT=0: bytes round trip
+units/codecs/zlib logical NO_ZMAT=0: round trip with info
+units/codecs/zlib logical NO_ZMAT=1: bytes round trip
+units/codecs/zlib logical NO_ZMAT=1: round trip with info
+units/codecs/zlib single NO_ZMAT=0: bytes round trip
+units/codecs/zlib single NO_ZMAT=0: round trip with info
+units/codecs/zlib single NO_ZMAT=1: bytes round trip
+units/codecs/zlib single NO_ZMAT=1: round trip with info
+units/codecs/zlib uint8 NO_ZMAT=0: bytes round trip
+units/codecs/zlib uint8 NO_ZMAT=0: round trip with info
+units/codecs/zlib uint8 NO_ZMAT=1: bytes round trip
+units/codecs/zlib uint8 NO_ZMAT=1: round trip with info
+units/fuzz
+units/fuzz/bjdata, SoA: 300 mutated documents parsed or rejected
+units/fuzz/bjdata, big-endian: 300 mutated documents parsed or rejected
+units/fuzz/bjdata, compressed: 300 mutated documents parsed or rejected
+units/fuzz/bjdata: 300 mutated documents parsed or rejected
+units/fuzz/json, FastArrayParser 0: 300 mutated documents parsed or rejected
+units/fuzz/json, SimplifyCell 0: 300 mutated documents parsed or rejected
+units/fuzz/json, UseMap: 300 mutated documents parsed or rejected
+units/fuzz/json, compressed: 300 mutated documents parsed or rejected
+units/fuzz/json-indented: 300 mutated documents parsed or rejected
+units/fuzz/json: 300 mutated documents parsed or rejected
+units/fuzz/msgpack: 300 mutated documents parsed or rejected
+units/fuzz/random values through every saver: 480 of 480 round trips
+units/fuzz/yaml, features: 300 mutated documents parsed or rejected
+units/fuzz/yaml2json, features: 300 mutated documents parsed or rejected
+units/fuzz/yaml2json: 300 mutated documents parsed or rejected
+units/fuzz/yaml: 300 mutated documents parsed or rejected
+units/gaps/Compression as a one-codec list
+units/gaps/Debug: MessagePack floats as text
+units/gaps/Debug: a float scalar as text
+units/gaps/Debug: floats as text
+units/gaps/ForceRootName on an unnamed struct
+units/gaps/Raw: the text, an empty mmap
+units/gaps/SoA (row) with a nested struct
+units/gaps/SoA (row) with an empty column
+units/gaps/SoA uint64 column
+units/gaps/SoA with a memory map
+units/gaps/SoA with a nested struct, char and empty columns
+units/gaps/SoA with an empty column
+units/gaps/a bytes jdict in a struct: an extension
+units/gaps/a complex sparse row
+units/gaps/a data link to a payload path
+units/gaps/a jdict of another kind: its data
+units/gaps/a kind that cannot format the data
+units/gaps/a list of single floats
+units/gaps/a long key and a JData member
+units/gaps/a long key in a counted object: a map
+units/gaps/a uint64 beyond int64
+units/gaps/an empty key
+units/gaps/an empty object array
+units/gaps/an object array
+units/gaps/an unknown extension, no payload
+units/gaps/an unreadable file errors
+units/gaps/array items of different kinds
+units/gaps/attr2schema skips array paths
+units/gaps/attr2schema: a root value
+units/gaps/attribute through a () key
+units/gaps/attribute through a JSONPath key
+units/gaps/attribute through an index
+units/gaps/blank text: empty
+units/gaps/builtin JSON, a bad URL
+units/gaps/bytes as the input
+units/gaps/compressed array, SimplifyCell 0
+units/gaps/coords by a list of numbers
+units/gaps/coords in a string array
+units/gaps/dimension assignment, two levels down
+units/gaps/display with a kind
+units/gaps/display with schema properties
+units/gaps/extension 1, endian 0
+units/gaps/extension 1, endian 1
+units/gaps/extension 2, endian 0
+units/gaps/extension 2, endian 1
+units/gaps/extension 3, endian 0
+units/gaps/extension 3, endian 1
+units/gaps/extension 4, endian 0
+units/gaps/extension 4, endian 1
+units/gaps/extension 5, endian 0
+units/gaps/extension 5, endian 1
+units/gaps/extension 6, endian 0
+units/gaps/extension 6, endian 1
+units/gaps/extension 7, endian 0
+units/gaps/extension 7, endian 1
+units/gaps/extension 8, endian 0
+units/gaps/extension 8, endian 1
+units/gaps/extension 9, endian 0
+units/gaps/extension 9, endian 1
+units/gaps/general parser: \u and a surrogate pair
+units/gaps/general parser: an unpaired high surrogate
+units/gaps/general parser: escaped _Inf_/_NaN_
+units/gaps/generate: a property schema of true
+units/gaps/generate: minDims as a cell
+units/gaps/generate: required fields without properties
+units/gaps/getsubschema through a $ref (UseMap 0)
+units/gaps/getsubschema through a $ref (UseMap 1)
+units/gaps/getsubschema through a list of items (UseMap 0)
+units/gaps/getsubschema through a list of items (UseMap 1)
+units/gaps/getsubschema through items (UseMap 0)
+units/gaps/getsubschema through items (UseMap 1)
+units/gaps/getsubschema: a bad $ref (UseMap 0)
+units/gaps/getsubschema: a bad $ref (UseMap 1)
+units/gaps/getsubschema: an index into a non-array (UseMap 0)
+units/gaps/getsubschema: an index into a non-array (UseMap 1)
+units/gaps/getsubschema: below a leaf (UseMap 0)
+units/gaps/getsubschema: below a leaf (UseMap 1)
+units/gaps/getsubschema: no such property (UseMap 0)
+units/gaps/getsubschema: no such property (UseMap 1)
+units/gaps/jdatadecode (not recursive) a 1x1 circulant
+units/gaps/jdatadecode (not recursive) a complex shape, flattened [re, im]
+units/gaps/jdatadecode (not recursive) a directed graph from a matrix with names
+units/gaps/jdatadecode (not recursive) a map as pairs of a cell and a list
+units/gaps/jdatadecode (not recursive) a shape name in a list
+units/gaps/jdatadecode (not recursive) a shape with a float64 alias
+units/gaps/jdatadecode (not recursive) a table as columns
+units/gaps/jdatadecode (not recursive) a table as columns, odd names
+units/gaps/jdatadecode (not recursive) a table index and sort order
+units/gaps/jdatadecode (not recursive) an annotated _ArrayShape_
+units/gaps/jdatadecode (not recursive) an annotated _ArraySize_ and _ArrayData_
+units/gaps/jdatadecode (not recursive) an annotated _ArrayZipSize_
+units/gaps/jdatadecode (not recursive) an annotated sparse _ArraySize_
+units/gaps/jdatadecode (not recursive) an enum, ordered
+units/gaps/jdatadecode (not recursive) an undirected graph with node data
+units/gaps/jdatadecode (not recursive) float32 alias
+units/gaps/jdatadecode (not recursive) float32 alias, compressed
+units/gaps/jdatadecode (not recursive) float64 alias
+units/gaps/jdatadecode (not recursive) float64 alias, compressed
+units/gaps/jdatadecode (not recursive) map pairs as a two-column list
+units/gaps/jdatadecode (not recursive) map pairs of numbers
+units/gaps/jdatadecode (not recursive) table column types
+units/gaps/jdatadecode (not recursive) table columns
+units/gaps/jdatadecode (not recursive) table columns as one record, numeric names
+units/gaps/jdatadecode (raw) a 1x1 circulant
+units/gaps/jdatadecode (raw) a complex shape, flattened [re, im]
+units/gaps/jdatadecode (raw) a directed graph from a matrix with names
+units/gaps/jdatadecode (raw) a map as pairs of a cell and a list
+units/gaps/jdatadecode (raw) a shape name in a list
+units/gaps/jdatadecode (raw) a shape with a float64 alias
+units/gaps/jdatadecode (raw) a table as columns
+units/gaps/jdatadecode (raw) a table as columns, odd names
+units/gaps/jdatadecode (raw) a table index and sort order
+units/gaps/jdatadecode (raw) an annotated _ArrayShape_
+units/gaps/jdatadecode (raw) an annotated _ArraySize_ and _ArrayData_
+units/gaps/jdatadecode (raw) an annotated _ArrayZipSize_
+units/gaps/jdatadecode (raw) an annotated sparse _ArraySize_
+units/gaps/jdatadecode (raw) an enum, ordered
+units/gaps/jdatadecode (raw) an undirected graph with node data
+units/gaps/jdatadecode (raw) float32 alias
+units/gaps/jdatadecode (raw) float32 alias, compressed
+units/gaps/jdatadecode (raw) float64 alias
+units/gaps/jdatadecode (raw) float64 alias, compressed
+units/gaps/jdatadecode (raw) map pairs as a two-column list
+units/gaps/jdatadecode (raw) map pairs of numbers
+units/gaps/jdatadecode (raw) table column types
+units/gaps/jdatadecode (raw) table columns
+units/gaps/jdatadecode (raw) table columns as one record, numeric names
+units/gaps/jdatadecode a 1x1 circulant
+units/gaps/jdatadecode a complex shape, flattened [re, im]
+units/gaps/jdatadecode a directed graph from a matrix with names
+units/gaps/jdatadecode a map as pairs of a cell and a list
+units/gaps/jdatadecode a shape name in a list
+units/gaps/jdatadecode a shape with a float64 alias
+units/gaps/jdatadecode a table as columns
+units/gaps/jdatadecode a table as columns, odd names
+units/gaps/jdatadecode a table index and sort order
+units/gaps/jdatadecode an annotated _ArrayShape_
+units/gaps/jdatadecode an annotated _ArraySize_ and _ArrayData_
+units/gaps/jdatadecode an annotated _ArrayZipSize_
+units/gaps/jdatadecode an annotated sparse _ArraySize_
+units/gaps/jdatadecode an enum, ordered
+units/gaps/jdatadecode an undirected graph with node data
+units/gaps/jdatadecode float32 alias
+units/gaps/jdatadecode float32 alias, compressed
+units/gaps/jdatadecode float64 alias
+units/gaps/jdatadecode float64 alias, compressed
+units/gaps/jdatadecode map pairs as a two-column list
+units/gaps/jdatadecode map pairs of numbers
+units/gaps/jdatadecode table column types
+units/gaps/jdatadecode table columns
+units/gaps/jdatadecode table columns as one record, numeric names
+units/gaps/jdatadecode, not recursive
+units/gaps/jdatadecode, sizes as cells
+units/gaps/jdataencode a codec name as a string
+units/gaps/jdataencode a jdict with a schema, version 4
+units/gaps/jdataencode a jdict with attributes: empty, text, numbers
+units/gaps/jdataencode automatic chunks with a short dimension
+units/gaps/jdreplace of one document
+units/gaps/jdreplace without records
+units/gaps/jsonpath $k with more digits
+units/gaps/jsonpath $k: a struct array element, then a member
+units/gaps/jsonpath $k: the k-th root of a numeric array
+units/gaps/jsonpath an encoded key in a map
+units/gaps/jsonpath assigns into a map
+units/gaps/kind date: .v(1) = value, an invalid one
+units/gaps/kind date: .v(1) = value, checked
+units/gaps/kind date: a valid assignment
+units/gaps/kind date: an invalid month
+units/gaps/membercall_ attr2schema
+units/gaps/membercall_ fieldnames
+units/gaps/membercall_ fromjson
+units/gaps/membercall_ getschema
+units/gaps/membercall_ isKey
+units/gaps/membercall_ isfield
+units/gaps/membercall_ keys
+units/gaps/membercall_ len
+units/gaps/membercall_ rmfield
+units/gaps/membercall_ setattr/getattr
+units/gaps/membercall_ size
+units/gaps/membercall_ tobuffer/frombuffer
+units/gaps/membercall_ tojson
+units/gaps/membercall_ v
+units/gaps/membercall_ validate
+units/gaps/mismatched brackets, fast parser
+units/gaps/msgpack NestArray value 1
+units/gaps/msgpack NestArray value 10
+units/gaps/msgpack NestArray value 2
+units/gaps/msgpack NestArray value 3
+units/gaps/msgpack NestArray value 4
+units/gaps/msgpack NestArray value 5
+units/gaps/msgpack NestArray value 6
+units/gaps/msgpack NestArray value 7
+units/gaps/msgpack NestArray value 8
+units/gaps/msgpack NestArray value 9
+units/gaps/msgpack a false key
+units/gaps/msgpack a sparse logical scalar
+units/gaps/msgpack a sparse scalar
+units/gaps/msgpack an annotated logical array
+units/gaps/msgpack an annotation with a wrong size: as a struct
+units/gaps/msgpack an empty list in a list
+units/gaps/msgpack an empty map in a map
+units/gaps/msgpack an empty map in a map, UseMap
+units/gaps/msgpack an unknown marker
+units/gaps/msgpack non-ASCII text
+units/gaps/nested lists of strings with empties
+units/gaps/nested mixed lists with empties
+units/gaps/no-op markers before items, mmap
+units/gaps/root key _abc_
+units/gaps/savebj PreEncode 0: a big uint64
+units/gaps/savebj PreEncode 0: a complex sparse row
+units/gaps/savebj PreEncode 0: a map with numeric keys
+units/gaps/savebj PreEncode 0: a one-codec list
+units/gaps/savebj PreEncode 0: an object array
+units/gaps/savebj PreEncode 0: complex struct array round trip
+units/gaps/savebj PreEncode 0: struct array with a 1-D array field mismatch
+units/gaps/savebj PreEncode 0: struct array, complex arrays
+units/gaps/savebj PreEncode 0: struct array, mixed classes
+units/gaps/savebj PreEncode 0: table: cell of numbers
+units/gaps/savebj PreEncode 0: table: complex column
+units/gaps/savebj PreEncode 0: table: double matrix column
+units/gaps/savebj PreEncode 0: table: int64 matrix column
+units/gaps/savebj PreEncode 0: table: logical matrix column
+units/gaps/savebj PreEncode 0: table: one row
+units/gaps/savebj PreEncode 0: table: string column
+units/gaps/savebj PreEncode 0: uint64 in a SoA column
+units/gaps/savejson a \u in a string kept
+units/gaps/savejson a complex sparse row
+units/gaps/savejson a named struct array, compact
+units/gaps/savejson a one-item cell, SingletCell 0
+units/gaps/savejson a table, FormatVersion 1.9
+units/gaps/savejson an empty map, no name
+units/gaps/savejson base64 as the codec
+units/gaps/savejson big uint64
+units/gaps/savejson builtin JSON fails: the fallback
+units/gaps/savejson builtin JSON, a scalar
+units/gaps/savejson builtin JSON, a string
+units/gaps/savejson labelac after zlib
+units/gaps/savejson nested one-item cells, SingletCell 0
+units/gaps/savejson struct array, sparse scalars
+units/gaps/savejson structs in a cell, SingletArray
+units/gaps/savejson structs in a cell, encoded names
+units/gaps/savejson two codecs
+units/gaps/savejson whitespaces given
+units/gaps/saveyaml a format with %%
+units/gaps/saveyaml a format with %%, unnamed
+units/gaps/saveyaml a format with %%, unnamed matrix
+units/gaps/saveyaml a format with %%, unnamed one column
+units/gaps/saveyaml a one-element vector, SingletArray
+units/gaps/saveyaml an empty object array
+units/gaps/saveyaml an empty struct, no name
+units/gaps/saveyaml complex numbers in a list
+units/gaps/saveyaml multi-line items in a list
+units/gaps/saveyaml struct array fields: a function
+units/gaps/saveyaml struct array fields: blank, empty strings
+units/gaps/saveyaml struct array fields: empty struct, cell, number
+units/gaps/schema-checked .v(index) on a cell
+units/gaps/schema-checked assignment by number
+units/gaps/schema-checked assignment, wrong type
+units/gaps/schema-checked indexed path
+units/gaps/string list with escapes
+units/gaps/struct array that is no SoA 1
+units/gaps/struct array that is no SoA 2
+units/gaps/struct array that is no SoA 3
+units/gaps/struct array that is no SoA 4
+units/gaps/struct items of different value types
+units/gaps/struct items, SimplifyCellArray 0
+units/gaps/table layout 1
+units/gaps/table layout 2
+units/gaps/table layout 3
+units/gaps/table layout 4
+units/gaps/table layout 5
+units/gaps/table layout 6
+units/gaps/table layout 7
+units/gaps/table records in JSON: a row of numbers, then a mixed row
+units/gaps/table records: a row of numbers, then a mixed row
+units/gaps/truncated array, general parser
+units/gaps/truncated object, general parser
+units/gaps/typed object {$U#
+units/gaps/typed object {$l#
+units/gaps/validate: a boolean is no string
+units/gaps/validate: a list is no string
+units/gaps/validate: a one-length minDims on a matrix
+units/gaps/validate: an external $ref is skipped
+units/gaps/validate: an unknown type
+units/gaps/validate: items of true
+units/gaps/validate: items with a string keyword on numbers
+units/gaps/validate: minDims as a cell
+units/gaps/yaml Raw, with a map output
+units/gaps/yaml a complex key on the next lines (0)
+units/gaps/yaml a complex key on the next lines (1)
+units/gaps/yaml a key, its value below (0)
+units/gaps/yaml a key, its value below (1)
+units/gaps/yaml a list at the key's indentation (0)
+units/gaps/yaml a list at the key's indentation (1)
+units/gaps/yaml a tag alone, a list below (0)
+units/gaps/yaml a tag alone, a list below (1)
+units/gaps/yaml a tag alone, nothing below (0)
+units/gaps/yaml a tag alone, nothing below (1)
+units/gaps/yaml an anchor alone in a list item (0)
+units/gaps/yaml an anchor alone in a list item (1)
+units/gaps/yaml block scalar: blank lines with spaces (0)
+units/gaps/yaml block scalar: blank lines with spaces (1)
+units/gaps/yaml block scalar: tab indentation (0)
+units/gaps/yaml block scalar: tab indentation (1)
+units/gaps/yaml explicit null key (0)
+units/gaps/yaml explicit null key (1)
+units/gaps/yaml explicit scalar keys (0)
+units/gaps/yaml explicit scalar keys (1)
+units/gaps/yaml flow over lines with a comment (0)
+units/gaps/yaml flow over lines with a comment (1)
+units/gaps/yaml flow: a bare tag, an anchor at the end (0)
+units/gaps/yaml flow: a bare tag, an anchor at the end (1)
+units/gaps/yaml leading blank lines in a document (0)
+units/gaps/yaml leading blank lines in a document (1)
+units/gaps/yaml plain scalar over lines, trailing blanks (0)
+units/gaps/yaml plain scalar over lines, trailing blanks (1)
+units/gaps/yaml property line before a mapping (0)
+units/gaps/yaml property line before a mapping (1)
+units/gaps/yaml quotes and comments (0)
+units/gaps/yaml quotes and comments (1)
+units/gaps/yaml unexpected indentation (0)
+units/gaps/yaml unexpected indentation (1)
+units/gaps/yaml2json a key with no value at the end
+units/gaps/yaml2json a list item: a deeper line after a value
+units/gaps/yaml2json a list item: a list at the content indentation
+units/gaps/yaml2json a list item: an empty value at the end
+units/gaps/yaml2json a list item: an empty value, then the next item
+units/gaps/yaml2json an empty list item
+units/gaps/yaml2json escapes in a value
+units/gaps/yaml2json flow list: quotes, commas, escapes
+units/gaps/yaml2json tab and carriage return in a value
+units/gaps/yaml2json values that look like JSON
+units/gaps/yaml: JData in flow values
+units/gaps/yaml: a byte-order mark in a file
+units/gaps/yaml: a byte-order mark in the text
+units/gaps/yaml: a string in
+units/gaps/yaml: a surrogate pair in a quoted scalar
+units/gaps/yaml: an empty file
+units/gaps/yaml: an unreadable file errors
+units/jdata/a 1x1 toeplitz
+units/jdata/a MATLAB object as a byte stream
+units/jdata/a single range
+units/jdata/a table of typed columns
+units/jdata/a table of typed columns, BJData
+units/jdata/chunked array 1 ["ArrayChunks","auto"]
+units/jdata/chunked array 1 ["ArrayChunks",[10,10,5]]
+units/jdata/chunked array 1 ["ArrayChunks",[10,20],"ArrayShuffle",1]
+units/jdata/chunked array 2 ["ArrayChunks","auto"]
+units/jdata/chunked array 2 ["ArrayChunks",[10,10,5]]
+units/jdata/chunked array 2 ["ArrayChunks",[10,20],"ArrayShuffle",1]
+units/jdata/chunked array 3 ["ArrayChunks","auto"]
+units/jdata/chunked array 3 ["ArrayChunks",[10,10]]
+units/jdata/chunked array 3 ["ArrayChunks",[10,20],"ArrayShuffle",1]
+units/jdata/chunked array 4 ["ArrayChunks","auto"]
+units/jdata/chunked array 4 ["ArrayChunks",[10,10,5]]
+units/jdata/chunked array 4 ["ArrayChunks",[10,20],"ArrayShuffle",1]
+units/jdata/datetime round trip
+units/jdata/duration round trip
+units/jdata/graph round trip
+units/jdata/jdatadecode (cells) N-D range shape
+units/jdata/jdatadecode (cells) a scalar _ArraySize_
+units/jdata/jdatadecode (cells) an empty map
+units/jdata/jdatadecode (cells) an unknown zip method
+units/jdata/jdatadecode (cells) annotated size and flags
+units/jdata/jdatadecode (cells) complex sparse, 4 rows
+units/jdata/jdatadecode (cells) enum with nested keys
+units/jdata/jdatadecode (cells) enum with numeric keys
+units/jdata/jdatadecode (cells) float32 type name
+units/jdata/jdatadecode (cells) float64 type name
+units/jdata/jdatadecode (cells) ordered enum
+units/jdata/jdatadecode (cells) toeplitz shape
+units/jdata/jdatadecode (cells) uppersymmband shape
+units/jdata/jdatadecode N-D range shape
+units/jdata/jdatadecode a $ link
+units/jdata/jdatadecode a bad table
+units/jdata/jdatadecode a graph from a matrix
+units/jdata/jdatadecode a graph with named nodes
+units/jdata/jdatadecode a scalar _ArraySize_
+units/jdata/jdatadecode a table of columns
+units/jdata/jdatadecode a table of records
+units/jdata/jdatadecode an _ArrayData_ link
+units/jdata/jdatadecode an annotated shape name (SimplifyCell 0)
+units/jdata/jdatadecode an annotated shape name (SimplifyCell 1)
+units/jdata/jdatadecode an empty map
+units/jdata/jdatadecode an unknown zip method
+units/jdata/jdatadecode annotated array data
+units/jdata/jdatadecode annotated shape
+units/jdata/jdatadecode annotated size and flags
+units/jdata/jdatadecode annotated sparse flag
+units/jdata/jdatadecode annotated zip size
+units/jdata/jdatadecode complex sparse, 4 rows
+units/jdata/jdatadecode enum with nested keys
+units/jdata/jdatadecode enum with numeric keys
+units/jdata/jdatadecode float32 diag (SimplifyCell 0)
+units/jdata/jdatadecode float32 diag (SimplifyCell 1)
+units/jdata/jdatadecode float32 type name
+units/jdata/jdatadecode float64 type name
+units/jdata/jdatadecode float64 upper (SimplifyCell 0)
+units/jdata/jdatadecode float64 upper (SimplifyCell 1)
+units/jdata/jdatadecode lowerherm, [re;im] rows (SimplifyCell 0)
+units/jdata/jdatadecode lowerherm, [re;im] rows (SimplifyCell 1)
+units/jdata/jdatadecode lowerhermband (SimplifyCell 0)
+units/jdata/jdatadecode lowerhermband (SimplifyCell 1)
+units/jdata/jdatadecode ordered enum
+units/jdata/jdatadecode real sparse, 3 rows
+units/jdata/jdatadecode toeplitz shape
+units/jdata/jdatadecode upperherm, [re;im] rows (SimplifyCell 0)
+units/jdata/jdatadecode upperherm, [re;im] rows (SimplifyCell 1)
+units/jdata/jdatadecode upperhermband (SimplifyCell 0)
+units/jdata/jdatadecode upperhermband (SimplifyCell 1)
+units/jdata/jdatadecode uppersymmband shape
+units/jdata/jdatadecode x_ prefixed names
+units/jdata/jdataencode ArrayChunks auto
+units/jdata/jdataencode ArrayChunks given
+units/jdata/jdataencode a Hermitian matrix
+units/jdata/jdataencode a graph of named nodes
+units/jdata/jdataencode a jdict with attributes
+units/jdata/jdataencode a map with numeric keys
+units/jdata/jdataencode a string compression name
+units/jdata/jdataencode an empty codec list
+units/jdata/jdataencode an empty object
+units/jdata/jdataencode an ordinal categorical
+units/jdata/jdataencode an ordinal categorical, version 4
+units/jdata/jdataencode an undirected graph, prefix x
+units/jdata/jdataencode blosc2
+units/jdata/jdataencode of an empty struct array
+units/jdata/jdataencode/jdatadecode array shape
+units/jdata/table with row names
+units/jdata/unweighted graph round trip
+units/jdict
+units/jdict/jdict .v(i) of a cell
+units/jdict/jdict JSONPath assignment of a key
+units/jdict/jdict JSONPath index of a cell
+units/jdict/jdict a 2-D () on an array
+units/jdict/jdict a binType cast that fails
+units/jdict/jdict a cell item in an assignment path
+units/jdict/jdict a cell {} assignment
+units/jdict/jdict a deep JSONPath read
+units/jdict/jdict a field of an empty struct array
+units/jdict/jdict a guarded (<=) invalid assignment
+units/jdict/jdict a guarded (<=) valid assignment
+units/jdict/jdict a guarded assignment through an escaped key
+units/jdict/jdict a guarded item assignment
+units/jdict/jdict a guarded item assignment of a wrong type
+units/jdict/jdict a guarded nested assignment
+units/jdict/jdict a map key in a path
+units/jdict/jdict a map value
+units/jdict/jdict a missing key in a path
+units/jdict/jdict a missing map key
+units/jdict/jdict a name that is no field name
+units/jdict/jdict a new field of one element
+units/jdict/jdict a numeric item under a schema
+units/jdict/jdict a struct-array field indexed
+units/jdict/jdict a valid assignment under a schema
+units/jdict/jdict an array item assignment
+units/jdict/jdict an attribute set at depth
+units/jdict/jdict an empty value in a path
+units/jdict/jdict assignment at 2 into an empty struct
+units/jdict/jdict assignment into an empty struct
+units/jdict/jdict assignment of a new key
+units/jdict/jdict assignment of a new nested key
+units/jdict/jdict attr at construction
+units/jdict/jdict attr2schema of a sub-key
+units/jdict/jdict attr2schema of nested paths
+units/jdict/jdict attr2schema with a description
+units/jdict/jdict builtin JSON decoder of a JSON string
+units/jdict/jdict builtin JSON decoder of a file
+units/jdict/jdict builtin JSON encoder (the flag reaches the method)
+units/jdict/jdict cell () inside a path
+units/jdict/jdict coordinates in a cell of labels
+units/jdict/jdict coords by number
+units/jdict/jdict coords not found
+units/jdict/jdict coords: unknown label
+units/jdict/jdict deep () assignment
+units/jdict/jdict deep search
+units/jdict/jdict disp
+units/jdict/jdict disp of a map
+units/jdict/jdict disp of a wide struct
+units/jdict/jdict disp of another class
+units/jdict/jdict display
+units/jdict/jdict escaped dot in a key
+units/jdict/jdict fromjson
+units/jdict/jdict getattr keys
+units/jdict/jdict keys of a cell
+units/jdict/jdict kind bytes
+units/jdict/jdict map key with a blank
+units/jdict/jdict nested assignment of a cell
+units/jdict/jdict numeric () inside a path
+units/jdict/jdict numeric dot assignment grows a cell
+units/jdict/jdict numeric dot assignment grows a struct array
+units/jdict/jdict numeric dot assignment of an array
+units/jdict/jdict numeric dot index (as () does)
+units/jdict/jdict numeric index in an assignment path
+units/jdict/jdict setschema of a bad input
+units/jdict/jdict size
+units/jdict/jdict struct element with other fields
+units/jdict/jdict tobuffer/frombuffer
+units/jdict/jdict validate without a schema
+units/json/BuiltinJSON
+units/json/BuiltinJSON falls back when jsondecode fails
+units/json/a YAML scalar such as null is text, not a file name
+units/json/a big integer above 2^53
+units/json/a big negative integer
+units/json/a float next to a big integer
+units/json/a long key with an mmap output
+units/json/a non-ASCII N-D char array, JSON
+units/json/a non-ASCII N-D char array, MessagePack
+units/json/a number as the root, blanks around
+units/json/a string as the root
+units/json/an N-D char array is annotated
+units/json/an N-D char array of unequal UTF-8 rows
+units/json/an N-D char array, BJData
+units/json/an N-D char array, JSON
+units/json/an N-D char array, MessagePack
+units/json/an N-D char array, YAML
+units/json/an N-D char array, compressed
+units/json/an N-D char array, jdataencode
+units/json/big integers
+units/json/big-integer edge cases
+units/json/general parser with an mmap
+units/json/general parser, UseMap
+units/json/general parser: _Inf_/_NaN_ strings
+units/json/general parser: a long key makes a map
+units/json/general parser: a long string
+units/json/general parser: escapes
+units/json/general parser: numbers with exponents
+units/json/general parser: true/false/null
+units/json/general parser: truncated escape/string
+units/json/loadjson a JData annotation that does not decode
+units/json/loadjson a bad number
+units/json/loadjson a key that is no field name
+units/json/loadjson a ragged nested array
+units/json/loadjson a string array
+units/json/loadjson a string array with _NaN_
+units/json/loadjson a surrogate pair
+units/json/loadjson an escaped quote in a key
+units/json/loadjson an object array of different keys
+units/json/loadjson an object array of the same keys
+units/json/loadjson an odd number of quotes
+units/json/loadjson deep nesting
+units/json/loadjson duplicate keys
+units/json/loadjson nul as a value
+units/json/loadjson numbers with signs and exponents
+units/json/loadjson unbalanced brackets
+units/json/loadmsgpack a file URL
+units/json/savejson of a string reads back
+units/json/true and null as the root
+units/jsonget
+units/jsonget/jsonget from a file reads the same bytes
+units/jsonget/jsonget from a string
+units/jsonget/jsonget of an unknown path
+units/jsonget/jsonget of every path
+units/jsonget/jsonget on data
+units/jsonget/jsonget on data, two paths
+units/jsonget/jsonset changes the value
+units/jsonget/jsonset on a file
+units/jsonget/jsonset on a string
+units/jsonget/jsonset on data
+units/jsonget/jsonset: a longer value is not written
+units/misc/ApplyScale with a NaN intercept
+units/misc/jdreplace SimplifyCell 0
+units/misc/jdreplace from loadbj
+units/misc/jdreplace in a map
+units/misc/jdreplace of one root
+units/misc/jdreplace without records
+units/misc/jdreplace: a bad reference
+units/misc/jdreplace: a member
+units/misc/jdreplace: a nested list
+units/misc/jdreplace: a record for another path
+units/misc/jdreplace: a struct-array element
+units/misc/jdreplace: a stub for a stub
+units/misc/jdreplace: an item of a list
+units/misc/jdreplace: no such record
+units/misc/jload
+units/misc/jload outputs
+units/misc/jsave JSON
+units/misc/jsave a .pmat file
+units/misc/jsave header output
+units/misc/jsave of a missing variable
+units/misc/jsave with jsonencode
+units/misc/jsoncache: a neurojson.io document
+units/misc/jsoncache: an attachment
+units/misc/loadjd .csv
+units/misc/loadjd needs a file name
+units/misc/loadjd of another suffix: the text
+units/misc/nii2jnii RGB voxels
+units/misc/nii2jnii to a .bnii file
+units/misc/nii2jnii to a .jnii file
+units/misc/nii2jnii to another suffix
+units/misc/savejd of an unknown suffix
+units/misc/savejd without a file name gives JSON
+units/misc/savejd/loadjd .bjd
+units/misc/savejd/loadjd .jdb
+units/misc/savejd/loadjd .jdt
+units/misc/savejd/loadjd .json
+units/misc/savejd/loadjd .msgpack
+units/misc/savejd/loadjd .ubj
+units/misc/savejd/loadjd .yaml
+units/msgpack
+units/msgpack/loadmsgpack UseMap of an empty map
+units/msgpack/loadmsgpack a UTF-8 key
+units/msgpack/loadmsgpack a UTF-8 string
+units/msgpack/loadmsgpack a key that is no field name
+units/msgpack/loadmsgpack a lone end of container
+units/msgpack/loadmsgpack a truncated map
+units/msgpack/loadmsgpack a truncated string
+units/msgpack/loadmsgpack an empty array
+units/msgpack/loadmsgpack an empty map
+units/msgpack/loadmsgpack an unknown typed array
+units/msgpack/loadmsgpack deep nesting
+units/msgpack/loadmsgpack ext16
+units/msgpack/loadmsgpack ext32
+units/msgpack/loadmsgpack ext8
+units/msgpack/loadmsgpack float32
+units/msgpack/loadmsgpack nothing
+units/msgpack/loadmsgpack two roots
+units/msgpack/loadmsgpack uint64 and int64
+units/msgpack/savemsgpack a JData-annotated array, packed
+units/msgpack/savemsgpack blosc2 is unsupported
+units/msgpack/savemsgpack cell ["ArrayChunks",[1,2]]
+units/msgpack/savemsgpack cell ["Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack cell ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/msgpack/savemsgpack cell ["KeepType",1]
+units/msgpack/savemsgpack cell ["NestArray",1]
+units/msgpack/savemsgpack cell ["PackedArray",1,"Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack cell ["PackedArray",1]
+units/msgpack/savemsgpack cell {}
+units/msgpack/savemsgpack double ["ArrayChunks",[1,2]]
+units/msgpack/savemsgpack double ["Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack double ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/msgpack/savemsgpack double ["KeepType",1]
+units/msgpack/savemsgpack double ["NestArray",1]
+units/msgpack/savemsgpack double ["PackedArray",1,"Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack double ["PackedArray",1]
+units/msgpack/savemsgpack double {}
+units/msgpack/savemsgpack int32 ["ArrayChunks",[1,2]]
+units/msgpack/savemsgpack int32 ["Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack int32 ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/msgpack/savemsgpack int32 ["KeepType",1]
+units/msgpack/savemsgpack int32 ["NestArray",1]
+units/msgpack/savemsgpack int32 ["PackedArray",1,"Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack int32 ["PackedArray",1]
+units/msgpack/savemsgpack int32 {}
+units/msgpack/savemsgpack int64 ["ArrayChunks",[1,2]]
+units/msgpack/savemsgpack int64 ["Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack int64 ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/msgpack/savemsgpack int64 ["KeepType",1]
+units/msgpack/savemsgpack int64 ["NestArray",1]
+units/msgpack/savemsgpack int64 ["PackedArray",1,"Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack int64 ["PackedArray",1]
+units/msgpack/savemsgpack int64 {}
+units/msgpack/savemsgpack int8 ["ArrayChunks",[1,2]]
+units/msgpack/savemsgpack int8 ["Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack int8 ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/msgpack/savemsgpack int8 ["KeepType",1]
+units/msgpack/savemsgpack int8 ["NestArray",1]
+units/msgpack/savemsgpack int8 ["PackedArray",1,"Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack int8 ["PackedArray",1]
+units/msgpack/savemsgpack int8 {}
+units/msgpack/savemsgpack labelac must be first
+units/msgpack/savemsgpack logical ["ArrayChunks",[1,2]]
+units/msgpack/savemsgpack logical ["Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack logical ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/msgpack/savemsgpack logical ["KeepType",1]
+units/msgpack/savemsgpack logical ["NestArray",1]
+units/msgpack/savemsgpack logical ["PackedArray",1,"Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack logical ["PackedArray",1]
+units/msgpack/savemsgpack logical {}
+units/msgpack/savemsgpack single ["ArrayChunks",[1,2]]
+units/msgpack/savemsgpack single ["Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack single ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/msgpack/savemsgpack single ["KeepType",1]
+units/msgpack/savemsgpack single ["NestArray",1]
+units/msgpack/savemsgpack single ["PackedArray",1,"Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack single ["PackedArray",1]
+units/msgpack/savemsgpack single {}
+units/msgpack/savemsgpack struct ["ArrayChunks",[1,2]]
+units/msgpack/savemsgpack struct ["Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack struct ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/msgpack/savemsgpack struct ["KeepType",1]
+units/msgpack/savemsgpack struct ["NestArray",1]
+units/msgpack/savemsgpack struct ["PackedArray",1,"Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack struct ["PackedArray",1]
+units/msgpack/savemsgpack struct {}
+units/msgpack/savemsgpack uint16 ["ArrayChunks",[1,2]]
+units/msgpack/savemsgpack uint16 ["Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack uint16 ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/msgpack/savemsgpack uint16 ["KeepType",1]
+units/msgpack/savemsgpack uint16 ["NestArray",1]
+units/msgpack/savemsgpack uint16 ["PackedArray",1,"Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack uint16 ["PackedArray",1]
+units/msgpack/savemsgpack uint16 {}
+units/msgpack/savemsgpack uint64 ["ArrayChunks",[1,2]]
+units/msgpack/savemsgpack uint64 ["Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack uint64 ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/msgpack/savemsgpack uint64 ["KeepType",1]
+units/msgpack/savemsgpack uint64 ["NestArray",1]
+units/msgpack/savemsgpack uint64 ["PackedArray",1,"Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack uint64 ["PackedArray",1]
+units/msgpack/savemsgpack uint64 {}
+units/msgpack/savemsgpack uint8 ["ArrayChunks",[1,2]]
+units/msgpack/savemsgpack uint8 ["Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack uint8 ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/msgpack/savemsgpack uint8 ["KeepType",1]
+units/msgpack/savemsgpack uint8 ["NestArray",1]
+units/msgpack/savemsgpack uint8 ["PackedArray",1,"Compression","zlib","CompressArraySize",0]
+units/msgpack/savemsgpack uint8 ["PackedArray",1]
+units/msgpack/savemsgpack uint8 {}
+units/msgpack/savemsgpack(var)
+units/neuroj/delete a database
+units/neuroj/delete an attachment
+units/neuroj/delete needs a database
+units/neuroj/export a BIDS dataset
+units/neuroj/export a plain JSON document
+units/neuroj/export cancelled
+units/neuroj/export needs a dataset
+units/neuroj/export of a revision
+units/neuroj/export: JData keys kept in .datainfo.json
+units/neuroj/export: a .snirf entry (as JSON without savesnirf)
+units/neuroj/export: a .tsv table
+units/neuroj/export: a link resolved to JSON
+units/neuroj/export: a link resolved to a table
+units/neuroj/export: a link resolved to text
+units/neuroj/export: a numeric file
+units/neuroj/export: a subfolder
+units/neuroj/export: a table with a numeric column
+units/neuroj/export: a text file
+units/neuroj/export: an external link
+units/neuroj/export: an internal link
+units/neuroj/export: dataset_description.json
+units/neuroj/export: no file for a key without an extension
+units/neuroj/find a database by regex, on the same server
+units/neuroj/find a dataset by regex
+units/neuroj/find adds a selector
+units/neuroj/find by search fields
+units/neuroj/find needs a pattern
+units/neuroj/find with a JSON query string
+units/neuroj/find with a _find query struct
+units/neuroj/get a dataset
+units/neuroj/get needs a dataset
+units/neuroj/get with rev: downloaded (the URL with ?rev= is no file)
+units/neuroj/info of all databases
+units/neuroj/json2couch with a command
+units/neuroj/json2couch with a failing command
+units/neuroj/json2couch with the default options
+units/neuroj/list databases
+units/neuroj/list datasets
+units/neuroj/put creates a database
+units/neuroj/put needs a database
+units/neuroj/put needs data for a dataset
+units/neuroj/put uploads a document
+units/neuroj/put uploads an attachment
+units/options
+units/options/ObjectID 2 of several
+units/options/a short \u escape is kept as text
+units/options/bj load ["Backend","m"]
+units/options/bj load ["DataReplace",0]
+units/options/bj load ["JDataDecode",0]
+units/options/bj load ["MaxBuffer",64]
+units/options/bj load ["MmapOnly",1]
+units/options/bj load ["ObjectID",1]
+units/options/bj load ["SimplifyCell",0]
+units/options/bj load ["SimplifyCellArray",0]
+units/options/bj load ["UseMap",1]
+units/options/bj load with an mmap output
+units/options/bj save ["AnnotateArray",1]
+units/options/bj save ["ArrayToStruct",1]
+units/options/bj save ["Backend","m"]
+units/options/bj save ["Compression","gzip","CompressArraySize",0]
+units/options/bj save ["Compression","zlib","CompressStringSize",1]
+units/options/bj save ["Compression","zlib","shuffle",1]
+units/options/bj save ["Compression","zlib"]
+units/options/bj save ["Debug",1]
+units/options/bj save ["Endian","B"]
+units/options/bj save ["FileEndian","B"]
+units/options/bj save ["ForceRootName",1]
+units/options/bj save ["FormatVersion",1.9]
+units/options/bj save ["KeepType",1]
+units/options/bj save ["MessagePack",1]
+units/options/bj save ["NestArray",1]
+units/options/bj save ["PreEncode",0]
+units/options/bj save ["SingletArray",1]
+units/options/bj save ["SingletCell",1]
+units/options/bj save ["SoAFormat","col"]
+units/options/bj save ["SoAFormat","row"]
+units/options/bj save ["SoAThreshold",1]
+units/options/bj save ["UBJSON",1]
+units/options/bj save ["UnpackHex",0]
+units/options/bj save ["UseArrayShape",1]
+units/options/bj save {}
+units/options/jdatadecode ["FullArrayShape",1]
+units/options/jdatadecode ["MaxLinkLevel",0]
+units/options/jdatadecode ["Recursive",0]
+units/options/jdataencode/jdatadecode ["AnnotateArray",1]
+units/options/jdataencode/jdatadecode ["ArrayChunks",[2,2]]
+units/options/jdataencode/jdatadecode ["Compression","zlib","ArrayShuffle",1]
+units/options/jdataencode/jdatadecode ["Compression","zlib"]
+units/options/jdataencode/jdatadecode ["DateTime",0]
+units/options/jdataencode/jdatadecode ["FormatVersion",1.9]
+units/options/jdataencode/jdatadecode ["MapAsStruct",1]
+units/options/jdataencode/jdatadecode ["MessagePack",1]
+units/options/jdataencode/jdatadecode ["NestArray",1]
+units/options/jdataencode/jdatadecode ["Prefix","x"]
+units/options/jdataencode/jdatadecode ["UseArrayShape",1]
+units/options/jdataencode/jdatadecode ["UseArrayZipSize",0]
+units/options/jdataencode/jdatadecode {}
+units/options/json load ["Backend","m"]
+units/options/json load ["BuiltinJSON",1]
+units/options/json load ["DataReplace",0]
+units/options/json load ["FastArrayParser",0]
+units/options/json load ["FastArrayParser",2]
+units/options/json load ["FormatVersion",1.9]
+units/options/json load ["JDataDecode",0]
+units/options/json load ["MmapOnly",1]
+units/options/json load ["ObjectID",1]
+units/options/json load ["ParseStringArray",1]
+units/options/json load ["SimplifyCell",0]
+units/options/json load ["SimplifyCellArray",0]
+units/options/json load ["UseMap",1]
+units/options/json load with an mmap output
+units/options/json save ["AnnotateArray",1]
+units/options/json save ["ArrayIndent",0]
+units/options/json save ["ArrayToStruct",1]
+units/options/json save ["Backend","m"]
+units/options/json save ["BuiltinJSON",1]
+units/options/json save ["Compact",1]
+units/options/json save ["Compression","gzip"]
+units/options/json save ["Compression","zlib","CompressArraySize",0]
+units/options/json save ["Compression","zlib","CompressStringSize",1]
+units/options/json save ["Compression","zlib","nthread",2]
+units/options/json save ["Compression","zlib","shuffle",1,"typesize",8]
+units/options/json save ["Compression","zlib"]
+units/options/json save ["EmptyArrayAsNull",1]
+units/options/json save ["Endian","B"]
+units/options/json save ["FloatFormat","%.4g"]
+units/options/json save ["ForceRootName",1]
+units/options/json save ["FormatVersion",1.9]
+units/options/json save ["FormatVersion",2]
+units/options/json save ["Inf","1e999"]
+units/options/json save ["IntFormat","%d"]
+units/options/json save ["NaN","null"]
+units/options/json save ["NestArray",1]
+units/options/json save ["ParseLogical",1]
+units/options/json save ["PreEncode",0]
+units/options/json save ["SingletArray",1]
+units/options/json save ["SingletCell",1]
+units/options/json save ["UnpackHex",0]
+units/options/json save ["UseArrayShape",1]
+units/options/json save {}
+units/options/loadbj NameIsString
+units/options/loadjd .bjd (two appended roots)
+units/options/loadjd .msgpack
+units/options/loadjd .yaml
+units/options/malformed JSON is an error: "abc
+units/options/malformed JSON is an error: [1,2
+units/options/malformed JSON is an error: {"a" 1}
+units/options/malformed JSON is an error: {"a":
+units/options/malformed JSON is an error: {"a":1,}
+units/options/malformed JSON is an error: {"a":nul}
+units/options/malformed JSON is an error: {"a":tru}
+units/options/malformed JSON is an error: {,}
+units/options/msgpack load ["Backend","m"]
+units/options/msgpack load ["JDataDecode",0]
+units/options/msgpack load ["SimplifyCell",0]
+units/options/msgpack load ["UseMap",1]
+units/options/msgpack save ["AnnotateArray",1]
+units/options/msgpack save ["ArrayChunks",[2,2]]
+units/options/msgpack save ["ArrayToStruct",1]
+units/options/msgpack save ["Backend","m"]
+units/options/msgpack save ["Compression","zlib","CompressArraySize",0]
+units/options/msgpack save ["Compression","zlib"]
+units/options/msgpack save ["ForceRootName",1]
+units/options/msgpack save ["FormatVersion",1.9]
+units/options/msgpack save ["KeepType",1]
+units/options/msgpack save ["NestArray",1]
+units/options/msgpack save ["PackedArray",1]
+units/options/msgpack save ["PreEncode",0]
+units/options/msgpack save ["PreEncode",0]: complex/sparse data needs PreEncode
+units/options/msgpack save ["UnpackHex",0]
+units/options/msgpack save ["UseArrayShape",1]
+units/options/msgpack save {}
+units/options/savebj FileName/Append
+units/options/savejson FileName/SaveBinary/Append
+units/options/savejson JSONP
+units/options/savejson/loadjson Encoding
+units/options/savemsgpack/loadmsgpack file
+units/options/saveyaml MultiDocument
+units/options/several root values
+units/options/whitespace only
+units/options/yaml load ["Backend","m"]
+units/options/yaml load ["FastArrayParser",0]
+units/options/yaml load ["JDataDecode",0]
+units/options/yaml load ["Raw",1]
+units/options/yaml load ["SimplifyCell",0]
+units/options/yaml load ["SimplifyCellArray",0]
+units/options/yaml load ["UnpackHex",0]
+units/options/yaml load ["UseMap",1]
+units/options/yaml load with an mmap output
+units/options/yaml save ["AnnotateArray",1]
+units/options/yaml save ["Backend","m"]
+units/options/yaml save ["Compression","zlib"]
+units/options/yaml save ["EmptyArrayAsNull",1]
+units/options/yaml save ["Endian","B"]
+units/options/yaml save ["FloatFormat","%.4g"]
+units/options/yaml save ["FlowStyle",1]
+units/options/yaml save ["ForceRootName",1]
+units/options/yaml save ["Indent",4]
+units/options/yaml save ["IntFormat","%d"]
+units/options/yaml save ["NestArray",1]
+units/options/yaml save ["ParseLogical",1]
+units/options/yaml save ["PreEncode",0]
+units/options/yaml save ["SingletArray",1]
+units/options/yaml save ["UnpackHex",0]
+units/options/yaml save ["UseArrayShape",1]
+units/options/yaml save {}
+units/savers/SoA layout 1 col
+units/savers/SoA layout 1 row
+units/savers/SoA layout 1, big-endian
+units/savers/SoA layout 10 col
+units/savers/SoA layout 10 row
+units/savers/SoA layout 10, big-endian
+units/savers/SoA layout 11 col
+units/savers/SoA layout 11 row
+units/savers/SoA layout 11, big-endian
+units/savers/SoA layout 12 col
+units/savers/SoA layout 12 row
+units/savers/SoA layout 12, big-endian
+units/savers/SoA layout 13 col
+units/savers/SoA layout 13 row
+units/savers/SoA layout 13, big-endian
+units/savers/SoA layout 14 col
+units/savers/SoA layout 14 row
+units/savers/SoA layout 14, big-endian
+units/savers/SoA layout 15 col
+units/savers/SoA layout 15 row
+units/savers/SoA layout 15, big-endian
+units/savers/SoA layout 16 col
+units/savers/SoA layout 16 row
+units/savers/SoA layout 16, big-endian
+units/savers/SoA layout 17 col
+units/savers/SoA layout 17 row
+units/savers/SoA layout 17, big-endian
+units/savers/SoA layout 18 col
+units/savers/SoA layout 18 row
+units/savers/SoA layout 18, big-endian
+units/savers/SoA layout 19 col
+units/savers/SoA layout 19 row
+units/savers/SoA layout 19, big-endian
+units/savers/SoA layout 2 col
+units/savers/SoA layout 2 row
+units/savers/SoA layout 2, big-endian
+units/savers/SoA layout 20 col
+units/savers/SoA layout 20 row
+units/savers/SoA layout 20, big-endian
+units/savers/SoA layout 21 col
+units/savers/SoA layout 21 row
+units/savers/SoA layout 21, big-endian
+units/savers/SoA layout 22 col
+units/savers/SoA layout 22 row
+units/savers/SoA layout 22, big-endian
+units/savers/SoA layout 3 col
+units/savers/SoA layout 3 row
+units/savers/SoA layout 3, big-endian
+units/savers/SoA layout 4 col
+units/savers/SoA layout 4 row
+units/savers/SoA layout 4, big-endian
+units/savers/SoA layout 5 col
+units/savers/SoA layout 5 row
+units/savers/SoA layout 5, big-endian
+units/savers/SoA layout 6 col
+units/savers/SoA layout 6 row
+units/savers/SoA layout 6, big-endian
+units/savers/SoA layout 7 col
+units/savers/SoA layout 7 row
+units/savers/SoA layout 7, big-endian
+units/savers/SoA layout 8 col
+units/savers/SoA layout 8 row
+units/savers/SoA layout 8, big-endian
+units/savers/SoA layout 9 col
+units/savers/SoA layout 9 row
+units/savers/SoA layout 9, big-endian
+units/savers/bj categorical ["ArrayToStruct",1]
+units/savers/bj categorical ["Compression","zlib"]
+units/savers/bj categorical ["Endian","B"]
+units/savers/bj categorical ["KeepType",1]
+units/savers/bj categorical ["NestArray",1]
+units/savers/bj categorical ["PreEncode",0]
+units/savers/bj categorical ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj categorical ["SoAFormat","row"]
+units/savers/bj categorical ["UBJSON",1]
+units/savers/bj categorical {}
+units/savers/bj char matrix ["ArrayToStruct",1]
+units/savers/bj char matrix ["Compression","zlib"]
+units/savers/bj char matrix ["Endian","B"]
+units/savers/bj char matrix ["KeepType",1]
+units/savers/bj char matrix ["NestArray",1]
+units/savers/bj char matrix ["PreEncode",0]
+units/savers/bj char matrix ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj char matrix ["SoAFormat","row"]
+units/savers/bj char matrix ["UBJSON",1]
+units/savers/bj char matrix {}
+units/savers/bj complex ["ArrayToStruct",1]
+units/savers/bj complex ["Compression","zlib"]
+units/savers/bj complex ["Endian","B"]
+units/savers/bj complex ["KeepType",1]
+units/savers/bj complex ["NestArray",1]
+units/savers/bj complex ["PreEncode",0]
+units/savers/bj complex ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj complex ["SoAFormat","row"]
+units/savers/bj complex ["UBJSON",1]
+units/savers/bj complex {}
+units/savers/bj datetime ["ArrayToStruct",1]
+units/savers/bj datetime ["Compression","zlib"]
+units/savers/bj datetime ["Endian","B"]
+units/savers/bj datetime ["KeepType",1]
+units/savers/bj datetime ["NestArray",1]
+units/savers/bj datetime ["PreEncode",0]
+units/savers/bj datetime ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj datetime ["SoAFormat","row"]
+units/savers/bj datetime ["UBJSON",1]
+units/savers/bj datetime {}
+units/savers/bj digraph ["ArrayToStruct",1]
+units/savers/bj digraph ["Compression","zlib"]
+units/savers/bj digraph ["Endian","B"]
+units/savers/bj digraph ["KeepType",1]
+units/savers/bj digraph ["NestArray",1]
+units/savers/bj digraph ["PreEncode",0]
+units/savers/bj digraph ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj digraph ["SoAFormat","row"]
+units/savers/bj digraph ["UBJSON",1]
+units/savers/bj digraph {}
+units/savers/bj duration ["ArrayToStruct",1]
+units/savers/bj duration ["Compression","zlib"]
+units/savers/bj duration ["Endian","B"]
+units/savers/bj duration ["KeepType",1]
+units/savers/bj duration ["NestArray",1]
+units/savers/bj duration ["PreEncode",0]
+units/savers/bj duration ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj duration ["SoAFormat","row"]
+units/savers/bj duration ["UBJSON",1]
+units/savers/bj duration {}
+units/savers/bj empty cell 0x3 ["ArrayToStruct",1]
+units/savers/bj empty cell 0x3 ["Compression","zlib"]
+units/savers/bj empty cell 0x3 ["Endian","B"]
+units/savers/bj empty cell 0x3 ["KeepType",1]
+units/savers/bj empty cell 0x3 ["NestArray",1]
+units/savers/bj empty cell 0x3 ["PreEncode",0]
+units/savers/bj empty cell 0x3 ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj empty cell 0x3 ["SoAFormat","row"]
+units/savers/bj empty cell 0x3 ["UBJSON",1]
+units/savers/bj empty cell 0x3 {}
+units/savers/bj function handle ["ArrayToStruct",1]
+units/savers/bj function handle ["Compression","zlib"]
+units/savers/bj function handle ["Endian","B"]
+units/savers/bj function handle ["KeepType",1]
+units/savers/bj function handle ["NestArray",1]
+units/savers/bj function handle ["PreEncode",0]
+units/savers/bj function handle ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj function handle ["SoAFormat","row"]
+units/savers/bj function handle ["UBJSON",1]
+units/savers/bj function handle {}
+units/savers/bj int matrix ["ArrayToStruct",1]
+units/savers/bj int matrix ["Compression","zlib"]
+units/savers/bj int matrix ["Endian","B"]
+units/savers/bj int matrix ["KeepType",1]
+units/savers/bj int matrix ["NestArray",1]
+units/savers/bj int matrix ["PreEncode",0]
+units/savers/bj int matrix ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj int matrix ["SoAFormat","row"]
+units/savers/bj int matrix ["UBJSON",1]
+units/savers/bj int matrix {}
+units/savers/bj jdict ["ArrayToStruct",1]
+units/savers/bj jdict ["Compression","zlib"]
+units/savers/bj jdict ["Endian","B"]
+units/savers/bj jdict ["KeepType",1]
+units/savers/bj jdict ["NestArray",1]
+units/savers/bj jdict ["PreEncode",0]
+units/savers/bj jdict ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj jdict ["SoAFormat","row"]
+units/savers/bj jdict ["UBJSON",1]
+units/savers/bj jdict {}
+units/savers/bj nd cell ["ArrayToStruct",1]
+units/savers/bj nd cell ["Compression","zlib"]
+units/savers/bj nd cell ["Endian","B"]
+units/savers/bj nd cell ["KeepType",1]
+units/savers/bj nd cell ["NestArray",1]
+units/savers/bj nd cell ["PreEncode",0]
+units/savers/bj nd cell ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj nd cell ["SoAFormat","row"]
+units/savers/bj nd cell ["UBJSON",1]
+units/savers/bj nd cell {}
+units/savers/bj nd logical ["ArrayToStruct",1]
+units/savers/bj nd logical ["Compression","zlib"]
+units/savers/bj nd logical ["Endian","B"]
+units/savers/bj nd logical ["KeepType",1]
+units/savers/bj nd logical ["NestArray",1]
+units/savers/bj nd logical ["PreEncode",0]
+units/savers/bj nd logical ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj nd logical ["SoAFormat","row"]
+units/savers/bj nd logical ["UBJSON",1]
+units/savers/bj nd logical {}
+units/savers/bj nd struct ["ArrayToStruct",1]
+units/savers/bj nd struct ["Compression","zlib"]
+units/savers/bj nd struct ["Endian","B"]
+units/savers/bj nd struct ["KeepType",1]
+units/savers/bj nd struct ["NestArray",1]
+units/savers/bj nd struct ["PreEncode",0]
+units/savers/bj nd struct ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj nd struct ["SoAFormat","row"]
+units/savers/bj nd struct ["UBJSON",1]
+units/savers/bj nd struct {}
+units/savers/bj object ["ArrayToStruct",1]
+units/savers/bj object ["Compression","zlib"]
+units/savers/bj object ["Endian","B"]
+units/savers/bj object ["KeepType",1]
+units/savers/bj object ["NestArray",1]
+units/savers/bj object ["PreEncode",0]
+units/savers/bj object ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj object ["SoAFormat","row"]
+units/savers/bj object ["UBJSON",1]
+units/savers/bj object {}
+units/savers/bj soa 2x2 ["ArrayToStruct",1]
+units/savers/bj soa 2x2 ["Compression","zlib"]
+units/savers/bj soa 2x2 ["Endian","B"]
+units/savers/bj soa 2x2 ["KeepType",1]
+units/savers/bj soa 2x2 ["NestArray",1]
+units/savers/bj soa 2x2 ["PreEncode",0]
+units/savers/bj soa 2x2 ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj soa 2x2 ["SoAFormat","row"]
+units/savers/bj soa 2x2 ["UBJSON",1]
+units/savers/bj soa 2x2 {}
+units/savers/bj soa ["ArrayToStruct",1]
+units/savers/bj soa ["Compression","zlib"]
+units/savers/bj soa ["Endian","B"]
+units/savers/bj soa ["KeepType",1]
+units/savers/bj soa ["NestArray",1]
+units/savers/bj soa ["PreEncode",0]
+units/savers/bj soa ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj soa ["SoAFormat","row"]
+units/savers/bj soa ["UBJSON",1]
+units/savers/bj soa arrays ["ArrayToStruct",1]
+units/savers/bj soa arrays ["Compression","zlib"]
+units/savers/bj soa arrays ["Endian","B"]
+units/savers/bj soa arrays ["KeepType",1]
+units/savers/bj soa arrays ["NestArray",1]
+units/savers/bj soa arrays ["PreEncode",0]
+units/savers/bj soa arrays ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj soa arrays ["SoAFormat","row"]
+units/savers/bj soa arrays ["UBJSON",1]
+units/savers/bj soa arrays {}
+units/savers/bj soa cells ["ArrayToStruct",1]
+units/savers/bj soa cells ["Compression","zlib"]
+units/savers/bj soa cells ["Endian","B"]
+units/savers/bj soa cells ["KeepType",1]
+units/savers/bj soa cells ["NestArray",1]
+units/savers/bj soa cells ["PreEncode",0]
+units/savers/bj soa cells ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj soa cells ["SoAFormat","row"]
+units/savers/bj soa cells ["UBJSON",1]
+units/savers/bj soa cells {}
+units/savers/bj soa empty strings ["ArrayToStruct",1]
+units/savers/bj soa empty strings ["Compression","zlib"]
+units/savers/bj soa empty strings ["Endian","B"]
+units/savers/bj soa empty strings ["KeepType",1]
+units/savers/bj soa empty strings ["NestArray",1]
+units/savers/bj soa empty strings ["PreEncode",0]
+units/savers/bj soa empty strings ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj soa empty strings ["SoAFormat","row"]
+units/savers/bj soa empty strings ["UBJSON",1]
+units/savers/bj soa empty strings {}
+units/savers/bj soa int types ["ArrayToStruct",1]
+units/savers/bj soa int types ["Compression","zlib"]
+units/savers/bj soa int types ["Endian","B"]
+units/savers/bj soa int types ["KeepType",1]
+units/savers/bj soa int types ["NestArray",1]
+units/savers/bj soa int types ["PreEncode",0]
+units/savers/bj soa int types ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj soa int types ["SoAFormat","row"]
+units/savers/bj soa int types ["UBJSON",1]
+units/savers/bj soa int types {}
+units/savers/bj soa mixed types ["ArrayToStruct",1]
+units/savers/bj soa mixed types ["Compression","zlib"]
+units/savers/bj soa mixed types ["Endian","B"]
+units/savers/bj soa mixed types ["KeepType",1]
+units/savers/bj soa mixed types ["NestArray",1]
+units/savers/bj soa mixed types ["PreEncode",0]
+units/savers/bj soa mixed types ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj soa mixed types ["SoAFormat","row"]
+units/savers/bj soa mixed types ["UBJSON",1]
+units/savers/bj soa mixed types {}
+units/savers/bj soa nested ["ArrayToStruct",1]
+units/savers/bj soa nested ["Compression","zlib"]
+units/savers/bj soa nested ["Endian","B"]
+units/savers/bj soa nested ["KeepType",1]
+units/savers/bj soa nested ["NestArray",1]
+units/savers/bj soa nested ["PreEncode",0]
+units/savers/bj soa nested ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj soa nested ["SoAFormat","row"]
+units/savers/bj soa nested ["UBJSON",1]
+units/savers/bj soa nested mismatch ["ArrayToStruct",1]
+units/savers/bj soa nested mismatch ["Compression","zlib"]
+units/savers/bj soa nested mismatch ["Endian","B"]
+units/savers/bj soa nested mismatch ["KeepType",1]
+units/savers/bj soa nested mismatch ["NestArray",1]
+units/savers/bj soa nested mismatch ["PreEncode",0]
+units/savers/bj soa nested mismatch ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj soa nested mismatch ["SoAFormat","row"]
+units/savers/bj soa nested mismatch ["UBJSON",1]
+units/savers/bj soa nested mismatch {}
+units/savers/bj soa nested {}
+units/savers/bj soa no fields ["ArrayToStruct",1]
+units/savers/bj soa no fields ["Compression","zlib"]
+units/savers/bj soa no fields ["Endian","B"]
+units/savers/bj soa no fields ["KeepType",1]
+units/savers/bj soa no fields ["NestArray",1]
+units/savers/bj soa no fields ["PreEncode",0]
+units/savers/bj soa no fields ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj soa no fields ["SoAFormat","row"]
+units/savers/bj soa no fields ["UBJSON",1]
+units/savers/bj soa no fields {}
+units/savers/bj soa size mismatch ["ArrayToStruct",1]
+units/savers/bj soa size mismatch ["Compression","zlib"]
+units/savers/bj soa size mismatch ["Endian","B"]
+units/savers/bj soa size mismatch ["KeepType",1]
+units/savers/bj soa size mismatch ["NestArray",1]
+units/savers/bj soa size mismatch ["PreEncode",0]
+units/savers/bj soa size mismatch ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj soa size mismatch ["SoAFormat","row"]
+units/savers/bj soa size mismatch ["UBJSON",1]
+units/savers/bj soa size mismatch {}
+units/savers/bj soa uint64 ["ArrayToStruct",1]
+units/savers/bj soa uint64 ["Compression","zlib"]
+units/savers/bj soa uint64 ["Endian","B"]
+units/savers/bj soa uint64 ["KeepType",1]
+units/savers/bj soa uint64 ["NestArray",1]
+units/savers/bj soa uint64 ["PreEncode",0]
+units/savers/bj soa uint64 ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj soa uint64 ["SoAFormat","row"]
+units/savers/bj soa uint64 ["UBJSON",1]
+units/savers/bj soa uint64 {}
+units/savers/bj soa {}
+units/savers/bj string ["ArrayToStruct",1]
+units/savers/bj string ["Endian","B"]
+units/savers/bj string ["KeepType",1]
+units/savers/bj string ["PreEncode",0]: cellfun only accepts cell arrays as inputs
+units/savers/bj string ["UBJSON",1]
+units/savers/bj struct of objects ["ArrayToStruct",1]
+units/savers/bj struct of objects ["Compression","zlib"]
+units/savers/bj struct of objects ["Endian","B"]
+units/savers/bj struct of objects ["KeepType",1]
+units/savers/bj struct of objects ["NestArray",1]
+units/savers/bj struct of objects ["PreEncode",0]
+units/savers/bj struct of objects ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj struct of objects ["SoAFormat","row"]
+units/savers/bj struct of objects ["UBJSON",1]
+units/savers/bj struct of objects {}
+units/savers/bj table 1 row ["ArrayToStruct",1]
+units/savers/bj table 1 row ["Compression","zlib"]
+units/savers/bj table 1 row ["Endian","B"]
+units/savers/bj table 1 row ["KeepType",1]
+units/savers/bj table 1 row ["NestArray",1]
+units/savers/bj table 1 row ["PreEncode",0]
+units/savers/bj table 1 row ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj table 1 row ["SoAFormat","row"]
+units/savers/bj table 1 row ["UBJSON",1]
+units/savers/bj table 1 row {}
+units/savers/bj table ["ArrayToStruct",1]
+units/savers/bj table ["Compression","zlib"]
+units/savers/bj table ["Endian","B"]
+units/savers/bj table ["KeepType",1]
+units/savers/bj table ["NestArray",1]
+units/savers/bj table ["PreEncode",0]
+units/savers/bj table ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj table ["SoAFormat","row"]
+units/savers/bj table ["UBJSON",1]
+units/savers/bj table {}
+units/savers/compression "gzip" with shuffle
+units/savers/compression "zlib" with shuffle
+units/savers/compression ["zlib","labelac"] with shuffle
+units/savers/compression lz4 savebj
+units/savers/compression lz4 savejson
+units/savers/compression lz4hc savebj
+units/savers/compression lz4hc savejson
+units/savers/compression lzip savebj
+units/savers/compression lzip savejson
+units/savers/compression lzma savebj
+units/savers/compression lzma savejson
+units/savers/json categorical ["ArrayToStruct",1]
+units/savers/json categorical ["Compression","zlib"]
+units/savers/json categorical ["NestArray",1]
+units/savers/json categorical ["PreEncode",0]
+units/savers/json categorical {}
+units/savers/json char matrix ["ArrayToStruct",1]
+units/savers/json char matrix ["Compression","zlib"]
+units/savers/json char matrix ["NestArray",1]
+units/savers/json char matrix ["PreEncode",0]
+units/savers/json char matrix {}
+units/savers/json complex ["ArrayToStruct",1]
+units/savers/json complex ["Compression","zlib"]
+units/savers/json complex ["NestArray",1]
+units/savers/json complex ["PreEncode",0]
+units/savers/json complex {}
+units/savers/json datetime ["ArrayToStruct",1]
+units/savers/json datetime ["Compression","zlib"]
+units/savers/json datetime ["NestArray",1]
+units/savers/json datetime ["PreEncode",0]
+units/savers/json datetime {}
+units/savers/json digraph ["ArrayToStruct",1]
+units/savers/json digraph ["Compression","zlib"]
+units/savers/json digraph ["NestArray",1]
+units/savers/json digraph ["PreEncode",0]
+units/savers/json digraph {}
+units/savers/json duration ["ArrayToStruct",1]
+units/savers/json duration ["Compression","zlib"]
+units/savers/json duration ["NestArray",1]
+units/savers/json duration ["PreEncode",0]
+units/savers/json duration {}
+units/savers/json empty cell 0x3 ["ArrayToStruct",1]
+units/savers/json empty cell 0x3 ["Compression","zlib"]
+units/savers/json empty cell 0x3 ["NestArray",1]
+units/savers/json empty cell 0x3 ["PreEncode",0]
+units/savers/json empty cell 0x3 {}
+units/savers/json function handle ["ArrayToStruct",1]
+units/savers/json function handle ["Compression","zlib"]
+units/savers/json function handle ["NestArray",1]
+units/savers/json function handle ["PreEncode",0]
+units/savers/json function handle {}
+units/savers/json int matrix ["ArrayToStruct",1]
+units/savers/json int matrix ["Compression","zlib"]
+units/savers/json int matrix ["NestArray",1]
+units/savers/json int matrix ["PreEncode",0]
+units/savers/json int matrix {}
+units/savers/json jdict ["ArrayToStruct",1]
+units/savers/json jdict ["Compression","zlib"]
+units/savers/json jdict ["NestArray",1]
+units/savers/json jdict ["PreEncode",0]
+units/savers/json jdict {}
+units/savers/json nd cell ["ArrayToStruct",1]
+units/savers/json nd cell ["Compression","zlib"]
+units/savers/json nd cell ["NestArray",1]
+units/savers/json nd cell ["PreEncode",0]
+units/savers/json nd cell {}
+units/savers/json nd logical ["ArrayToStruct",1]
+units/savers/json nd logical ["Compression","zlib"]
+units/savers/json nd logical ["NestArray",1]
+units/savers/json nd logical ["PreEncode",0]
+units/savers/json nd logical {}
+units/savers/json nd struct ["ArrayToStruct",1]
+units/savers/json nd struct ["Compression","zlib"]
+units/savers/json nd struct ["NestArray",1]
+units/savers/json nd struct ["PreEncode",0]
+units/savers/json nd struct {}
+units/savers/json object ["ArrayToStruct",1]
+units/savers/json object ["Compression","zlib"]
+units/savers/json object ["NestArray",1]
+units/savers/json object ["PreEncode",0]
+units/savers/json object {}
+units/savers/json soa 2x2 ["ArrayToStruct",1]
+units/savers/json soa 2x2 ["Compression","zlib"]
+units/savers/json soa 2x2 ["NestArray",1]
+units/savers/json soa 2x2 ["PreEncode",0]
+units/savers/json soa 2x2 {}
+units/savers/json soa ["ArrayToStruct",1]
+units/savers/json soa ["Compression","zlib"]
+units/savers/json soa ["NestArray",1]
+units/savers/json soa ["PreEncode",0]
+units/savers/json soa arrays ["ArrayToStruct",1]
+units/savers/json soa arrays ["Compression","zlib"]
+units/savers/json soa arrays ["NestArray",1]
+units/savers/json soa arrays ["PreEncode",0]
+units/savers/json soa arrays {}
+units/savers/json soa cells ["ArrayToStruct",1]
+units/savers/json soa cells ["Compression","zlib"]
+units/savers/json soa cells ["NestArray",1]
+units/savers/json soa cells ["PreEncode",0]
+units/savers/json soa cells {}
+units/savers/json soa empty strings ["ArrayToStruct",1]
+units/savers/json soa empty strings ["Compression","zlib"]
+units/savers/json soa empty strings ["NestArray",1]
+units/savers/json soa empty strings ["PreEncode",0]
+units/savers/json soa empty strings {}
+units/savers/json soa int types ["ArrayToStruct",1]
+units/savers/json soa int types ["Compression","zlib"]
+units/savers/json soa int types ["NestArray",1]
+units/savers/json soa int types ["PreEncode",0]
+units/savers/json soa int types {}
+units/savers/json soa mixed types ["ArrayToStruct",1]
+units/savers/json soa mixed types ["Compression","zlib"]
+units/savers/json soa mixed types ["NestArray",1]
+units/savers/json soa mixed types ["PreEncode",0]
+units/savers/json soa mixed types {}
+units/savers/json soa nested ["ArrayToStruct",1]
+units/savers/json soa nested ["Compression","zlib"]
+units/savers/json soa nested ["NestArray",1]
+units/savers/json soa nested ["PreEncode",0]
+units/savers/json soa nested mismatch ["ArrayToStruct",1]
+units/savers/json soa nested mismatch ["Compression","zlib"]
+units/savers/json soa nested mismatch ["NestArray",1]
+units/savers/json soa nested mismatch ["PreEncode",0]
+units/savers/json soa nested mismatch {}
+units/savers/json soa nested {}
+units/savers/json soa no fields ["ArrayToStruct",1]
+units/savers/json soa no fields ["Compression","zlib"]
+units/savers/json soa no fields ["NestArray",1]
+units/savers/json soa no fields ["PreEncode",0]
+units/savers/json soa no fields {}
+units/savers/json soa size mismatch ["ArrayToStruct",1]
+units/savers/json soa size mismatch ["Compression","zlib"]
+units/savers/json soa size mismatch ["NestArray",1]
+units/savers/json soa size mismatch ["PreEncode",0]
+units/savers/json soa size mismatch {}
+units/savers/json soa uint64 ["ArrayToStruct",1]
+units/savers/json soa uint64 ["Compression","zlib"]
+units/savers/json soa uint64 ["NestArray",1]
+units/savers/json soa uint64 ["PreEncode",0]
+units/savers/json soa uint64 {}
+units/savers/json soa {}
+units/savers/json string ["ArrayToStruct",1]
+units/savers/json string ["PreEncode",0]: Options must be name-value pairs
+units/savers/json struct of objects ["ArrayToStruct",1]
+units/savers/json struct of objects ["Compression","zlib"]
+units/savers/json struct of objects ["NestArray",1]
+units/savers/json struct of objects ["PreEncode",0]
+units/savers/json struct of objects {}
+units/savers/json table 1 row ["ArrayToStruct",1]
+units/savers/json table 1 row ["Compression","zlib"]
+units/savers/json table 1 row ["NestArray",1]
+units/savers/json table 1 row ["PreEncode",0]
+units/savers/json table 1 row {}
+units/savers/json table ["ArrayToStruct",1]
+units/savers/json table ["Compression","zlib"]
+units/savers/json table ["NestArray",1]
+units/savers/json table ["PreEncode",0]
+units/savers/json table {}
+units/savers/loadbj extension 1
+units/savers/loadbj extension 2
+units/savers/loadbj extension 3
+units/savers/loadbj extension 4
+units/savers/loadbj extension 5
+units/savers/loadbj extension 6
+units/savers/loadbj extension 7
+units/savers/loadbj extension 8
+units/savers/loadbj extension 9
+units/savers/msgpack categorical ["ArrayToStruct",1]
+units/savers/msgpack categorical ["Compression","zlib"]
+units/savers/msgpack categorical ["NestArray",1]
+units/savers/msgpack categorical ["PreEncode",0]: savemsgpack: a categorical cannot be written without PreEncode
+units/savers/msgpack categorical {}
+units/savers/msgpack char matrix ["ArrayToStruct",1]
+units/savers/msgpack char matrix ["Compression","zlib"]
+units/savers/msgpack char matrix ["NestArray",1]
+units/savers/msgpack char matrix ["PreEncode",0]
+units/savers/msgpack char matrix {}
+units/savers/msgpack complex ["ArrayToStruct",1]
+units/savers/msgpack complex ["Compression","zlib"]
+units/savers/msgpack complex ["NestArray",1]
+units/savers/msgpack complex ["PreEncode",0]: savemsgpack: a double cannot be written without PreEncode
+units/savers/msgpack complex {}
+units/savers/msgpack datetime ["ArrayToStruct",1]
+units/savers/msgpack datetime ["Compression","zlib"]
+units/savers/msgpack datetime ["NestArray",1]
+units/savers/msgpack datetime ["PreEncode",0]: savemsgpack: a datetime cannot be written without PreEncode
+units/savers/msgpack datetime {}
+units/savers/msgpack digraph ["ArrayToStruct",1]
+units/savers/msgpack digraph ["Compression","zlib"]
+units/savers/msgpack digraph ["NestArray",1]
+units/savers/msgpack digraph ["PreEncode",0]: savemsgpack: a digraph cannot be written without PreEncode
+units/savers/msgpack digraph {}
+units/savers/msgpack duration ["ArrayToStruct",1]
+units/savers/msgpack duration ["Compression","zlib"]
+units/savers/msgpack duration ["NestArray",1]
+units/savers/msgpack duration ["PreEncode",0]: savemsgpack: a duration cannot be written without PreEncode
+units/savers/msgpack duration {}
+units/savers/msgpack empty cell 0x3 ["ArrayToStruct",1]
+units/savers/msgpack empty cell 0x3 ["Compression","zlib"]
+units/savers/msgpack empty cell 0x3 ["NestArray",1]
+units/savers/msgpack empty cell 0x3 ["PreEncode",0]
+units/savers/msgpack empty cell 0x3 {}
+units/savers/msgpack function handle ["ArrayToStruct",1]
+units/savers/msgpack function handle ["Compression","zlib"]
+units/savers/msgpack function handle ["NestArray",1]
+units/savers/msgpack function handle ["PreEncode",0]: savemsgpack: a function_handle cannot be written without PreEncode
+units/savers/msgpack function handle {}
+units/savers/msgpack int matrix ["ArrayToStruct",1]
+units/savers/msgpack int matrix ["Compression","zlib"]
+units/savers/msgpack int matrix ["NestArray",1]
+units/savers/msgpack int matrix ["PreEncode",0]
+units/savers/msgpack int matrix {}
+units/savers/msgpack jdict ["ArrayToStruct",1]
+units/savers/msgpack jdict ["Compression","zlib"]
+units/savers/msgpack jdict ["NestArray",1]
+units/savers/msgpack jdict ["PreEncode",0]: savemsgpack: a jdict cannot be written without PreEncode
+units/savers/msgpack jdict {}
+units/savers/msgpack nd cell ["ArrayToStruct",1]
+units/savers/msgpack nd cell ["Compression","zlib"]
+units/savers/msgpack nd cell ["NestArray",1]
+units/savers/msgpack nd cell ["PreEncode",0]
+units/savers/msgpack nd cell {}
+units/savers/msgpack nd logical ["ArrayToStruct",1]
+units/savers/msgpack nd logical ["Compression","zlib"]
+units/savers/msgpack nd logical ["NestArray",1]
+units/savers/msgpack nd logical ["PreEncode",0]: savemsgpack: a logical cannot be written without PreEncode
+units/savers/msgpack nd logical {}
+units/savers/msgpack nd struct ["ArrayToStruct",1]
+units/savers/msgpack nd struct ["Compression","zlib"]
+units/savers/msgpack nd struct ["NestArray",1]
+units/savers/msgpack nd struct ["PreEncode",0]
+units/savers/msgpack nd struct {}
+units/savers/msgpack object ["ArrayToStruct",1]
+units/savers/msgpack object ["Compression","zlib"]
+units/savers/msgpack object ["NestArray",1]
+units/savers/msgpack object ["PreEncode",0]: savemsgpack: a inputParser cannot be written without PreEncode
+units/savers/msgpack object {}
+units/savers/msgpack soa 2x2 ["ArrayToStruct",1]
+units/savers/msgpack soa 2x2 ["Compression","zlib"]
+units/savers/msgpack soa 2x2 ["NestArray",1]
+units/savers/msgpack soa 2x2 ["PreEncode",0]
+units/savers/msgpack soa 2x2 {}
+units/savers/msgpack soa ["ArrayToStruct",1]
+units/savers/msgpack soa ["Compression","zlib"]
+units/savers/msgpack soa ["NestArray",1]
+units/savers/msgpack soa ["PreEncode",0]
+units/savers/msgpack soa arrays ["ArrayToStruct",1]
+units/savers/msgpack soa arrays ["Compression","zlib"]
+units/savers/msgpack soa arrays ["NestArray",1]
+units/savers/msgpack soa arrays ["PreEncode",0]
+units/savers/msgpack soa arrays {}
+units/savers/msgpack soa cells ["ArrayToStruct",1]
+units/savers/msgpack soa cells ["Compression","zlib"]
+units/savers/msgpack soa cells ["NestArray",1]
+units/savers/msgpack soa cells ["PreEncode",0]
+units/savers/msgpack soa cells {}
+units/savers/msgpack soa empty strings ["ArrayToStruct",1]
+units/savers/msgpack soa empty strings ["Compression","zlib"]
+units/savers/msgpack soa empty strings ["NestArray",1]
+units/savers/msgpack soa empty strings ["PreEncode",0]
+units/savers/msgpack soa empty strings {}
+units/savers/msgpack soa int types ["ArrayToStruct",1]
+units/savers/msgpack soa int types ["Compression","zlib"]
+units/savers/msgpack soa int types ["NestArray",1]
+units/savers/msgpack soa int types ["PreEncode",0]
+units/savers/msgpack soa int types {}
+units/savers/msgpack soa mixed types ["ArrayToStruct",1]
+units/savers/msgpack soa mixed types ["Compression","zlib"]
+units/savers/msgpack soa mixed types ["NestArray",1]
+units/savers/msgpack soa mixed types ["PreEncode",0]
+units/savers/msgpack soa mixed types {}
+units/savers/msgpack soa nested ["ArrayToStruct",1]
+units/savers/msgpack soa nested ["Compression","zlib"]
+units/savers/msgpack soa nested ["NestArray",1]
+units/savers/msgpack soa nested ["PreEncode",0]
+units/savers/msgpack soa nested mismatch ["ArrayToStruct",1]
+units/savers/msgpack soa nested mismatch ["Compression","zlib"]
+units/savers/msgpack soa nested mismatch ["NestArray",1]
+units/savers/msgpack soa nested mismatch ["PreEncode",0]
+units/savers/msgpack soa nested mismatch {}
+units/savers/msgpack soa nested {}
+units/savers/msgpack soa no fields ["ArrayToStruct",1]
+units/savers/msgpack soa no fields ["Compression","zlib"]
+units/savers/msgpack soa no fields ["NestArray",1]
+units/savers/msgpack soa no fields ["PreEncode",0]
+units/savers/msgpack soa no fields {}
+units/savers/msgpack soa size mismatch ["ArrayToStruct",1]
+units/savers/msgpack soa size mismatch ["Compression","zlib"]
+units/savers/msgpack soa size mismatch ["NestArray",1]
+units/savers/msgpack soa size mismatch ["PreEncode",0]
+units/savers/msgpack soa size mismatch {}
+units/savers/msgpack soa uint64 ["ArrayToStruct",1]
+units/savers/msgpack soa uint64 ["Compression","zlib"]
+units/savers/msgpack soa uint64 ["NestArray",1]
+units/savers/msgpack soa uint64 ["PreEncode",0]
+units/savers/msgpack soa uint64 {}
+units/savers/msgpack soa {}
+units/savers/msgpack string ["ArrayToStruct",1]
+units/savers/msgpack string ["Compression","zlib"]
+units/savers/msgpack string ["NestArray",1]
+units/savers/msgpack string ["PreEncode",0]
+units/savers/msgpack string {}
+units/savers/msgpack struct of objects ["ArrayToStruct",1]
+units/savers/msgpack struct of objects ["Compression","zlib"]
+units/savers/msgpack struct of objects ["NestArray",1]
+units/savers/msgpack struct of objects ["PreEncode",0]: savemsgpack: a datetime cannot be written without PreEncode
+units/savers/msgpack struct of objects {}
+units/savers/msgpack table 1 row ["ArrayToStruct",1]
+units/savers/msgpack table 1 row ["Compression","zlib"]
+units/savers/msgpack table 1 row ["NestArray",1]
+units/savers/msgpack table 1 row ["PreEncode",0]: savemsgpack: a table cannot be written without PreEncode
+units/savers/msgpack table 1 row {}
+units/savers/msgpack table ["ArrayToStruct",1]
+units/savers/msgpack table ["Compression","zlib"]
+units/savers/msgpack table ["NestArray",1]
+units/savers/msgpack table ["PreEncode",0]: savemsgpack: a table cannot be written without PreEncode
+units/savers/msgpack table {}
+units/savers/savebj Debug output of a nested array
+units/savers/savebj FileEndian/Encoding
+units/savers/savebj ForceRootName on a number
+units/savers/savebj JSONP
+units/savers/savebj KeepType, big-endian
+units/savers/savebj MessagePack root name
+units/savers/savebj NestArray matrices in MessagePack
+units/savers/savebj a datetime before 1970
+units/savers/savebj a datetime of whole seconds
+units/savers/savebj a large MessagePack array
+units/savers/savebj a long sparse row compressed
+units/savers/savebj a one-codec list
+units/savers/savebj a plain jdict
+units/savers/savebj a uuid jdict at the root
+units/savers/savebj blosc2 in a codec chain
+units/savers/savebj complex scalars in MessagePack, PreEncode 0
+units/savers/savebj complex scalars, PreEncode 0
+units/savers/savebj extension 1 ["Endian","B"]
+units/savers/savebj extension 1 ["MessagePack",1]
+units/savers/savebj extension 1 ["UBJSON",1]
+units/savers/savebj extension 1 {}
+units/savers/savebj extension 2 ["Endian","B"]
+units/savers/savebj extension 2 ["MessagePack",1]
+units/savers/savebj extension 2 ["UBJSON",1]
+units/savers/savebj extension 2 {}
+units/savers/savebj extension 3 ["Endian","B"]
+units/savers/savebj extension 3 ["MessagePack",1]
+units/savers/savebj extension 3 ["UBJSON",1]
+units/savers/savebj extension 3 {}
+units/savers/savebj extension 4 ["Endian","B"]
+units/savers/savebj extension 4 ["MessagePack",1]
+units/savers/savebj extension 4 ["UBJSON",1]
+units/savers/savebj extension 4 {}
+units/savers/savebj extension 5 ["Endian","B"]
+units/savers/savebj extension 5 ["MessagePack",1]
+units/savers/savebj extension 5 ["UBJSON",1]
+units/savers/savebj extension 5 {}
+units/savers/savebj extension 6 ["Endian","B"]
+units/savers/savebj extension 6 ["MessagePack",1]
+units/savers/savebj extension 6 ["UBJSON",1]
+units/savers/savebj extension 6 {}
+units/savers/savebj extension 7 ["Endian","B"]
+units/savers/savebj extension 7 ["MessagePack",1]
+units/savers/savebj extension 7 ["UBJSON",1]
+units/savers/savebj extension 7 {}
+units/savers/savebj extension 8 ["Endian","B"]
+units/savers/savebj extension 8 ["MessagePack",1]
+units/savers/savebj extension 8 ["UBJSON",1]
+units/savers/savebj extension 8 {}
+units/savers/savebj extension 9 ["Endian","B"]
+units/savers/savebj extension 9 ["MessagePack",1]
+units/savers/savebj extension 9 ["UBJSON",1]
+units/savers/savebj extension 9 {}
+units/savers/savebj labelac must be the first codec
+units/savers/savebj value 1 (double) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 1 (double) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 1 (double) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 1 (double) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 1 (double) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 1 (double) ["PreEncode",0]
+units/savers/savebj value 10 (struct) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 10 (struct) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 10 (struct) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 10 (struct) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 10 (struct) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 10 (struct) ["PreEncode",0]
+units/savers/savebj value 11 (struct) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 11 (struct) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 11 (struct) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 11 (struct) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 11 (struct) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 11 (struct) ["PreEncode",0]
+units/savers/savebj value 12 (int8) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 12 (int8) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 12 (int8) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 12 (int8) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 12 (int8) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 12 (int8) ["PreEncode",0]
+units/savers/savebj value 13 (double) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 13 (double) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 13 (double) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 13 (double) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 13 (double) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 13 (double) ["PreEncode",0]
+units/savers/savebj value 14 (double) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 14 (double) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 14 (double) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 14 (double) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 14 (double) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 14 (double) ["PreEncode",0]
+units/savers/savebj value 15 (struct) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 15 (struct) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 15 (struct) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 15 (struct) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 15 (struct) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 15 (struct) ["PreEncode",0]
+units/savers/savebj value 16 (struct) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 16 (struct) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 16 (struct) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 16 (struct) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 16 (struct) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 16 (struct) ["PreEncode",0]
+units/savers/savebj value 17 (struct) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 17 (struct) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 17 (struct) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 17 (struct) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 17 (struct) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 17 (struct) ["PreEncode",0]
+units/savers/savebj value 18 (char) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 18 (char) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 18 (char) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 18 (char) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 18 (char) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 18 (char) ["PreEncode",0]
+units/savers/savebj value 19 (double) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 19 (double) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 19 (double) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 19 (double) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 19 (double) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 19 (double) ["PreEncode",0]
+units/savers/savebj value 2 (double) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 2 (double) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 2 (double) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 2 (double) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 2 (double) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 2 (double) ["PreEncode",0]
+units/savers/savebj value 20 (cell) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 20 (cell) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 20 (cell) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 20 (cell) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 20 (cell) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 20 (cell) ["PreEncode",0]
+units/savers/savebj value 21 (timeseries) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 21 (timeseries) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 21 (timeseries) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 21 (timeseries) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 21 (timeseries) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 21 (timeseries) ["PreEncode",0]
+units/savers/savebj value 22 (timeseries) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 22 (timeseries) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 22 (timeseries) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 22 (timeseries) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 22 (timeseries) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 22 (timeseries) ["PreEncode",0]
+units/savers/savebj value 23 (timeseries) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 23 (timeseries) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 23 (timeseries) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 23 (timeseries) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 23 (timeseries) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 23 (timeseries) ["PreEncode",0]
+units/savers/savebj value 3 (double) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 3 (double) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 3 (double) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 3 (double) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 3 (double) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 3 (double) ["PreEncode",0]
+units/savers/savebj value 4 (double) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 4 (double) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 4 (double) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 4 (double) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 4 (double) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 4 (double) ["PreEncode",0]
+units/savers/savebj value 5 (double) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 5 (double) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 5 (double) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 5 (double) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 5 (double) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 5 (double) ["PreEncode",0]
+units/savers/savebj value 6 (char) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 6 (char) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 6 (char) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 6 (char) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 6 (char) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 6 (char) ["PreEncode",0]
+units/savers/savebj value 7 (containers.Map) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 7 (containers.Map) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 7 (containers.Map) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 7 (containers.Map) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 7 (containers.Map) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 7 (containers.Map) ["PreEncode",0]
+units/savers/savebj value 8 (containers.Map) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 8 (containers.Map) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 8 (containers.Map) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 8 (containers.Map) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 8 (containers.Map) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 8 (containers.Map) ["PreEncode",0]
+units/savers/savebj value 9 (cell) ["Compression",["gzip","zlib"],"CompressArraySize",0]
+units/savers/savebj value 9 (cell) ["Compression",["zlib","gzip"],"CompressArraySize",0]
+units/savers/savebj value 9 (cell) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 9 (cell) ["PreEncode",0,"MessagePack",1,"Compression","zlib","CompressArraySize",0]
+units/savers/savebj value 9 (cell) ["PreEncode",0,"MessagePack",1]
+units/savers/savebj value 9 (cell) ["PreEncode",0]
+units/savers/savebj zlib|labelac
+units/savers/savebj: an unsupported compression
+units/savers/savejson BuiltinJSON of a scalar
+units/savers/savejson BuiltinJSON with a root name
+units/savers/savejson ForceRootName of a cell
+units/savers/savejson a named empty map
+units/savers/savejson an empty object
+units/savers/savejson an object at the root
+units/savers/savejson of a named root
+units/savers/savejson root name of a variable
+units/savers/savejson text-mode files
+units/savers/savejson value 1 (double) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 1 (double) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 1 (double) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 1 (double) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 1 (double) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 1 (double) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 1 (double) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 1 (double) ["PreEncode",0]
+units/savers/savejson value 10 (struct) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 10 (struct) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 10 (struct) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 10 (struct) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 10 (struct) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 10 (struct) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 10 (struct) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 10 (struct) ["PreEncode",0]
+units/savers/savejson value 11 (struct) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 11 (struct) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 11 (struct) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 11 (struct) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 11 (struct) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 11 (struct) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 11 (struct) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 11 (struct) ["PreEncode",0]
+units/savers/savejson value 12 (int8) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 12 (int8) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 12 (int8) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 12 (int8) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 12 (int8) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 12 (int8) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 12 (int8) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 12 (int8) ["PreEncode",0]
+units/savers/savejson value 13 (double) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 13 (double) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 13 (double) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 13 (double) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 13 (double) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 13 (double) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 13 (double) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 13 (double) ["PreEncode",0]
+units/savers/savejson value 14 (double) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 14 (double) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 14 (double) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 14 (double) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 14 (double) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 14 (double) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 14 (double) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 14 (double) ["PreEncode",0]
+units/savers/savejson value 15 (struct) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 15 (struct) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 15 (struct) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 15 (struct) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 15 (struct) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 15 (struct) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 15 (struct) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 15 (struct) ["PreEncode",0]
+units/savers/savejson value 16 (struct) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 16 (struct) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 16 (struct) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 16 (struct) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 16 (struct) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 16 (struct) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 16 (struct) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 16 (struct) ["PreEncode",0]
+units/savers/savejson value 17 (struct) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 17 (struct) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 17 (struct) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 17 (struct) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 17 (struct) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 17 (struct) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 17 (struct) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 17 (struct) ["PreEncode",0]
+units/savers/savejson value 18 (char) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 18 (char) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 18 (char) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 18 (char) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 18 (char) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 18 (char) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 18 (char) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 18 (char) ["PreEncode",0]
+units/savers/savejson value 19 (double) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 19 (double) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 19 (double) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 19 (double) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 19 (double) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 19 (double) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 19 (double) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 19 (double) ["PreEncode",0]
+units/savers/savejson value 2 (double) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 2 (double) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 2 (double) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 2 (double) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 2 (double) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 2 (double) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 2 (double) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 2 (double) ["PreEncode",0]
+units/savers/savejson value 20 (cell) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 20 (cell) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 20 (cell) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 20 (cell) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 20 (cell) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 20 (cell) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 20 (cell) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 20 (cell) ["PreEncode",0]
+units/savers/savejson value 21 (timeseries) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 21 (timeseries) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 21 (timeseries) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 21 (timeseries) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 21 (timeseries) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 21 (timeseries) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 21 (timeseries) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 21 (timeseries) ["PreEncode",0]
+units/savers/savejson value 22 (timeseries) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 22 (timeseries) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 22 (timeseries) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 22 (timeseries) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 22 (timeseries) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 22 (timeseries) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 22 (timeseries) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 22 (timeseries) ["PreEncode",0]
+units/savers/savejson value 23 (timeseries) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 23 (timeseries) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 23 (timeseries) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 23 (timeseries) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 23 (timeseries) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 23 (timeseries) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 23 (timeseries) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 23 (timeseries) ["PreEncode",0]
+units/savers/savejson value 3 (double) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 3 (double) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 3 (double) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 3 (double) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 3 (double) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 3 (double) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 3 (double) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 3 (double) ["PreEncode",0]
+units/savers/savejson value 4 (double) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 4 (double) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 4 (double) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 4 (double) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 4 (double) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 4 (double) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 4 (double) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 4 (double) ["PreEncode",0]
+units/savers/savejson value 5 (double) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 5 (double) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 5 (double) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 5 (double) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 5 (double) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 5 (double) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 5 (double) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 5 (double) ["PreEncode",0]
+units/savers/savejson value 6 (char) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 6 (char) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 6 (char) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 6 (char) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 6 (char) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 6 (char) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 6 (char) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 6 (char) ["PreEncode",0]
+units/savers/savejson value 7 (containers.Map) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 7 (containers.Map) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 7 (containers.Map) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 7 (containers.Map) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 7 (containers.Map) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 7 (containers.Map) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 7 (containers.Map) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 7 (containers.Map) ["PreEncode",0]
+units/savers/savejson value 8 (containers.Map) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 8 (containers.Map) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 8 (containers.Map) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 8 (containers.Map) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 8 (containers.Map) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 8 (containers.Map) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 8 (containers.Map) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 8 (containers.Map) ["PreEncode",0]
+units/savers/savejson value 9 (cell) ["PreEncode",0,"ArrayToStruct",1]
+units/savers/savejson value 9 (cell) ["PreEncode",0,"Compact",1]
+units/savers/savejson value 9 (cell) ["PreEncode",0,"Compression","zlib","CompressArraySize",0]
+units/savers/savejson value 9 (cell) ["PreEncode",0,"NestArray",1]
+units/savers/savejson value 9 (cell) ["PreEncode",0,"SingletArray",1]
+units/savers/savejson value 9 (cell) ["PreEncode",0,"UnpackHex",0]
+units/savers/savejson value 9 (cell) ["PreEncode",0,"Whitespaces",{"tab":"","newline":"\n","sep":","}]
+units/savers/savejson value 9 (cell) ["PreEncode",0]
+units/savers/savejson(var) uses its name
+units/savers/savejson: an unsupported compression
+units/savers/yaml categorical ["ArrayToStruct",1]
+units/savers/yaml categorical ["Compression","zlib"]
+units/savers/yaml categorical ["NestArray",1]
+units/savers/yaml categorical ["PreEncode",0]
+units/savers/yaml categorical {}
+units/savers/yaml char matrix ["ArrayToStruct",1]
+units/savers/yaml char matrix ["Compression","zlib"]
+units/savers/yaml char matrix ["NestArray",1]
+units/savers/yaml char matrix ["PreEncode",0]
+units/savers/yaml char matrix {}
+units/savers/yaml complex ["ArrayToStruct",1]
+units/savers/yaml complex ["Compression","zlib"]
+units/savers/yaml complex ["NestArray",1]
+units/savers/yaml complex ["PreEncode",0]
+units/savers/yaml complex {}
+units/savers/yaml datetime ["ArrayToStruct",1]
+units/savers/yaml datetime ["Compression","zlib"]
+units/savers/yaml datetime ["NestArray",1]
+units/savers/yaml datetime ["PreEncode",0]
+units/savers/yaml datetime {}
+units/savers/yaml digraph ["ArrayToStruct",1]
+units/savers/yaml digraph ["Compression","zlib"]
+units/savers/yaml digraph ["NestArray",1]
+units/savers/yaml digraph ["PreEncode",0]
+units/savers/yaml digraph {}
+units/savers/yaml duration ["ArrayToStruct",1]
+units/savers/yaml duration ["Compression","zlib"]
+units/savers/yaml duration ["NestArray",1]
+units/savers/yaml duration ["PreEncode",0]
+units/savers/yaml duration {}
+units/savers/yaml empty cell 0x3 ["ArrayToStruct",1]
+units/savers/yaml empty cell 0x3 ["Compression","zlib"]
+units/savers/yaml empty cell 0x3 ["NestArray",1]
+units/savers/yaml empty cell 0x3 ["PreEncode",0]
+units/savers/yaml empty cell 0x3 {}
+units/savers/yaml function handle ["ArrayToStruct",1]
+units/savers/yaml function handle ["Compression","zlib"]
+units/savers/yaml function handle ["NestArray",1]
+units/savers/yaml function handle ["PreEncode",0]
+units/savers/yaml function handle {}
+units/savers/yaml int matrix ["ArrayToStruct",1]
+units/savers/yaml int matrix ["Compression","zlib"]
+units/savers/yaml int matrix ["NestArray",1]
+units/savers/yaml int matrix ["PreEncode",0]
+units/savers/yaml int matrix {}
+units/savers/yaml jdict ["ArrayToStruct",1]
+units/savers/yaml jdict ["Compression","zlib"]
+units/savers/yaml jdict ["NestArray",1]
+units/savers/yaml jdict ["PreEncode",0]
+units/savers/yaml jdict {}
+units/savers/yaml nd cell ["ArrayToStruct",1]
+units/savers/yaml nd cell ["Compression","zlib"]
+units/savers/yaml nd cell ["NestArray",1]
+units/savers/yaml nd cell ["PreEncode",0]
+units/savers/yaml nd cell {}
+units/savers/yaml nd logical ["ArrayToStruct",1]
+units/savers/yaml nd logical ["Compression","zlib"]
+units/savers/yaml nd logical ["NestArray",1]
+units/savers/yaml nd logical ["PreEncode",0]
+units/savers/yaml nd logical {}
+units/savers/yaml nd struct ["ArrayToStruct",1]
+units/savers/yaml nd struct ["Compression","zlib"]
+units/savers/yaml nd struct ["NestArray",1]
+units/savers/yaml nd struct ["PreEncode",0]
+units/savers/yaml nd struct {}
+units/savers/yaml object ["ArrayToStruct",1]
+units/savers/yaml object ["Compression","zlib"]
+units/savers/yaml object ["NestArray",1]
+units/savers/yaml object ["PreEncode",0]
+units/savers/yaml object {}
+units/savers/yaml soa 2x2 ["ArrayToStruct",1]
+units/savers/yaml soa 2x2 ["Compression","zlib"]
+units/savers/yaml soa 2x2 ["NestArray",1]
+units/savers/yaml soa 2x2 ["PreEncode",0]
+units/savers/yaml soa 2x2 {}
+units/savers/yaml soa ["ArrayToStruct",1]
+units/savers/yaml soa ["Compression","zlib"]
+units/savers/yaml soa ["NestArray",1]
+units/savers/yaml soa ["PreEncode",0]
+units/savers/yaml soa arrays ["ArrayToStruct",1]
+units/savers/yaml soa arrays ["Compression","zlib"]
+units/savers/yaml soa arrays ["NestArray",1]
+units/savers/yaml soa arrays ["PreEncode",0]
+units/savers/yaml soa arrays {}
+units/savers/yaml soa cells ["ArrayToStruct",1]
+units/savers/yaml soa cells ["Compression","zlib"]
+units/savers/yaml soa cells ["NestArray",1]
+units/savers/yaml soa cells ["PreEncode",0]
+units/savers/yaml soa cells {}
+units/savers/yaml soa empty strings ["ArrayToStruct",1]
+units/savers/yaml soa empty strings ["Compression","zlib"]
+units/savers/yaml soa empty strings ["NestArray",1]
+units/savers/yaml soa empty strings ["PreEncode",0]
+units/savers/yaml soa empty strings {}
+units/savers/yaml soa int types ["ArrayToStruct",1]
+units/savers/yaml soa int types ["Compression","zlib"]
+units/savers/yaml soa int types ["NestArray",1]
+units/savers/yaml soa int types ["PreEncode",0]
+units/savers/yaml soa int types {}
+units/savers/yaml soa mixed types ["ArrayToStruct",1]
+units/savers/yaml soa mixed types ["Compression","zlib"]
+units/savers/yaml soa mixed types ["NestArray",1]
+units/savers/yaml soa mixed types ["PreEncode",0]
+units/savers/yaml soa mixed types {}
+units/savers/yaml soa nested ["ArrayToStruct",1]
+units/savers/yaml soa nested ["Compression","zlib"]
+units/savers/yaml soa nested ["NestArray",1]
+units/savers/yaml soa nested ["PreEncode",0]
+units/savers/yaml soa nested mismatch ["ArrayToStruct",1]
+units/savers/yaml soa nested mismatch ["Compression","zlib"]
+units/savers/yaml soa nested mismatch ["NestArray",1]
+units/savers/yaml soa nested mismatch ["PreEncode",0]
+units/savers/yaml soa nested mismatch {}
+units/savers/yaml soa nested {}
+units/savers/yaml soa no fields ["ArrayToStruct",1]
+units/savers/yaml soa no fields ["Compression","zlib"]
+units/savers/yaml soa no fields ["NestArray",1]
+units/savers/yaml soa no fields ["PreEncode",0]
+units/savers/yaml soa no fields {}
+units/savers/yaml soa size mismatch ["ArrayToStruct",1]
+units/savers/yaml soa size mismatch ["Compression","zlib"]
+units/savers/yaml soa size mismatch ["NestArray",1]
+units/savers/yaml soa size mismatch ["PreEncode",0]
+units/savers/yaml soa size mismatch {}
+units/savers/yaml soa uint64 ["ArrayToStruct",1]
+units/savers/yaml soa uint64 ["Compression","zlib"]
+units/savers/yaml soa uint64 ["NestArray",1]
+units/savers/yaml soa uint64 ["PreEncode",0]
+units/savers/yaml soa uint64 {}
+units/savers/yaml soa {}
+units/savers/yaml string ["ArrayToStruct",1]
+units/savers/yaml string ["Compression","zlib"]
+units/savers/yaml string ["NestArray",1]
+units/savers/yaml string ["PreEncode",0]
+units/savers/yaml string {}
+units/savers/yaml struct of objects ["ArrayToStruct",1]
+units/savers/yaml struct of objects ["Compression","zlib"]
+units/savers/yaml struct of objects ["NestArray",1]
+units/savers/yaml struct of objects ["PreEncode",0]
+units/savers/yaml struct of objects {}
+units/savers/yaml table 1 row ["ArrayToStruct",1]
+units/savers/yaml table 1 row ["Compression","zlib"]
+units/savers/yaml table 1 row ["NestArray",1]
+units/savers/yaml table 1 row ["PreEncode",0]
+units/savers/yaml table 1 row {}
+units/savers/yaml table ["ArrayToStruct",1]
+units/savers/yaml table ["Compression","zlib"]
+units/savers/yaml table ["NestArray",1]
+units/savers/yaml table ["PreEncode",0]
+units/savers/yaml table {}
+units/schema
+units/schema/jsonschema a $ref to an array index
+units/schema/jsonschema a JData header (MaxBytes)
+units/schema/jsonschema a JData header in a map
+units/schema/jsonschema a JData header of one dimension
+units/schema/jsonschema a boolean header
+units/schema/jsonschema a cell against a number type
+units/schema/jsonschema a function handle against a number type
+units/schema/jsonschema a header of another type
+units/schema/jsonschema a logical against a string type
+units/schema/jsonschema a matrix against an integer type
+units/schema/jsonschema a null header
+units/schema/jsonschema a number header
+units/schema/jsonschema a struct against a number type
+units/schema/jsonschema a struct schema with items
+units/schema/jsonschema a struct schema with patternProperties
+units/schema/jsonschema a struct schema with typed items
+units/schema/jsonschema a type list
+units/schema/jsonschema a type list mismatch
+units/schema/jsonschema additionalProperties false
+units/schema/jsonschema additionalProperties schema
+units/schema/jsonschema allOf
+units/schema/jsonschema an empty array against a string type
+units/schema/jsonschema an integer header
+units/schema/jsonschema an unknown header class
+units/schema/jsonschema an unknown type
+units/schema/jsonschema anyOf
+units/schema/jsonschema array index in $ref
+units/schema/jsonschema binType and minDims
+units/schema/jsonschema binary array size
+units/schema/jsonschema boolean type
+units/schema/jsonschema contains
+units/schema/jsonschema dims of a vector
+units/schema/jsonschema dims of a vector against two
+units/schema/jsonschema empty schema
+units/schema/jsonschema enum with an empty string
+units/schema/jsonschema exclusive bounds
+units/schema/jsonschema false schema
+units/schema/jsonschema format
+units/schema/jsonschema generated data 1 is valid
+units/schema/jsonschema generated data 10 is valid
+units/schema/jsonschema generated data 11 is valid
+units/schema/jsonschema generated data 13 is valid
+units/schema/jsonschema generated data 14 is valid
+units/schema/jsonschema generated data 15 is valid
+units/schema/jsonschema generated data 16 is valid
+units/schema/jsonschema generated data 17 is valid
+units/schema/jsonschema generated data 18 is valid
+units/schema/jsonschema generated data 19 is valid
+units/schema/jsonschema generated data 2 is valid
+units/schema/jsonschema generated data 20 is valid
+units/schema/jsonschema generated data 4 is valid
+units/schema/jsonschema generated data 5 is valid
+units/schema/jsonschema generated data 7 is valid
+units/schema/jsonschema generated data 8 is valid
+units/schema/jsonschema generated data 9 is valid
+units/schema/jsonschema generates data 1
+units/schema/jsonschema generates data 10
+units/schema/jsonschema generates data 11
+units/schema/jsonschema generates data 12
+units/schema/jsonschema generates data 13
+units/schema/jsonschema generates data 14
+units/schema/jsonschema generates data 15
+units/schema/jsonschema generates data 16
+units/schema/jsonschema generates data 17
+units/schema/jsonschema generates data 18
+units/schema/jsonschema generates data 19
+units/schema/jsonschema generates data 2
+units/schema/jsonschema generates data 20
+units/schema/jsonschema generates data 21
+units/schema/jsonschema generates data 3
+units/schema/jsonschema generates data 4
+units/schema/jsonschema generates data 5
+units/schema/jsonschema generates data 6
+units/schema/jsonschema generates data 7
+units/schema/jsonschema generates data 8
+units/schema/jsonschema generates data 9
+units/schema/jsonschema if/else
+units/schema/jsonschema if/then
+units/schema/jsonschema integer type
+units/schema/jsonschema local $ref
+units/schema/jsonschema maxDims
+units/schema/jsonschema maxDims with more dimensions
+units/schema/jsonschema maxItems
+units/schema/jsonschema min/maxProperties
+units/schema/jsonschema minDims of a parsed schema
+units/schema/jsonschema minItems
+units/schema/jsonschema minItems of a header
+units/schema/jsonschema not
+units/schema/jsonschema null type
+units/schema/jsonschema number type of a logical
+units/schema/jsonschema oneOf
+units/schema/jsonschema patternProperties
+units/schema/jsonschema patternProperties on a map
+units/schema/jsonschema prefixItems
+units/schema/jsonschema required on a map
+units/schema/jsonschema resolveref
+units/schema/jsonschema root $ref
+units/schema/jsonschema string length/pattern
+units/schema/jsonschema true schema
+units/schema/jsonschema tuple items
+units/schema/jsonschema typed items of a matrix
+units/schema/jsonschema typed items with a remote $ref
+units/schema/jsonschema typed items, a string const of numbers
+units/schema/jsonschema typed items, an untyped enum
+units/schema/jsonschema typed items: a $ref
+units/schema/jsonschema typed items: const
+units/schema/jsonschema typed items: enum
+units/schema/jsonschema typed items: min/max
+units/schema/jsonschema typed items: multipleOf
+units/schema/jsonschema typed items: string const
+units/schema/jsonschema typed items: string enum
+units/schema/jsonschema typed string items of another type
+units/schema/jsonschema typed string items, a non-string enum
+units/schema/jsonschema typed string items, a numeric const
+units/schema/jsonschema uniqueItems
+units/schema/jsonschema unresolved $ref
+units/schema/jsonschema with a parsed schema
+units/schema/jsonschema with a schema file
+units/transposemat
+units/transposemat/cell array
+units/transposemat/containers.Map
+units/transposemat/numeric array
+units/transposemat/string
+units/transposemat/struct array
+units/transposemat/struct of arrays
+units/transposemat/trailing blank of a string dropped
+units/yaml
+units/yaml/loadyaml BOM
+units/yaml/loadyaml JData annotations
+units/yaml/loadyaml JData annotations in a list
+units/yaml/loadyaml JData annotations in nested lists
+units/yaml/loadyaml JData round trip
+units/yaml/loadyaml a !!str tag
+units/yaml/loadyaml a 1-D numeric flow list
+units/yaml/loadyaml a bad hex escape
+units/yaml/loadyaml a bad separator in a flow list
+units/yaml/loadyaml a bad separator in a flow mapping
+units/yaml/loadyaml a bare ! tag
+units/yaml/loadyaml a big hex number
+units/yaml/loadyaml a block scalar with a less indented later line
+units/yaml/loadyaml a block scalar, first line more indented
+units/yaml/loadyaml a collection key
+units/yaml/loadyaml a comment inside flow
+units/yaml/loadyaml a complex key
+units/yaml/loadyaml a dash alone, the item below
+units/yaml/loadyaml a deeper "- 2" continues a plain scalar
+units/yaml/loadyaml a directive after a document
+units/yaml/loadyaml a file URL
+units/yaml/loadyaml a file, Encoding
+units/yaml/loadyaml a flow list ends early
+units/yaml/loadyaml a flow mapping ends early
+units/yaml/loadyaml a flow mapping over lines
+units/yaml/loadyaml a folded escaped line break
+units/yaml/loadyaml a key alone, the value below
+units/yaml/loadyaml a key with trailing blanks
+units/yaml/loadyaml a key, blank lines, then its value
+units/yaml/loadyaml a list after blank lines at the key's indent
+units/yaml/loadyaml a list at the key's indentation
+units/yaml/loadyaml a list of lists of maps
+units/yaml/loadyaml a mapping entry without a key
+units/yaml/loadyaml a merge key
+units/yaml/loadyaml a merge of a list
+units/yaml/loadyaml a merge of a scalar
+units/yaml/loadyaml a multi-line plain scalar
+units/yaml/loadyaml a plain scalar with a colon inside
+units/yaml/loadyaml a quoted string over lines
+units/yaml/loadyaml a ragged numeric list
+units/yaml/loadyaml a single-quoted string over lines
+units/yaml/loadyaml a surrogate pair alone
+units/yaml/loadyaml a tab-indented line ends a block scalar
+units/yaml/loadyaml a tagged string key
+units/yaml/loadyaml a trailing comma in a flow list
+units/yaml/loadyaml a value on the --- line
+units/yaml/loadyaml a ~ value
+units/yaml/loadyaml an alias as a flow key (not read)
+units/yaml/loadyaml an alias to an unknown anchor
+units/yaml/loadyaml an anchor and an alias
+units/yaml/loadyaml an anchored block
+units/yaml/loadyaml an anchored node on the next line
+units/yaml/loadyaml an empty block scalar
+units/yaml/loadyaml an empty document
+units/yaml/loadyaml an empty flow list with blanks
+units/yaml/loadyaml an empty flow value
+units/yaml/loadyaml an empty plain key
+units/yaml/loadyaml an unknown escape
+units/yaml/loadyaml an unterminated escape
+units/yaml/loadyaml an unterminated quoted string
+units/yaml/loadyaml anchors and tags in flow
+units/yaml/loadyaml blank lines inside blocks
+units/yaml/loadyaml block keys of other types
+units/yaml/loadyaml block scalar with more-indented lines
+units/yaml/loadyaml block scalar with trailing blank lines (strip)
+units/yaml/loadyaml block scalar, a bad indicator
+units/yaml/loadyaml block scalar, explicit indentation
+units/yaml/loadyaml block scalar, folded, strip
+units/yaml/loadyaml block scalar, keep
+units/yaml/loadyaml block scalar, literal
+units/yaml/loadyaml comments only
+units/yaml/loadyaml directive and markers
+units/yaml/loadyaml double-quote escapes
+units/yaml/loadyaml duplicate keys (fast path)
+units/yaml/loadyaml every double-quote escape
+units/yaml/loadyaml folding with blank lines
+units/yaml/loadyaml list items with nested blocks
+units/yaml/loadyaml merge keys (fast path)
+units/yaml/loadyaml mmap output
+units/yaml/loadyaml nested flow sequences
+units/yaml/loadyaml nested numeric sequences, 2x1x2
+units/yaml/loadyaml nested numeric sequences, 3-D
+units/yaml/loadyaml numeric and boolean keys
+units/yaml/loadyaml quoted keys with escapes
+units/yaml/loadyaml single quotes with an empty line
+units/yaml/loadyaml single quotes with an escaped quote
+units/yaml/loadyaml special floats
+units/yaml/loadyaml tabs as blanks
+units/yaml/loadyaml text after a flow collection
+units/yaml/loadyaml text after a quoted string
+units/yaml/loadyaml trailing blanks before a comment
+units/yaml/loadyaml unbalanced brackets in a list
+units/yaml/loadyaml unexpected indentation in a mapping
+units/yaml/loadyaml: a string that is no file is YAML text
+units/yaml2json
+units/yaml2json/.inf/-.inf/.nan
+units/yaml2json/a JSON document passes through
+units/yaml2json/a colon inside a value
+units/yaml2json/block sequence and nested sequence
+units/yaml2json/booleans: true/no/yes
+units/yaml2json/comments only
+units/yaml2json/double-quoted string keeps #
+units/yaml2json/empty input
+units/yaml2json/escapes
+units/yaml2json/flow mapping
+units/yaml2json/flow sequence
+units/yaml2json/integer, float, hex
+units/yaml2json/leading and empty documents skipped
+units/yaml2json/multiple documents
+units/yaml2json/nested mappings
+units/yaml2json/null and ~
+units/yaml2json/sequence of mappings
+units/yaml2json/single-quoted string keeps #
+units/yaml2json/string and comment
+units/yaml2json/top-level sequence
+units/yaml2json/yaml2json gives valid JSON
+units/yaml2json/yaml2json gives valid JSON: snippet 1
+units/yaml2json/yaml2json gives valid JSON: snippet 10
+units/yaml2json/yaml2json gives valid JSON: snippet 11
+units/yaml2json/yaml2json gives valid JSON: snippet 12
+units/yaml2json/yaml2json gives valid JSON: snippet 13
+units/yaml2json/yaml2json gives valid JSON: snippet 14
+units/yaml2json/yaml2json gives valid JSON: snippet 15
+units/yaml2json/yaml2json gives valid JSON: snippet 16
+units/yaml2json/yaml2json gives valid JSON: snippet 17
+units/yaml2json/yaml2json gives valid JSON: snippet 18
+units/yaml2json/yaml2json gives valid JSON: snippet 2
+units/yaml2json/yaml2json gives valid JSON: snippet 3
+units/yaml2json/yaml2json gives valid JSON: snippet 4
+units/yaml2json/yaml2json gives valid JSON: snippet 5
+units/yaml2json/yaml2json gives valid JSON: snippet 6
+units/yaml2json/yaml2json gives valid JSON: snippet 7
+units/yaml2json/yaml2json gives valid JSON: snippet 8
+units/yaml2json/yaml2json gives valid JSON: snippet 9
+units/yamlsave/saveyaml FileName/Encoding
+units/yamlsave/saveyaml PreEncode 0 at the root: cell
+units/yamlsave/saveyaml PreEncode 0 at the root: containers.Map
+units/yamlsave/saveyaml PreEncode 0: cell
+units/yamlsave/saveyaml PreEncode 0: containers.Map
+units/yamlsave/saveyaml ["ForceRootName",1]
+units/yamlsave/saveyaml ["SingletArray",1]
+units/yamlsave/saveyaml a map with numeric keys
+units/yamlsave/saveyaml nested lists with multi-line items
+units/yamlsave/saveyaml of an object
+units/yamlsave/saveyaml struct-array field 1 (double)
+units/yamlsave/saveyaml struct-array field 10 (struct)
+units/yamlsave/saveyaml struct-array field 11 (char)
+units/yamlsave/saveyaml struct-array field 12 (char)
+units/yamlsave/saveyaml struct-array field 13 (char)
+units/yamlsave/saveyaml struct-array field 14 (char)
+units/yamlsave/saveyaml struct-array field 15 (char)
+units/yamlsave/saveyaml struct-array field 16 (char)
+units/yamlsave/saveyaml struct-array field 17 (char)
+units/yamlsave/saveyaml struct-array field 18 (char)
+units/yamlsave/saveyaml struct-array field 19 (char)
+units/yamlsave/saveyaml struct-array field 2 (double)
+units/yamlsave/saveyaml struct-array field 20 (char)
+units/yamlsave/saveyaml struct-array field 21 (char)
+units/yamlsave/saveyaml struct-array field 22 (char)
+units/yamlsave/saveyaml struct-array field 23 (char)
+units/yamlsave/saveyaml struct-array field 24 (char)
+units/yamlsave/saveyaml struct-array field 25 (char)
+units/yamlsave/saveyaml struct-array field 26 (char)
+units/yamlsave/saveyaml struct-array field 27 (char)
+units/yamlsave/saveyaml struct-array field 28 (char)
+units/yamlsave/saveyaml struct-array field 29 (cell)
+units/yamlsave/saveyaml struct-array field 3 (double)
+units/yamlsave/saveyaml struct-array field 30 (cell)
+units/yamlsave/saveyaml struct-array field 31 (logical)
+units/yamlsave/saveyaml struct-array field 32 (logical)
+units/yamlsave/saveyaml struct-array field 33 (double)
+units/yamlsave/saveyaml struct-array field 34 (single)
+units/yamlsave/saveyaml struct-array field 35 (char)
+units/yamlsave/saveyaml struct-array field 36 (char)
+units/yamlsave/saveyaml struct-array field 37 (char)
+units/yamlsave/saveyaml struct-array field 38 (char)
+units/yamlsave/saveyaml struct-array field 39 (char)
+units/yamlsave/saveyaml struct-array field 4 (int16)
+units/yamlsave/saveyaml struct-array field 40 (double)
+units/yamlsave/saveyaml struct-array field 41 (cell)
+units/yamlsave/saveyaml struct-array field 42 (struct)
+units/yamlsave/saveyaml struct-array field 43 (function_handle)
+units/yamlsave/saveyaml struct-array field 44 (int8)
+units/yamlsave/saveyaml struct-array field 45 (cell)
+units/yamlsave/saveyaml struct-array field 5 (uint8)
+units/yamlsave/saveyaml struct-array field 6 (double)
+units/yamlsave/saveyaml struct-array field 7 (int8)
+units/yamlsave/saveyaml struct-array field 8 (double)
+units/yamlsave/saveyaml struct-array field 9 (struct)
+units/yamlsave/saveyaml struct-array later field 1
+units/yamlsave/saveyaml struct-array later field 10
+units/yamlsave/saveyaml struct-array later field 11
+units/yamlsave/saveyaml struct-array later field 12
+units/yamlsave/saveyaml struct-array later field 13
+units/yamlsave/saveyaml struct-array later field 14
+units/yamlsave/saveyaml struct-array later field 15
+units/yamlsave/saveyaml struct-array later field 16
+units/yamlsave/saveyaml struct-array later field 17
+units/yamlsave/saveyaml struct-array later field 18
+units/yamlsave/saveyaml struct-array later field 19
+units/yamlsave/saveyaml struct-array later field 2
+units/yamlsave/saveyaml struct-array later field 20
+units/yamlsave/saveyaml struct-array later field 21
+units/yamlsave/saveyaml struct-array later field 22
+units/yamlsave/saveyaml struct-array later field 23
+units/yamlsave/saveyaml struct-array later field 24
+units/yamlsave/saveyaml struct-array later field 25
+units/yamlsave/saveyaml struct-array later field 26
+units/yamlsave/saveyaml struct-array later field 27
+units/yamlsave/saveyaml struct-array later field 28
+units/yamlsave/saveyaml struct-array later field 29
+units/yamlsave/saveyaml struct-array later field 3
+units/yamlsave/saveyaml struct-array later field 30
+units/yamlsave/saveyaml struct-array later field 31
+units/yamlsave/saveyaml struct-array later field 32
+units/yamlsave/saveyaml struct-array later field 33
+units/yamlsave/saveyaml struct-array later field 34
+units/yamlsave/saveyaml struct-array later field 35
+units/yamlsave/saveyaml struct-array later field 36
+units/yamlsave/saveyaml struct-array later field 37
+units/yamlsave/saveyaml struct-array later field 38
+units/yamlsave/saveyaml struct-array later field 39
+units/yamlsave/saveyaml struct-array later field 4
+units/yamlsave/saveyaml struct-array later field 40
+units/yamlsave/saveyaml struct-array later field 41
+units/yamlsave/saveyaml struct-array later field 42
+units/yamlsave/saveyaml struct-array later field 43
+units/yamlsave/saveyaml struct-array later field 44
+units/yamlsave/saveyaml struct-array later field 45
+units/yamlsave/saveyaml struct-array later field 5
+units/yamlsave/saveyaml struct-array later field 6
+units/yamlsave/saveyaml struct-array later field 7
+units/yamlsave/saveyaml struct-array later field 8
+units/yamlsave/saveyaml struct-array later field 9
+units/yamlsave/saveyaml {}
+units/yamlsave/saveyaml(name, obj, filename)
+units/yamlsave/saveyaml(var) uses its name
+units/yamlsave/saveyaml/loadyaml number 1
+units/yamlsave/saveyaml/loadyaml number 2
+units/yamlsave/saveyaml/loadyaml number 3
+units/yamlsave/saveyaml/loadyaml number 34
+units/yamlsave/saveyaml/loadyaml number 4
+units/yamlsave/saveyaml/loadyaml number 40
+units/yamlsave/saveyaml/loadyaml number 5
+units/yamlsave/saveyaml/loadyaml string 12: two_lines
+units/yamlsave/saveyaml/loadyaml string 13: &anchor
+units/yamlsave/saveyaml/loadyaml string 14: -
+units/yamlsave/saveyaml/loadyaml string 15: ?
+units/yamlsave/saveyaml/loadyaml string 16: @at
+units/yamlsave/saveyaml/loadyaml string 17: `tick
+units/yamlsave/saveyaml/loadyaml string 18: %pct
+units/yamlsave/saveyaml/loadyaml string 19: a,b
+units/yamlsave/saveyaml/loadyaml string 20: {x}
+units/yamlsave/saveyaml/loadyaml string 21: yes
+units/yamlsave/saveyaml/loadyaml string 22: No
+units/yamlsave/saveyaml/loadyaml string 23: on
+units/yamlsave/saveyaml/loadyaml string 24: 12
+units/yamlsave/saveyaml/loadyaml string 25: 1.5e3
+units/yamlsave/saveyaml/loadyaml string 26: plain
+units/yamlsave/saveyaml/loadyaml string 27: it's
+units/yamlsave/saveyaml/loadyaml string 28: say_"hi"
+units/yamlsave/saveyaml/loadyaml string 35: inf
+units/yamlsave/saveyaml/loadyaml string 36: .nan
+units/yamlsave/saveyaml/loadyaml string 37: -inf
+units/yamlsave/saveyaml/loadyaml string 38: +.inf
+units/yamlsave/saveyaml/loadyaml string 39: nan
+units/yamlsave/saveyaml/loadyaml value 10
+units/yamlsave/saveyaml/loadyaml value 11
+units/yamlsave/saveyaml/loadyaml value 29
+units/yamlsave/saveyaml/loadyaml value 30
+units/yamlsave/saveyaml/loadyaml value 31
+units/yamlsave/saveyaml/loadyaml value 32
+units/yamlsave/saveyaml/loadyaml value 33
+units/yamlsave/saveyaml/loadyaml value 41
+units/yamlsave/saveyaml/loadyaml value 42
+units/yamlsave/saveyaml/loadyaml value 43
+units/yamlsave/saveyaml/loadyaml value 44
+units/yamlsave/saveyaml/loadyaml value 45
+units/yamlsave/saveyaml/loadyaml value 6
+units/yamlsave/saveyaml/loadyaml value 7
+units/yamlsave/saveyaml/loadyaml value 8
+units/yamlsave/saveyaml/loadyaml value 9

@@ -1,0 +1,33 @@
+# Complex special functions, singular square roots, sparse comparison, settings, and surfaces of volumes.
+gamma([-Inf -1 -0 0 1 Inf NaN])
+gamma([-2 -3.5 171.7 -2.5])
+[abs(erf(1+2i)+0.53664356577857+5.04914370344703i)<1e-12, abs(erfc(1+2i)-1.53664356577857-5.04914370344703i)<1e-12]
+round(1e12*[real(erfcx([1+2i -1+2i])) imag(erfcx([1+2i -1+2i]))])
+round(1e10*[real(dawson(1+2i)) imag(dawson(1+2i))])
+round(1e10*[real(erfi(1+2i)) imag(erfi(1+2i))])
+erf(complex(0,0))
+erfcx(100)
+gcd(18-1i,-29+3i)
+[g,a,b]=gcd(953+971i,967+977i); [abs(g)^2 abs(a*(953+971i)+b*(967+977i)-g)]
+sqrtm([1 1;1 1])
+sqrtm([0 0;0 4])
+sqrtm([4 1 0;0 0 0;0 0 9])
+sqrtm([4 1;0 9])
+norm(magic(4))
+isequal(sparse(1e6,1e6),sparse(1e6,1e6))
+isequal(sparse(3,4,1,1e6,1e6),sparse(3,4,1,1e6,1e6))
+isequal(sparse(3,4,1,1e6,1e6),sparse(3,4,2,1e6,1e6))
+isequal(sparse([1 NaN]),sparse([1 NaN]))
+isequal(sparse([1 0]),[1 0])
+isequal(sparse([true false]),sparse([1 0]))
+class(eps('single'))
+psi([1 2 0.5])
+psi(-0.5)
+v=spparms(); v'
+spparms('ths_rel',3); r=spparms('ths_rel'); spparms('default'); r
+spparms('tight'); r=spparms()'; spparms('default'); r
+spparms([1 2 3]'); r=spparms()'; spparms('default'); r
+[X,Y,Z]=meshgrid(1:3); fv=isosurface(X,Y,Z,X+Y+Z,5.5); [size(fv.vertices) size(fv.faces)]
+v=reshape(mod((1:60).^2,7),3,4,5); [f,p]=isosurface(v,3.5); [size(f) size(p)]
+v=reshape(mod((1:60).^2,7),3,4,5); f=isosurface(v,3.5,'noshare'); [size(f.faces) size(f.vertices)]
+v=zeros(3,3,3); v(2,2,2)=1; fv=isosurface(v,0.5); sortrows(fv.vertices)

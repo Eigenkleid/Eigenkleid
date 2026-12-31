@@ -1,0 +1,26 @@
+name: CI
+
+# Fast internal checks only. Large external packages and scaling benchmarks run locally (see tests/external, bench).
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [g++, clang++]
+        config:
+          - { name: release, flags: "-DCMAKE_BUILD_TYPE=Release" }
+          - { name: sanitize, flags: "-DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS_DEBUG=-g0 -DEIGENKLEID_SANITIZE=ON" }
+    name: ${{ matrix.compiler }} ${{ matrix.config.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DEIGENKLEID_BUILD_BENCH=OFF ${{ matrix.config.flags }}
+      - name: Build
+        run: cmake --build build -j2  # one compile needs up to 6 GB
+      - name: Test
+        run: ctest --test-dir build --output-on-failure

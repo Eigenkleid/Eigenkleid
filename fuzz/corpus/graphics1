@@ -1,0 +1,1 @@
+f = figure; h = plot(1:3, [2 1 3], 'r-'); set(h, 'LineWidth', 2); title('t'); legend('a'); axis tight; subplot(2, 1, 2); surf(peaks(5)); close(f)

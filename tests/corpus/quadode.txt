@@ -1,0 +1,80 @@
+# Quadrature and ordinary differential equations, compared with GNU Octave. Results of adaptive methods are compared
+# with exact values in the line, with a tolerance that fits the method.
+
+# one dimension
+abs(quadgk(@(x) exp(x) .* cos(x), 0, pi/2) - (exp(pi/2) - 1) / 2) < 1e-12
+abs(quadgk(@(x) log(x), 0, 1) + 1) < 1e-6
+abs(quadgk(@(x) 1 ./ sqrt(x), 0, 1) - 2) < 1e-10
+abs(quadgk(@(x) exp(-x.^2), -Inf, Inf) - sqrt(pi)) < 1e-6
+abs(quadgk(@(x) exp(-x) ./ sqrt(x), 0, Inf) - sqrt(pi)) < 1e-9
+abs(quadgk(@(x) exp(x), -Inf, 0) - 1) < 1e-8
+abs(quadgk(@(x) abs(x - 1/3), 0, 1, 'Waypoints', 1/3) - 5/18) < 1e-13
+abs(quadgk(@(z) 1 ./ z, 1, 1, 'Waypoints', [1i -1 -1i]) - 2i*pi) < 1e-10
+abs(quadgk(@(x) log(x), 0, 1, 'RelTol', 1e-10, 'AbsTol', 1e-12) + 1) < 1e-10
+quadgk(@(x) x, 1, 1)
+quadgk(@(x) x.^2, 1, 0)
+[q, e] = quadgk(@(x) x.^2, 0, 3); [q, e < 1e-10]
+class(quadgk(@sin, single(0), 1))
+size(quadgk(@(x) [x 2*x; 3*x 4*x], 0, 1, 'ArrayValued', true))
+quadgk(@sin, 0)
+quadgk(@sin, 0, 1, 'AbsTol')
+quadgk(@sin, 0, 1, 'AbsTol', -1)
+quadgk(@sin, 0, 1, 'Other', 1)
+quadgk(5, 0, 1)
+abs(integral(@(x) sin(x), 0, pi, 'Waypoints', [1 2]) - 2) < 1e-10
+abs(integral(@(x) 1 ./ (1 + x.^2), 0, Inf) - pi/2) < 1e-8
+integral(@(x) x * [1 2; 3 4], 0, 1, 'ArrayValued', true)
+integral('sin', 0, 0)
+abs(quadl(@(x) x .* sin(x), 0, pi) - pi) < 1e-6
+abs(quadl(@(x, a) sin(a * x), 0, 1, [], [], 2) - (1 - cos(2)) / 2) < 1e-6
+abs(quadv(@(x) [x, x^2; exp(x), 1], 0, 1) - [1/2 1/3; exp(1)-1 1]) < 1e-6
+quadl(@sin, 0, 1, -1)
+abs(quad(@(x) exp(x), 0, 1) - exp(1) + 1) < 1e-6
+
+# two and three dimensions
+abs(quad2d(@(x, y) x .* y, 0, 1, @(x) x, 1) - 1/8) < 1e-10
+abs(quad2d(@(x, y) 1 ./ (sqrt(x + y) .* (1 + x + y).^2), 0, 1, 0, @(x) 1 - x) - (pi/4 - 1/2)) < 1e-6
+abs(integral2(@(x, y) exp(-x.^2 - y.^2), -Inf, Inf, -Inf, Inf) - pi) < 1e-6
+abs(integral2(@(x, y) x * y, 0, 1, 0, 2, 'Vectorized', false) - 1) < 1e-10
+abs(integral2(@(x, y) x .* y, 0, 1, 0, 2, 'Method', 'iterated') - 1) < 1e-9
+abs(dblquad(@(x, y) x .* y, 0, 1, 0, 2) - 1) < 1e-6
+abs(triplequad(@(x, y, z) x + y + z, 0, 1, 0, 1, 0, 1) - 1.5) < 1e-6
+abs(integral3(@(x, y, z) y .* sin(x) + z .* cos(x), 0, pi, 0, 1, -1, 1) - 2) < 1e-9
+abs(integral3(@(x, y, z) x, 0, 1, 0, @(x) x, 0, @(x, y) x + y) - 3/8) < 1e-9
+quad2d(@plus, 0, 1, 0, 1, 'MaxFunEvals', 1.5)
+integral2(@plus, 0, 1, 0, 1i)
+integral3(@plus, 0, 1, 0, 1, 0, 1, 'Method', 'x')
+abs(humps([0 0.5; 1 2]) - [88/17 19; 16 -4.8551724137931]) < 1e-9
+
+# options of the solvers
+numel(fieldnames(odeset()))
+o = odeset('reltol', 1e-4, 'MASS', eye(2)); {o.RelTol, o.Mass, o.AbsTol}
+o = odeset(odeset('RelTol', 1e-4, 'MaxStep', 2), 'RelTol', 1e-5); [o.RelTol, o.MaxStep]
+odeset('Re', 1)
+odeset('RelTol')
+odeget(odeset('RelTol', 3), 'RelTol')
+odeget(odeset(), 'RelTol', 7)
+odeget(odeset(), 'RelTol')
+odeget(1, 'RelTol')
+
+# solvers
+[t, y] = ode45(@(t, y) [y(2); -y(1)], [0 1 5], [0 1], odeset('RelTol', 1e-8, 'AbsTol', 1e-10)); [t, abs(y - [sin(t) cos(t)]) < 1e-6]
+[t, y] = ode23(@(t, y) [y(2); -y(1)], [0 1 5], [0 1], odeset('RelTol', 1e-7, 'AbsTol', 1e-9)); [t, abs(y - [sin(t) cos(t)]) < 1e-5]
+[t, y] = ode23s(@(t, y) -100 * (y - cos(t)), [0 1 2], 1, odeset('RelTol', 1e-6, 'AbsTol', 1e-8)); [t, abs(y - [1; (1e4*cos(t(2:3)) + 100*sin(t(2:3))) / 10001]) < 1e-4]
+[t, y] = ode15s(@(t, y) -100 * (y - cos(t)), [0 1 2], 1, odeset('RelTol', 1e-6, 'AbsTol', 1e-8)); [t, abs(y - [1; (1e4*cos(t(2:3)) + 100*sin(t(2:3))) / 10001]) < 1e-4]
+s = ode45(@(t, y) y, [0 -1], 1); [s.x(1), s.x(end), abs(s.y(end) - exp(-1)) < 1e-3]
+s = ode23(@(t, y) y, [0 1], 1); s.solver
+[t, y] = ode45(@(t, y) -y, [0 1], 1, odeset('Refine', 1)); [u, z] = ode45(@(t, y) -y, [0 1], 1, odeset('Refine', 3)); numel(u) == 3 * numel(t) - 2
+[t, y, te, ye, ie] = ode45(@(t, y) [y(2); -9.8], [0 10], [0; 20], odeset('Events', @(t, y) deal(y(1), 1, -1))); [abs(te - 40/9.8) < 1e-6, t(end) == te, abs(ye(2) + 20) < 1e-6, ie, size(te)]
+[t, y, te] = ode23(@(t, y) [y(2); -y(1)], [0 10], [0; 1], odeset('Events', @(t, y) deal(y(1), 0, 0), 'RelTol', 1e-7, 'AbsTol', 1e-9)); abs(te - [0; 1; 2; 3] * pi) < 1e-5
+[t, y] = ode45(@(t, y) (1 + t) * -y, [0 1 2], 1, odeset('Mass', @(t, y) 1 + t, 'RelTol', 1e-6)); abs(y - exp(-t)) < 1e-5
+[t, y] = ode23s(@(t, y) [2 1; 1 3] * [y(2); -y(1)], [0 1 2], [0 1], odeset('Mass', [2 1; 1 3], 'RelTol', 1e-6)); abs(y - [sin(t) cos(t)]) < 1e-3
+[t, y] = ode23s(@(t, y) [y(2); -y(1)], [0 1], [0 1], odeset('Jacobian', [0 1; -1 0])); abs(y(end, 1) - sin(1)) < 1e-2
+[t, y] = ode45(@(t, y, a) -a * y, [0 1 2], 1, odeset('RelTol', 1e-6), 2); abs(y - exp(-2 * t)) < 1e-5
+max(diff(getfield(ode45(@(t, y) -y, [0 1], 1, odeset('MaxStep', 0.01)), 'x'))) < 0.0111
+ode45(@(t, y) y, 1, 1)
+ode45(@(t, y) y, [0 0], 1)
+ode45(1, [0 1], 1)
+ode23s(@(t, y) y, [0 1; 2 3], 1)
+[y, p] = decic(@(t, y, p) [p(1) + y(1) - y(2); y(1) + y(2) - 2], 0, [1; 0], [1; 0], [0; 0], [0; 0]); abs([y; p(1)] - [1; 1; 0]) < 1e-8
+decic(@(t, y, p) p + y, 0, 1, 1, 0, 1)

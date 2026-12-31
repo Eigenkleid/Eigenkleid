@@ -1,0 +1,10 @@
+# Splines: the coefficients of polynomials of degree 3, clamped ends and few points. The format is that of interp.txt.
+
+x = 0:8; p = spline(x, [x.^2; x.^3 + 1]); max(abs(ppval(ppder(p), x) - [2*x; 3*x.^2]), [], 2) < 1e-14
+p = spline(0:20, (0:20).^3); [max(abs(p.coefs(:, 1) - 1)), max(abs(p.coefs(:, 2) - 3 * (0:19)'))] < 1e-13
+spline([0 0.1 1 1.5 4], [1 2 0 3 7], [-1 0.05 0.5 1.2 3 5])
+spline([0 0.1 1 1.5], [1 2 0 3], [0.05 0.5 1.2])
+spline([0 0.1 1 1.5 4], [2 1 2 0 3 7 -1], [-1 0.05 0.5 1.2 3 5])
+spline([0 2], [1 5 3 0], [0.5 1 3])
+spline([0 1 3], [1 5 3], [0.5 2 4])
+interp1([0 0.1 1 1.5 4], [1 2; 2 0; 0 1; 3 4; 7 5], [0.05; 1.2; 3], 'spline')

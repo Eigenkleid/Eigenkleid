@@ -1,0 +1,13 @@
+# Integers with all their digits, and integers in functions that compute with doubles; the results are from GNU Octave.
+num2str(int8([1 20; 3 4]))
+int2str(int64([9007199254740993 -5; 7 8]))
+int2str(int8([1 -20]))
+int2str(2.5)
+class(imag(int8(3)))
+class(imag(single(3)))
+class(imag(true))
+imag(uint8([1 2]))
+conv(uint64([1 2]), int16([1 2]))
+class(conv(uint8([200 100]), uint8([2 3])))
+class(conv(single([1 2]), int16([1 2])))
+class(conv([1 2], single([1 2 3])))

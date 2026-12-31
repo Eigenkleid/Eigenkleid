@@ -1,0 +1,359 @@
+# Interpreter corpus: files, formatted reading of text, and regular expressions. The format is that of interp.txt.
+
+c = textscan('a ,b , c', '%s', 'Delimiter', ','); c{1}
+c = textscan('a b , c d ', '%s', 'Delimiter', ','); c{1}
+c = textscan('1 2 3', '%f %f'); c{1}
+c = textscan('1 2 3', '%f %f'); c{2}
+c = textscan(sprintf('1,2\n3,4,5\n6'), '%f %f %f', 'Delimiter', ','); c{1}
+c = textscan(sprintf('1,2\n3,4,5\n6'), '%f %f %f', 'Delimiter', ','); c{2}
+c = textscan(sprintf('1,2\n3,4,5\n6'), '%f %f %f', 'Delimiter', ','); c{3}
+c = textscan(sprintf('1 2\n3 4 5\n6'), '%f %f %f'); c{1}
+c = textscan(sprintf('1 2\n3 4 5\n6'), '%f %f %f'); c{3}
+c = textscan(sprintf('1,2,3,4\n5,6\n'), '%f %f', 'Delimiter', ','); [c{:}]
+c = textscan(sprintf('x,1\ny\nz,3'), '%s %f', 'Delimiter', ','); c{1}
+c = textscan(sprintf('x,1\ny\nz,3'), '%s %f', 'Delimiter', ','); c{2}
+c = textscan(sprintf('1 a\n2 b\n'), '%d %s'); c{1}
+c = textscan(sprintf('1 a\n2 b\n'), '%d %s'); c{2}
+c = textscan('1.7 2.2 -3.5', '%d'); c{1}
+c = textscan('300 -5 7', '%u8'); c{1}
+c = textscan('1 2 3 4', '%f %*f'); c{1}
+c = textscan('12;34;123456789;7', '%4d %4d', 'Delimiter', ';', 'CollectOutput', 1); c{1}
+c = textscan('123.123', '%2f %3f %3f'); [c{:}]
+c = textscan('1:2:3', '%d:%d:%d'); [c{:}]
+c = textscan('x=1 y=2', 'x=%f y=%f'); [c{:}]
+c = textscan('"a,b","c""d",e', '%q', 'Delimiter', ','); c{1}
+c = textscan('"a,b","c"', '%s', 'Delimiter', ','); c{1}
+c = textscan('abc12def', '%[a-z]%d%s'); c{1}
+c = textscan('abc12def', '%[a-z]%d%s'); c{2}
+c = textscan('abc12def', '%[a-z]%d%s'); c{3}
+c = textscan('ab cd', '%3s'); c{1}
+c = textscan('1 2 % note 9', '%f', 'CommentStyle', '%'); c{1}
+c = textscan(sprintf('1 2 %% note 9\n3'), '%f', 'CommentStyle', '%'); c{1}
+c = textscan('1 /* x */ 2 3', '%f', 'CommentStyle', {'/*', '*/'}); c{1}
+c = textscan('1,NA,3', '%f', 'Delimiter', ',', 'TreatAsEmpty', 'NA'); c{1}
+c = textscan('1,,3', '%f', 'Delimiter', ',', 'EmptyValue', -1); c{1}
+c = textscan('1,,3', '%f', 'Delimiter', ',', 'MultipleDelimsAsOne', 1); c{1}
+c = textscan('1,,3', '%d', 'Delimiter', ','); c{1}
+c = textscan('1,,3', '%s', 'Delimiter', ','); c{1}
+c = textscan('1D2 3e1', '%f'); c{1}
+c = textscan('Inf -inf NaN nan', '%f'); c{1}
+c = textscan('1 2 x 4', '%f'); c{1}
+c = textscan('1 2 3 4 5 6', '%f %f', 2); [c{:}]
+c = textscan('1 2 3 4 5 6', '%f', 2); c{1}
+c = textscan('', '%f'); c{1}
+c = textscan('', '%s'); c{1}
+c = textscan('', '%d'); class(c{1})
+c = textscan('', '%f %s'); size(c)
+c = textscan(sprintf('1 2 3\n4 5 6'), ''); numel(c)
+c = textscan(sprintf('1 2 3\n4 5 6')); c{1}
+c = textscan(sprintf('h1\nh2\n7 8'), '%f %f', 'HeaderLines', 2); [c{:}]
+c = textscan(sprintf('1\r\n2\r\n3'), '%f'); c{1}
+c = textscan(sprintf('a b\r\nc d\r\n'), '%s', 'Delimiter', '\n'); c{1}
+c = textscan(sprintf('1,\n,2\n'), '%f %f', 'Delimiter', ','); [c{:}]
+c = textscan('1.5abc', '%f%s'); c{2}
+c = textscan('10 ff', '%f %x'); c{1}
+c = textscan('1 2', '%f %f', 'CollectOutput', true); c{1}
+c = textscan('1 a 2 3', '%f %s %f %f', 'CollectOutput', true); size(c)
+c = textscan('1 a b', '%f %s %s', 'CollectOutput', true); c{2}
+c = textscan('1 2 3', '%d8 %d8 %f', 'CollectOutput', true); class(c{1})
+c = textscan('.5 5. +3 -.25', '%f'); c{1}
+c = textscan('a1b2', 'a%db%d'); [c{:}]
+c = textscan('10% 20%', '%f%%'); c{1}
+c = textscan('1;2|3', '%f', 'Delimiter', {';', '|'}); c{1}
+c = textscan('1ab2ab3', '%f', 'Delimiter', 'ab'); c{1}
+c = textscan('  lead', '%s', 'Whitespace', ''); c{1}
+c = textscan('x_y z', '%s', 'Whitespace', ' _'); c{1}
+c = textscan('1 2 3', '%f', 0); c{1}
+c = textscan('1 2 3', '%f', -1); c{1}
+[c, p] = textscan('1 2 3 4', '%f', 2); p
+[c, p] = textscan('1 2 x 4', '%f'); p
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1 2 3\n4 5 6\n'); fclose(h); h = fopen(f); a = fscanf(h, '%d'); fclose(h); delete(f); a
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1 2 3\n4 5 6\n'); fclose(h); h = fopen(f); a = fscanf(h, '%d', [3 Inf]); fclose(h); delete(f); a
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1 2 3\n4 5 6\n'); fclose(h); h = fopen(f); a = fscanf(h, '%d', 2); b = ftell(h); fclose(h); delete(f); [a' b]
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1 2 3\n4 5 6\n'); fclose(h); h = fopen(f); a = fscanf(h, '%d', 2); b = fgetl(h); fclose(h); delete(f); b
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1 2 3 4 5\n'); fclose(h); h = fopen(f); a = fscanf(h, '%d', [2 2]); fclose(h); delete(f); a
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1 2 3 4 5\n'); fclose(h); h = fopen(f); a = fscanf(h, '%d', [2 Inf]); fclose(h); delete(f); a
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, 'abc def\n'); fclose(h); h = fopen(f); a = fscanf(h, '%s'); fclose(h); delete(f); a
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, 'abc def\n'); fclose(h); h = fopen(f); a = fscanf(h, '%c'); fclose(h); delete(f); double(a)
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, 'x1 y2'); fclose(h); h = fopen(f); a = fscanf(h, '%c%d'); fclose(h); delete(f); a
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1 2 x 4'); fclose(h); h = fopen(f); [a, n] = fscanf(h, '%f'); b = ftell(h); fclose(h); delete(f); [a' n b]
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1 2 x 4'); fclose(h); h = fopen(f); [a, n, m] = fscanf(h, '%f'); fclose(h); delete(f); ischar(m)
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '12:30:45\n'); fclose(h); h = fopen(f); a = fscanf(h, '%d:%d:%d', [1 3]); fclose(h); delete(f); a
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1 2\n3 4\n'); fclose(h); h = fopen(f); c = textscan(h, '%f %f'); fclose(h); delete(f); [c{:}]
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1 2\n3 4\nx\n'); fclose(h); h = fopen(f); c = textscan(h, '%f %f', 1); t = fgetl(h); fclose(h); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, 'ab\ncd'); fclose(h); h = fopen(f); a = fgets(h); b = fgets(h); d = fgets(h); fclose(h); delete(f); {double(a), b, d}
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, 'abcdef\nxy'); fclose(h); h = fopen(f); a = fgets(h, 4); b = fgets(h, 10); fclose(h); delete(f); {a, double(b)}
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '\n\nx'); fclose(h); h = fopen(f); a = fgetl(h); fclose(h); delete(f); size(a)
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, 'ab\r\ncd'); fclose(h); h = fopen(f); a = fgetl(h); fclose(h); delete(f); double(a)
+f = [tempname() '.t']; h = fopen(f, 'w'); m = ferror(h); fclose(h); delete(f); m
+f = [tempname() '.t']; h = fopen(f, 'w'); [m, n] = ferror(h); fclose(h); delete(f); n
+f = [tempname() '.t']; csvwrite(f, [1 2; 3 4.5]); t = fileread(f); delete(f); t
+f = [tempname() '.t']; csvwrite(f, [1 2; 3 4.5]); t = csvread(f); delete(f); t
+f = [tempname() '.t']; dlmwrite(f, [1 2; 3 4.5], ';'); t = fileread(f); delete(f); t
+f = [tempname() '.t']; dlmwrite(f, [1 2; 3 4.5], '\t'); t = fileread(f); delete(f); double(t)
+f = [tempname() '.t']; dlmwrite(f, [1 2; 3 4.5], ';', 1, 2); t = fileread(f); delete(f); t
+f = [tempname() '.t']; dlmwrite(f, pi, 'precision', 3); t = fileread(f); delete(f); t
+f = [tempname() '.t']; dlmwrite(f, [pi 10], 'precision', '%.2f'); t = fileread(f); delete(f); t
+f = [tempname() '.t']; dlmwrite(f, [1 2], 'delimiter', ' ', 'newline', 'pc'); t = fileread(f); delete(f); double(t)
+f = [tempname() '.t']; dlmwrite(f, [1 2]); dlmwrite(f, [3 4], '-append'); t = fileread(f); delete(f); t
+f = [tempname() '.t']; dlmwrite(f, [1 2]); dlmwrite(f, [3 4], '-append', 'delimiter', ';'); t = fileread(f); delete(f); t
+f = [tempname() '.t']; dlmwrite(f, [1 2; 3 4], 'roffset', 1, 'coffset', 1); t = fileread(f); delete(f); t
+f = [tempname() '.t']; dlmwrite(f, [1+2i 3-4.5i]); t = fileread(f); delete(f); t
+f = [tempname() '.t']; dlmwrite(f, 'abc'); t = fileread(f); delete(f); t
+f = [tempname() '.t']; dlmwrite(f, int8([1 2; 3 4])); t = fileread(f); delete(f); t
+f = [tempname() '.t']; dlmwrite(f, []); t = fileread(f); delete(f); size(t)
+f = [tempname() '.t']; h = fopen(f, 'w'); dlmwrite(h, [1 2]); dlmwrite(h, [3 4]); fclose(h); t = fileread(f); delete(f); t
+f = [tempname() '.t']; csvwrite(f, [1 2; 3 4], 1, 1); t = fileread(f); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1,2,3\n4,5,6\n7,8,9\n'); fclose(h); t = dlmread(f); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1,2,3\n4,5,6\n7,8,9\n'); fclose(h); t = dlmread(f, ',', 1, 1); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1,2,3\n4,5,6\n7,8,9\n'); fclose(h); t = dlmread(f, ',', [0 1 1 2]); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1,2,3\n4,5,6\n7,8,9\n'); fclose(h); t = dlmread(f, ',', 'B2:C3'); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1,2,3\n4,5,6\n7,8,9\n'); fclose(h); t = csvread(f, 1, 0); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1;2\n3\n;5;6\n'); fclose(h); t = dlmread(f, ';'); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1;2\n3\n;5;6\n'); fclose(h); t = dlmread(f, ';', 'emptyvalue', -1); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1\t2\n3\t4\n'); fclose(h); t = dlmread(f, '\t'); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1\t2\n3\t4\n'); fclose(h); t = dlmread(f); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, ' 1  2\n 3  4\n'); fclose(h); t = dlmread(f); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1 2 \n3 4 \n'); fclose(h); t = dlmread(f, ' '); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1+2i,3\n4,5i\n'); fclose(h); t = dlmread(f); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1e3,-2.5E-1\nInf,NaN\n'); fclose(h); t = dlmread(f); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, 'a,b\n1,2\n'); fclose(h); t = dlmread(f, ',', 1, 0); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1,2,3\r\n4,5,6\r\n'); fclose(h); t = dlmread(f, ','); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fclose(h); t = dlmread(f); delete(f); size(t)
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1,2\n3,4\n'); fclose(h); t = importdata(f); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1,2\n3,4\n'); fclose(h); [t, d, n] = importdata(f); delete(f); {d, n}
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, 'a,b\n1,2\n3,4\n'); fclose(h); t = importdata(f, ',', 1); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, 'a,b\n1,2\n3,4\n'); fclose(h); [t, d, n] = importdata(f); delete(f); {d, n}
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1 2\n3 4\n'); fclose(h); t = importdata(f); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, '1 2\n3 4\n'); fclose(h); t = importdata(f, ' '); delete(f); t
+f = [tempname() '.t']; h = fopen(f, 'w'); fprintf(h, 'head\n1\t2\n3\t4\n'); fclose(h); t = importdata(f, '\t', 1); delete(f); t.data
+regexp('this word', 's w', 'freespacing')
+regexp('this word', '(?x)s w')
+regexp('this word', '(?x) s \s w # comment')
+regexp('this word', '(?-x)s w', 'literalspacing')
+regexp('a b', '(?x)a[ ]b')
+regexp('ab12', '(?x) ( [a-z]+ ) ( \d+ )', 'tokens'){1}
+regexpi('THIS WORD', '(?x) s \s w')
+regexp({'asdfg-dfd'; '-dfd-dfd-'; 'qasfdfdaq'}, {'-'; 'f'; 'q'})
+regexp({'ab', 'ba'}, {'a', 'b'})
+regexp({'ab', 'ba', 'aa'}, 'a')
+regexp('aba', {'a', 'b'})
+regexp({'ab', 'ba'}, {'a', 'b'}, 'match')
+regexp('foo!+bar', '\<\w')
+regexp('foo!+bar', '.\>')
+regexp('foobar foo', '\<foo\>')
+regexprep('hello world', '\<(\w)', '<$1>')
+regexprep('World', '^', 'Hello ')
+regexprep('World', '^', 'Hello ', 'emptymatch')
+regexprep('World', '$', '!', 'emptymatch')
+regexprep('abc', 'x*', '-')
+regexprep('abc', 'x*', '-', 'emptymatch')
+regexprep('abc', '(b)', '[$1$1]')
+regexprep('AbC', 'b', 'x', 'ignorecase')
+regexprep(sprintf('a\nb'), '^b', 'x', 'lineanchors')
+regexprep('a b c', '(?x) \s b', '-')
+regexprep('aaa', 'a', 'b', 'once')
+[a, b] = regexp('foo bar foo', 'f..', 'match', 'split', 'once'); b
+[~, ~, t] = regexp('ab12cd', '([a-z]+)(\d+)'); t
+regexp('ab12cd34', '([a-z]+)(\d+)', 'tokenExtents')
+regexp('ab12cd34', '([a-z]+)(\d+)', 'tokenExtents', 'once')
+c = textscan(sprintf('1 2 3\n'), '%f %f'); c{2}
+c = textscan(sprintf('1,2,3\n'), '%f %f', 'Delimiter', ','); c{2}
+c = textscan(sprintf('1,2,3,'), '%f %f', 'Delimiter', ','); c{2}
+c = textscan(sprintf('1,2,'), '%f', 'Delimiter', ','); c{1}
+c = textscan(sprintf('1,2,\n'), '%f', 'Delimiter', ','); c{1}
+c = textscan(sprintf('1,2,\n3,4,\n'), '%f %f', 'Delimiter', ','); [c{:}]
+c = textscan(sprintf('1,2,\n3,4,\n'), '%f %f %*s', 'Delimiter', ','); [c{:}]
+c = textscan(sprintf('a b\n'), '%s %s %s'); c{3}
+c = textscan(sprintf('a b'), '%s %s %s'); c{3}
+c = textscan('1,,2 ,3  4', '%f', 'Delimiter', ' ,'); c{1}
+c = textscan('1  2', '%f', 'Delimiter', ' '); c{1}
+c = textscan('1, x', '%f %s', 'Delimiter', ','); c{2}
+c = textscan(sprintf('a\n\nb\n'), '%s', 'Delimiter', '\n'); c{1}
+c = textscan(sprintf('1 2 3\n4 5 6\n'), '%f %*[^\n]'); c{1}
+c = textscan(sprintf('x1 z2'), 'x%f'); c{1}
+c = textscan('1 2', '%f %f %s'); c{3}
+c = textscan(sprintf('a,b\nc,d\n'), '%s %s', 'Delimiter', ',', 'CollectOutput', 1); c{1}
+f = tempname(); h = fopen(f, 'w'); fprintf(h, '1,2,\n3,4,\n'); fclose(h); t = dlmread(f); delete(f); t
+f = tempname(); h = fopen(f, 'w'); fprintf(h, '1,2\n\n3,4\n'); fclose(h); t = dlmread(f); delete(f); t
+f = tempname(); h = fopen(f, 'w'); fprintf(h, '1;2\n3;4\n'); fclose(h); t = dlmread(f); delete(f); t
+f = tempname(); h = fopen(f, 'w'); fprintf(h, '1:2\n3:4\n'); fclose(h); t = dlmread(f); delete(f); t
+f = tempname(); h = fopen(f, 'w'); fprintf(h, '1, 2\n3, 4\n'); fclose(h); t = dlmread(f); delete(f); t
+f = tempname(); h = fopen(f, 'w'); fprintf(h, '1,2\n3,4\n'); fclose(h); t = dlmread(f, ',', 5, 0); delete(f); t
+f = tempname(); h = fopen(f, 'w'); fprintf(h, '1,2\n3,4\n'); fclose(h); t = dlmread(f, ',', [0 0 5 5]); delete(f); t
+f = tempname(); h = fopen(f, 'w'); fprintf(h, '1,2\n3,4\n'); fclose(h); t = dlmread(f, ',', 'A2..B2'); delete(f); t
+f = tempname(); h = fopen(f, 'w'); fprintf(h, '1,2\n3,4\n'); fclose(h); h = fopen(f); t = dlmread(h); fclose(h); delete(f); t
+f = tempname(); h = fopen(f, 'w'); fprintf(h, '1,2;3,4\n'); fclose(h); t = dlmread(f, ',;'); delete(f); t
+f = tempname(); dlmwrite(f, [1 2; 3 4], 'delimiter', ''); t = fileread(f); delete(f); t
+f = tempname(); dlmwrite(f, true); t = fileread(f); delete(f); t
+regexp({'ab', 'ba', 'c'}, {'a', 'b'})
+regexp({'ab', 'ba'}, {'a'})
+regexp({'ab'}, {'a', 'b'})
+regexp({'ab'; 'ba'}, {'a', 'b'})
+regexp('a#b', '(?x)a\#b')
+regexp('a b', '(?x)a\ b')
+
+# the same on every computer
+log1p(0.1i)
+log1p([1e-10+1e-9i, -0.5+0.8i, 3-4i])
+expm1([1e-10+1e-9i, 1+2i, -0.2i])
+nnz(sprand(4, 10, 0.1))
+nnz(sprandn(50, 40, 0.75))
+size(sprand(0, 3, 0.5))
+gammainc([1 2 3], 1, 'scaledlower') - (exp([1 2 3]) - 1) ./ [1 2 3]
+dec2bin(-3)
+dec2hex(-2^31 - 1)
+
+# errors
+textscan('Hello', 2)
+textscan('1.0', 'foo')
+textscan('1.0', '%z')
+textscan('1 2', '%f', 'EndOfLine', 3)
+textscan('1 2', '%f', 'HeaderLines')
+textscan('1 s', '%f', 'ReturnOnError', 0)
+fscanf(99, '%d')
+ferror('foo')
+ferror(1, 'clear', 2)
+dlmread(tempname())
+dlmwrite(tempname()); 1
+e = 0; try, csvwrite(); catch, e = 1; end; e
+type('no_such_file_here'); 1
+regexp({'ab', 'ba', 'c'}, {'a', 'b'})
+
+# formats
+sprintf('%c,%c,%c', 'abc')
+sprintf('%c,%c,%c', 'abcd')
+sprintf('%c ', 'foo')
+sprintf('%c', 'foo')
+sprintf('%s', ['blah'; 'blah'])
+sprintf('%c', ['blah'; 'blah'])
+sprintf('%c %c %s', ['blah'; 'blah'])
+sprintf('%s|', 'ab', 'cd')
+sprintf('%c%s|', 'abc', 'de')
+sprintf('%c%s|', 'a', 'de')
+sprintf('%s %d|', 'ab', 5)
+sprintf('%c %d|', 'ab', 5)
+sprintf('%d %s|', 1, 'abc', 2, 'de')
+sprintf('%d,', 'abc')
+sprintf('%d %s|', 'abc')
+sprintf('%s %d|', 'abc', 'de')
+sprintf('%5c|', 'ab')
+sprintf('%-5c|', 'ab')
+sprintf('%3s|', 'abcde')
+sprintf('%.2s|', 'abcde')
+sprintf('%c|', '')
+sprintf('%s|', '')
+sprintf('%s,%s|', 'a', '', 'b')
+sprintf('%c,%c|', 'a', '', 'b')
+sprintf('%c%c%c', 72, 105, 33)
+sprintf('%c|', 3.5)
+sprintf('%c|', [97 98])
+sprintf('%s', [102 111 111])
+sprintf('%x', 'ab')
+sprintf('%f,', 'ab')
+sprintf('%+6.2f|', Inf)
+sprintf('%-+6.2f|', Inf)
+sprintf('%-+6.2f|', NaN)
+sprintf('%+d|', NaN)
+sprintf('%+d|', -Inf)
+sprintf('% d|', Inf)
+sprintf('% f|', NaN)
+sprintf('%05d|', Inf)
+sprintf('%05.1f|', -Inf)
+sprintf('%+05d|', NaN)
+sprintf('%#x|', Inf)
+sprintf('%-6d|', NaN)
+sprintf('%s', true)
+sprintf('%d %s', 5)
+sprintf('%s=%d;', 'a', 1, 'bc', 2)
+sprintf('%c=%d;', 'a', 1, 'b', 2)
+sprintf('%c%c|', 'abc')
+
+# %s with numbers
+sprintf('|%s|', [102 111 111])
+sprintf('%s %d ', [102, 1e5, 111, 1e5, 111])
+sprintf('|%s|', [102 111; 111 112])
+sprintf('|%s|', [102 NaN 111])
+sprintf('|%s|', [102 Inf])
+sprintf('|%s|', [102 255 111])
+sprintf('|%s|', [0 65])
+sprintf('|%s|', [1 2])
+sprintf('|%s|', [102 128])
+sprintf('|%s|', 102, 111)
+sprintf('|%s|', [102 111], [112 113])
+sprintf('|%s|', [102 111], 'ab')
+sprintf('|%s|', 'ab', [102 111])
+sprintf('|%s|%s|', [102 111 111])
+sprintf('|%s|%s|', [102 111], [112 113])
+sprintf('|%s|%d|', [102 111 112])
+sprintf('|%s|%d|', [102 111 112], 5)
+sprintf('|%d|%s|', 5, [102 111 112])
+sprintf('|%d|%s|', [5 102 111 112])
+sprintf('|%d|%s|', [5 6], [102 111 112])
+sprintf('|%s|%s|', 'ab', [102 111 112])
+sprintf('|%5s|', [102 111 111])
+sprintf('|%5.2s|', [102 111 111])
+sprintf('|%-6s|', [102 111 111])
+sprintf('%s,', [102 111 111])
+sprintf('%s\n', [102 111 111])
+sprintf('|%s|', single([102 111]))
+sprintf('|%s|', int8([102 111]))
+sprintf('|%s|', uint16([102 111]))
+sprintf('|%s|', [true true])
+sprintf('|%s|', 1:3)
+sprintf('|%s|', [10 20 30])
+sprintf('|%s|', [102; 111])
+sprintf('|%s|', zeros(1, 0))
+sprintf('|%s|', [])
+sprintf('|%c|', [102 111])
+sprintf('|%c%s|', [102 111 112])
+sprintf('|%c%s|', 102, [111 112])
+sprintf('|%s|%c|', [102 111 112])
+sprintf('|%s|%c|', [102 111 112], 65)
+sprintf('|%s|%f|', [102 111], 2)
+sprintf('|%s %s|', [102 111], 112, [113 114])
+sprintf('|%s|', {1})
+sprintf('%s=%d;', [97 98], 1, [99 100], 2)
+sprintf('%d,%s;', [1 97 98])
+sprintf('%s', [226 130 172])
+sprintf('|%d|%s|', [1e5 102 111])
+sprintf('|%d|%s|', [102 111 1e5])
+sprintf('%d', [])
+sprintf('|%*s|', 5, [102 111])
+sprintf('|%s|', [true false])
+sprintf('|%x|%s|', [102 111 112])
+
+# braces in regular expressions
+regexp('a{b', '{', 'start')
+regexp('{a}', '{a}', 'match')
+regexp('x{1,', 'x{1,', 'start')
+regexp('aa', 'a{2}', 'match')
+regexp('aaa', 'a{2,}', 'match')
+regexp('aaaa', 'a{1,3}', 'match')
+regexp('aaa', 'a{,2}', 'match')
+regexp('a{x}b}', '}', 'start')
+regexp('a{1 }', 'a{1 }', 'start')
+regexp('{2}', '{2}', 'start')
+regexp('u{12}+1', 'u{[1-9]+}', 'match')
+regexp('a{}', 'a{}', 'match')
+regexp('a{,}', 'a{,}', 'match')
+regexp('a}', '[{}]', 'start')
+regexp('a{2}', 'a\{2\}', 'match')
+setenv('EL_TEST_A', 'x'); r = {isenv('EL_TEST_A'), getenv('EL_TEST_A')}; unsetenv('EL_TEST_A'); [r {isenv('EL_TEST_A'), getenv('EL_TEST_A')}]
+setenv('EL_TEST_B'); isenv('EL_TEST_B')
+unsetenv('EL_TEST_NONE')
+unsetenv('EL_TEST=B')
+f = tempname(); fclose(fopen(f, 'w')); s = rename(f, [f 'b']); r = [s, exist(f, 'file'), exist([f 'b'], 'file')]; delete([f 'b']); r
+[s, m] = rename(tempname(), tempname()); {s, isempty(m)}
+rename(tempname(), tempname())
+f = tempname(); mkdir(f); for n = {'a1.t', 'a2.t', 'b.d'}, fclose(fopen(fullfile(f, n{1}), 'w')); end; g = [f 'x']; mkdir(g); s = copyfile(fullfile(f, 'a*.t'), g); r = {s, numel(dir(fullfile(g, '*.t')))}; delete(fullfile(g, '*.t')); delete(fullfile(f, '*.t')); delete(fullfile(f, 'b.d')); rmdir(f); rmdir(g); r
+f = tempname(); mkdir(f); for n = {'a1.t', 'a2.t'}, fclose(fopen(fullfile(f, n{1}), 'w')); end; g = [f 'x']; mkdir(g); s = movefile({fullfile(f, 'a1.t'), fullfile(f, 'a2.t')}, g); r = {s, numel(dir(fullfile(g, '*.t'))), numel(dir(fullfile(f, '*.t')))}; delete(fullfile(g, '*.t')); rmdir(f); rmdir(g); r
+[s, m] = movefile(tempname(), tempname()); {s, isempty(m)}
+copyfile(tempname(), tempname())
+d = tempname(); mkdir(d); p = path; addpath(d); q = path; r = restoredefaultpath; s = {isequal(path, p), isequal(p, q), ischar(r), ~isempty(strfind(q, d)), isempty(strfind(r, d))}; rmdir(d); s
+d = tempname(); mkdir(d); p = path; path(d); restoredefaultpath; s = isequal(path, p); rmdir(d); s
+d = tempname(); mkdir(d); p = path; addpath(d); q = pathdef; path(pathdef); s = {ischar(q), isempty(strfind(q, d)), isequal(path, p)}; rmdir(d); s
+r = matlabroot; {ischar(r), exist(r, 'dir'), size(r, 1)}
+matlabroot(1)
+restoredefaultpath(1)
+pathdef(1)

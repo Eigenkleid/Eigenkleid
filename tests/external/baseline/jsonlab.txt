@@ -1,0 +1,2 @@
+# Expected parse failures of jsonlab @ 57c0c31e028e4e57b08dc62e40ef46c7f07a3236
+# path<TAB>line:col<TAB>message

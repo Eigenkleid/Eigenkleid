@@ -1,0 +1,4 @@
+x,y,name
+1,2.5,one
+3,-4,two
+NaN,Inf,"a, b"

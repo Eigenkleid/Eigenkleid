@@ -1,0 +1,2 @@
+classdef SelfRefGrandchild < SelfRefChild
+end

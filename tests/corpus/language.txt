@@ -1,0 +1,76 @@
+# The language: implicit growth, orientation of indexed vectors, deletion, ranges, inline functions.
+clear r; r(:,:,1) = 2; s = r; r(:,:,2) = 3; {s, r}
+clear r; r(1,:) = 5; q(:,3) = 5; p(2,:) = 5; t(:,:,2) = 2; {r, q, p, t}
+clear r; r(:,:) = 'a'; c = {}; c(:,1) = {3}; z = zeros(0,3); z(:,2) = 5; {r, c, size(z)}
+r = []; r(:) = 1:3; 1
+x = ones(0,2); x(3) = 2; y = ones(0,1); y(3) = 1; z = ones(0,3); z(4) = 1; {x, y, z}
+x = ones(2,0); x(3) = 1; 1
+x = ones(0,0,2); x(3) = 1; 1
+x = reshape(1:12, 1, 1, 12); {size(x(1:3)), size(x(ones(3,1))), size(x(zeros(1,0))), size(x([])), size(x(ones(2,2))), size(x(false))}
+x = [1 2 3]; {size(x(ones(1,1,3))), size(x(zeros(0,1))), size(x(zeros(2,0)))}
+x = [1;2;3]; {x(ones(1,1,3)), x(logical([1 0 1]))}
+x = reshape(1:12, 3, 4); {size(x(true(1,1,12))), size(x(true(1,12))), size(x(true(12,1))), size(x(true(2,3,2)))}
+x = reshape(1:12, 1, 1, 12); {size(x(true(1,12))), size(x(true(2,6))), size(x(false(1,12)))}
+x = ones(2,2,2); x(false,[]) = []; x(false,1) = []; x([],:) = []; x(1,[]) = []; size(x)
+x = ones(3,3); x([],5) = []; x(5,[]) = []; size(x)
+x = ones(3,3); x(1,1,[]) = []; 1
+clear x; x(1,1,[]) = []; 1
+{diag([1 2 3], 5, 3), diag([1;2], 2, 4), diag([1 2 3], 2, 2), size(diag(int8([1 2]), 3, 2))}
+diag(ones(2), 5, 2)
+{magic(0), magic(1), magic(3), magic(4), magic(5), magic(6), magic(7), magic(8), magic(10)}
+{Inf:Inf, 1:Inf:Inf, Inf:-1:Inf, -Inf:Inf:Inf, NaN:5, 1:NaN:5}
+{1:Inf:5, 0:-Inf:-1, 0:Inf:0, size(1:-Inf:5), size(Inf:5), size(Inf:-Inf), size(Inf:0:Inf)}
+1:Inf
+-Inf:5
+5:-1:-Inf
+{int8(-128):256:int8(127), int8(-128):128:int8(127), int8(1):300:int8(100), uint8(5):-300:uint8(1), int8(1):Inf:int8(5), int8(5):-Inf:int8(1)}
+int8(1):NaN:int8(5)
+int8(1):1.5:int8(5)
+int8(1):200
+{intmin('int64'):18446744073709551616:intmax('int64'), intmin('int64'):Inf:intmax('int64'), intmin('int64'):9223372036854775808:intmax('int64')}
+f = @() deal(1, 2); [a, b] = f(); {a, b}
+s = struct('re', {pi, 2}); f = @(x) x.re; f(s); ans
+global g53 h53; g53 = 13; h53 = 2; clear global g53; {exist('g53'), h53}
+global g54; g54 = 1; a = isglobal('g54'); b = 2; r = {a, isglobal('b'), isglobal('nope')}; clear global; r{4} = isglobal('g54'); r
+{exist('', ''), exist('sin', ''), exist('')}
+f = inline('x^2 + y*sin(t)'); {argnames(f), formula(f), class(f), f(0, 2, 3), feval(f, 0, 2, 3), char(f), isa(f, 'inline')}
+{argnames(inline('3')), argnames(inline('i + j*pi + exp(x1)')), argnames(inline('2', 2)), argnames(inline('a + b', 'b', 'a')), argnames(inline('1e-3*y + 2e4*z'))}
+{formula(vectorize(inline('x^2*y/3'))), cellfun(inline('x + 1'), {1, 2}), nargin(inline('a*b')), is_function_handle(inline('x'))}
+inline(1)
+inline('x', -1)
+inline('2', 'x', -1, 'y')
+f = inline('x + 1'); f(1, 2)
+n = 50; b = speye(n) .* (1:n); c = (1:n)' .* speye(n); {issparse(b), nnz(b), full(b(7, 7)), nnz(c), full(c(9, 9))}
+s = sparse([1 0 2; 0 3 0]); {s .* [1 2 3], [1; 2] .* s, s ./ [1 2 4], s .* sparse([0 1 1]), s .* [1 Inf 1], s ./ [1 1 0], [2 0 1] .* s}
+{numel(iskeyword()) > 15, iscellstr(iskeyword()), any(strcmp(iskeyword(), 'while'))}
+c = cell(1, 0); [c{1:0}] = max([4 9]); c
+f = @()'foo'; g = @(x){x}; {f(), g(3)}
+r = 0:.1:3; q = r; q(2) = 5; {numel(r), size(r), r(end), r(7), r([1 end]), r(1:2:9), q(1:3), r(2), r == .5, r > 2.85, 2 < r}
+r = 40:-1:1; {r(end), r(39:end), r([]), size(r(ones(2))), size(r'), sum(r), any(r == 3), r(r < 3), size(reshape(r, 5, 8)), isempty(r)}
+r = 1:20; r(end + 1) = 7; r(3) = []; r
+r = 1:20; s = r; s(1) = int8(3); {class(r), class(s), r(1), single(r(18:20)), class(1:single(20)), char(65:90), r(20) + 1i}
+r = 1:20; r(21)
+r = 1:20; r(1.5)
+r = -0:20; {1 / r(1), max(r), double(r(2:3)), isequal(r, [0:20]), [r(1:2), 5]}
+s = 0; for k = (1:20), s = s + k; end; t = 0; for k = 0:.1:2, t = t + k; end; n = 0; for k = 1:Inf:5, n = n + k; end; {s, t, k, n}
+c = 0; for k = Inf:Inf, c = c + 1; end; {c, k}
+f = @(n) numel(1:n); {f(30), f(0), cellfun(@numel, {1:20, 1:30}), max(1:40), prod(0:20), mean(1:21)}
+diag(1:3, -4, 3)
+1:onCleanup(@() 1)
+{[1 1] && [1 0], [1 1] || [0 0], [0 1] || false, true && 'ab', false || int8([1 2]), ones(2, 2, 2) && 1}
+{[] || 1, [] && 1, 1 && [], 0 || zeros(0, 3), 0 || '', 1:0 || 0}
+{sparse([1 1]) && 1, sparse([1 0]) || 0, [1i 0] || 0, 1 && 1:20, 0:20 || 0}
+[1 NaN] && true
+false || NaN
+{1} || false
+{false && {1}, true || {1}, false && [1 NaN], true || [1 NaN]}
+a = reshape(1:12, 2, 3, 2); b = -a(:, 1:2, :); {cat(1, a, a), cat(2, a, b), cat(3, a, a(:, :, 1)), cat(4, a, a)}
+r = 1:20; {[r; r], [r r 5], [r; -r; r], [r'; r'], cat(3, r, r)}
+{[single(1:3); 4:6], [int8([1 2]); 300 4], ['ab'; 'cd'; 'ef'], [true false; false true], [1 2; 3i 4], [single(2) 1i]}
+{cat(1, {1, 'a'}, {2, 'b'}), cat(2, {1; 2}, {3; 4}), [{1}, 2, 'xy'], cat(3, {1}, {2})}
+s.a = 1; s.b = 'x'; t.b = 'y'; t.a = 2; u = [s t; t s; s s]; {size(u), [u.a], [u.b], fieldnames(u)}
+s = struct('a', {1, 2, 3}); t = [s; s]; {size(t), [t.a], size([s struct('a', {})])}
+s.a = 1; t.b = 2; [s t]
+{[zeros(1, 0); 1 2], [zeros(2, 0), [1; 2]], size([zeros(0, 3); zeros(0, 3)]), size(cat(3, zeros(2, 0), zeros(2, 0)))}
+[1 2; 3]
+c = cell(1, 200); for k = 1:200, c{k} = [k; -k]; end, x = [c{:}]; y = vertcat(c{:}); {size(x), sum(x(1, :)), x(:, 77), size(y), y(154)}

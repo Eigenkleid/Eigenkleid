@@ -1,0 +1,2 @@
+# Expected parse failures of cosmomvpa @ fe5acaf3034dbaac6f1a05cc00e969cae8db760b
+# path<TAB>line:col<TAB>message

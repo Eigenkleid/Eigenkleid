@@ -1,0 +1,2 @@
+# Expected parse failures of moxunit @ 51536d60d0b3aea7b8819650b101668e8fff9973
+# path<TAB>line:col<TAB>message

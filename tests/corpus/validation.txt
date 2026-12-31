@@ -1,0 +1,147 @@
+# Checks of input arguments: validateattributes, validatestring, inputParser, memoize, functions, matlab.lang, matlab.net.
+# ---- validateattributes ----
+validateattributes([1 2 3], {'numeric'}, {'positive', 'vector', 'numel', 3}); 1
+validateattributes([1 2 3], {'char', 'numeric'}, {'Positive'}); 1
+validateattributes(uint8(3), {'integer'}, {'scalar'}); 1
+validateattributes(single(3), {'float'}, {}); 1
+validateattributes(true, {'numeric'}, {}); 1
+validateattributes([], {}, {'positive', '2d', 'square'}); 1
+validateattributes(5, {}, {'vector', 'row', 'column', 'odd', 'integer', 'nonnan', 'finite', 'real'}); 1
+validateattributes(ones(2, 0), {}, {'nonempty'}); 1
+validateattributes(ones(2, 3), {}, {'diag'}); 1
+validateattributes([1 0 0; 0 2 0], {}, {'diag'}); 1
+validateattributes([1 2; 3 4], {}, {'increasing'}); 1
+validateattributes([1; 2; 2], {}, {'nondecreasing'}); 1
+validateattributes([1; 2; 2], {}, {'increasing'}); 1
+validateattributes([1 2 Inf], {}, {'even'}); 1
+validateattributes(-3, {}, {'odd'}); 1
+validateattributes(ones(4, 6, 2), {}, {'size', [4 NaN 2]}); 1
+validateattributes(ones(4, 6, 2), {}, {'size', [4 NaN]}); 1
+validateattributes(ones(4, 6, 2), {}, {'ndims', 3, 'nrows', 4, '3d'}); 1
+validateattributes([6 7], {}, {'>', 5, '<=', 7}); 1
+validateattributes([6 7], {}, {'>=', 7}); 1
+validateattributes(NaN, {}, {'>', 1}); 1
+validateattributes(sparse([1 0]), {}, {'nonsparse'}); 1
+validateattributes('a', {'char'}, {'nonempty'}, 'fn', 'X', 3); 1
+validateattributes([6 7], {}, {'foo'}); 1
+validateattributes([6 7], 'numeric', {}); 1
+validateattributes([6 7], {}, 'positive'); 1
+validateattributes([6 7], {}, {'numel'}); 1
+validateattributes([6 7], {}); 1
+# ---- validatestring ----
+validatestring('r', {'red', 'green'})
+validatestring('RED', {'red', 'redder'})
+validatestring('re', {'reds', 'red', 'redsy'})
+validatestring('app', {'apple', 'Apple'})
+validatestring('r', {'red', 'Reen'})
+validatestring('x', {'red', 'green'}, 'fn', 'V', 2)
+validatestring('gr', {'red', 'green'}, 'fn', 2)
+validatestring('', {'red', 'green'})
+validatestring('r', {})
+validatestring(1, {'a'})
+validatestring('a', {'a'}, -1)
+# ---- namedargs2cell, isvarname, isglobal ----
+namedargs2cell(struct('a', 1, 'b', 'x'))
+namedargs2cell(struct())
+namedargs2cell(1)
+isvarname(repmat('a', 1, 1000))
+{isvarname('for'), isvarname('a1_'), isvarname('1a'), isvarname('')}
+isglobal('nosuch')
+global gx; isglobal('gx')
+isglobal(1)
+isstudent()
+# ---- inputParser ----
+p = inputParser; p.addRequired('r'); p.addOptional('o', 2); p.addParameter('Pa', 3); p.addParameter('pb', 4); p.parse(1, 'PB', 5); p.Results
+p = inputParser; p.addRequired('r'); p.addOptional('o', 2); p.addParameter('Pa', 3); p.parse(1, 9); p.UsingDefaults
+p = inputParser; p.addRequired('r'); p.addOptional('o', 2); p.addParameter('Pa', 3); p.Parameters
+p = inputParser; p.addRequired('r'); p.addRequired('s'); p.parse(1); p.Results
+p = inputParser; p.addRequired('r', @ischar); p.parse(1); p.Results
+p = inputParser; p.addOptional('n', 3, @(x) x > 5); p.addParameter('k', 1, @ischar); p.parse(9, 'k', 'z'); p.Results
+p = inputParser; p.addOptional('n', 3, @(x) x > 5); p.parse(1); p.Results
+p = inputParser; p.addOptional('n', 3, @ischar); p.addParameter('k', 1); p.parse('k', 5); {p.Results.n, p.Results.k}
+p = inputParser; p.addOptional('n', 3, @isnumeric); p.addParameter('k', 1); p.parse('k', 5); p.Results
+p = inputParser; p.addOptional('n', 'a', @ischar); p.addParameter('kind', 1); p.parse('k'); p.Results
+p = inputParser; p.KeepUnmatched = true; p.addParameter('k', 1); p.parse('zz', 3, 'yy', 4); {p.Unmatched, p.Results}
+p = inputParser; p.addParameter('k', 1); p.parse('zz', 3); p.Results
+p = inputParser; p.addParameter('k', 1); p.parse('k'); p.Results
+p = inputParser; p.addParameter('k', 1); p.parse('k', 2, 'k', 3); p.Results
+p = inputParser; p.addParameter('k', 1); p.parse(2, 3); p.Results
+p = inputParser; p.addParameter('alpha', 1); p.addParameter('alps', 2); p.parse('al', 3); p.Results
+p = inputParser; p.addParameter('alpha', 1); p.addParameter('alps', 2); p.parse('alph', 3); p.Results
+p = inputParser; p.addParameter('alpha', 1); p.PartialMatching = false; p.parse('alph', 3); p.Results
+p = inputParser; p.addParameter('alpha', 1); p.CaseSensitive = true; p.parse('Alpha', 3); p.Results
+p = inputParser; p.addParameter('alpha', 1); p.parse(struct('alpha', 7)); p.Results
+p = inputParser; p.StructExpand = false; p.addOptional('s', 1); p.parse(struct('b', 2)); p.Results
+p = inputParser; p.addRequired('a', @(x) validateattributes(x, {'char'}, {'nonempty'})); p.parse('q'); p.Results
+p = inputParser; p.addRequired('a', @(x) validateattributes(x, {'char'}, {'nonempty'})); p.parse(''); p.Results
+p = inputParser; p.addParameter('a', 1); q = p; q.addParameter('b', 2); p.Parameters
+p = inputParser; p.addParameter('a', 1); p.addParameter('a', 1); 1
+p = inputParser; p.addOptional('a', 1); p.addRequired('b'); 1
+p = inputParser; p.Results = 3; 1
+p = inputParser; p.addParameter('a', 1, 3); 1
+# ---- memoize ----
+f = memoize(@max); [v, i] = f([1 5 3]); {v, i}
+f = memoize(@plus); f.clearCache; x = f(1, 2); x = f(1, 2); s = stats(f); {s.Cache.TotalHits, s.Cache.TotalMisses, s.Cache.HitCount, s.CacheHitRatePercent}
+f = memoize(@plus); f.clearCache; f.CacheSize = 1; x = f(1, 2); x = f(3, 4); s = f.stats; s.Cache.Inputs
+f = memoize(@plus); f.clearCache; s = f.stats; {s.Cache, s.CacheOccupancyPercent, isempty(s.MostHitCachedInput)}
+f = memoize(@rand); a = f(); g = memoize(@rand); b = g(); {isequal(a, b), isequal(f, g)}
+f = memoize(@rand); a = f(); clearAllMemoizedCaches(); isequal(a, f())
+memoize(3)
+# ---- functions, nargin and nargout of a function ----
+a = 3; s = functions(@(x) x + a); {s.type, s.file, s.workspace{1}}
+s = functions(@sin); s
+functions(1)
+{nargin(@(x, y) x), nargin(@(x, varargin) x)}
+e = 0; try, nargin('nosuchfunction'); catch, e = 1; end; e
+# ---- containers.Map and structures ----
+m = containers.Map({'a', 'b'}, {1, 2}); m.ValueType
+m = containers.Map({'a', 'b'}, {1, 'x'}); m.ValueType
+m = containers.Map({'a', 'b'}, {int8(1), int8(2)}); m.ValueType
+m = containers.Map({'a', 'b'}, {1, true}); m.ValueType
+m = containers.Map('a', 'zz'); m.ValueType
+m = containers.Map({'a', 'b'}, {1, 2}, 'UniformValues', false); m.ValueType
+m = containers.Map('KeyType', 'char', 'ValueType', 'single'); m.ValueType
+[s, p] = orderfields(struct('b', 1, 'a', 2)); {s, p}
+[s, p] = orderfields(struct('b', 1, 'a', 2, 'c', 3), [3 1 2]); {s, p}
+# ---- files ----
+fullfile()
+fullfile('a', {'b', 'c'}, 'd')
+fullfile({'a', 'b'}, {'c', 'd'})
+fullfile({'a'}, {'c', 'd'}, 'x', {'1', '2'})
+fullfile({'a', 'b'}, {'c', 'd', 'e'})
+isfile({'/nosuch', '/'})
+isfolder({'/nosuch'; '/'})
+isfile(1)
+# ---- who, clearvars and global variables ----
+a = 1; a2 = 2; a33 = 3; clearvars -regexp 2 3$; {exist('a'), exist('a2'), exist('a33')}
+a = 1; a2 = 2; b33 = 3; clearvars a* -except a2; {exist('a'), exist('a2'), exist('b33')}
+a = 1; a2 = 2; b33 = 3; who('a*')
+global gx gy; clearvars -global -regexp ^gx; {any(strcmp('gx', who('global'))), any(strcmp('gy', who('global')))}
+global gx; gx = 4; clear global gx; exist('gx')
+# ---- matlab.lang ----
+[a, b] = matlab.lang.makeValidName({'a b', '1', 'end', 'a  b', 'a.b', ' x ', 'ok'}); {a, b}
+matlab.lang.makeValidName({'ab c', 'a1 2b', '  ', 'a-b*'}, 'ReplacementStyle', 'delete')
+matlab.lang.makeValidName('a-b', 'replacementstyle', 'hex')
+matlab.lang.makeValidName('1a', 'Prefix', 'm_')
+matlab.lang.makeValidName('1a', 'Prefix', '')
+matlab.lang.makeValidName({'ab'; 'c d'})
+matlab.lang.makeUniqueStrings({'a'; 'a'})
+matlab.lang.makeUniqueStrings({'a', 'A'})
+[a, b] = matlab.lang.makeUniqueStrings({'a', 'a', 'a_1'}); {a, b}
+[a, b] = matlab.lang.makeUniqueStrings({'abcdef', 'abcdex'}, {}, 3); {a, b}
+[a, b] = matlab.lang.makeUniqueStrings({'a', 'a', 'b'}, [2 3]); {a, b}
+[a, b] = matlab.lang.makeUniqueStrings({'a', 'a', 'b'}, [true true false]); {a, b}
+matlab.lang.makeUniqueStrings('a', {'a', 'a_1'})
+matlab.lang.makeUniqueStrings('')
+# ---- matlab.net ----
+matlab.net.base64encode([1 2 255])
+matlab.net.base64encode([1; 2])
+matlab.net.base64encode(int8(-1))
+matlab.net.base64encode(300)
+matlab.net.base64encode('')
+matlab.net.base64encode(true)
+matlab.net.base64decode('AQID')
+matlab.net.base64decode('AQ==')
+matlab.net.base64decode('AQI')
+matlab.net.base64decode('A*==')
+matlab.net.base64decode('')

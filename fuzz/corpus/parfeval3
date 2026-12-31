@@ -1,0 +1,2 @@
+f = parfeval(@work, 0); pause(0.05); cancel(f);
+function work, c = onCleanup(@() disp('end')); while true, end, end

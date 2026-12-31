@@ -1,0 +1,64 @@
+// Parser tests: each line of tests/corpus/parse.txt is "<source> => <s-expression>" or "<source> => error".
+// SPDX-License-Identifier: MPL-2.0
+#include <gtest/gtest.h>
+
+#include <fstream>
+
+#include "EigenKleid.h"
+
+namespace {
+
+struct ParseCase {
+  int line;
+  std::string source, expected;
+};
+
+void PrintTo(const ParseCase& c, std::ostream* os) { *os << "parse.txt line " << c.line; }
+
+std::vector<ParseCase> loadCases() {
+  std::vector<ParseCase> cases;
+  std::ifstream in(std::string(EIGENKLEID_CORPUS_DIR) + "/parse.txt");
+  std::string text;
+  for (int lineno = 1; std::getline(in, text); ++lineno) {
+    if (text.empty() || text[0] == '#') continue;
+    size_t sep = text.rfind(" => ");
+    if (sep == std::string::npos) continue;
+    std::string src = text.substr(0, sep);
+    for (size_t p; (p = src.find("\\n")) != std::string::npos;) src.replace(p, 2, "\n");
+    cases.push_back({lineno, src, text.substr(sep + 4)});
+  }
+  return cases;
+}
+
+class ParseCorpus : public ::testing::TestWithParam<ParseCase> {};
+
+TEST_P(ParseCorpus, SyntaxTree) {
+  const ParseCase& c = GetParam();
+  EigenKleid::syntax::ParseOptions opt;
+  opt.lex.commandWords = {"format", "clear", "hold", "disp", "close", "clc", "more", "warning"};
+  std::string got;
+  try {
+    got = EigenKleid::syntax::toString(EigenKleid::syntax::Parser(opt).parseProgram(c.source));
+  } catch (EigenKleid::SyntaxError& e) {
+    got = c.expected == "error" ? "error" : "error: " + std::string(e.what());
+  }
+  EXPECT_EQ(got, c.expected) << "parse.txt line " << c.line << ": " << c.source;
+}
+
+INSTANTIATE_TEST_SUITE_P(Corpus, ParseCorpus, ::testing::ValuesIn(loadCases()),
+                         [](const auto& info) { return "line" + std::to_string(info.param.line); });
+
+TEST(ParseCorpus, Loaded) { EXPECT_GT(loadCases().size(), 100u); }
+
+TEST(Parser, LongChainsDoNotOverflowTheStack) {
+  std::string sum = "x = 1", fields = "y = s";
+  for (int i = 0; i < 1000000; ++i) sum += " + 1";
+  for (int i = 0; i < 200000; ++i) fields += ".f";
+  EigenKleid::syntax::Parser().parseProgram(sum);
+  EigenKleid::syntax::Parser().parseProgram(fields);
+  EigenKleid::Interpreter<> in;
+  in.setOutput([](const std::string&, bool) {});
+  EXPECT_EQ(in.eval(sum).elementAs<double>(0), 1000001.0);
+}
+
+}  // namespace

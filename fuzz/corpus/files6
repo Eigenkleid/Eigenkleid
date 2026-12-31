@@ -1,0 +1,1 @@
+try, unzip('archive.zip'), end, try, delete('text.txt'), end, try, system('ls'), end, [s, m] = movefile('text.txt', 'b');

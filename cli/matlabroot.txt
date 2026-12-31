@@ -1,0 +1,2 @@
+This folder is the value of "matlabroot" in EigenKleid. The toolbox folder in it is part of the program eigenkleid:
+EigenKleid lists it, but there are no files on the disk.

@@ -1,0 +1,1 @@
+cd private; p = pwd; cd ..; addpath(genpath('.')); which helper; [y, n] = helper(2, 3); script1; tools.triple(3)

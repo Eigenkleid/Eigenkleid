@@ -1,0 +1,6 @@
+try, x = input('n '); catch e, disp(e.identifier), end
+try, diary('d.txt'); catch e, disp(e.identifier), end
+[s, f] = diary; profile on; g = @(x) x + 1; g(2); profile off; p = profile('info'); profshow(p, 3)
+try, tar('x.tar', '*'); catch e, disp(e.identifier), end
+try, untar('archive.zip'); catch e, disp(e.identifier), end
+clipboard('copy', magic(3)); clipboard('paste'), fftw('planner', 'measure'); [s, t] = dos('x');

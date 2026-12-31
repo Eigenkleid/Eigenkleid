@@ -1,0 +1,1 @@
+c = onCleanup(@() disp('done')); try, error('a:b', 'text'); catch e, disp(e.message), end, clear c

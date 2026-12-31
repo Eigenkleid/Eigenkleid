@@ -1,0 +1,1 @@
+parpool(2); spmd, x = labindex; y = gplus(x); if x == 1, labSend(3, 2); else, z = labReceive(1); end, end, a = x{1} + y{2};

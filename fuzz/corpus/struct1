@@ -1,0 +1,1 @@
+s(3).a.b{2} = {1, 'x'}; m = containers.Map; m('k') = s; x = cellfun(@numel, s(3).a.b); switch x(1), case {0, 1}, y = 2; otherwise, y = 3; end

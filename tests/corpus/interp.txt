@@ -1,0 +1,1852 @@
+# Interpreter corpus. Each line runs in a fresh workspace; the result is the final value of 'ans'.
+# Goldens come from GNU Octave (tests/octave/interp_golden.m). Use only syntax and behavior that MATLAB and Octave share:
+# single-quoted text only (Octave reads "..." as char, MATLAB as string).
+
+# arithmetic and class promotion
+1 + 2 * 3
+2 ^ -1
+-2 ^ 2
+[1 2; 3 4] * [5; 6]
+[1 2; 3 4] \ [5; 6]
+[1 2] / [3 4; 5 6]
+[1 2; 3 4] ^ 3
+[1 2; 3 4] .^ 2
+2 .^ [1 2 3]
+[1 2 3] + [10; 20]
+[1 2 3] .* [2; 3]
+true + true
+'a' + 1
+class('a' + 1)
+class(true + 1)
+class(single(1) + 1)
+class(int8(1) + 1)
+int8(100) + int8(100)
+int8(-100) - int8(100)
+uint8(5) - uint8(10)
+int32(7) / int32(2)
+int32(-7) / int32(2)
+int16(5) * 2.6
+uint8(200) * 2
+int8(5) / 0
+int8(-5) / 0
+int8(0) / 0
+class(int8(1) * single(2))
+double(int8(-128)) - 1
+single(1) / 3
+class(single(1) / 3)
+1 / 0
+-1 / 0
+0 / 0
+mod(-7, 3)
+mod(7, -3)
+rem(-7, 3)
+mod(5.5, 2)
+mod(int8(-7), int8(3))
+idx = 5; idx * 2
+x = 3; x = x + 1; x
+
+# comparison and logical
+[1 2 3] > 2
+[1 2 3] == [1 5 3]
+'abc' == 'abc'
+~[1 0 2]
+[1 0 1] & [1 1 0]
+[1 0 1] | [0 0 0]
+xor(true, false)
+class(1 < 2)
+1 && 0
+[] == []
+any([0 0 1])
+all([1 1 0])
+any([])
+all([])
+any([0 0; 0 1])
+all([1 1; 0 1], 2)
+
+# complex numbers
+z = 3 + 4i; abs(z)
+(1 + 2i) * (3 - 1i)
+(1 + 2i)'
+[1+2i 3-4i].'
+real(3 + 4i)
+imag(3 + 4i)
+conj(1 - 1i)
+sqrt(-4)
+(-8) ^ (1/3)
+angle(1i)
+isreal(1 + 0i)
+isreal(complex(1, 0))
+abs([3+4i, -5])
+exp(1i * pi)
+
+# ranges and colon
+1:5
+5:-1:1
+0:0.25:1
+1:0
+size(1:0)
+10:-3:1
+'a':'e'
+class(int8(1):int8(3))
+x = 1:10; x(end)
+x = 1:10; x(end-2:end)
+numel(0:0.1:1)
+
+# matrix construction and concatenation
+[1, 2; 3, 4]
+[[1 2]; [3 4]]
+[1 2, [3 4]]
+[]
+size([])
+size(zeros(0, 3))
+[zeros(1, 0), 1, 2]
+['abc', 'de']
+['ab'; 'cd']
+[65 'b']
+class([int8(1) 2.7])
+[int8(1) 2.7]
+[true 2]
+class([true false])
+[single(1) 2]
+class([single(1) 2])
+zeros(2, 3)
+ones(2)
+eye(2, 3)
+size(zeros(3, 0))
+size(ones(2, 3, 4))
+cat(3, [1 2], [3 4])
+size(cat(3, [1 2], [3 4]))
+horzcat([1; 2], [3; 4])
+vertcat([1 2], [3 4])
+repmat([1 2], 2, 2)
+repmat('ab', 1, 3)
+reshape(1:6, 2, 3)
+reshape(1:6, [], 2)
+reshape(1:6, 3, [])
+linspace(0, 1, 5)
+magic(3)
+magic(4)
+magic(5)
+magic(6)
+true(2)
+false(1, 3)
+NaN(1, 2)
+Inf
+-Inf
+pi
+eps
+intmax('int8')
+intmin('int16')
+intmax('uint32')
+class(intmax)
+realmax
+flintmax
+
+# indexing
+a = magic(4); a(2, 3)
+a = magic(4); a(:, 2)
+a = magic(4); a(3, :)
+a = magic(4); a(end, end)
+a = magic(4); a(end)
+a = magic(4); a([1 2], [3 4])
+a = magic(4); a(:)'
+a = magic(4); a(5)
+a = magic(4); a([1 5 9])
+a = magic(4); a([1; 5; 9])
+v = 1:5; v([1 1 2])
+v = (1:5)'; v([1 1 2])
+v = 1:5; v(logical([1 0 1 0 1]))
+a = magic(3); a(a > 5)'
+a = magic(3); a(logical([1 0 1]), :)
+a = magic(3); a(:, :)
+a = 1:6; a(:, :, 1)
+a = reshape(1:24, 2, 3, 4); a(2, 3, 4)
+a = reshape(1:24, 2, 3, 4); a(:, :, 2)
+a = reshape(1:24, 2, 3, 4); a(2, 7)
+a = reshape(1:24, 2, 3, 4); size(a(:, :))
+s = 5; s([1 1 1])
+s = 5; s([1; 1])
+s = 'hello'; s([1 end])
+s = 'hello'; s(end:-1:1)
+a = magic(3); a(10)
+a = magic(3); a(0)
+a = magic(3); a(1.5)
+a = magic(3); a(4, 1)
+a = magic(3); a(-1)
+
+# indexed assignment, growth and deletion
+a = []; a(3) = 5; a
+a = 1:3; a(5) = 9; a
+a = (1:3)'; a(5) = 9; a
+a = zeros(2); a(3, 3) = 1; a
+a = zeros(2); a(:, 3) = [7; 8]; a
+a = []; a(2, 3) = 1; a
+a = magic(3); a(2, :) = []; a
+a = magic(3); a(:, [1 3]) = []; a
+a = 1:5; a([2 4]) = []; a
+a = 1:5; a(:) = 0; a
+a = magic(3); a(:, 1) = 0; a
+a = magic(3); a(a > 4) = -1; a
+a = 1:3; a(2) = int8(7); class(a)
+a = 1:3; a(2) = 2.5; a
+a = int8([1 2 3]); a(2) = 2.7; a
+a = true(1, 3); a(2) = 5; a
+a = 'abc'; a(2) = 66; a
+a = 'abc'; a(5) = 'e'; double(a)
+a = zeros(2, 2); a(:) = 1:4; a
+a = 1:3; a(end + 1) = 4; a
+a = []; for k = 1:4, a(end + 1) = k * k; end; a
+a = magic(3); a(2, 2, 2) = 1; size(a)
+a = zeros(2); a(:, :, 2) = ones(2); sum(a(:))
+a = 1:4; a([1 2]) = [9 8]; a
+a = magic(3); a(1:2, 1:2) = [1 2; 3 4]; a
+a = magic(3); a(1:2, 1:2) = 0; a
+a = 1:3; a(1:2) = [1 2 3]; a
+a = zeros(2); a(:, 1) = [1 2 3]; a
+a = magic(3); a(1, 2, :) = []; a
+a = magic(3); a(1, 1) = []; a
+
+# cell arrays
+c = {1, 'two', [3 4]}; class(c)
+c = {1, 'two', [3 4]}; c{2}
+c = {1, 'two', [3 4]}; c(2)
+c = {1, 'two', [3 4]}; size(c)
+c = {1, 2; 3, 4}; c{2, 1}
+c = {}; size(c)
+c = cell(2, 3); size(c)
+c = cell(2); c{1}
+c = {}; c{3} = 'x'; size(c)
+c = {1, 2}; c{2} = 'b'; c
+c = {1, 2, 3}; c(2) = []; c
+c = {1, {2, 3}}; c{2}{1}
+c = {1, 'a'}; d = [c, {2}]; size(d)
+c = {1, 2}; [c{:}]
+c = {[1 2], [3 4]}; vertcat(c{:})
+c = {1, 'abc', [1 2 3]}; cellfun(@numel, c)
+c = {1, 'abc', [1 2 3]}; cellfun('isempty', c)
+c = {1, [], 'x'}; cellfun(@isempty, c)
+c = {1, 2, 3}; cellfun(@(x) x * 2, c)
+c = {1, 2}; cellfun(@(x) [x x], c, 'UniformOutput', false)
+num2cell([1 2 3])
+cell2mat({1 2; 3 4})
+iscellstr({'a', 'b'})
+iscellstr({'a', 1})
+c = {1, 2}; c{end + 1} = 3; numel(c)
+c = {'b', 'a', 'c'}; sort(c)
+x = {}; isempty(x)
+c = {1, 2}; c{3}
+c = {1, 2}; c(2:3)
+c = {1}; c{1}{1}
+
+# structs
+s.a = 1; s.b = 'x'; s
+s.a = 1; s.b = 'x'; fieldnames(s)
+s.a = 1; s.a
+s.a.b.c = 5; s.a.b.c
+s = struct('a', 1, 'b', 2); s.b
+s = struct('a', {1, 2, 3}); size(s)
+s = struct('a', {1, 2, 3}); s(2).a
+s = struct('a', {1, 2, 3}); [s.a]
+s = struct(); fieldnames(s)
+s(3).x = 7; size(s)
+s(3).x = 7; isempty(s(1).x)
+s = struct('a', 1); isfield(s, 'a')
+s = struct('a', 1); isfield(s, {'a', 'b'})
+s = struct('a', 1, 'b', 2); s = rmfield(s, 'a'); fieldnames(s)
+s = struct('a', 1); s.('a')
+s = struct('a', 1); f = 'b'; s.(f) = 2; s.b
+s = struct('a', {1, 2}); s(2) = []; size(s)
+s.a = [1 2 3]; s.a(2) = 9; s.a
+s.c = {1, 2}; s.c{2} = 5; s.c{2}
+s = struct('a', 1); t = setfield(s, 'b', 2); t.b
+s = struct('a', 1); getfield(s, 'a')
+s = struct('a', {1, 2}); numel(s)
+s.x = 1; s.y = 2; struct2cell(s)
+s = cell2struct({1; 2}, {'p'; 'q'}, 1); s.q
+s = struct('a', 1); s.b
+s = 5; s.a = 1; s
+isstruct(struct())
+s = struct('a', {}); size(s)
+s.a = 1; t = s; t.a = 2; s.a
+s(2).a = 1; s(1)
+s = struct('v', {1, 2}); arrayfun(@(e) e.v * 10, s)
+
+# text
+upper('abc')
+lower('ABC')
+strtrim('  hi  ')
+strcat('a', 'b', 'c')
+strcmp('abc', 'abc')
+strcmp('abc', 'abd')
+strcmp({'a', 'b'}, 'a')
+strcmpi('ABC', 'abc')
+strncmp('abcdef', 'abcxyz', 3)
+strrep('hello world', 'o', '0')
+strfind('abcabc', 'bc')
+strsplit('a,b,c', ',')
+strjoin({'a', 'b', 'c'}, '-')
+num2str(42)
+num2str(3.14159)
+num2str(-0.5)
+num2str([1 2 3])
+num2str(true)
+int2str(2.7)
+sprintf('%d', 42)
+sprintf('%5.2f', pi)
+sprintf('%s=%d;', 'a', 1, 'b', 2)
+sprintf('%d %d\n', [1 2; 3 4])
+sprintf('%x', 255)
+sprintf('%o', 8)
+sprintf('%e', 12345.678)
+sprintf('%g', 0.0001)
+sprintf('%c', 72, 105)
+sprintf('%%')
+sprintf('abc')
+sprintf('%d', [])
+sprintf('%s', 'abc')
+sprintf('%d', 'ab')
+sprintf('[%5s]', 'ab')
+sprintf('[%-5s]', 'ab')
+sprintf('%+d', 5)
+mat2str([1 2; 3 4])
+mat2str([1.5 -2])
+mat2str(true)
+str2double('3.5')
+str2double('abc')
+str2num('[1 2 3]')
+double('AZ')
+char([72 105])
+char({'a', 'bcd'})
+blanks(3)
+deblank('hi   ')
+isspace('a b')
+fliplr('abc')
+length('hello')
+numel('hello')
+regexprep('abc123', '[0-9]', 'X')
+regexp('a1b22c333', '[0-9]+', 'match')
+regexp('hello', 'l', 'start')
+ischar('a')
+ischar(1)
+isempty('')
+size('')
+dec2bin(5)
+dec2hex(255)
+bin2dec('101')
+hex2dec('FF')
+lower({'AB', 'Cd'})
+
+# functions, handles and control flow
+f = @(x) x .^ 2; f(3)
+f = @(x, y) x + y; f(1, 2)
+a = 10; f = @(x) x + a; a = 20; f(1)
+f = @() 42; f()
+f = @sin; f(0)
+f = @(x) x * 2; g = @(x) f(x) + 1; g(5)
+f = @plus; f(2, 3)
+feval(@max, [3 1 4])
+feval('min', [3 1 4])
+class(@sin)
+f = @(varargin) numel(varargin); f(1, 2, 3)
+func2str(@sin)
+g = str2func('cos'); g(0)
+[m, i] = max([3 7 5]); i
+[s, k] = sort([3 1 2]); k
+[r, c] = find([0 1; 1 0]); [r c]
+[q, w] = deal(1, 2); w
+[a, b] = size(ones(2, 3)); b
+x = 0; for k = 1:10, x = x + k; end; x
+x = 0; for k = [1 2; 3 4], x = x + k(1) * k(2); end; x
+x = 0; k = 0; while k < 5, k = k + 1; x = x + k; end; x
+x = 0; for k = 1:10, if k > 3, break; end; x = k; end; x
+x = 0; for k = 1:5, if mod(k, 2), continue; end; x = x + k; end; x
+x = 3; if x > 5, y = 1; elseif x > 2, y = 2; else, y = 3; end; y
+x = 'b'; switch x, case 'a', y = 1; case {'b', 'c'}, y = 2; otherwise, y = 3; end; y
+x = 4; switch x, case 1, y = 1; case {3, 4}, y = 2; end; y
+x = 9; switch x, case 1, y = 1; otherwise, y = 0; end; y
+try, error('boom'); catch e, e.message; end; ans
+try, error('my:id', 'n=%d', 5); catch e, e.identifier; end; ans
+try, error('my:id', 'n=%d', 5); catch e, e.message; end; ans
+try, x = [1 2] * [3 4]; catch, x = -1; end; x
+try, undefined_thing_xyz; catch e, x = 1; end; x
+x = 0; for k = {1, 'a'}, x = x + 1; end; x
+for k = [], x = 1; end; exist('x')
+c = 0; for k = zeros(2, 3), c = c + 1; end; c
+x = 1; eval('x = x + 1;'); x
+eval('1 + ')
+eval('error(''x'')', 'y = 5;'); y
+x = 5; exist('x')
+exist('nonexistent_name_xyz')
+isvarname('abc')
+isvarname('1abc')
+isa(1, 'numeric')
+isa(int8(1), 'integer')
+isa(single(1), 'float')
+isa(1, 'char')
+isequal([1 2], [1 2])
+isequal('a', 97)
+isequal({1, 'a'}, {1, 'a'})
+isequal(struct('a', 1), struct('a', 1))
+isequal(NaN, NaN)
+isequaln(NaN, NaN)
+isequal([1 2], [1 2], [1 2])
+nnz([1 0 2 0])
+
+# math functions
+abs(-3)
+abs(int8(-128))
+sqrt(16)
+exp(0)
+log(1)
+log(-1)
+log10(1000)
+log2(8)
+floor(-2.5)
+ceil(-2.5)
+round(2.5)
+round(-2.5)
+fix(-2.7)
+sign([-2 0 3])
+sin(pi / 2)
+atan2(1, 1)
+hypot(3, 4)
+factorial(5)
+gamma(5)
+nthroot(-27, 3)
+max([1 5 3])
+min([4 2 8])
+max([1 5; 7 2])
+max([1 5; 7 2], [], 2)
+max(3, [1 5 2])
+min([4 NaN 2])
+max([])
+sum([1 2 3])
+sum([1 2; 3 4])
+sum([1 2; 3 4], 2)
+sum([])
+sum(zeros(0, 3))
+sum(int8([100 100]))
+class(sum(int8([1 2])))
+class(sum(single([1 2])))
+class(sum(true(1, 3)))
+prod([1 2 3 4])
+mean([1 2 3 4])
+mean([1 2; 3 4])
+cumsum([1 2 3])
+cumsum([1 2; 3 4], 2)
+cumprod([1 2 3])
+find([0 1 0 1])
+find([0 1; 1 0])
+find([0 0])
+find([1 1 1], 2)
+sort([3 1 2])
+sort([3 1 2], 'descend')
+sort([3 NaN 1])
+sort([3 1; 2 4])
+unique([3 1 2 1 3])
+unique([3; 1; 1])
+[u, i, j] = unique([3 1 1 2]); j(:)'
+unique({'b', 'a', 'b'})
+ismember(2, [1 2 3])
+ismember([1 5], [1 2 3])
+[tf, loc] = ismember([3 9 1], [1 2 3]); loc
+ismember('b', {'a', 'b'})
+fliplr([1 2 3])
+flipud([1; 2])
+circshift([1 2 3 4], 1)
+circshift([1 2 3 4], -1)
+permute(reshape(1:6, 1, 2, 3), [3 2 1])
+squeeze(ones(1, 1, 3))'
+transpose([1 2])
+numel(magic(4))
+ndims(ones(2, 3, 4))
+length(zeros(3, 7))
+isempty(zeros(0, 3))
+isscalar(5)
+isvector([1 2 3])
+isrow([1; 2])
+iscolumn([1; 2])
+ismatrix(ones(2, 3, 2))
+isnan([1 NaN])
+isinf([1 Inf -Inf])
+isfinite([1 Inf NaN])
+floor(int8(5))
+bitand(12, 10)
+bitor(12, 10)
+bitxor(12, 10)
+bitshift(1, 3)
+
+# linear algebra
+inv([1 2; 3 4])
+det([1 2; 3 4])
+trace(magic(3))
+rank(magic(4))
+norm([3 4])
+norm([1 2; 3 4], 1)
+norm([1 2; 3 4], 'fro')
+norm([1 2; 3 4], Inf)
+diag([1 2 3])
+diag(magic(3))'
+diag([1 2], 1)
+triu(magic(3))
+tril(magic(3), -1)
+kron([1 2], [1; 1])
+dot([1 2 3], [4 5 6])
+cross([1 0 0], [0 1 0])
+eig([2 0; 0 3])
+eig([2 1; 1 2])
+svd([3 0; 0 4])
+chol([4 2; 2 3])
+[q, r] = qr([1 2; 3 4]); abs(round(q * r * 1e10) / 1e10)
+[l, u, p] = lu([1 2; 3 4]); p * [1 2; 3 4] - l * u
+pinv([1 2; 2 4])
+
+# integer conversion, bit functions and typed literals
+int64(int8(-5))
+int32(int16(-300))
+uint8(int16(300))
+int8(uint64(200))
+bitand(int8(12), int8(10))
+bitor(uint8(5), 2)
+bitxor(12, 10)
+bitshift(int8(-8), -1)
+bitshift(int8(8), -1)
+bitshift(uint8(255), 1)
+bitshift(16, -2)
+y = 0xFF; class(y)
+y = 0x100; class(y)
+0b101
+0xFFs8
+
+# dimension vectors, 'all' and missing values in reductions
+sum(ones(2, 3, 4), [1 3])
+sum(magic(3), 'all')
+max([1 5; 7 2], [], 'all')
+min([4 3; 1 8], [], 2)
+max([1 NaN 3], [], 'includenan')
+any([0 0; 0 1], 'all')
+all([1 1; 0 1], 1)
+mean([1 2; 3 4], 'all')
+mean(int8([1 2 4]), 'native')
+max([1 2 3 4], zeros(0, 1))
+
+# shapes of assignment to an empty array and of deletion
+a(:, :, :) = 1:4; size(a)
+a(1, :, :) = ones(1, 4); size(a)
+a(:, :, 2) = 1:4; size(a)
+a(:, 2, :) = ones(3, 1); size(a)
+a(:, 1) = 1:4; size(a)
+a = ones(3); a(:, 1:3) = []; size(a)
+a = ones(3); a(:, :) = []; size(a)
+a = ones(3); a(1:2, :) = []; size(a)
+
+# matrix syntax with leading commas
+[, 1]
+[, 1, 2, ; , ; 3, 4]
+inv(Inf)
+inv(4)
+double(char([65 70000 -5]))
+single(1e300)
+# sparse matrices: result class, size and values
+S = sparse([1 0; 0 2]); S
+S = sparse([1 0; 0 2]); S + S
+S = sparse([1 0; 0 2]); S + [1 2; 3 4]
+S = sparse([1 0; 0 2]); S + 1
+S = sparse([1 0; 0 2]); S - S
+S = sparse([1 0; 0 2]); S .* [1 2; 3 4]
+S = sparse([1 0; 0 2]); S .* 2
+S = sparse([1 0; 0 2]); S ./ 2
+S = sparse([1 0; 0 2]); S * S
+S = sparse([1 0; 0 2]); S * [1 2; 3 4]
+S = sparse([1 0; 0 2]); [1 2; 3 4] * S
+S = sparse([1 0; 0 2]); 2 * S
+S = sparse([4 1; 1 3]); S \ [1; 2]
+S = sparse([4 1; 1 3]); S \ sparse([1; 2])
+S = sparse([4 1; 1 3]); [1 2] / S
+S = sparse([1 0; 1 2]); S ^ 3
+S = sparse([1 0; 0 2]); S .^ 2
+S = sparse([1 0; 0 2]); -S
+S = sparse([1 0; 0 2]); ~S
+S = sparse([1 2i; 0 2]); S'
+S = sparse([1 2i; 0 2]); S.'
+S = sparse([1 0; 0 2]); S > 0
+S = sparse([1 0; 0 2]); S == 0
+S = sparse([1 0; 0 2]); S < 1
+S = sparse([1 0; 0 2]); S & [1 1; 1 1]
+S = sparse([1 0; 0 2]); S & S
+S = sparse([1 0; 0 2]); S(2, 2)
+S = sparse([1 0; 0 2]); S(:)
+S = sparse([1 0; 0 2]); S(2, :)
+S = sparse([1 0; 0 2]); S([2 1], [2 1 2])
+S = sparse(magic(4)); S(2:3, [1 4])
+S = sparse(magic(4)); S([1 1 2 3 4 4 1 2 3 1 2], 2)
+S = sparse(magic(4)); S([3 8 16])
+S = sparse([1 0 2 0]); S([4 3 1])
+S = sparse([1 0; 0 2]); [S [1 2; 3 4]]
+S = sparse([1 0; 0 2]); [S; [1 2; 3 4]]
+S = sparse(logical([1 0; 0 1])); [S S]
+S = sparse([1 0; 0 2]); [S, []]
+S = sparse([1 0; 0 2]); abs(-S)
+S = sparse([1 0; 0 4]); sqrt(S)
+S = sparse([1 0; 0 2]); sum(S)
+S = sparse([1 0; 0 2]); sum(S, 2)
+S = sparse([1 0; 3 2]); any(S)
+S = sparse([1 0; 3 2]); all(S)
+S = sparse([1 0; 3 2]); all(S, 2)
+S = sparse([1 0; 3 2]); max(S)
+S = sparse([1 0; 3 2]); prod(S)
+S = sparse([1 0; 0 2]); diag(S)
+S = sparse([1 2 3]); diag(S)
+S = sparse([1 2 3]); diag(S, -1)
+S = sparse(magic(3)); diag(S, 1)
+S = sparse(magic(3)); tril(S)
+S = sparse(magic(3)); triu(S, 1)
+S = sparse([1 0; 0 2]); reshape(S, 1, 4)
+S = sparse([1 0; 0 2]); kron(S, S)
+S = sparse([1 0; 0 2]); kron(S, [1 2])
+S = sparse([1 0; 0 2]); repmat(S, 1, 2)
+S = sparse([1 0; 0 2]); full(S)
+S = sparse([1 0; 0 2]); nnz(S)
+S = sparse([1 0; 0 2]); size(S)
+S = sparse([0 3; 4 0]); find(S)
+S = sparse([0 3 0 5]); find(S)
+S = sparse([0 3; 4 0]); [i, j, v] = find(S); [i j v]
+S = sparse([0 3 0 5]); find(S, 1)
+S = sparse([1 0; 0 2]); logical(S)
+S = sparse([1 0; 0 2]); double(logical(S))
+S = sparse([1 0; 0 2]); S(3, 3) = 5; S
+x = sparse([1 0 2]); x(5) = 7; x
+x = sparse([1; 0; 2]); x(2) = 4; x
+S = sparse(magic(3)); S(:, 2) = []; S
+S = sparse(magic(3)); S([1 3], :) = []; S
+x = sparse([1 0 2 3]); x([1 3]) = []; x
+S = speye(3); S(2, :) = [1 2 3]; S
+S = speye(3); S(2, 2) = 0; S
+S = speye(3); S([1 3], [1 3]) = [5 6; 7 8]; S
+S = speye(3); S(:, 1) = [1; 2; 3]; S
+S = speye(3); S(:, 1) = 0; S
+S = sparse([1 0; 0 2]); S(S > 1) = 7; S
+S = sparse([1 0; 0 2]); S(1, 1) = 1i; S
+sparse([1 1 2], [1 1 2], [3 4 5])
+sparse([1 2], [2 3], [5 6], 3, 4)
+sparse([1 2], [2 3], 5)
+sparse(2, 3)
+sparse(eye(2) > 0)
+speye(2, 3)
+speye(2)
+full(spdiags([1 2 3; 4 5 6; 7 8 9; 10 11 12], [-1 0 1], 4, 4))
+full(spdiags([1 2 3; 4 5 6; 7 8 9; 10 11 12], [-1 0 1], 4, 6))
+full(spdiags([1 2 3; 4 5 6; 7 8 9], [-1 0 1], 3, 2))
+[B, d] = spdiags(magic(4)); B
+[B, d] = spdiags(magic(4)); d
+spdiags(magic(4), [0 2])
+full(spdiags([9; 9; 9; 9], 0, sparse(magic(4))))
+nonzeros([1 0; 0 2])
+nonzeros(sparse([0 3; 4 0]))
+nzmax(sparse([1 0 2]))
+spones(sparse([0 3; 4 0]))
+issparse(speye(2))
+issparse(eye(2))
+A = magic(4); A(sparse(logical(eye(4))))
+spfun(@exp, sparse([1 0; 0 2]))
+S = sparse([1 0; 0 2]); class(S)
+S = sparse([2 1; 1 3]); x = 0; if S, x = 1; end; x
+S = sparse([2 0; 1 3]); x = 0; if S, x = 1; end; x
+# concatenation skips only empty arrays whose dimensions are all 0 or 1
+size([zeros(1,0), [1;2]])
+size([zeros(0,1), 1:3])
+size([zeros(1,0), zeros(2,0)])
+size(cat(3, zeros(2,2,0), [1 2; 3 4]))
+[zeros(0,3); zeros(0,2)]
+[zeros(2,0), zeros(3,0)]
+x = ones(2, 2, 'like', speye(1)); x
+x = zeros(2, 'like', sparse(true)); x
+char(sparse([72 105]))
+size(cat(3, [], [], []))
+size(cat(2, [], []))
+double([char(ones(0, 3)); 'A'])
+double([char(ones(0, 3)); char(ones(2, 0)); 'A'])
+cat(3, cat(3, [], []), [1 2; 3 4])
+# iterative solvers: flags, iteration counts and residual history lengths
+n = 30; A = spdiags(repmat([-1 4 -1], n, 1), -1:1, n, n); b = (1:n)'; [x, fl, rr, it, rv] = pcg(A, b); [fl, it, numel(rv), rr < 1e-6, norm(x - A\b) < 1e-3]
+n = 30; A = spdiags(repmat([-1 4 -1], n, 1), -1:1, n, n); b = (1:n)'; [x, fl, rr, it, rv] = pcg(A, b, 1e-12, 3); [fl, it, numel(rv), abs(rr - norm(b - A*x)/norm(b)) < 1e-12]
+n = 30; A = spdiags(repmat([-1 4 -1], n, 1), -1:1, n, n); b = (1:n)'; [x, fl, rr, it, rv] = gmres(A, b); [fl, it, numel(rv), rr < 1e-6]
+n = 30; A = spdiags(repmat([-1 4 -1], n, 1), -1:1, n, n); b = (1:n)'; [x, fl, rr, it, rv] = gmres(A, b, 5, 1e-10, 100); [fl, it, numel(rv), norm(x - A\b) < 1e-8]
+n = 30; A = spdiags(repmat([-1 4 -1], n, 1), -1:1, n, n); b = (1:n)'; [x, fl, rr, it, rv] = gmres(A, b, [], 1e-12, 4); [fl, it, numel(rv)]
+n = 30; A = spdiags(repmat([-1 4 -1], n, 1), -1:1, n, n); b = (1:n)'; [x, fl, rr, it, rv] = gmres(A, b, 5, 1e-12, 2); [fl, it, numel(rv)]
+[x, fl, rr, it, rv] = pcg(speye(4), zeros(4, 1)); [x', fl, rr, it, rv]
+[x, fl, rr, it, rv] = gmres(speye(4), zeros(4, 1)); [x', fl, rr, it, rv]
+n = 30; A = full(spdiags(repmat([-1 4 -1], n, 1), -1:1, n, n)); b = (1:n)'; [x, fl, rr, it] = pcg(A, b, 1e-10, 100, diag(diag(A))); [fl, it, rr < 1e-10]
+n = 30; A = full(spdiags(repmat([-1 4 -1], n, 1), -1:1, n, n)); b = (1:n)'; [x, fl, rr, it] = pcg(@(v) A*v, b, 1e-10, 100); [fl, it, norm(x - A\b) < 1e-8]
+[x, fl, rr, it] = pcg([4 1; 1 -3], [1; 2], 1e-10, 10); [x', fl, it]
+n = 30; A = spdiags(repmat([-1 4 -1], n, 1), -1:1, n, n); b = (1:n)'; [x, fl, rr, it] = pcg(A, b, 1e-10, 100, [], [], ones(n, 1)); [fl, it]
+n = 20; C = spdiags(repmat([-1 4 -1], n, 1), -1:1, n, n) + 1i*speye(n); b = (1:n)'; [x, fl] = gmres(C, b, 10, 1e-12, 20); [fl, norm(C*x - b) < 1e-9, isreal(x)]
+n = 20; C = spdiags(repmat([-1 4 -1], n, 1), -1:1, n, n) + 1i*speye(n); b = (1:n)'; [x, fl] = gmres(@(v) C*v, b, 10, 1e-12, 20, @(v) v/4); [fl, norm(C*x - b) < 1e-9]
+n = 20; A = spdiags(repmat([-1 4 -1], n, 1), -1:1, n, n); b = (1:n)'; [L, U] = lu(A); [x, fl, rr, it] = gmres(A, b, 10, 1e-10, 5, L, U); [fl, it]
+pcg(eye(3), [1 2 3])
+pcg(eye(3), ones(4, 1))
+gmres(eye(3), ones(3, 1), 0)
+# norm of input with NaN is NaN for every kind
+[norm([NaN 1; 2 3]), norm([NaN NaN]), norm([NaN; 1]), norm(NaN(3)), norm([NaN 1], -Inf), norm([NaN 1; 1 1], 1), norm([NaN 1; 1 1], 'fro'), norm([NaN Inf; 1 1])]
+# ilu: nofill, crout with drop tolerance and MILU, ilutp with row or column pivoting
+A = sparse([4 -1 0 -1; -1 4 -1 0; 0 -1 4 -1; -1 0 -1 4]) + sparse([0 0 2 0; 0 0 0 0; 0 0 0 0; 0 3 0 0]); W = ilu(A); full(W)
+A = sparse([4 -1 0 -1; -1 4 -1 0; 0 -1 4 -1; -1 0 -1 4]) + sparse([0 0 2 0; 0 0 0 0; 0 0 0 0; 0 3 0 0]); [L, U] = ilu(A); [full(L), full(U)]
+A = sparse([4 -1 0 -1; -1 4 -1 0; 0 -1 4 -1; -1 0 -1 4]) + sparse([0 0 2 0; 0 0 0 0; 0 0 0 0; 0 3 0 0]); [L, U] = ilu(A); [issparse(L), issparse(U)]
+A = sparse([4 -1 0 -1; -1 4 -1 0; 0 -1 4 -1; -1 0 -1 4]) + sparse([0 0 2 0; 0 0 0 0; 0 0 0 0; 0 3 0 0]); o.type = 'crout'; o.droptol = 0.1; [L, U] = ilu(A, o); [full(L), full(U)]
+A = sparse([4 -1 0 -1; -1 4 -1 0; 0 -1 4 -1; -1 0 -1 4]) + sparse([0 0 2 0; 0 0 0 0; 0 0 0 0; 0 3 0 0]); o.type = 'crout'; o.droptol = 0.1; o.milu = 'row'; [L, U] = ilu(A, o); [full(L), full(U)]
+A = sparse([4 -1 0 -1; -1 4 -1 0; 0 -1 4 -1; -1 0 -1 4]) + sparse([0 0 2 0; 0 0 0 0; 0 0 0 0; 0 3 0 0]); o.type = 'crout'; o.droptol = 0.1; o.milu = 'col'; [L, U] = ilu(A, o); [full(L), full(U)]
+A = sparse([4 -1 0 -1; -1 4 -1 0; 0 -1 4 -1; -1 0 -1 4]) + sparse([0 0 2 0; 0 0 0 0; 0 0 0 0; 0 3 0 0]); o.type = 'nofill'; o.milu = 'row'; [L, U] = ilu(A, o); [full(L), full(U)]
+B = sparse([1 4 0; 3 1 2; 0 2 5]); p.type = 'ilutp'; p.droptol = 0; [L, U, P] = ilu(B, p); [full(L), full(U), full(P)]
+B = sparse([1 4 0; 3 1 2; 0 2 5]); p.type = 'ilutp'; p.droptol = 0; p.milu = 'col'; [L, U, P] = ilu(B, p); [full(L), full(U), full(P)]
+B = sparse([1 4 0; 3 1 2; 0 2 5]); p.type = 'ilutp'; p.droptol = 0; p.milu = 'row'; [L, U, P] = ilu(B, p); [full(L), full(U), full(P)]
+B = sparse([1 4 0; 3 1 2; 0 2 5]); p.type = 'ilutp'; p.droptol = 0; p.milu = 'row'; [L, U] = ilu(B, p); [full(L), full(U)]
+B = sparse([1 4 0; 3 1 2; 0 2 5]); p.type = 'ilutp'; p.droptol = 0; p.thresh = 0; [L, U, P] = ilu(B, p); full(P)
+B = sparse([1 4 0; 3 1 2; 0 2 5]); p.type = 'ilutp'; p.droptol = 0; [L, U] = ilu(B, p); full(L)
+B = sparse([1 4 0; 3 1 2; 0 2 5]); W = ilu(B, struct('type', 'ilutp', 'droptol', 0)); full(W)
+C = sparse([4 1i 0; -1i 4 2; 0 2 5]); [L, U] = ilu(C, struct('type', 'crout')); [full(L), full(U)]
+n = 50; A = spdiags([-ones(n,1) 4*ones(n,1) -ones(n,1)], -1:1, n, n); A(1, n) = -1; A(n, 1) = -1; [L, U] = ilu(A, struct('type', 'crout', 'droptol', 1e-3)); [nnz(L), nnz(U), norm(full(L*U - A), 1) < 1e-2]
+ilu(sparse([4 1; 1 4]), struct('type', 'nofill', 'droptol', 0.5))
+ilu(eye(3))
+ilu(sparse(ones(2, 3)))
+ilu(sparse([0 1; 1 0]))
+ilu(sparse([4 1; 1 4]), struct('type', 'foo'))
+[L, U, P] = ilu(sparse([4 1; 1 4])); full(P)
+# eigs: compared with the exact eigenvalues 2 - 2 cos(j pi / (n + 1)) of the 1-D Laplacian
+n = 100; A = spdiags([-ones(n,1) 2*ones(n,1) -ones(n,1)], -1:1, n, n); e = 2 - 2*cos((1:n)'*pi/(n+1)); d = eigs(A); [size(d), max(abs(sort(d) - e(end-5:end))) < 1e-10]
+n = 100; A = spdiags([-ones(n,1) 2*ones(n,1) -ones(n,1)], -1:1, n, n); e = 2 - 2*cos((1:n)'*pi/(n+1)); d = eigs(A, 3, 'sm'); max(abs(sort(d) - e(1:3))) < 1e-10
+n = 100; A = spdiags([-ones(n,1) 2*ones(n,1) -ones(n,1)], -1:1, n, n); e = 2 - 2*cos((1:n)'*pi/(n+1)); d = eigs(A, 3, 'sa'); max(abs(sort(d) - e(1:3))) < 1e-10
+n = 100; A = spdiags([-ones(n,1) 2*ones(n,1) -ones(n,1)], -1:1, n, n); e = 2 - 2*cos((1:n)'*pi/(n+1)); d = eigs(A, 3, 'la'); max(abs(sort(d) - e(end-2:end))) < 1e-10
+n = 100; A = spdiags([-ones(n,1) 2*ones(n,1) -ones(n,1)], -1:1, n, n); e = 2 - 2*cos((1:n)'*pi/(n+1)); d = eigs(A, 4, 'be'); max(abs(sort(d) - e([1 2 end-1 end]))) < 1e-10
+n = 100; A = spdiags([-ones(n,1) 2*ones(n,1) -ones(n,1)], -1:1, n, n); e = 2 - 2*cos((1:n)'*pi/(n+1)); d = eigs(A, 3, 1); [~, i] = sort(abs(e - 1)); max(abs(sort(d) - sort(e(i(1:3))))) < 1e-10
+n = 100; A = spdiags([-ones(n,1) 2*ones(n,1) -ones(n,1)], -1:1, n, n); [V, D, fl] = eigs(A, 2); [size(V), size(D), issparse(D), fl, norm(A*V - V*D) < 1e-10, norm(V'*V - eye(2)) < 1e-10]
+n = 100; A = spdiags([-ones(n,1) 2*ones(n,1) -ones(n,1)], -1:1, n, n); e = 2 - 2*cos((1:n)'*pi/(n+1)); d = eigs(@(x) A*x, n, 3, 'lm', struct('issym', true)); max(abs(sort(d) - e(end-2:end))) < 1e-10
+n = 100; A = spdiags([-ones(n,1) 2*ones(n,1) -ones(n,1)], -1:1, n, n); e = 2 - 2*cos((1:n)'*pi/(n+1)); d = eigs(@(x) A\x, n, 3, 'sm', struct('issym', true)); max(abs(sort(d) - e(1:3))) < 1e-10
+n = 100; A = spdiags([-ones(n,1) 2*ones(n,1) -ones(n,1)], -1:1, n, n); e = 2 - 2*cos((1:n)'*pi/(n+1)); d = eigs(A, 2*speye(n), 3); max(abs(sort(d) - e(end-2:end)/2)) < 1e-10
+n = 100; A = spdiags([-ones(n,1) 2*ones(n,1) -ones(n,1)], -1:1, n, n); B = spdiags(1 + (1:n)'/n, 0, n, n); [V, D] = eigs(A, B, 3, 'sm'); [norm(A*V - B*V*D) < 1e-10, norm(V'*B*V - eye(3)) < 1e-10]
+n = 100; N = sparse(diag(1:n) + diag(ones(n-1,1), 1)); N(n, 1) = 1; d = eigs(N, 4); [isreal(d), max(abs(sort(d) - (97:100)')) < 1e-8]
+n = 100; N = sparse(diag(1:n) + diag(ones(n-1,1), 1)); N(n, 1) = 1; d = eigs(N, 3, 'sr'); [isreal(d), max(abs(sort(d) - (1:3)')) < 1e-8]
+n = 100; N = sparse(diag(1:n) + diag(ones(n-1,1), 1)); N(n, 1) = 1; [V, D] = eigs(N, 3, 50.4); [isreal(V), norm(N*V - V*D) < 1e-8, max(abs(sort(diag(D)) - (49:51)')) < 1e-8]
+R = kron(speye(10), sparse([0 -1 0; 1 0 0; 0 0 2])); d = eigs(R, 2, 'lm'); [isreal(d), max(abs(abs(d) - 2)) < 1e-10]
+d = eigs(full(spdiags([-ones(5,1) 2*ones(5,1) -ones(5,1)], -1:1, 5, 5)), 5); max(abs(sort(d) - (2 - 2*cos((1:5)'*pi/6)))) < 1e-12
+eigs(eye(5), 6)
+eigs(ones(2, 3))
+eigs(speye(4), 2, 'notasigma')
+# spconvert builds a sparse matrix from rows [i j v] or [i j re im]
+x = spconvert([1 1 2; 3 2 5; 3 3 0]); [issparse(x), size(x), full(x(:))']
+y = spconvert([1 1 2 1; 2 2 0 3]); full(y)
+spconvert(speye(2))
+spconvert([1 2])
+spconvert([0 1 1])
+# legacy seeding of rand and randn
+rand('state', 42); a = rand(1, 3); rand('state', 42); b = rand(1, 3); isequal(a, b)
+randn('seed', 7); a = randn(2); randn('seed', 7); b = randn(2); isequal(a, b)
+# ilutp drops lower-part entries after the whole column is computed
+A = sparse([0 0 4 3 1; 5 1 2.3 2 4.5; 0 0 0 2 1; 0 0 8 0 2.2; 0 0 9 9 1]); o.udiag = 1; o.type = 'ilutp'; o.droptol = 0.2; [L, U, P] = ilu(A, o); [full(L), full(U), full(P)]
+# norm of sparse arrays
+S = sparse([1 0 -2; 0 3 0; 4 0 0]); [norm(S, 'fro'), norm(S, 1), norm(S, Inf), norm(S(:, 1)), norm(S(1, :), 1), norm(S(1, :), Inf), norm(S(:, 1), 3)]
+S = sparse([1 0 -2; 0 3 0; 4 0 0]); norm(S)
+# diff along the first non-singleton dimension or along dim
+diff([1 4 9 16])
+diff([1 4 9 16], 2)
+diff([1 4 9 16 25], 3)
+diff([1 2; 4 8])
+diff([1 2; 4 8], 1, 2)
+diff(magic(4), 2, 1)
+diff(magic(4), 1, 2)
+diff(reshape(1:24, 2, 3, 4))
+diff(ones(1, 1, 4))
+diff(ones(2, 3, 4), 2, 3)
+x = diff(5); size(x)
+x = diff([]); size(x)
+x = diff(zeros(1, 0)); size(x)
+x = diff(zeros(3, 0)); size(x)
+x = diff(int16([1 5]), 1, 1); [size(x), isa(x, 'int16')]
+diff(uint8([5 3 9]))
+diff(int8([-100 100]))
+diff([true false true])
+diff(single([1 3]))
+diff([1+2i 3-1i])
+diff(sparse([1 0 3]))
+diff([1 NaN 3 Inf 5])
+diff([1 2 3], 0)
+diff([1 2], -1)
+diff([1 2], 1.5)
+diff([1 2], 1, 0)
+diff({1})
+# bicgstab: flags, half iterations and residual history lengths
+n = 30; A = spdiags([-ones(n,1) 4*ones(n,1) -2*ones(n,1)], -1:1, n, n); b = (1:n)'; [x, fl, rr, it, rv] = bicgstab(A, b); [fl, it, numel(rv), rr < 1e-6, norm(x - A\b) < 1e-3]
+n = 30; A = spdiags([-ones(n,1) 4*ones(n,1) -2*ones(n,1)], -1:1, n, n); b = (1:n)'; [x, fl, rr, it, rv] = bicgstab(A, b, 1e-12, 3); [fl, it, numel(rv), abs(rr - norm(b - A*x)/norm(b)) < 1e-12]
+n = 30; A = spdiags([-ones(n,1) 4*ones(n,1) -2*ones(n,1)], -1:1, n, n); b = (1:n)'; [x, fl, rr, it, rv] = bicgstab(A, b, 0.03, 20); [fl, it, numel(rv)]
+n = 30; A = spdiags([-ones(n,1) 4*ones(n,1) -2*ones(n,1)], -1:1, n, n); b = (1:n)'; [x, fl, rr, it, rv] = bicgstab(A, b, 0.1, 20); [fl, it, numel(rv)]
+[x, fl, rr, it, rv] = bicgstab(speye(4), zeros(4, 1)); [x', fl, rr, it, rv]
+n = 30; A = full(spdiags([-ones(n,1) 4*ones(n,1) -2*ones(n,1)], -1:1, n, n)); b = (1:n)'; [x, fl, rr, it] = bicgstab(A, b, 1e-10, 100, diag(diag(A))); [fl, it, rr < 1e-10]
+n = 30; A = full(spdiags([-ones(n,1) 4*ones(n,1) -2*ones(n,1)], -1:1, n, n)); b = (1:n)'; [x, fl, rr, it] = bicgstab(@(v) A*v, b, 1e-10, 100); [fl, it, norm(x - A\b) < 1e-8]
+n = 30; A = spdiags([-ones(n,1) 4*ones(n,1) -2*ones(n,1)], -1:1, n, n); b = (1:n)'; [x, fl, rr, it] = bicgstab(A, b, 1e-10, 100, [], [], ones(n, 1)); [fl, it]
+[x, fl, rr, it] = bicgstab([0 1; 1 0], [1; 1], 1e-10, 10); [x', fl, it]
+[x, fl, rr, it] = bicgstab([1 0; 0 -1], [1; 1], 1e-10, 10); [x', fl, it]
+[x, fl, rr, it] = bicgstab(eye(3), [1; 2; 3], 1e-8, 5, zeros(3)); [fl, it]
+n = 30; C = spdiags([-ones(n,1) 4*ones(n,1) -2*ones(n,1)], -1:1, n, n) + 1i*speye(n); b = (1:n)'; [x, fl, rr, it] = bicgstab(C, b, 1e-10, 100); [fl, it, norm(C*x - b) < 1e-8]
+n = 50; A = spdiags([-ones(n,1) 4*ones(n,1) -2*ones(n,1)], -1:1, n, n); b = ones(n, 1); [L, U] = ilu(A); [x, fl, rr, it] = bicgstab(A, b, 1e-10, 20, L, U); [fl, it]
+bicgstab(eye(3), [1 2 3])
+bicgstab(eye(3), ones(4, 1))
+diff('abd')
+gallery('cauchy', 3)
+gallery('cauchy', 1:3, [2 4 5])
+gallery('chebspec', 4)
+gallery('chebspec', 4, 1)
+gallery('chebspec', 5, 0)
+gallery('chebvand', 3)
+gallery('chebvand', [0.1 0.5 0.9])
+gallery('chebvand', 2, [0.1 0.5 0.9])
+gallery('chow', 4)
+gallery('chow', 4, 2, 1)
+gallery('circul', 3)
+gallery('circul', [2 5 7])
+gallery('clement', 4)
+gallery('clement', 4, 1)
+gallery('clement', 5)
+gallery('compar', [1 -2 3; -4 5 -6; 7 -8 9])
+gallery('compar', [1 -2 3; -4 5 -6; 7 -8 9], 1)
+gallery('condex', 4)
+gallery('condex', 3, 1)
+gallery('condex', 3, 2)
+gallery('condex', 4, 3)
+gallery('condex', 5, 4, 10)
+gallery('condex', 4, 1, 7)
+gallery('dorr', 4)
+gallery('dorr', 5, 0.1)
+gallery('dramadah', 5)
+gallery('dramadah', 5, 2)
+gallery('dramadah', 5, 3)
+gallery('fiedler', 4)
+gallery('fiedler', [1 3 4])
+gallery('forsythe', 4)
+gallery('forsythe', 4, 2, 3)
+gallery('frank', 4)
+gallery('frank', 4, 1)
+gallery('gcdmat', 5)
+gallery('gearmat', 4)
+gallery('gearmat', 5, 2, -3)
+gallery('grcar', 5)
+gallery('grcar', 5, 1)
+gallery('hanowa', 4)
+gallery('hanowa', 6, 2)
+gallery('house', [3; 4])
+gallery('invhess', 4)
+gallery('invhess', 1:4, [5 6 7])
+gallery('invol', 4)
+gallery('ipjfact', 4)
+gallery('ipjfact', 4, 1)
+gallery('jordbloc', 3)
+gallery('jordbloc', 3, 2)
+gallery('kahan', 4)
+gallery('kahan', 4, 1.2, 0)
+gallery('kahan', [3 4])
+gallery('kahan', [4 3], 0.5, 1)
+gallery('kms', 4)
+gallery('kms', 4, 0.3)
+gallery('kms', 3, 0.5i)
+gallery('krylov', [1 2; 3 4], [1; 1])
+gallery('krylov', magic(3), [1; 2; 3], 2)
+gallery('lauchli', 3)
+gallery('lauchli', 3, 2)
+gallery('lehmer', 4)
+gallery('lesp', 4)
+gallery('lotkin', 4)
+gallery('minij', 4)
+gallery('moler', 4)
+gallery('moler', 4, 2)
+gallery('neumann', 4)
+gallery('neumann', 9)
+gallery('orthog', 4)
+gallery('orthog', 4, 2)
+gallery('orthog', 4, 3)
+gallery('orthog', 4, 4)
+gallery('orthog', 4, 5)
+gallery('orthog', 4, -1)
+gallery('orthog', 4, -2)
+gallery('parter', 4)
+gallery('pei', 4)
+gallery('pei', 4, 3)
+gallery('poisson', 2)
+gallery('prolate', 4)
+gallery('prolate', 4, 0.3)
+gallery('redheff', 5)
+gallery('riemann', 4)
+gallery('ris', 4)
+gallery('smoke', 4)
+gallery('smoke', 4, 1)
+gallery('toeppd', 4, 2, [1 2], [0.1 0.2])
+gallery('toeppen', 5)
+gallery('toeppen', 5, 1, 2, 3, 4, 5)
+gallery('tridiag', 4)
+gallery('tridiag', 4, 1, 2, 3)
+gallery('tridiag', [1 2], [3 4 5], [6 7])
+gallery('triw', 4)
+gallery('triw', 4, 2, 1)
+gallery('triw', [3 4])
+gallery('wilk', 3)
+gallery('wilk', 4)
+gallery('wilk', 5)
+A = gallery('wilk', 21); [trace(A), nnz(A), A(11, 11)]
+[A, b] = gallery('wilk', 3); b'
+[A, d] = gallery('ipjfact', 5); d
+[c, d, e] = gallery('dorr', 4); [c' d' e']
+x = gallery('normaldata', [2 3], 5); size(x)
+x = gallery('integerdata', [2 5], 4, 9); all(x(:) >= 2 & x(:) <= 5)
+issparse(gallery('wathen', 2, 2))
+size(gallery('wathen', 2, 3))
+gallery('nosuch')
+gallery('wilk', 6)
+gallery('hanowa', 5)
+x = onCleanup(@() 1); class(x)
+onCleanup(5)
+qr(magic(3), 'foo')
+[q, r] = qr(magic(3), 'econ'); size(q)
+gallery('binomial')
+gallery('minij', -1)
+size(gallery('house', [1:5]'))
+size(gallery('ipjfact', 4, 1))
+size(gallery('normaldata', [5 4 6], 3))
+size(gallery('integerdata', 5, [3 2 6], 5))
+size(gallery('uniformdata', 2, 3, 4, 3))
+A = [1 2 3; 4 5 6; 7 8 10; 2 1 0]; [Q, R, P] = qr(A); R
+A = [1 2 3; 4 5 6; 7 8 10; 2 1 0]; [Q, R, P] = qr(A); P
+A = [1 2 3; 4 5 6; 7 8 10; 2 1 0]; [Q, R, P] = qr(A); [norm(A*P - Q*R) < 1e-12, norm(Q'*Q - eye(4)) < 1e-12]
+A = [1 2 3; 4 5 6; 7 8 10; 2 1 0]; [Q, R, p] = qr(A, 0); p
+A = [1 2 3; 4 5 6; 7 8 10; 2 1 0]; [Q, R, p] = qr(A, 0); [size(Q), size(R)]
+A = [1 2 3; 4 5 6; 7 8 10; 2 1 0]; [Q, R, p] = qr(A, 'vector'); [p, size(Q)]
+A = [1 2 3; 4 5 6; 7 8 10; 2 1 0]; [Q, R, P] = qr(A, 'econ'); [size(Q), size(P)]
+A = [1 2 3; 4 5 6; 7 8 10; 2 1 0]; [Q, R, P] = qr(A'); P
+[Q, R, P] = qr([1+2i 3; 4 5i]); R
+[Q, R, P] = qr([1+2i 3; 4 5i]); P
+[Q, R, P] = qr(zeros(0, 3)); P
+[Q, R, P] = qr(zeros(2, 3)); R
+[Q, R, p] = qr(single([1 2; 3 4]), 0); class(p)
+[Q, R, P] = qr(single([1 2; 3 4])); class(P)
+[Q, R, P, X] = qr(magic(3)); 1
+chol([4 2 1; 2 5 3; 1 3 6])
+chol([4 2 1; 2 5 3; 1 3 6], 'lower')
+chol([2 1; 1 1], 'LoweR')
+[R, p] = chol([4 2 1; 2 1 3; 1 3 6]); R
+[R, p] = chol([4 2 1; 2 1 3; 1 3 6]); p
+[L, p] = chol([4 2 1; 2 5 3; 1 3 -6], 'lower'); L
+[L, p] = chol([4 2 1; 2 5 3; 1 3 -6], 'lower'); p
+[R, p] = chol([-1 2; 2 3]); [size(R), p]
+chol([-1 2; 2 3])
+chol([1 2; 3 4; 5 6])
+chol([2 1i; -1i 2])
+chol([2 1; 1 2], 'foo')
+[R, p, Q] = chol([4 2; 2 3]); 1
+[L, p] = chol([1, 2; 3, 4], 'vector'); 1
+chol(single([4 2; 2 3]))
+S = sparse([4 1 0 0; 1 4 1 0; 0 1 4 1; 0 0 1 4]); full(chol(S))
+S = sparse([4 1 0 0; 1 4 1 0; 0 1 4 1; 0 0 1 4]); issparse(chol(S))
+S = sparse([4 1 0 0; 1 4 1 0; 0 1 4 1; 0 0 1 4]); [R, p, Q] = chol(S); [p, issparse(Q), norm(full(R'*R - Q'*S*Q)) < 1e-12]
+S = sparse([4 1 0 0; 1 4 1 0; 0 1 4 1; 0 0 1 4]); [R, p, q] = chol(S, 'vector'); [size(q), norm(full(R'*R - S(q,q))) < 1e-12]
+S = sparse([4 1 0 0; 1 4 1 0; 0 1 4 1; 0 0 1 4]); [L, p, q] = chol(S, 'lower', 'vector'); norm(full(L*L' - S(q,q))) < 1e-12
+S = sparse([4 1 0 0; 1 4 1 0; 0 1 4 1; 0 0 1 4]); full(chol(S, 'lower'))
+chol(sparse([-1 0; 0 1]))
+full(chol(sparse([2 1i 0; -1i 2 1; 0 1 3])))
+full(chol(gallery('poisson', 3)))
+T = gallery('poisson', 10); [R, p, Q] = chol(T); [p, norm(full(R'*R - Q'*T*Q), 1) < 1e-10, nnz(R) < 1000]
+[istriu([1 2; 0 3]), istriu([1 2; 1 3]), istril([1 0; 2 3]), istriu(ones(2, 3)), istriu(triu(ones(3, 2)))]
+[istriu([]), istriu(5), isdiag(eye(2)), isdiag([1 0 0]), istriu(sparse([1 2; 0 3]))]
+[isbanded([1 2 0; 3 4 5; 0 6 7], 1, 1), isbanded(magic(3), 0, 1), istriu('a'), istriu({1}), istriu(true)]
+istriu(ones(2, 2, 2))
+isbanded(1, -1, 0)
+expm([1 2; 3 4])
+expm(zeros(3))
+expm([])
+expm(2)
+expm([0 1; 0 0])
+expm([1i 2; -2 3i])
+expm(single([1 2; 0 1]))
+A = magic(4) / 3; expm(A) / 1e4
+A = sparse([1 2 4 5], [2 1 5 4], [1 -1 2 2], 6, 6); full(expm(A))
+A = -1i * 0.1 * gallery('tridiag', 8); full(expm(A))
+expm([1 2 3])
+expm('a')
+logm([4 1; 0 9])
+logm(expm([1 2; 0 3]))
+logm([1 1; -1 1])
+sqrtm([4 1; 1 3])
+sqrtm([1 2; 3 4])
+[U, S] = schur([1 2; 3 4]); [norm(U*S*U' - [1 2; 3 4]) < 1e-12, abs(S(2,1)) < 1e-14]
+[U, S] = schur([0 1; -1 0], 'complex'); norm(U*S*U' - [0 1; -1 0]) < 1e-12
+fft([1 2 3 4])
+fft([1; 2; 3])
+fft(eye(3))
+fft([1 2 3], 5)
+fft([1 2 3 4 5], 3)
+fft([1 2; 3 4], [], 2)
+x = (1:17) .^ 2; norm(ifft(fft(x)) - x) < 1e-10
+x = mod((1:97) .* 7, 13); y = fft(x); y(1:5)
+x = mod((1:34) .* 7, 13) + 1i * (1:34); y = fft(x); y([1 2 20 34])
+ifft([10 2 3 4])
+isreal(ifft(fft([1 2 3])))
+fft2(magic(3))
+ifft2(fft2(magic(3)))
+fftn(reshape(1:8, 2, 2, 2))
+fft(zeros(0, 3))
+class(fft(single([1 2 3])))
+fftshift(1:5)
+ifftshift(1:5)
+fftshift(magic(4))
+fftshift(magic(3), 1)
+erf([0 0.5 1 -2])
+erfc([0 0.5 1 -2])
+besselj(0, [0 1 2.5])
+besselj([0 1 2], 3)
+setdiff([5 4 3 3 1], [4 1])
+setdiff([5; 4; 3; 3; 1], [4 1])
+[c, i] = setdiff([5 4 3 3 1], [4 1]); i
+setdiff([5 4 3 3 1], [4 1], 'stable')
+setdiff({'a', 'c', 'b'}, {'c'})
+setdiff({'a', 'c', 'b'}, 'c')
+setdiff([1 2; 3 4; 1 2; 5 6], [3 4], 'rows')
+setdiff([1 2 3], [])
+intersect([1 5 3 7], [3 1 9])
+[c, ia, ib] = intersect([1 5 3 7], [3 1 9]); [ia ib]
+intersect([1; 5; 3], [3; 1])
+intersect({'x', 'y'}, {'y', 'z'})
+intersect([1 2; 3 4], [3 4; 5 6], 'rows')
+union([3 1], [2 1])
+union([3; 1], [2; 1])
+union({'b'}, {'a', 'b'})
+union([3 1], [2 1], 'stable')
+setxor([1 2 3], [3 4])
+ismember([1 2; 3 4], [3 4; 9 9], 'rows')
+[tf, loc] = ismember([1 2; 3 4; 3 4], [3 4; 9 9], 'rows'); loc
+unique([3 4; 1 2; 3 4], 'rows')
+[u, i, j] = unique([3 4; 1 2; 3 4], 'rows'); j
+sortrows([3 1; 1 2; 1 1])
+sortrows([3 1; 1 2; 1 1], -1)
+[b, i] = sortrows([3 1; 1 2; 1 1], [1 -2]); i
+sortrows({'b'; 'a'; 'c'})
+sortrows(['ca'; 'ab'; 'ba'])
+sortrows([1 2; 3 4], 3)
+[issorted([1 2 2 3]), issorted([1 3 2]), issorted({'a', 'b'})]
+[a, b] = ndgrid(1:2, 1:3); [a b]
+[a, b, c] = ndgrid(1:2); size(c)
+[x, y] = meshgrid(1:3, 1:2); [x; y]
+[x, y, z] = meshgrid(1:3, 1:2, 1:4); size(z)
+sub2ind([3 4], 2, 3)
+sub2ind([3 4 2], [1 2], [2 3], [1 2])
+sub2ind([3 4], 4, 1)
+[r, c] = ind2sub([3 4], [1 5 12]); [r; c]
+[r, c] = ind2sub([3 4 2], 20); [r c]
+ind2sub([3 4], 0)
+accumarray([1; 2; 1; 4], [10; 20; 30; 40])
+accumarray([1 1; 2 2; 1 1], [1; 2; 3])
+accumarray([1; 2; 1], [1; 2; 3], [4 1])
+accumarray([1; 2; 1], [1; 2; 3], [], @max)
+accumarray([1; 3; 1], [1; 2; 3], [3 1], @(x) numel(x), -1)
+accumarray([1; 2; 1], 1)
+accumarray([0; 1], 1)
+repelem([1 2 3], 2)
+repelem([1 2 3], [1 0 2])
+repelem([1 2; 3 4], 1, 2)
+c = mat2cell(magic(4), [1 3], [2 2]); c{2, 1}
+c = mat2cell(magic(4), [1 3]); size(c{2})
+mat2cell(magic(4), [1 2], [2 2])
+toeplitz([1 2 3])
+toeplitz([1 2 3], [1 5 6 7])
+hankel([1 2 3])
+rot90([1 2; 3 4])
+rot90([1 2 3; 4 5 6], -1)
+perms([1 2 3])
+nchoosek(5, 2)
+nchoosek(40, 20)
+nchoosek([1 2 3 4], 2)
+nchoosek(1:5, 3)
+vecnorm([3 1; 4 1])
+vecnorm([3 4; 6 8], 2, 2)
+std([1 2 3 4])
+std([1 2; 3 5])
+std([1 2 3 4], 1)
+var([1 2 3 4])
+var([1 2; 3 5], 0, 2)
+median([3 1 2])
+median([3 1 2 10])
+median([1 2; 3 4; 5 9])
+mode([1 2 2 3 3])
+trapz([1 2 3])
+trapz([0 1 3], [1 2 3])
+trapz([1 2; 3 4], 2)
+cumtrapz([1 2 3])
+[sind([0 30 90 180 270 360]); cosd([0 60 90 180 270 360])]
+tand([0 45])
+[asind(1), acosd(0), atand(1)]
+[sec(1), csc(1), cot(1), sech(1), csch(1), coth(1)]
+[asec(2), acsc(2), acot(2), asech(0.5), acsch(2), acoth(2)]
+[deg2rad(180), rad2deg(pi)]
+[pow2(3), nextpow2(100)]
+bitset(uint8(5), 2)
+unwrap([0 3 6.2 0.1 3])
+[t, p, r] = cart2sph(1, 2, 3); [t p r]
+[x, y, z] = sph2cart(0.1, 0.2, 3); [x y z]
+[t, r] = cart2pol(1, 2); [t r]
+polyarea([0 1 1 0], [0 0 1 1])
+conv([1 2 3], [1 1])
+conv([1 2 3 4], [1 1 1], 'same')
+conv([1; 2], [1 1 1])
+[q, r] = deconv([1 5 6 1], [1 2]); [q r]
+polyval([1 2 3], [0 1; 2 3])
+polyfit(1:4, [1 4 9 16], 2)
+sort(roots([1 -6 11 -6]))
+roots([0 0 1 -1 0])
+poly([1 2; 3 4])
+poly([1 2 3])
+polyder([1 2 3])
+polyint([3 2 1])
+interp1([1 2 3], [4 5 7], [1.5 2.5 3])
+interp1([1 2 3], [4 5 7], [0 4], 'linear', 'extrap')
+interp1([1 2 3], [4 5 7], 1.4, 'nearest')
+interp1([1 2 3 5], [4 5 7 1], [1.5 2.5 4], 'spline')
+interp1([1 2 3 5], [4 5 7 1], [1.5 2.5 4], 'pchip')
+interp1([1 2 3], [4 1; 5 2; 7 3], [1.5; 2.5])
+[issymmetric([1 2; 2 1]), issymmetric([1 2; 3 1]), ishermitian([1 1i; -1i 1]), issymmetric([1 1i; -1i 1])]
+cond([1 2; 3 4])
+cond([1 2; 2 4]) > 1e15
+cond([1 2; 3 4], 1)
+norm([1 1; 1 1] * null([1 1; 1 1])) < 1e-14
+size(orth([1 1; 1 1]))
+abs(normest(magic(3)) - 15) < 1e-4
+fullfile('a', 'b', 'c.m')
+fullfile('a/', '/b')
+[p, n, e] = fileparts('/x/y/z.tar.gz'); [p '|' n '|' e]
+[p, n, e] = fileparts('abc'); [p '|' n '|' e]
+strjust(['a  '; 'bb '], 'right')
+abs(integral(@(x) x.^2, 0, 3) - 9) < 1e-9
+abs(integral(@(x) exp(-x.^2), -Inf, Inf) - sqrt(pi)) < 1e-9
+abs(fzero(@cos, [1 2]) - pi/2) < 1e-12
+norm(fminsearch(@(x) (x(1)-1)^2 + (x(2)-2)^2, [0 0]) - [1 2]) < 1e-3
+[t, y] = ode45(@(t, y) -y, [0 1], 1); abs(y(end) - exp(-1)) < 1e-3
+[t, y] = ode45(@(t, y) [y(2); -y(1)], [0 0.5 1], [0 1]); [size(y), abs(y(3, 1) - sin(1)) < 1e-3]
+fopen('/nonexistent/file')
+isfolder('/')
+d = tempname(); mkdir(d); a = isfolder(d); rmdir(d); [a, isfolder(d)]
+fclose(99)
+c = cell(1, 3); [c{:}] = deal(1, 2, 3); c
+c = cell(1, 3); [c{2:3}] = deal(7); c
+s = struct('a', {1, 2}); [s.a] = deal(5, 6); [s.a]
+s = struct('a', {1, 2, 3}); [s(2:3).a] = deal(9); [s.a]
+s.c = cell(2, 1); [s.c{:}] = deal(4, 5); s.c
+[c{1:2}] = size(ones(3, 4)); c
+c = num2cell([1 2; 3 4], 1); c{2}
+[a, c{1:2}] = deal(1, 2, 3); [a c{:}]
+eig([1 2; 3 4])
+eig([0 1; -1 0])
+nnz([1i 0 2])
+nnz(sparse([1i 0 2]))
+find([1i 0 2])
+[r, c, v] = find([0 1i; 2 0]); v
+any([1i 0])
+all([1i 1i])
+nonzeros([1i 0 2])
+not([1i 0])
+x = 0; if 1i, x = 1; end; x
+isequal([1i 2], [2i 2])
+[1i 2] == [2i 2]
+[1i 2] ~= [2i 2]
+unique([2i 1i 2i])
+sort([2i -1i 1])
+max([1i -3 2])
+min([1i -3 2])
+round([1.4i 2.6])
+fix([1.4i -2.6+1.7i])
+mean([1i 2i])
+ismember(1i, [1i 2])
+cumsum([1i 2])
+diag([1i 2])
+sum([1i 2i])
+prod([1i 2i])
+abs([3+4i 1])
+sign([3+4i 0])
+isfinite([1i*Inf 1])
+isnan([NaN*1i 1])
+triu([1i 2; 3i 4])
+kron([1i 2], [1; 1i])
+[1i 2; 3 4] \ [1; 2i]
+norm([1i 2; 3 4])
+trace([1i 2; 3 4])
+det([1i 2; 3 4])
+inv([1i 2; 3 4])
+rank([1i 1; 1 -1i])
+dot([1i 2], [3i 4])
+cross([1i 2 3], [3 4 5])
+var([1i 2 3])
+median([1 2 3])
+diff([1i 2i 5])
+nnz(abs([1i 0]) > 0)
+isreal(complex(1, 0))
+num2str(1+2i)
+polyval([1i 2], 3)
+circshift([1i 2 3], 1)
+repmat(1i, 1, 2)
+issymmetric([0 1i; 1i 0])
+interp1([1 2], [1i 2i], 1.5)
+trapz([1i 2i])
+strsplit('a,,b', ',')
+regexp({'ab1', 'c'}, '\d', 'match')
+[t, n] = regexp('k=5', '(?<key>\w)=(?<val>\d)', 'tokens', 'names'); n
+regexp(sprintf('a\nb'), 'a.b', 'match')
+regexp('aBc', '(?i)b', 'match')
+isstrprop('0gF', 'xdigit')
+jsondecode('{"a":[1,2,3],"b":[[1,2],[3,4]],"c":[{"x":1},{"x":2}],"d":"q","e":null,"f":[1,"a"]}')
+jsondecode('[true,false]')
+jsondecode('[1,null,3]')
+sscanf('3 4 5', '%d')
+sscanf('1.5,2.5', '%f,%f')
+sscanf('10 abc', '%d %s')
+sscanf('12', '%1d')
+c = textscan('1 2 abc', '%f %f %s'); c{3}
+c = textscan(sprintf('1,2\n3,4'), '%f %f', 'Delimiter', ','); [c{:}]
+c = textscan(sprintf('x y\n1 2\n3 4\n'), '%f %f', 'HeaderLines', 1); [c{:}]
+blkdiag([1 2], 3)
+legendre(2, [0 0.5 1])
+erfinv([0 0.5 -0.9])
+gammainc([0.5 1 5], 2)
+gammainc(2, 3, 'upper')
+[f, e] = log2([8 0.3 0 -5]); [f; e]
+cross([1 2 3; 4 5 6], [7 8 9; 1 2 3], 2)
+[V, d] = eig([2 0; 0 3], 'vector'); d
+eig([2 0; 0 3], [1 0; 0 2])
+nargin(@(x, y) x)
+struct([])
+m = containers.Map(); m('x') = 3; m('b') = 4; m.keys()
+m = containers.Map({'a', 'b'}, [1 2]); m('b')
+m = containers.Map('KeyType', 'double', 'ValueType', 'any'); m(3) = 'q'; [m.Count, m.isKey(3), m.isKey(4)]
+f = [tempname() '.mat']; a = [1 2; 3 4i]; b = {1, 'x'; [], true}; s.q = int8([1 2]); s.r = sparse([0 1; 2 0]); save(f, 'a', 'b', 's'); z = load(f); delete(f); {z.a, z.b, z.s.q, full(z.s.r)}
+f = [tempname() '.mat']; a = 1; b = 2; save('-append', f, 'a'); clear a b; load(f); delete(f); a
+[t, x] = evalc('3 + 4;'); x
+warning('off', 'a:b'); warning('a:b', 'text'); s = warning('query', 'a:b'); s.state
+warning('off', 'all'); warning('x:y', 'hello'); lastwarn()
+unique([2i 1i 2i], 'stable')
+cell2mat(reshape({1, 2, 3, 4, 5, 6, 7, 8}, 2, 2, 2))
+linspace(0, 1, 3.7)
+var([1 2; 3 4], [1 3], 1)
+bitset(uint8(5), 2, 0)
+eig([1 2; 2 3], 'chol')
+sub2ind([10 10.5], 1, 1)
+polyval(int8(1), 0:10)
+convhull([0 1 1 0 .5 .5 0], [0 0 1 1 .5 0 0])
+convhull(-3:.5:3, abs(sin(-3:.5:3)))
+[h, a] = convhull([0 0; 2 0; 2 1; 0 1; 1 .5]); a
+[h, v] = convhull([0 0 0; 1 0 0; 0 1 0; 0 0 1; .1 .1 .1]); abs(v - 1 / 6) < 1e-12
+[h, v] = convhull([0 0 0; 1 0 0; 0 1 0; 0 0 1; .1 .1 .1]); sortrows(sort(h, 2))
+convhull(ones(2, 4))
+convhull([0 1 2], [0 1])
+A = [4 -1 0 1; 2 5 -1 0; 0 1 6 2; 1 0 -1 7]; x = bicg(A, (1:4)', 1e-10, 20); norm(A * x - (1:4)') < 1e-8
+A = [4 -1 0 1; 2 5 -1 0; 0 1 6 2; 1 0 -1 7]; x = cgs(A, (1:4)', 1e-10, 20); norm(A * x - (1:4)') < 1e-8
+dmperm(sparse([0 1 0; 1 0 0; 0 1 1]))
+[p, q, r, s] = dmperm(sparse([1 1 0; 0 0 1])); [r s]
+sprank(sparse([1 1; 0 0]))
+sortrows(sort(delaunay([0 1 0 1 .5], [0 0 1 1 .5]), 2))
+[x, y] = meshgrid(1:3); size(delaunay(x(:), y(:)))
+conv2([1 2 3; 4 5 6; 7 8 9], [1 1; 1 1], 'same')
+conv2([1 2], [1 1], [1 2; 3 4])
+conv2([1 2 3; 4 5 6; 7 8 9], [1 2; 3 4], 'valid')
+filter([1 2], [1 -0.5], [1 2 3 4])
+[y, z] = filter([1 2], [1 -0.5], [1 2 3 4]); z
+filter([1 1], 1, [1 2; 3 4], [], 2)
+gradient([1 4 9 16])
+[a, b] = gradient([1 2 4; 3 5 8; 0 1 7]); b
+interp2(1:3, 1:2, [1 2 3; 4 5 7], [1.5 2.5], [1; 2])
+interp2([1 2 3 4; 4 5 6 9; 7 8 10 1; 2 2 5 1], 2.3, 2.6, 'spline')
+interpn([1 2 3; 4 5 6; 7 8 10], 2.5, 1.5)
+lsqnonneg([1 2; 3 4; 5 6], [7; 8; 9])
+hsv2rgb([0.5 0.5 0.8; 0 1 1; 1 1 1])
+rgb2hsv([0.2 0.5 0.8; 1 0 0; 0.3 0.3 0.3])
+rms([1 2; 3 4])
+[k, e] = ellipke([0 0.3 1]); e
+abs(integral2(@(x, y) x .* y, 0, 1, 0, 2) - 1) < 1e-9
+interpft([1 2 3 2], 8)
+ismembertol([1 2 3], [1 + 1e-14 3.1])
+orderfields(struct('b', 1, 'a', 2), {'b', 'a'})
+cast(3.7, 'like', int8(1))
+numel(ones(3), ':', 1)
+sprintf('%u', intmax('uint64'))
+sprintf('%d', intmin('int64'))
+linspace(0.1, 0.7, 7)
+pow2(2 ^ -1000, 1500)
+size(regexp('c', '(a)', 'tokens', 'once'))
+regexp('xab ab', '(?<!x)ab', 'start')
+regexprep('xab ab', '(?<=x)a', 'q')
+regexprep('aab', 'a', 'b', 'once')
+strcat({'a'; 'b'}, 'x', {'1'; '2'})
+any(sparse([0 1; 0 0]), 1)
+c = textscan(sprintf('a\n\n  b c\nd\n'), '%s', 'Delimiter', '\n', 'Whitespace', ''); c{1}
+[f, e] = log2([realmax realmin 2 ^ -1074 0 -3]); e
+[f, e] = log2([realmax realmin 2 ^ -1074 0 -3]); f
+pow2([0.5 2 ^ -1074 1], [1024 2097 -1074])
+[f, e] = log2(single(3)); f
+imag([1i; 2] .* [Inf; 1])
+real(complex(1, Inf) * 2)
+complex(Inf, 1) / 2
+imag((1i * realmax / 2) ./ [realmax; 1])
+[Inf 2] .\ [1i 4i]
+linspace(1 + 1i, 3 + 5i, 3)
+linspace(-Inf, Inf, 4)
+linspace(complex(-1, -Inf), complex(2, Inf), 3)
+linspace(single(1), 2, 3)
+linspace(1, 5, 1)
+str2double({'1+2i', 'i', '-i', '2.5i', '1 + i*3', 'Inf-Inf*i', '1e3 - 2e-1j', '2i+1'})
+str2double({'1+', '1+2', '3i4', '1,000', '', '0x10', 'abc', '-.1e-5', '+inf'})
+real(complex(1, Inf))
+
+# arithmetic and precedence (general cases)
+(1 + 2) * 3 - 4 / 2
+-2^2
+2^-2
+2^3^2
+2^-2^2
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); -a'
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); b = reshape(0.95 * sin(1.3 * (0:11) + 1.7), 3, 4); a + b
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); b = reshape(0.95 * sin(1.3 * (0:11) + 1.7), 3, 4); a - 2*b
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); b = reshape(0.95 * sin(1.3 * (0:11) + 1.7), 3, 4); a .* b
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); b = reshape(0.95 * sin(1.3 * (0:11) + 1.7), 3, 4); a ./ b
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); b = reshape(0.95 * sin(1.3 * (0:11) + 1.7), 3, 4); a .\ b
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); s = 2; s ./ v
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); v .^ 2
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); b = reshape(0.95 * sin(1.3 * (0:11) + 1.7), 3, 4); abs(a) .^ b
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); 2 .^ v
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); c = reshape(0.95 * sin(1.3 * (0:11) + 2.9), 4, 3); a * c
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); b = reshape(0.95 * sin(1.3 * (0:11) + 1.7), 3, 4); a' * b
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); v * v'
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); v' * v
+[1 2; 3 4] ^ 2
+[1 2; 3 4] ^ -1
+[4 -2; 1 1] \ [2; 3]
+[2 3] / [4 -2; 1 1]
+[1 0; 1 1; 1 2] \ [1; 2; 4]
+[1:3]'
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); a(:, 1) + v(1:3)'
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); a + v(1:4)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); c = reshape(0.95 * sin(1.3 * (0:11) + 2.9), 4, 3); a .* c(:, 1)'
+
+# comparison and logic (general cases)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); a > 0
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); b = reshape(0.95 * sin(1.3 * (0:11) + 1.7), 3, 4); a >= b
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); v == v(3)
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); v ~= v(3)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); ~(a > 0)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); b = reshape(0.95 * sin(1.3 * (0:11) + 1.7), 3, 4); (a > 0) & (b > 0)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); b = reshape(0.95 * sin(1.3 * (0:11) + 1.7), 3, 4); (a > 0) | (b > 0)
+1 || 0
+[] | 1
+xor(1, 0)
+
+# matrices (general cases)
+[1 2 3]
+[1, 2, 3; 4, 5, 6]
+[1 -2]
+[1 - 2]
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); b = reshape(0.95 * sin(1.3 * (0:11) + 1.7), 3, 4); [a; b]
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); b = reshape(0.95 * sin(1.3 * (0:11) + 1.7), 3, 4); [a, b]
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); [v' v']
+[[], 1, []]
+ones(3)
+eye(2, 4)
+zeros([2 3])
+zeros(0, 3)
+eye(-1)
+
+# indexing (general cases)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); a(2, 3)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); a(end, end)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); a(end)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); a(5)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); a(:)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); a(:, 2)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); a(2, :)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); a(:, [1 3])
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); a([1 3], 2:end)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); a(end:-1:1, 1)
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); v(end-2:end)
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); v([1 1 2])
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); v([1 2; 3 4])
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); v(:)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); a(1, :)'
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); a([2 4 6])
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); a(4, 1)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); a(0)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); a(1.5)
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); v(11)
+c = reshape(0.95 * sin(1.3 * (0:11) + 2.9), 4, 3); c(end, :)
+
+# assignment (general cases)
+x = [1 2 3]; x
+x = [1 2 3]; x(5) = 7; x
+x = [1 2 3]; x(5) = 7; x(2) = []; x
+m = [16 2 3 13; 5 11 10 8; 9 7 6 12; 4 14 15 1]; m
+m = [16 2 3 13; 5 11 10 8; 9 7 6 12; 4 14 15 1]; m(:, 2) = []; m
+m = [16 2 3 13; 5 11 10 8; 9 7 6 12; 4 14 15 1]; m(:, 2) = []; m(1, :) = []; m
+m = [16 2 3 13; 5 11 10 8; 9 7 6 12; 4 14 15 1]; m(:, 2) = []; m(1, :) = []; m(2, 3) = 100; m
+m = [16 2 3 13; 5 11 10 8; 9 7 6 12; 4 14 15 1]; m(:, 2) = []; m(1, :) = []; m(2, 3) = 100; m(4, 4) = 1; m
+m = [16 2 3 13; 5 11 10 8; 9 7 6 12; 4 14 15 1]; m(:, 2) = []; m(1, :) = []; m(2, 3) = 100; m(4, 4) = 1; m(:, 1) = 0; m
+y = []; y(3) = 1; y
+z = zeros(2); z(:) = 1:4; z
+w = 1:6; w([1 3]) = [10 30]; w
+q = eye(3); q(2, :) = [7 8 9]; q
+r = 5; r(2, 2) = 3; r
+
+# control flow (general cases)
+t = 0; for k = 1:10, t = t + k; end; t
+t = 0; for k = [1 2; 3 4], t = t + sum(k); end; t
+t = 1; while t < 100, t = t * 3; end; t
+t = 0; for k = 1:10, if mod(k, 2) == 0, continue; end, if k > 7, break; end, t = t + k; end; t
+t = 0; if 0, t = 1; elseif 1, t = 2; else, t = 3; end; t
+t = 0; switch 3, case 1, t = 1; case {2, 3}, t = 2; otherwise, t = 9; end; t
+t = 0; switch 7, case 1, t = 1; otherwise, t = 9; end; t
+t = 0; try, t = undefined_thing + 1; catch, t = -1; end; t
+t = 0; for k = zeros(1, 0), t = t + 1; end; t
+
+# functions (general cases)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); sum(a)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); sum(a, 2)
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); sum(v)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); sum(a(:))
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); prod(a)
+prod([])
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); mean(a)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); mean(a, 2)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); max(a)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); max(a, [], 2)
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); min(v)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); max(a, 0)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); b = reshape(0.95 * sin(1.3 * (0:11) + 1.7), 3, 4); min(a, b)
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); max(v, 0.5)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); any(a > 0.9)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); all(a > -1)
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); any(v > 0.9)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); size(a)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); size(a, 1)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); size(a, 2)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); size(a, 3)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); numel(a)
+c = reshape(0.95 * sin(1.3 * (0:11) + 2.9), 4, 3); length(c)
+isempty([])
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); isempty(a)
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); norm(v)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); norm(a)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); norm(a, 1)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); norm(a, Inf)
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); norm(v, 1)
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); norm(v, Inf)
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); abs(-v)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); sqrt(abs(a))
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); exp(a)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); log(abs(a))
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); log10(abs(a))
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); sin(a)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); cos(a)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); tan(a)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); atan(a)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); sinh(a)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); cosh(a)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); tanh(a)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); floor(a * 10)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); ceil(a * 10)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); round(a * 10)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); fix(a * 10)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); sign(a)
+mod(5, 0)
+v = reshape(0.95 * sin(1.3 * (0:9) + 4.3), 1, 10); mod(v * 10, 3)
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); b = reshape(0.95 * sin(1.3 * (0:11) + 1.7), 3, 4); atan2(a, b)
+inv([4 7; 2 6])
+det([4 7; 2 6])
+a = reshape(0.95 * sin(1.3 * (0:11) + 0.1), 3, 4); transpose(a)
+NaN
+3 - false
+bsxfun(@plus, [1 2 3], [1; 2])
+bsxfun('times', [1 2], [3; 4])
+bsxfun(@(a, b) a - b, reshape(1:6, [2 1 3]), 1:4)
+bsxfun(@(a, b) a + b, zeros(0, 3), ones(1, 3))
+bsxfun(@(a, b) a > b, [1 2], [1; 2])
+bsxfun(@(a, b) a + b, int8([1 2]), int8([1; 2]))
+bsxfun(@(a, b) a + b, ones(2, 3), ones(3, 2))
+bsxfun(3, 1, 2)
+gcd([12 18 -12 0 0], [18 6 18 0 5])
+gcd([4 6], [2; 3])
+gcd(int8(12), 18)
+gcd(single(12), 18)
+gcd(true, 2)
+gcd(uint64(18446744073709551615), uint64(5))
+gcd(intmax('int64'), int64(7))
+gcd(int8(-128), int8(0))
+gcd(1e20, 3e10)
+gcd(12, 18, 27)
+gcd([], 3)
+gcd(1.5, 3)
+gcd(NaN, 2)
+gcd('a', 2)
+gcd([1 2], [1 2 3])
+[g, c, d] = gcd([12 -18 0 7 5 -5 240 1 0], [18 12 5 7 -3 -5 46 1 0]); [g; c; d]
+[g, x, y, z] = gcd(12, 18, 27); [g x y z]
+[g, c, d] = gcd(int32(12), int32(18)); class(c)
+lcm([4 5 0 -4], [6 6 3 6])
+lcm(4, 6, 10)
+lcm(int8(100), int8(3))
+lcm(single(4), 6)
+lcm(1.5, 2)
+lcm(4)
+vectorize('x^2*y/z')
+vectorize('x.^2.*y')
+vectorize('a''*b')
+vectorize('x**2')
+vectorize('')
+f = str2func(vectorize('@(x) x^2*3')); f([1 2 3])
+vectorize(3)
+symvar('cos(pi*x - beta1)')
+symvar('1')
+symvar('X+x+a1+B')
+symvar('sin(x)+foo (y)+i+j+e+inf+NaN')
+symvar('1.5e3+2.*x+3i')
+symvar('x == ''it''')
+symvar('a.b+c')
+symvar(3)
+regexptranslate('escape', 'a.b*c?[d](x){2}^$|\+')
+regexptranslate('escape', 'a-b /#"<>')
+regexptranslate('wildcard', '*.m')
+regexptranslate('WILDCARD', 'a?b.c')
+regexptranslate('escape', {'a.b', 'c'})
+regexptranslate('escape', '')
+regexptranslate('foo', 'a')
+try, error('a:b', 'msg %d', 3); catch, end; [m, id] = lasterr; {m, id}
+try, error('plain'); catch, end; [m, id] = lasterr; {m, id}
+lasterr('m2', 'i:d'); [m, id] = lasterr; {m, id}
+lasterr('one'); lasterr('two')
+lasterr('old'); eval('error(''new'')', ''); lasterr
+x = 1:4; x(2) = ''; x
+s = 'abcd'; s(2:3) = ''; s
+c = {1, 2, 3}; c(2) = ''; size(c)
+
+# exact arithmetic of 64-bit integers
+int64(9007199254740992) + int64(1)
+intmax('int64') - int64(1)
+intmax('int64') + int64(1)
+intmin('int64') - int64(1)
+intmax('uint64') - uint64(1)
+uint64(1) - uint64(2)
+-intmin('int64')
+-int64(9007199254740993)
+abs(int64(-9007199254740993))
+abs(intmin('int64'))
+int64(9007199254740992) + 1.5
+int64(-5) + 0.5
+int64(5) - 0.5
+0.5 - int64(9007199254740993)
+1 - intmin('int64')
+intmin('int64') + 1e19
+1e19 - intmax('int64')
+2e19 - intmax('uint64')
+uint64(5) + -7
+int64(3) - NaN
+Inf - intmax('uint64')
+int64(9007199254740993) + true
+int64(3037000499) * int64(3037000499)
+int64(-3037000500) * int64(3037000500)
+uint64(4294967295) * uint64(4294967297)
+int64(9007199254740993) * 0.5
+int64(9007199254740993) * -1.5
+int64(5) * 0.3
+intmax('int64') * 0.9999
+int64(0) * Inf
+int64(-9007199254740993) / int64(2)
+intmin('int64') / int64(-1)
+intmax('uint64') / uint64(3)
+[int64(7) int64(-7) int64(0)] ./ int64(0)
+intmax('int64') / 7
+-1.5 / int64(1)
+int64(2) .\ int64(9007199254740993)
+int64(3) ^ int64(39)
+int64(-3) ^ 41
+uint64(3) .^ [40 41]
+int64(2) ^ 0.5
+[int64(9007199254740993) int64(9007199254740995)] + [int64(1); int64(2)]
+int64(9007199254740993) == int64(9007199254740992)
+int64(9007199254740993) > 9007199254740992
+int64(-9007199254740993) < -9007199254740992
+int64(9007199254740993) == uint64(9007199254740993)
+int64(-1) == intmax('uint64')
+int64(1) ~= NaN
+int64(-1) > -1.5
+isequal(int64(9007199254740993), int64(9007199254740992))
+switch intmax('int64'), case intmax('int64') - 1, x = 1; otherwise, x = 2; end; x
+mod(intmax('int64'), int64(10))
+mod(intmax('uint64'), 10)
+mod(int64(-9007199254740993), int64(10))
+mod(int64(9007199254740993), int64(-10))
+mod(int64(9007199254740993), int64(0))
+mod(intmin('int64'), int64(-1))
+mod(int64(7), 2.5)
+rem(intmin('int64'), int64(10))
+rem(int64(-9007199254740993), int64(10))
+rem(int64(9007199254740993), int64(0))
+rem(1e19, uint64(7))
+sum([int64(9007199254740992) int64(1)], 'native')
+sum([intmax('int64') int64(1) int64(-1)], 'native')
+sum([intmax('int64') -5; 3 4], 2, 'native')
+prod([int64(3037000499) int64(3037000499)], 'native')
+sum([int64(9007199254740992) int64(1)])
+cumsum([int64(9007199254740992) int64(1) int64(1)])
+cumsum([intmax('uint64') 1; 1 1], 2)
+cumprod([intmax('int64') 2 -1])
+diff([int64(9007199254740992) int64(9007199254740993)])
+max([int64(9007199254740992) int64(9007199254740993)])
+min(intmax('uint64'), intmax('uint64') - 1)
+max(int64(5), 5.5)
+intmax('int64') - 2:intmax('int64')
+intmax('uint64'):-2:intmax('uint64') - 5
+intmin('int64'):intmax('int64'):intmax('int64')
+uint64(5):-2:uint64(0)
+int64(9007199254740993)
+int64(-9007199254740993)
+uint64(18446744073709551615)
+int64(9223372036854775808)
+int64(-9223372036854775808)
+uint64(-9007199254740993)
+int64((9007199254740993))
+int64(9007199254740993.0)
+int64(9007199254740993 + 0)
+int64([9007199254740993 1])
+class(9007199254740993)
+sort([int64(9007199254740993) int64(-1) int64(9007199254740992)])
+sort([intmax('uint64') - 1 intmax('uint64')], 'descend')
+unique([int64(9007199254740993) int64(9007199254740992) int64(9007199254740993)])
+[tf, k] = ismember([int64(9007199254740993) int64(9007199254740992)], [int64(9007199254740992) int64(7)]); [double(tf) k]
+median([intmax('uint64') intmax('uint64') - 2])
+m = containers.Map('KeyType', 'uint64', 'ValueType', 'any'); m(intmax('uint64')) = 1; m(intmax('uint64') - 1) = 2; [m.Count m(intmax('uint64')) m(intmax('uint64') - 1)]
+[t, m, s, e, p] = regexp('out.all', '([^\.]*)', 'tokens', 'match', 'start', 'end', 'split'); {t, m, s, e, p}
+[t, m, s, e, p] = regexp('out.all', '([^\.]*)', 'tokens', 'match', 'start', 'end', 'split', 'emptymatch'); {t, m, s, e, p}
+[m, s, p] = regexp('ab12', '\d*', 'match', 'start', 'split'); {m, s, p}
+[m, s, p] = regexp('ab12', '\d*', 'match', 'start', 'split', 'emptymatch'); {m, s, p}
+[m, s, p] = regexp('ab', 'x*', 'match', 'start', 'split'); {m, s, p}
+[m, s, p] = regexp('ab', 'x*', 'match', 'start', 'split', 'emptymatch'); {m, s, p}
+[m, s, p] = regexp('baac', 'a*', 'match', 'start', 'split', 'emptymatch'); {m, s, p}
+[m, s, p] = regexp('ab', '$', 'match', 'start', 'split', 'emptymatch'); {m, s, p}
+[m, s, p] = regexp('ab', '^', 'match', 'start', 'split'); {m, s, p}
+[m, s, p] = regexp('xab', '(?<=x)a*', 'match', 'start', 'split'); {m, s, p}
+[m, s] = regexp('ba', 'a*', 'match', 'start', 'once'); {m, s}
+[m, s] = regexp('ba', 'a*', 'match', 'start', 'once', 'emptymatch'); {m, s}
+regexp('ab', 'x*', 'match', 'once')
+regexp('ab', '(x*)b', 'tokens')
+regexp({'ab', 'a1'}, '\d*', 'match')
+regexpi('AB', 'x*', 'match', 'emptymatch', 'noemptymatch')
+regexprep('ab', '\w*', 'X')
+rem(int32([5 -5 0]), 0)
+rem(uint8(5), uint8(0))
+rem([4 -3 0], 0)
+rem(single(5), 0)
+mod(int32([5 7 -7 5 5]), [2.5 1.5 2.5 0.4 2.4])
+rem(int32([5 7 -7 5]), [2.5 1.5 2.5 0.4])
+mod([5.5 -5.5], int32(2))
+rem([5.5 -5.5], int32(2))
+mod(uint8(5), -3)
+mod(int8([5 -5]), 200)
+mod(int32(5), Inf)
+rem(int32(5), NaN)
+int32(2) ^ int32(-1)
+int32([2 1 -1 -1 0 -2]) .^ int32([-1 -1 -1 -2 -1 -1])
+int8([2 1 -1 0]) .^ int8(-3)
+int64([2 1 -1 -1 0]) .^ int64([-1 -4 -3 -2 -1])
+int32(2) .^ [-1 -2 0 3]
+2 .^ int8([-1 -2 3])
+cumsum(int8([100 100 -100]))
+cumsum(int8([100 100 -100; 1 2 3]), 2)
+cumsum(uint8([200 100 1]))
+cumprod(int8([64 2 -1]))
+cumprod(uint32([4294967295 4294967295 0]))
+sum(int8([100 100 -100]), 'native')
+sum(int8([100; 100; -100]), 1, 'native')
+prod(int8([64 2 -1]), 'native')
+sum(int8([100 100 -100]))
+idivide(int32([7 8 9 1 5]), int32([2 3 4 2 3]))
+idivide(int32([7 -7]), int32(2), 'round')
+idivide(int32([7 -7]), int32(2), 'floor')
+idivide(int32([7 -7]), int32(2), 'CEIL')
+idivide(7, int32(2))
+idivide(int32(7), 2.5)
+idivide(int32(9), 2.5, 'ceil')
+idivide(int32([7 0]), 0)
+idivide(int8(-128), int8(-1))
+idivide(int64(-7), int64(2), 'floor')
+idivide(int64(-7), int64(2), 'ceil')
+idivide(intmax('int64'), int64(2), 'ceil')
+idivide(intmax('int64'), int64(3), 'round')
+idivide(intmin('int64'), int64(-1))
+idivide(7, 2)
+idivide(int32(7), int8(2))
+idivide(int32(7), int32(2), 'foo')
+q = amd(gallery('poisson', 4)); isequal(sort(q), 1:16)
+size(amd(sparse([])))
+amd(speye(3))
+B = sparse([4 1 1 1 1; 1 4 0 0 0; 1 0 4 0 0; 1 0 0 4 0; 1 0 0 0 4]); q = amd(B); [nnz(chol(B)), nnz(chol(B(q, q)))]
+q = amd([4 1 0; 1 4 0; 0 0 1]); sort(q)
+q = amd(sparse([1 1 0; 0 1 1; 0 0 1])); sort(q)
+amd(ones(2, 3))
+[y, n] = shiftdim(ones(1, 1, 3)); {y, n}
+[y, n] = shiftdim(reshape(1:6, 1, 2, 3)); {y, n}
+shiftdim(reshape(1:6, 1, 2, 3), 2)
+[y, n] = shiftdim(reshape(1:6, 1, 2, 3), -2); {size(y), n}
+{shiftdim([1 2 3]), shiftdim([1; 2]), shiftdim(5), shiftdim([])}
+{shiftdim([1 2; 3 4], 1), shiftdim([1 2; 3 4], 3), shiftdim([1 2; 3 4], 0)}
+{shiftdim('abc', 1), shiftdim({1, 2}, 1), size(shiftdim(ones(2, 3, 4), 4))}
+shiftdim(ones(2, 2), 1.5)
+[n, k] = histc([1 2 2 3 5], 1:5); {n, k}
+[n, k] = histc([1 2 2 3 5]', 1:5); {n, k}
+[n, k] = histc([1 2; 2 3; 5 9], 1:5); {n, k}
+[n, k] = histc([1 2; 2 3; 5 9], 1:5, 2); {n, k}
+[n, k] = histc([1.5 2.5 NaN Inf -Inf 0], [0 1 2 3]); {n, k}
+[n, k] = histc([1 2 3], [-Inf 2 Inf]); {n, k}
+[n, k] = histc([1 2 3], [1 1 2]); {n, k}
+[n, k] = histc(reshape(1:8, 2, 2, 2), [1 4 8], 3); {n, k}
+[n, k] = histc([1 2 3], [1 3], 1); {n, k}
+[n, k] = histc(5, 1:3); {n, k}
+[n, k] = histc('abca', 'abc'); {n, k}
+[n, k] = histc(int8([1 2 3]), 1:3); {n, k}
+[l, u, p] = lu([1 9; 4 2], 'vector'); {l, u, p}
+S = sparse([1 9 0; 4 2 5; 0 3 7]); [l, u, p] = lu(S, 1.0, 'vector'); {full(l), full(u), p}
+S = sparse([1 9 0; 4 2 5; 0 3 7]); [l, u, p] = lu(S, 0.1, 'vector'); {full(l), full(u), p}
+S = sparse([1 9 0; 4 2 5; 0 3 7]); [l, u, p] = lu(S, 1.0); {full(l), full(u), full(p)}
+S = sparse([1 9 0; 4 2 5; 0 3 7]); [l, u] = lu(S, 1); {full(l), full(u)}
+S = sparse([1 9 0; 4 2 5; 0 3 7]); full(lu(S, 1))
+S = sparse([1 9 3; 4 2 5]); [l, u, p] = lu(S); {full(l), full(u), full(p)}
+S = sparse([1 9; 4 2; 3 3]); [l, u, p] = lu(S); {full(l), full(u), full(p)}
+S = sparse([1 2; 2 4]); [l, u, p] = lu(S); {full(l), full(u), full(p)}
+S = sparse(3, 3); [l, u, p] = lu(S); {full(l), full(u), full(p)}
+S = sparse([1+2i 3; 4 5i]); [l, u, p] = lu(S, 1); {full(l), full(u), full(p)}
+S = sparse([1 9 0; 4 2 5; 0 3 7]); [l, u, p, q, r] = lu(S); norm(full(p * (r \ S) * q - l * u)) < 1e-12 && issparse(l) && issparse(u)
+S = sparse([1 9 0; 4 2 5; 0 3 7]); [l, u, p, q] = lu(S, 'vector'); [size(p), size(q), norm(full(S(p, q) - l * u)) < 1e-12]
+lu([1 9; 4 2], 1.0)
+lu(sparse([1 9; 4 2]), [1 2 3])
+lu(sparse([1 9; 4 2]), 'foo')
+histc(1, 1, 3)
+histc([1 2 3], [1 3], 1)
+[isvector([]), isvector(zeros(1, 0)), isvector(zeros(0, 1)), isvector(5), isvector(''), isvector(zeros(0, 3))]
+[isvector({}), isvector(cell(1, 0)), isvector(zeros(1, 1, 0)), isvector(zeros(1, 0, 2)), isvector(sparse(1, 0))]
+[size(null(zeros(1, 0))), size(null(zeros(0, 1))), size(orth(zeros(0, 1)))]
+{usejava('jvm'), usejava('awt'), usejava('swing'), usejava('desktop')}
+usejava('foo')
+{findstr('abcbc', 'bc'), findstr('bc', 'abcbc'), findstr('aaaa', 'aa'), findstr('aaaa', 'aa', 0)}
+{findstr('abc', 'x'), findstr('abc', ''), findstr('', 'abc'), findstr('a', 'a')}
+strmatch('apple', ['apple  '; 'apple j'; 'an appl'])
+strmatch('apple', ['apple  '; 'apple1 '; 'an appl'], 'exact')
+strmatch('apple', {'apple', 'apple juice', 'an apple'})
+strmatch('apple', {'apple', 'apple juice', 'an apple'}, 'exact')
+{strmatch('x', {'a', 'b'}), strmatch('x', 'abc'), strmatch('', {'a', ''}), strmatch('a', {}), strmatch('abc', 'ab')}
+{strmatch('apple ', {'apple', 'apple ', 'apple  '}, 'exact'), strmatch('apple ', {'apple', 'pie'}), strmatch({'a'}, {'a'; 'b'; 'ab'})}
+strmatch('a', {1, 'a'})
+strmatch(1, {'a'})
+strvcat('abc', '', 'de')
+strvcat({'a', '', 'bcd'})
+strvcat({'a', {'b', 'cc'}}, 65, ['xy'; 'zw'])
+{strvcat(), strvcat(''), strvcat({}, 'a'), strvcat([], 'a'), strvcat({'a', 'b'; 'c', 'd'})}
+strvcat(struct())
+corr([1 2 3 5]', [2 1 4 9]')
+corr([1 2; 3 5; 4 1])
+corr([1 2; 3 5; 4 1], [1 2 3; 2 3 1; 7 1 2])
+corr([1 2 3])
+{corr(5), corr([1; 2; 3], [1; 1; 1]), corr([1; NaN; 3], [1; 2; 3]), corr([]), corr(zeros(0, 2))}
+r = corr(single([1; 2; 4]), [1; 3; 2]); {class(r), round(double(r) * 1e5)}
+corr([1+2i; 2; 3], [1; 2; 4])
+corr([1; 2], [1; 2; 3])
+corr('abc')
+corr(ones(2, 2, 2))
+[etime([2020 1 2 0 0 1.5], [2020 1 1 0 0 0]), etime([2020 3 1 0 0 0], [2020 2 28 23 59 59]), etime([2101 1 1 0 0 0], [2099 12 31 12 0 0])]
+[s, t] = unix('echo hi; exit 2'); {s, t}
+unix(1)
+char('ab  ', 'c')
+char({'a', 'bcd'}, '', 65, [66 67; 68 69])
+{char(zeros(0, 3), 'a'), char({}, 'a'), char('', '')}
+char(struct(), 'a')
+char(ones(2, 2, 2), 'a')
+{conv(zeros(1, 0), [1 2]), conv([1 2], zeros(0, 1)), deconv(zeros(1, 0), [1 2]), polyder(zeros(1, 0)), gradient(zeros(0, 1))}
+{repelem(zeros(1, 0), 2), meshgrid([1 2], zeros(1, 0)), interp1([1 2], [1 2; 3 4], zeros(1, 0)), legendre(1, zeros(1, 0))}
+conv2(zeros(1, 0), zeros(1, 0), [1 2; 3 4])
+arrayfun(@(f) datestr(738000.6386574074, f), 0:15, 'UniformOutput', false)
+arrayfun(@(f) datestr(738000.6386574074, f), 16:31, 'UniformOutput', false)
+{datestr(738000), datestr(738000.5), datestr(0.5), datestr(0), datestr([738000; 738001.25]), datestr([]), datestr(738000, '')}
+{datestr([2020 3 4 5 6 7.891]), datestr([2020 3 4]), datestr([2020 3 4 0 0 0]), datestr([2020 3 4 5 6 7; 2021 1 1 0 0 0]), datestr([2020 13 4 0 0 0])}
+{datestr(738000.123456789, 'yyyy-mm-dd HH:MM:SS.FFF'), datestr(738000.6, 'HH:MM PM'), datestr(738000.01, 'HH AM'), datestr(738000.999999999)}
+{datestr(738000, 'dddd, mmmm dd yyyy'), datestr(738000, 'ddd mmm d m yy'), datestr(738000.2, 'HH mm MM'), datestr(738000, 'QQ yyyy'), datestr(738000, '100% foo')}
+{datestr([2020 1 1 0 0 59.9996], 'SS.FFF'), datestr([2020 1 1 0 0 59.6], 'SS'), datestr([738000; 738031], 'mmmm')}
+{datestr('2020-03-04'), datestr('2020-03-04 05:06:07'), datestr('04-Mar-2020 05:06:07', 29), datestr('03/04/2020'), datestr('2020/03/04'), datestr('Mar-04-2020 05:06:07')}
+datestr({'04-Mar-2020'; '05-Apr-2021'})
+datestr(738000.5, 32)
+datestr('hello')
+datestr(NaN)
+t.x.y.z = 3; {getfield(t, 'x', 'y', 'z'), getfield(t, 'x').y.z, getfield(setfield(t, 'x', 'w', 7), 'x', 'w')}
+s = struct('a', struct('b', {10, 20}), 'c', [4 5 6]); {getfield(s, 'a', {2}, 'b'), getfield(s, 'c', {2}), getfield(s, {1}, 'c', {1, 3})}
+s = struct('c', [4 5 6]); {getfield(setfield(s, 'c', {5}, 9), 'c'), getfield(setfield(s, 'new', {3}, 5), 'new'), setfield(s, {1}, 'c', 8).c}
+s = struct('a', struct('b', {10, 20})); {getfield(setfield(s, 'a', {2}, 'b', 21), 'a', {2}, 'b'), getfield(setfield(s, 'n', 'm', {2}, 'k', 5), 'n', 'm', {2}, 'k')}
+size(setfield(struct('r', {1, 2}), {3}, 'r', 4))
+t.x.y = 3; getfield(t, 'x', 'q')
+t.c = 3; getfield(t, 'c', 'd')
+c = {1, 2, 3}; 1 + c{1:3}
+c = {1, 2, 3}; c{1:2} * 2
+c = {1, 2, 3}; -c{1:2}
+s = struct('a', {1, 2}); s.a'
+c = {1, 2, 3}; s = struct('a', {4, 5}); [1 + c{2}, c{3}', -s(2).a, s(1).a * c{2}]
+x = [0.3; 0.7; 0.1; 0.9; 0.4; 0.2; 0.8; 0.6; 0.5]; y = fft(x); isequal(y(2:9), conj(y(9:-1:2))) && isreal(y(1))
+x = single([3 1 4 1 5 9 2 6]) / 7; y = fft(x); isequal(y(2:8), conj(y(8:-1:2)))
+x = (1:17) .^ 0.5; y = fft(x); isequal(y(2:17), conj(y(17:-1:2)))
+x = [1 7 2 8 2 8 1] / 3; isreal(ifft(fft(x))) && norm(ifft(fft(x)) - x) < 1e-14
+x = [1 7 2 8 2 8] + 1i; norm(ifft(fft(x)) - x) < 1e-14
+c = cellfun(@(x) {x}, {1, 'ab'}); {class(c), size(c), c{2}}
+c = arrayfun(@(k) struct('a', k), 1:3); {class(c), size(c), c(3).a}
+cellfun(@(x) {x, x}, {1, 2})
+c = cellfun(@(t) {regexp(t, '(?<n>\d)', 'names')}, {'1a2'; '3'}); {class(c), size(c)}
+n = regexp('a1,b2', '(?<l>[a-z])(?<d>\d)', 'names'); {size(n), n(2).l, n(2).d}
+n = regexp('zz', '(?<l>\d)', 'names'); {size(n), fieldnames(n)}
+n = regexp('a,,b', '(?<l>\w)|(?<c>,)', 'names'); {size(n), n(2).l, n(2).c, n(4).l}
+n = regexp('x7y', '(?<c>[a-z])\d|(?<c>[a-z])', 'names'); {size(n), n(1).c, n(2).c}
+n = regexp('a,b', '(?<l>\w)', 'names', 'once'); {size(n), n.l}
+size(regexp('zz', '(?<l>\d)', 'names', 'once'))
+{regexprep('ab', '(a)', '[$10]'), regexprep('ab', '(a)(b)', '[$12]'), regexprep('ab', '(a)', '[$2]'), regexprep('ab', '(a)', '[$0]')}
+regexprep('abcdefghijk', '(a)(b)(c)(d)(e)(f)(g)(h)(i)(j)', '[$10|$11]')
+{regexprep('ab', '(a)', '[$]'), regexprep('ab', '(a)', '[$$1]'), regexprep('ab', '(a)', '[$&]'), regexprep('ab', '(a)', '[\$1]')}
+{regexprep('ab', '(a)', '$1$1\n$1'), regexprep('x -0.5', ' (-?)\d', ' $10')}
+{isequal(date(), datestr(now(), 1)), size(date())}
+c = [-.5 -.88 .71 .039 -.0257 -5e-4 3e-4 3e-6 -1.7e-6 -1e-8 5.9e-9 2.4e-11 -1.3e-11 -3.8e-14 2.1e-14]; d = -c(1:14) / c(15) / 2; d(13) = d(13) + .5; h = ones(1, 13) / 2; A = diag(h, 1) + diag(h, -1); A(13, 14) = 1; A(:, 1) = d(14:-1:1); r = eig(A); r = real(r(abs(imag(r)) < 1e-10 & abs(r) <= 1)); round(r * 1e12) / 1e12
+A = [1 1e8; 1e-6 2]; [V, D] = eig(A); {norm(A * V - V * D) < 1e-6, round(diag(D).' * 1e8) / 1e8, abs(norm(V(:, 1)) - 1) < 1e-14}
+A = [1 2 0; 0 3 1e-9; 1e9 0 4]; [V, D] = eig(A, 'nobalance'); [W, E] = eig(A); {size(V), norm(A * W - W * E) < 1e-5, norm(sort(real(diag(D))) - sort(real(diag(E)))) < 1e-5}
+isequal(sort(eig([1 2; 3 4], 'nobalance', 'vector')), sort(eig([1 2; 3 4], 'nobalance')))
+x = 3; r = 1:3; m = magic(3); c = {5}; s.a = 1; {x(false), r(false), m(false), c(false), size(s(false)), x(sparse(false)), m(false(1, 9)), x(false(1, 0)), x(false, 1), [x(false); x(false)]}
+g = [3 4 5; 4 1 2; 5 2 6] + [0 .1i .3; -.1i 0 .7; .2 .7 0]; h = [1 .1 .3; .7 .2 .11; .13 .17 .19] * (1 + 1i); [numel(eig(g)), numel(eig(h)), numel(eig(h * h'))]
+x = 3; r = 1:3; m = magic(3); f = sparse(false); {r(f), m(f), x(sparse(true)), r(sparse([true false true])), r(sparse(1, 3) > 0), m(sparse(3, 3) > 0)}
+m = magic(3); m([], 1) = []; m(1, false) = []; m(false(1, 3), 2) = []; m(2, false(1, 3)) = zeros(0, 0); r = 1:3; r(false) = zeros(0, 0); {size(m), size(r)}
+r = 1:3; n = []; eval('r(2) = n;', 'r(end + 1) = 9;'); r
+q.f = 1:3; q.n = []; eval('q.f(2) = q.n;', 'q.f(1) = 7;'); q.f
+m = magic(3); eval('m(:, 1) = zeros(0, 0);', 'm(2, :) = [];'); m
+c = {1, 2, 3}; n = []; c(2) = n; r = 1:3; r(2) = ''; s = 1:3; s(2) = ""; {c, r, s}
+s = speye(3); s([], 2) = []; s(2, :) = []; full(s)
+n = zeros(0, 0); {subsasgn(1:3, substruct('()', {2}), n), subsasgn({1, 2, 3}, substruct('()', {1}), n), subsasgn({1, 2}, substruct('{}', {1}), n)}
+
+# switch with text, numbers and arrays
+t = 0; switch char(1), case {'x', 1}, t = 1; end; t
+t = 0; switch 97, case {'b', 'a'}, t = 1; end; t
+t = 0; switch 'ab', case [97 98], t = 1; end; t
+t = 0; switch 'ab', case {97, 98}, t = 1; end; t
+t = 0; switch 'ab', case ['a'; 'b'], t = 1; end; t
+t = 0; switch [1 2], case 1, t = 1; case {5, [1 2]}, t = 2; end; t
+t = 0; switch [1 2], case [1; 2], t = 1; otherwise, t = 2; end; t
+t = 0; switch [], case 0, t = 1; case '', t = 2; end; t
+t = 0; switch zeros(1, 0), case [], t = 1; otherwise, t = 2; end; t
+t = 0; switch NaN, case NaN, t = 1; otherwise, t = 2; end; t
+
+# conditions of if and while, where a scalar on the left of & and | can skip the right side
+n = 0; if 0 & el_nofunction, n = 1; end; n
+n = 0; if 1 | el_nofunction, n = 1; end; n
+n = 0; if (1 & 0) & el_nofunction, n = 1; end; n
+n = 0; if 0 || (0 & el_nofunction), n = 1; elseif 0 & el_nofunction, n = 2; else, n = 3; end; n
+n = 0; if 0 & el_nofunction | 1, n = 1; end; n
+n = 0; while n < 3 | (n < 5 & 1), n = n + 1; end; n
+n = 0; if 1 & [1 0], n = 1; end; n
+n = 0; if 0 | [1 1], n = 1; end; n
+n = 0; if [0 0] & el_nofunction, n = 1; end; n
+n = 0; if 1 & el_nofunction, n = 1; end; n
+n = 0; n = 0 & el_nofunction; n
+s = struct('a', {1, 2}); n = 0; if s.a & 1, n = 1; end; n

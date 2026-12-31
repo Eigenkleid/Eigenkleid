@@ -1,0 +1,5 @@
+t = fullfile(matlabroot, 'toolbox'); f = which('knnsearch'); d = dir([t '/stats']); numel(d)
+[exist(f) exist(t) isfile(f) isfolder([t '/matlab'])], what([t '/optim']), genpath(t); which -all sin
+try, fileread(f), catch e, e.stack, end, [id, m] = fopen(f)
+try, type(f), end, try, mkdir(t, 'a'), end, try, delete([t '/*']), end, try, copyfile(f, 'x'), end
+addpath(genpath(matlabroot)); rmpath([t '/stats']); [ok, a] = fileattrib(f)

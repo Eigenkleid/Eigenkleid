@@ -1,0 +1,1 @@
+parpool(2); q = parallel.pool.DataQueue; afterEach(q, @(x) disp(x)); parfor k = 1:3, send(q, k); end, delete(gcp)
