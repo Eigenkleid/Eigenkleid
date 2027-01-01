@@ -9,6 +9,7 @@
 #include <random>
 
 #include "Random.h"
+#include "SparseLu.h"
 
 namespace Eigenkleid {
 namespace internal {
@@ -529,7 +530,7 @@ struct Eigs {
         K -= sigma * I;
       }
       K.makeCompressed();
-      auto lu = std::make_shared<Eigen::SparseLU<Sparse, Eigen::COLAMDOrdering<Index>>>();
+      auto lu = std::make_shared<SparseLu<Sparse>>();
       lu->compute(K);
       if (lu->info() != Eigen::Success) fail("the shifted matrix A - sigma*B is singular", "singularShift");
       inner = [lu](const Vec& x, Vec& y) { y = lu->solve(x); };
@@ -604,7 +605,7 @@ struct Eigs {
         } else if (sparseB) {
           Sparse Bs = sparseOf(pr.B);
           Bs.makeCompressed();
-          auto lu = std::make_shared<Eigen::SparseLU<Sparse, Eigen::COLAMDOrdering<Index>>>();
+          auto lu = std::make_shared<SparseLu<Sparse>>();
           lu->compute(Bs);
           if (lu->info() != Eigen::Success) fail("B is singular", "singularB");
           op = [inner, lu](const Vec& x, Vec& y) {

@@ -5,7 +5,6 @@
 
 #include <Eigen/Core>
 #include <Eigen/SparseCore>
-#include <Eigen/SparseLU>
 #include <algorithm>
 #include <cmath>
 #include <functional>
@@ -15,6 +14,7 @@
 #include <vector>
 
 #include "Random.h"
+#include "SparseLu.h"
 
 namespace Eigenkleid {
 namespace internal {
@@ -136,7 +136,7 @@ class Simplex {
     std::vector<std::pair<int, double>> rest;
   };
 
-  using Factors = Eigen::SparseLU<Columns, Eigen::COLAMDOrdering<int>>;
+  using Factors = SparseLu<Columns>;
   struct Kept {
     std::vector<int> head;
     std::shared_ptr<Factors> lu;

@@ -1,0 +1,13 @@
+prefix=@EIGENKLEID_PC_PREFIX@
+libdir=@EIGENKLEID_PC_LIBDIR@
+includedir=@EIGENKLEID_PC_INCLUDEDIR@
+# The folder of mex.h, for Eigenkleid::setMexFolder.
+mexdir=${includedir}/Eigenkleid/mex
+
+Name: Eigenkleid
+Description: Interpreter for a math language on top of Eigen, as a compiled C++17 library
+URL: https://github.com/Eigenkleid/Eigenkleid
+Version: @PROJECT_VERSION@
+Requires: @EIGENKLEID_PC_REQUIRES@
+Cflags: @EIGENKLEID_PC_CFLAGS@
+Libs: -L${libdir} @EIGENKLEID_PC_LIBS@

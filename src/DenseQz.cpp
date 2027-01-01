@@ -5,5 +5,4 @@
 
 template class Eigen::RealQZ<Eigen::MatrixXf>;
 template class Eigen::RealQZ<Eigen::MatrixXd>;
-template class Eigen::ComplexQZ<Eigen::MatrixXcf>;
-template class Eigen::ComplexQZ<Eigen::MatrixXcd>;
+EIGENKLEID_DENSE_COMPLEX_QZ()

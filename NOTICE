@@ -35,6 +35,13 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------
 
+Eigenkleid uses Eigen (https://eigen.tuxfamily.org), which is mostly under the
+Mozilla Public License, v. 2.0. An installation that was built with the
+downloaded Eigen has its headers, unchanged, in include/Eigenkleid/external/eigen
+with the license files of Eigen.
+
+----------------------------------------------------------------------------
+
 The colors of the map turbo in Eigenkleid/LibraryImage.h are by Anton Mikhailov:
 
 Copyright 2019 Google LLC.

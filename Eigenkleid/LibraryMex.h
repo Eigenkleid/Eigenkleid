@@ -64,17 +64,18 @@ struct MexBuild {
     for (char c : s) r += c == '\'' ? std::string("'\\''") : std::string(1, c);
     return r + "'";
   }
-  static std::string env(const char* name, const char* otherwise) {
+  static std::string env(const char* name, const std::string& otherwise) {
     const std::string v = Environment::get(name).value_or("");
     return v.empty() ? otherwise : v;
   }
-  // The folder with mex.h: $EIGENKLEID_MEX_INCLUDE, or the one of the build.
+  // The folder with mex.h: $EIGENKLEID_MEX_INCLUDE, the one of the program, or the one next to an installed program.
   static std::string includeFolder() {
-#ifdef EIGENKLEID_MEX_INCLUDE
-    return env("EIGENKLEID_MEX_INCLUDE", EIGENKLEID_MEX_INCLUDE);
-#else
-    return env("EIGENKLEID_MEX_INCLUDE", "");
-#endif
+    if (const std::string own = env("EIGENKLEID_MEX_INCLUDE", mexFolder()); !own.empty()) return own;
+    namespace fs = host::fs;
+    std::error_code ec;
+    for (fs::path dir = programFolder(); dir.has_relative_path(); dir = dir.parent_path())
+      if (const fs::path f = dir / "include" / "Eigenkleid" / "mex"; fs::exists(f / "mex.h", ec)) return f.string();
+    return "";
   }
   static bool isC(const std::string& ext) { return ext == ".c"; }
   static bool isCxx(const std::string& ext) { return ext == ".cpp" || ext == ".cc" || ext == ".cxx" || ext == ".C"; }

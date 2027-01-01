@@ -10,6 +10,8 @@
 #include <Eigen/Eigenvalues>
 #include <complex>
 
+#include "Eigenkleid/ComplexQz.h"
+
 // Linkage is "extern" for a declaration and empty for the definition.
 #define EIGENKLEID_DENSE_FACTOR(Linkage, T)                             \
   Linkage template class Eigen::PartialPivLU<Eigen::MatrixX<T>>;        \
@@ -19,8 +21,12 @@
   Linkage template class Eigen::HouseholderQR<Eigen::MatrixX<T>>;       \
   Linkage template class Eigen::ColPivHouseholderQR<Eigen::MatrixX<T>>; \
   Linkage template class Eigen::CompleteOrthogonalDecomposition<Eigen::MatrixX<T>>;
-// The part for bidiagonal matrices is real, and the complex decompositions use it too.
+// The part for bidiagonal matrices is real, and the complex decompositions use it too. Eigen 5.0 has no class for it.
+#if __has_include(<Eigen/src/SVD/BDCSVDImpl.h>)
 #define EIGENKLEID_DENSE_BIDIAGONAL(Linkage, T) Linkage template class Eigen::internal::bdcsvd_impl<T>;
+#else
+#define EIGENKLEID_DENSE_BIDIAGONAL(Linkage, T)
+#endif
 #define EIGENKLEID_DENSE_SVD(Linkage, T)                                                             \
   Linkage template Eigen::BDCSVD<Eigen::MatrixX<T>>& Eigen::BDCSVD<Eigen::MatrixX<T>>::compute_impl( \
       const Eigen::MatrixBase<Eigen::MatrixX<T>>&, unsigned int);
@@ -42,6 +48,15 @@
   Linkage template class Eigen::ComplexEigenSolver<Eigen::MatrixX<T>>;                                      \
   Linkage template Eigen::ComplexSchur<Eigen::MatrixX<T>>& Eigen::ComplexSchur<Eigen::MatrixX<T>>::compute( \
       const Eigen::EigenBase<Eigen::MatrixX<T>>&, bool);
+#ifdef EIGENKLEID_EIGEN_COMPLEX_QZ
+#define EIGENKLEID_DENSE_COMPLEX_QZ(Linkage)                 \
+  Linkage template class Eigen::ComplexQZ<Eigen::MatrixXcf>; \
+  Linkage template class Eigen::ComplexQZ<Eigen::MatrixXcd>;
+#else
+#define EIGENKLEID_DENSE_COMPLEX_QZ(Linkage)                                    \
+  Linkage template class Eigenkleid::internal::SingleShiftQz<Eigen::MatrixXcf>; \
+  Linkage template class Eigenkleid::internal::SingleShiftQz<Eigen::MatrixXcd>;
+#endif
 
 #ifndef EIGENKLEID_COMPILE_DENSE
 EIGENKLEID_DENSE_FACTOR(extern, float)
@@ -60,8 +75,7 @@ EIGENKLEID_DENSE_COMPLEX(extern, std::complex<float>)
 EIGENKLEID_DENSE_COMPLEX(extern, std::complex<double>)
 extern template class Eigen::RealQZ<Eigen::MatrixXf>;
 extern template class Eigen::RealQZ<Eigen::MatrixXd>;
-extern template class Eigen::ComplexQZ<Eigen::MatrixXcf>;
-extern template class Eigen::ComplexQZ<Eigen::MatrixXcd>;
+EIGENKLEID_DENSE_COMPLEX_QZ(extern)
 #endif
 
 #endif  // Eigenkleid_Dense_H

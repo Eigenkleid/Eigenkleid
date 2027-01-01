@@ -517,8 +517,8 @@ y = twice(x);
   `mexLock`. `inmem` and `mislocked` show the state.
 * Real input arrays are not copied, so a MEX file must not change its inputs. An error leaves the
   function as a C++ exception.
-* The headers are in [Eigenkleid/mex](Eigenkleid/mex); the environment variable `EIGENKLEID_MEX_INCLUDE`
-  gives another place. The Fortran and C++ class interfaces, `mat.h`, `engine.h` and `lapack.h` are missing.
+* The headers are in [Eigenkleid/mex](Eigenkleid/mex). An installed program and a program with the CMake targets find them;
+  `Eigenkleid::setMexFolder` and the environment variable `EIGENKLEID_MEX_INCLUDE` give another place. The Fortran and C++ class interfaces, `mat.h`, `engine.h` and `lapack.h` are missing.
 * `blas.h` declares the functions of BLAS with counts of 64 bits and calls the BLAS library of the system, usually
   one with counts of 32 bits; link it with `-lmwblas`. A larger count is an error. `cdotu`, `cdotc`, `zdotu` and
   `zdotc` are missing. C sources are compiled as C11 with the extensions of GNU, which still takes old C.
@@ -741,22 +741,108 @@ versions of `lu`, `qr`, `ichol` and `svds` (they use full copies or are missing)
 ## Build
 
 Eigenkleid needs a C++17 compiler. CMake downloads the headers of a pinned Eigen master commit
-(`EIGENKLEID_EIGEN_COMMIT`); `-DEIGENKLEID_USE_SYSTEM_EIGEN=ON` uses an installed Eigen 5 instead.
+(`EIGENKLEID_EIGEN_COMMIT`); `-DEIGENKLEID_USE_SYSTEM_EIGEN=ON` uses an installed Eigen 5 instead, also the release
+5.0.1. With that release, `qz` of some real matrices with equal eigenvalues ends with the error
+`Eigenkleid:qz:noConvergence`.
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j
 ```
 
-In another CMake project, use `add_subdirectory` and link `Eigenkleid::Eigenkleid`, which is header-only:
-each file that makes an interpreter then compiles all of it. The target brings the include paths of Eigen
-and PCRE2 and links PCRE2; a build without CMake must do both. A larger project should turn on
-`EIGENKLEID_BUILD_LIBRARY` and link `Eigenkleid::eigenkleid`, which compiles the interpreter once, in the
-parts that are in [src](src). For a configuration of your own, compile the same files with
-`EIGENKLEID_CONFIG` and `EIGENKLEID_CONFIG_HEADER`, and write `EIGENKLEID_EXTERN_INTERPRETER(MyConfig)`
-in the files that use it; [tests/CMakeLists.txt](tests/CMakeLists.txt) does this for `ZeroBased`.
-The files `Objects.cpp` and `Dense*.cpp` do not depend on the configuration and are compiled once for
-all of them.
+`cmake --install build --prefix /opt/eigenkleid` copies the program, the libraries, the headers and the files for
+`find_package` and `pkg-config` to a folder. The folder can be moved later.
+
+### Use from CMake
+
+**After an installation**, `find_package` finds the package. When the folder is not a usual one, give it in
+`CMAKE_PREFIX_PATH`:
+
+```cmake
+find_package(Eigenkleid 2 CONFIG REQUIRED)
+add_executable(my_program main.cpp)
+target_link_libraries(my_program PRIVATE Eigenkleid::eigenkleid)
+```
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/eigenkleid
+```
+
+**With a download**, CMake builds Eigenkleid as a part of the project. `GIT_TAG` is a tag or a commit:
+
+```cmake
+include(FetchContent)
+set(EIGENKLEID_BUILD_LIBRARY ON)
+FetchContent_Declare(Eigenkleid
+  GIT_REPOSITORY https://github.com/Eigenkleid/Eigenkleid.git
+  GIT_TAG <tag or commit>)
+FetchContent_MakeAvailable(Eigenkleid)
+target_link_libraries(my_program PRIVATE Eigenkleid::eigenkleid)
+```
+
+**With a copy of the source** in the project, `add_subdirectory` takes the place of the download:
+
+```cmake
+set(EIGENKLEID_BUILD_LIBRARY ON)
+add_subdirectory(external/Eigenkleid)
+```
+
+In the last two cases the program, the tests and the benchmarks are not built, and nothing is installed, until the
+project turns their options on. A target `Eigen3::Eigen` that the project already has is used.
+
+| Target | Use it for |
+|---|---|
+| `Eigenkleid::eigenkleid` | most programs: the interpreter with `DefaultConfig` is compiled once, in a library |
+| `Eigenkleid::Eigenkleid` | an interpreter with a configuration of your own: each file that makes an interpreter compiles all of it, which takes minutes for a large configuration |
+| `Eigenkleid::small_blocks` | in addition to one of them, for a program with many small arrays; see [What a host program sets](#what-a-host-program-sets) |
+
+Both forms have the features of the build, such as HDF5 or Metal, and both bring their include paths, definitions and
+libraries:
+
+* `Eigenkleid::Eigenkleid` is header-only for the interpreter. The parts for images, archives, sound, MEX files and the
+  GPU are small compiled libraries in the package, which it links. The features cannot change after the build, and one
+  that is missing gives the same error as in the program `eigenkleid`.
+* With the library, a configuration of your own can be compiled once too: in a project that has the source, compile the
+  files in [src](src) with `EIGENKLEID_CONFIG` and `EIGENKLEID_CONFIG_HEADER`, and write
+  `EIGENKLEID_EXTERN_INTERPRETER(MyConfig)` in the files that use it. [tests/CMakeLists.txt](tests/CMakeLists.txt) does
+  this for `ZeroBased`. The files `Objects.cpp` and `Dense*.cpp` do not depend on the configuration and are compiled once
+  for all of them. An installation does not have `src`.
+* **Eigen:** the package has the headers of the Eigen that it was built with, in `include/Eigenkleid/external`, and the
+  targets use them. A package that was built with `EIGENKLEID_USE_SYSTEM_EIGEN=ON` has none and finds the installed Eigen.
+  A program must not mix two versions of Eigen, so a program with an Eigen of its own needs the second form. All parts of
+  a program must also have the same options for the processor, such as `-march=native`, because Eigen aligns its data
+  by them.
+* **Libraries of the system:** the package finds HDF5, PCRE2, CUDA and Eigen again on the computer where it is used, when
+  the build used installed ones. HDF5 must have the same version as in the build, up to the second number.
+* `Eigenkleid_WITH_MEX`, `_HDF5`, `_METAL`, `_CUDA`, `_AUDIO`, `_IMAGES` and `_ARCHIVES` are variables that say what the
+  installed package has.
+
+These options change the library; the table below has all of them. Set them with `-D` in the build of an installation, or
+with `set` before `add_subdirectory` or `FetchContent_MakeAvailable`; `EIGENKLEID_WITH_HDF5` needs
+`set(EIGENKLEID_WITH_HDF5 OFF CACHE STRING "")`.
+
+| Option | Default | Change it when |
+|---|---|---|
+| `EIGENKLEID_BUILD_LIBRARY` | ON at the top level, otherwise OFF | the project needs `Eigenkleid::eigenkleid` |
+| `EIGENKLEID_INSTALL` | ON at the top level, otherwise OFF | the project installs Eigenkleid with its own files |
+| `EIGENKLEID_WITH_HDF5` | AUTO | the package must have HDF5 (ON) or must not need it (OFF) |
+| `EIGENKLEID_WITH_METAL`, `_CUDA`, `_MEX`, `_AUDIO`, `_IMAGES`, `_ARCHIVES` | see below | a part is not needed, or CUDA is |
+| `EIGENKLEID_USE_SYSTEM_EIGEN` | OFF | the program uses an installed Eigen too |
+| `BUILD_SHARED_LIBS` | OFF | `libeigenkleid` must be a shared library |
+| `CMAKE_POSITION_INDEPENDENT_CODE` | not set | the static library becomes a part of a shared one |
+
+**Without CMake**, `pkg-config` gives the options for the compiler, for the library of `Eigenkleid::eigenkleid`:
+
+```bash
+export PKG_CONFIG_PATH=/opt/eigenkleid/lib/pkgconfig
+c++ -std=c++17 -O2 main.cpp $(pkg-config --cflags eigenkleid) -o my_program $(pkg-config --libs eigenkleid)
+```
+
+For a shared `libeigenkleid`, add `-Wl,-rpath,/opt/eigenkleid/lib`. A program that uses the command `mex` gives the folder
+of `mex.h` with `Eigenkleid::setMexFolder`, or its user sets the environment variable `EIGENKLEID_MEX_INCLUDE`;
+`pkg-config --variable=mexdir eigenkleid` prints the folder.
+
+### Options of the build
 
 | Option | Default | Effect |
 |---|---|---|
@@ -772,9 +858,17 @@ all of them.
 | `EIGENKLEID_WITH_ARCHIVES` | ON | `zip`, `unzip`, `gzip`, `gunzip` and compressed MAT-files with [miniz](https://github.com/richgel999/miniz) (release 3.1.2, downloaded); without it they give the error `Eigenkleid:archive:notAvailable` |
 | `EIGENKLEID_CLI_ISOCLINE` | ON | line editing, history and Tab completion in `eigenkleid`, with [isocline](https://github.com/daanx/isocline) (MIT, downloaded at a pinned commit) |
 | `EIGENKLEID_BUILD_TESTS` | ON (top level) | GoogleTest tests, run with `ctest` |
+| `EIGENKLEID_TEST_PACKAGE` | ON | with the tests, also build and run small programs that use an installed package and a subproject (`ctest -L package`, about one minute) |
+| `EIGENKLEID_INSTALL` | ON (top level) | the rules of `cmake --install` and the package for `find_package` and `pkg-config` |
+| `EIGENKLEID_USE_SYSTEM_EIGEN` | OFF | use an installed Eigen 5, which the installed package then needs too |
+| `EIGENKLEID_USE_SYSTEM_MINIAUDIO`, `_STB`, `_MINIZ`, `_ISOCLINE` | OFF | use an installed copy instead of the download; only miniz must then be there for a program that uses the package |
 | `EIGENKLEID_BUILD_BENCH` | ON (top level) | Google Benchmark scaling benchmarks `eigenkleid-bench` |
 | `EIGENKLEID_BUILD_FUZZ` | OFF | libFuzzer target `eigenkleid-fuzz` (clang), see `fuzz/README.md`; its programs read only a folder of fixture files and change nothing outside of the process |
 | `EIGENKLEID_SANITIZE` | OFF | address and undefined-behavior sanitizers; each report ends the program, so a test with a report fails |
+
+**Build without the internet:** `FETCHCONTENT_SOURCE_DIR_<NAME>`, an option of CMake, gives a folder with the source of a
+download, for `EIGEN`, `PCRE2`, `MINIAUDIO`, `STB`, `MINIZ`, `ISOCLINE`, and for the tests and benchmarks `GOOGLETEST` and
+`BENCHMARK`. With `FETCHCONTENT_FULLY_DISCONNECTED=ON` nothing is downloaded.
 
 `EIGENKLEID_WITH_CUDA` needs CMake and a CUDA toolkit of version 11.0 or later with NVRTC, cuBLAS, cuFFT,
 cuSPARSE and cuSOLVER; only version 12.9 is tested. The newest toolkit for Maxwell, Pascal and Volta GPUs is 12.9. `nvcc`

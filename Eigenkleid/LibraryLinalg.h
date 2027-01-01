@@ -8,10 +8,12 @@
 namespace Eigenkleid {
 namespace internal {
 
-// The reciprocal of the condition number in the 1-norm, from an estimate; exactly 0 for a pivot of zero.
+// The reciprocal of the condition number in the 1-norm of a matrix without NaN, from an estimate; exactly 0 for a pivot
+// of zero. Infinite elements can give NaN in Eigen 5.0.1.
 template <typename T>
 double reciprocalCondition(const Eigen::PartialPivLU<Mat<T>>& lu) {
-  return (lu.matrixLU().diagonal().array() == T(0)).any() ? 0 : double(lu.rcond());
+  const double r = (lu.matrixLU().diagonal().array() == T(0)).any() ? 0 : double(lu.rcond());
+  return std::isnan(r) ? 0 : r;
 }
 
 template <typename Config>

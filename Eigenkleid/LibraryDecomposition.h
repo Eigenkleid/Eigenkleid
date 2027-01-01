@@ -7,7 +7,6 @@
 #include <Eigen/LU>
 #include <Eigen/QR>
 #include <Eigen/SparseCholesky>
-#include <Eigen/SparseLU>
 #include <mutex>
 
 namespace Eigenkleid {
@@ -175,7 +174,7 @@ void Factorization<Config>::factorSparse() {
     return factorDense<T>();
   }
   if (type == "auto") type = "lu";
-  auto f = std::make_shared<Eigen::SparseLU<SparseStorage<T>, Eigen::COLAMDOrdering<Eigen::Index>>>();
+  auto f = std::make_shared<SparseLu<SparseStorage<T>>>();
   f->compute(A);
   if (f->info() != Eigen::Success) {
     if (double(matrix.numel()) > maxElements())
