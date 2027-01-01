@@ -790,6 +790,17 @@ add_subdirectory(external/Eigenkleid)
 In the last two cases the program, the tests and the benchmarks are not built, and nothing is installed, until the
 project turns their options on. A target `Eigen3::Eigen` that the project already has is used.
 
+A project that installs its own program must give it a run path to the libraries that the system does not find itself. CMake
+gives one only to the program in the build folder. For CUDA in a folder of its own, write this before `add_executable`:
+
+```cmake
+set(CMAKE_INSTALL_RPATH_USE_LINK_PATH ON)
+```
+
+This is also necessary with `find_package`. With a shared `libeigenkleid` from `add_subdirectory` or FetchContent, also set
+`EIGENKLEID_INSTALL` to ON and give the program the folder of the library, such as
+`set(CMAKE_INSTALL_RPATH "$ORIGIN/../lib")`.
+
 | Target | Use it for |
 |---|---|
 | `Eigenkleid::eigenkleid` | most programs: the interpreter with `DefaultConfig` is compiled once, in a library |
