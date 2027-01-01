@@ -95,6 +95,15 @@ foreach(FILE ${FILES})
   endif()
 endforeach()
 
+# A shared library has no PCRE2 of its own: a second copy would free the patterns of the first.
+if(SHARED AND NM)
+  file(GLOB_RECURSE FILES "${WORK}/first/*libeigenkleid.so" "${WORK}/first/*libeigenkleid.dylib")
+  run("${NM}" ${FILES})
+  if(NOT FILES OR NOT OUTPUT MATCHES "U _?pcre2_compile_8" OR OUTPUT MATCHES " [Tt] _?pcre2_compile_8")
+    message(FATAL_ERROR "The shared library must take PCRE2 from another library: ${FILES}")
+  endif()
+endif()
+
 # The package works at another place.
 file(RENAME "${WORK}/first" "${WORK}/moved")
 if(KIND STREQUAL "installed")
@@ -104,8 +113,11 @@ if(KIND STREQUAL "installed")
   find_program(COMPILED compiled PATHS "${WORK}/build" "${WORK}/build/${CONFIG}" NO_DEFAULT_PATH)
   find_program(HEADERS headers PATHS "${WORK}/build" "${WORK}/build/${CONFIG}" NO_DEFAULT_PATH)
   check_parts("${COMPILED}")
-  run("${HEADERS}")
-  message("${OUTPUT}")
+  find_program(BESIDE beside PATHS "${WORK}/build" "${WORK}/build/${CONFIG}" NO_DEFAULT_PATH)
+  foreach(PROGRAM "${HEADERS}" "${BESIDE}")
+    run("${PROGRAM}")
+    message("${OUTPUT}")
+  endforeach()
   # The installed program finds mex.h from its own place.
   if("mex" IN_LIST PARTS AND EXISTS "${WORK}/moved/bin/eigenkleid")
     file(WRITE "${WORK}/one.c" "#include \"mex.h\"\nvoid mexFunction(int a, mxArray* b[], int c, const mxArray* d[]) "
@@ -126,8 +138,15 @@ else()
   endforeach()
   run("${PKG_CONFIG}" --variable=mexdir eigenkleid)
   string(STRIP "${OUTPUT}" MEX_FOLDER)
+  # The README tells a user to do this for a shared library and for CUDA.
+  set(RUN_PATHS "-Wl,-rpath,${WORK}/moved/${LIBDIR}")
+  run("${PKG_CONFIG}" --variable=cudalibdir eigenkleid)
+  string(STRIP "${OUTPUT}" CUDA_FOLDER)
+  if(CUDA_FOLDER)
+    list(APPEND RUN_PATHS "-Wl,-rpath,${CUDA_FOLDER}")
+  endif()
   run("${CXX}" -std=c++17 ${cflags}
     "${SOURCE}/tests/package/parts.cpp" -o "${WORK}/compiled" ${libs}
-    "-Wl,-rpath,${WORK}/moved/${LIBDIR}")
+    ${RUN_PATHS})
   check_parts("${WORK}/compiled" "${MEX_FOLDER}")
 endif()

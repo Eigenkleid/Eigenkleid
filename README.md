@@ -814,6 +814,9 @@ libraries:
   by them.
 * **Libraries of the system:** the package finds HDF5, PCRE2, CUDA and Eigen again on the computer where it is used, when
   the build used installed ones. HDF5 must have the same version as in the build, up to the second number.
+  For CUDA, the package first looks at the folder of the build; `CUDAToolkit_ROOT` names another one. On Linux, the installed program
+  keeps the folders of libraries outside of those of the system in its run path; `CMAKE_INSTALL_RPATH_USE_LINK_PATH=OFF`
+  leaves them out.
 * `Eigenkleid_WITH_MEX`, `_HDF5`, `_METAL`, `_CUDA`, `_AUDIO`, `_IMAGES` and `_ARCHIVES` are variables that say what the
   installed package has.
 
@@ -838,7 +841,11 @@ export PKG_CONFIG_PATH=/opt/eigenkleid/lib/pkgconfig
 c++ -std=c++17 -O2 main.cpp $(pkg-config --cflags eigenkleid) -o my_program $(pkg-config --libs eigenkleid)
 ```
 
-For a shared `libeigenkleid`, add `-Wl,-rpath,/opt/eigenkleid/lib`. A program that uses the command `mex` gives the folder
+For a shared `libeigenkleid`, add `-Wl,-rpath,/opt/eigenkleid/lib` (or `lib64`). With CUDA in a folder that the system
+does not search, also add `-Wl,-rpath,$(pkg-config --variable=cudalibdir eigenkleid)`; without it the program does not
+start until `LD_LIBRARY_PATH` names that folder. CMake does both for its targets.
+
+A program that uses the command `mex` gives the folder
 of `mex.h` with `Eigenkleid::setMexFolder`, or its user sets the environment variable `EIGENKLEID_MEX_INCLUDE`;
 `pkg-config --variable=mexdir eigenkleid` prints the folder.
 
@@ -852,7 +859,7 @@ of `mex.h` with `Eigenkleid::setMexFolder`, or its user sets the environment var
 | `EIGENKLEID_WITH_CUDA` | OFF | run `single` and `double` `gpuArray` operations on an NVIDIA GPU; see below |
 | `EIGENKLEID_WITH_MEX` | ON, except on Windows | the `mex` command and calls of MEX files |
 | `EIGENKLEID_WITH_HDF5` | AUTO | read MAT-files of version 7.3 with the installed HDF5 library, whose package is `hdf5` (Homebrew), `hdf5-devel` (Fedora) or `libhdf5-dev` (Debian). AUTO uses it when it is there, ON stops the configure step without it, and OFF does not use it. A build folder keeps its old value |
-| `EIGENKLEID_USE_SYSTEM_PCRE2` | ON | use an installed [PCRE2](https://github.com/PCRE2Project/pcre2) of version 10.43 or later for the regular expressions; without one, or with OFF, version 10.50 is downloaded and becomes a part of the library `eigenkleid` |
+| `EIGENKLEID_USE_SYSTEM_PCRE2` | ON | use an installed [PCRE2](https://github.com/PCRE2Project/pcre2) of version 10.43 or later for the regular expressions; without one, or with OFF, version 10.50 is downloaded and becomes a part of the library `eigenkleid`, or with `BUILD_SHARED_LIBS` the shared library `eigenkleid-pcre2` beside it. Several shared libraries of one program that each have an interpreter must use one PCRE2: this one or an installed one |
 | `EIGENKLEID_WITH_AUDIO` | ON, except on Windows | play and record with [miniaudio](https://github.com/mackron/miniaudio) (downloaded at a pinned commit) |
 | `EIGENKLEID_WITH_IMAGES` | ON | `imread`, `imwrite` and `imfinfo` with [stb_image and stb_image_write](https://github.com/nothings/stb) (downloaded at a pinned commit) |
 | `EIGENKLEID_WITH_ARCHIVES` | ON | `zip`, `unzip`, `gzip`, `gunzip` and compressed MAT-files with [miniz](https://github.com/richgel999/miniz) (release 3.1.2, downloaded); without it they give the error `Eigenkleid:archive:notAvailable` |

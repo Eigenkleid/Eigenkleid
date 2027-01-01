@@ -23,7 +23,11 @@ if(EIGENKLEID_BUILD_LIBRARY)
   # own and its own Objects; only the dense parts, which do not use the host, come from eigenkleid. The code is only
   # checked, so it needs no optimization.
   if(UNIX)
+    # Static also in a shared build, because CheckSymbols.cmake finds the callers of a function in the object files.
+    set(SHARED "${BUILD_SHARED_LIBS}")
+    set(BUILD_SHARED_LIBS OFF)
     eigenkleid_add_library(eigenkleid_fuzz_config ${EIGENKLEID_PARTS} Objects)
+    set(BUILD_SHARED_LIBS "${SHARED}")
     target_compile_definitions(eigenkleid_fuzz_config PUBLIC ${EIGENKLEID_FUZZ_DEFINITIONS} PRIVATE EIGENKLEID_CONFIG=FuzzConfig
                                EIGENKLEID_CONFIG_HEADER="${PROJECT_SOURCE_DIR}/fuzz/FuzzConfig.h")
     target_compile_options(eigenkleid_fuzz_config PRIVATE -O0)
@@ -120,13 +124,26 @@ if(EIGENKLEID_TEST_PACKAGE AND NOT EIGENKLEID_SANITIZE)
       list(APPEND SUBPROJECT_SETTINGS "-DFETCHCONTENT_SOURCE_DIR_${UPPER}=${${NAME}_SOURCE_DIR}")
     endif()
   endforeach()
+  # What the user gave to find a library. The toolkit of CUDA is a part of the package, so only the subproject needs it.
+  set(HINTS)
+  foreach(NAME Eigen3_DIR Eigen3_ROOT HDF5_ROOT)
+    if(${NAME})
+      list(APPEND HINTS "-D${NAME}=${${NAME}}")
+    endif()
+  endforeach()
+  if(EIGENKLEID_WITH_CUDA)
+    list(APPEND SUBPROJECT_SETTINGS "-DCUDAToolkit_ROOT=${EIGENKLEID_CUDA_ROOT}")
+  endif()
+  if(BUILD_SHARED_LIBS)
+    list(APPEND SUBPROJECT_SETTINGS -DBUILD_SHARED_LIBS=ON)
+  endif()
   function(add_package_test NAME KIND)
     string(REPLACE ";" "|" PARTS "${PARTS}")
-    string(REPLACE ";" "|" SETTINGS "${ARGN}")
+    string(REPLACE ";" "|" SETTINGS "${ARGN};${HINTS}")
     string(REPLACE ";" "|" PREFIXES "${CMAKE_PREFIX_PATH}")
     add_test(NAME ${NAME} COMMAND ${CMAKE_COMMAND} -DKIND=${KIND} "-DSOURCE=${PROJECT_SOURCE_DIR}"
              "-DBUILD=${PROJECT_BINARY_DIR}" "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/package-${KIND}" -DCONFIG=$<CONFIG>
-             "-DGENERATOR=${CMAKE_GENERATOR}" "-DCXX=${CMAKE_CXX_COMPILER}" "-DSTRIP=${CMAKE_STRIP}"
+             "-DGENERATOR=${CMAKE_GENERATOR}" "-DCXX=${CMAKE_CXX_COMPILER}" "-DSTRIP=${CMAKE_STRIP}" "-DNM=${CMAKE_NM}" "-DSHARED=${BUILD_SHARED_LIBS}"
              "-DPKG_CONFIG=${PKG_CONFIG_EXECUTABLE}" "-DPARTS=${PARTS}" "-DSETTINGS=${SETTINGS}"
              "-DPREFIXES=${PREFIXES}" "-DLIBDIR=${CMAKE_INSTALL_LIBDIR}"
              -P ${CMAKE_CURRENT_SOURCE_DIR}/PackageTest.cmake)

@@ -3,6 +3,8 @@ libdir=@EIGENKLEID_PC_LIBDIR@
 includedir=@EIGENKLEID_PC_INCLUDEDIR@
 # The folder of mex.h, for Eigenkleid::setMexFolder.
 mexdir=${includedir}/Eigenkleid/mex
+# The folder of the CUDA libraries, for the run path of a program; empty without CUDA.
+cudalibdir=@CUDAToolkit_LIBRARY_DIR@
 
 Name: Eigenkleid
 Description: Interpreter for a math language on top of Eigen, as a compiled C++17 library
