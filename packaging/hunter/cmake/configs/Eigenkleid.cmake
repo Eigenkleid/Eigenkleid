@@ -1,1 +1,1 @@
-hunter_default_version(Eigenkleid VERSION 0.2.0)
+hunter_default_version(Eigenkleid VERSION 0.2.1)

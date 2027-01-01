@@ -2,7 +2,7 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO Eigenkleid/Eigenkleid
     REF "v${VERSION}"
-    SHA512 855d672b708ae9968eeb4193fcac38f9e20e57a19dcaeb2cfed2392df273b725dcaf82d0b743c215fa1d5dc3a4f5e7e35ae5b90e7675eba25e96cbaed17e4d2a
+    SHA512 d22537394e72b33ab22e51034b5946dbc174ffd00595c32b7efc11bba01b9b7cdc546227bc4b234b1062c01c50bc9628b145e078d451bbc2e2cd78b078f17348
     HEAD_REF main
 )
 

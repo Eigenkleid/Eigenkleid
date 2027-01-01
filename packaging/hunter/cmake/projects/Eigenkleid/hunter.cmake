@@ -10,6 +10,17 @@ hunter_add_version(
     PACKAGE_NAME
     Eigenkleid
     VERSION
+    0.2.1
+    URL
+    "https://github.com/Eigenkleid/Eigenkleid/archive/refs/tags/v0.2.1.tar.gz"
+    SHA1
+    3adc2beb10e2244001be16bada0c4d57398c04e4
+)
+
+hunter_add_version(
+    PACKAGE_NAME
+    Eigenkleid
+    VERSION
     0.2.0
     URL
     "https://github.com/Eigenkleid/Eigenkleid/archive/refs/tags/v0.2.0.tar.gz"

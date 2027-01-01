@@ -1,6 +1,6 @@
 {
   "name": "eigenkleid",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Interpreter for a math language on top of Eigen, to embed in C++ programs",
   "homepage": "https://github.com/Eigenkleid/Eigenkleid",
   "license": "MPL-2.0",
