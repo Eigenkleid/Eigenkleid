@@ -1,0 +1,7 @@
+[
+{ "example": "Eigenkleid", "toolchain": "clang-cxx17",                    "os": "ubuntu-24.04" },
+{ "example": "Eigenkleid", "toolchain": "gcc-12-cxx17",                   "os": "ubuntu-24.04" },
+{ "example": "Eigenkleid", "toolchain": "gcc-13-cxx17-fpic",              "os": "ubuntu-24.04" },
+{ "example": "Eigenkleid", "toolchain": "gcc-14-cxx17-fpic",              "os": "ubuntu-24.04" },
+{ "example": "Eigenkleid", "toolchain": "osx-15-4-arch-universal2-cxx17", "os": "macos-15" }
+]

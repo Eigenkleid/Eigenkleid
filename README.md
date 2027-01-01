@@ -778,6 +778,18 @@ cmake --build build -j
 `cmake --install build --prefix /opt/eigenkleid` copies the program, the libraries, the headers and the files for
 `find_package` and `pkg-config` to a folder. The folder can be moved later.
 
+### Package managers
+
+The folder [packaging](packaging/README.md) has recipes for Conan, vcpkg and Hunter, which build the library without the
+command-line program. No registry has Eigenkleid yet, so use the recipes from a checkout of this repository:
+
+```bash
+conan create packaging/conan-center-index/recipes/eigenkleid/all --version=0.2.0 --build=missing
+vcpkg install eigenkleid --overlay-ports=packaging/vcpkg/ports
+```
+
+They were tried on macOS only. They use the release 5.0.1 of Eigen, except the one for Hunter.
+
 ### Use from CMake
 
 **After an installation**, `find_package` finds the package. When the folder is not a usual one, give it in

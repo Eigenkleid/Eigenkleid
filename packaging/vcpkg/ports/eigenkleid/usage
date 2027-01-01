@@ -1,0 +1,7 @@
+eigenkleid provides CMake targets:
+
+  find_package(Eigenkleid CONFIG REQUIRED)
+  # The compiled interpreter
+  target_link_libraries(main PRIVATE Eigenkleid::eigenkleid)
+  # Or the interpreter in headers
+  target_link_libraries(main PRIVATE Eigenkleid::Eigenkleid)
