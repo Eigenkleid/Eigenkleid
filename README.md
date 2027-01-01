@@ -759,7 +759,7 @@ cmake --build build -j
 `CMAKE_PREFIX_PATH`:
 
 ```cmake
-find_package(Eigenkleid 2 CONFIG REQUIRED)
+find_package(Eigenkleid 0.2 CONFIG REQUIRED)
 add_executable(my_program main.cpp)
 target_link_libraries(my_program PRIVATE Eigenkleid::eigenkleid)
 ```

@@ -66,7 +66,7 @@ endif()
 install(EXPORT EigenkleidTargets NAMESPACE Eigenkleid:: DESTINATION ${EIGENKLEID_INSTALL_CMAKEDIR})
 configure_package_config_file(cmake/EigenkleidConfig.cmake.in "${PROJECT_BINARY_DIR}/EigenkleidConfig.cmake"
   INSTALL_DESTINATION ${EIGENKLEID_INSTALL_CMAKEDIR} NO_SET_AND_CHECK_MACRO)
-write_basic_package_version_file("${PROJECT_BINARY_DIR}/EigenkleidConfigVersion.cmake" COMPATIBILITY SameMajorVersion)
+write_basic_package_version_file("${PROJECT_BINARY_DIR}/EigenkleidConfigVersion.cmake" COMPATIBILITY SameMinorVersion)
 install(FILES "${PROJECT_BINARY_DIR}/EigenkleidConfig.cmake" "${PROJECT_BINARY_DIR}/EigenkleidConfigVersion.cmake"
   cmake/EigenkleidDependencies.cmake DESTINATION ${EIGENKLEID_INSTALL_CMAKEDIR})
 

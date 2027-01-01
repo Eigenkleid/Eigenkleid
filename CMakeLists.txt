@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.18)
-project(Eigenkleid VERSION 2.0.0 LANGUAGES CXX)
+project(Eigenkleid VERSION 0.2.0 LANGUAGES CXX)
 
 if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
   set(EIGENKLEID_TOP_LEVEL ON)
