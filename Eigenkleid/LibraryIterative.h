@@ -4,7 +4,6 @@
 #define Eigenkleid_LibraryIterative_H
 
 #include <Eigen/LU>
-#include <Eigen/SparseLU>
 #include <functional>
 #include <limits>
 
@@ -89,7 +88,7 @@ struct IterativeSystem {
             std::string("Eigenkleid:") + fn + ":wrongPrecSize");
     if constexpr (Config::sparse) {
       if (a.isSparse()) {
-        auto lu = std::make_shared<Eigen::SparseLU<SparseStorage<T>, Eigen::COLAMDOrdering<Eigen::Index>>>();
+        auto lu = std::make_shared<SparseLu<SparseStorage<T>>>();
         SparseStorage<T> s = Sp::template storageAs<T>(a);
         s.makeCompressed();
         lu->compute(s);

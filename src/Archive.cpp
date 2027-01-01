@@ -17,7 +17,11 @@
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wunused-function"
 #endif
+#ifdef EIGENKLEID_INSTALLED_MINIZ
+#include <miniz.h>
+#else
 #include "miniz.c"
+#endif
 #if defined(__GNUC__)
 #pragma GCC diagnostic pop
 #endif

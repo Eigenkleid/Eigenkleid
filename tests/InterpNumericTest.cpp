@@ -2695,6 +2695,48 @@ TEST(Interp, MixedAndTransposedProducts) {
   EXPECT_THROW(in.eval("[1 2; 3 4]' * [1; 2; 3]"), Eigenkleid::Error);
 }
 
+// The decomposition that qz uses for complex matrices with releases of Eigen that have none.
+TEST(SingleShiftQz, DecomposesPairs) {
+  using M = Eigen::MatrixXcd;
+  const auto check = [](const std::string& name, const M& A, const M& B) {
+    SCOPED_TRACE(name);
+    const Eigenkleid::internal::SingleShiftQz<M> qz(A, B, true);
+    ASSERT_EQ(qz.info(), Eigen::Success);
+    const Eigen::Index n = A.rows();
+    const M I = M::Identity(n, n);
+    const auto below = [](const M& m) { return M(m.triangularView<Eigen::StrictlyLower>()).norm(); };
+    EXPECT_EQ(below(qz.matrixS()) + below(qz.matrixT()), 0);
+    EXPECT_LE((qz.matrixQ() * qz.matrixS() * qz.matrixZ() - A).norm(), 1e-14 * double(n) * A.norm());
+    EXPECT_LE((qz.matrixQ() * qz.matrixT() * qz.matrixZ() - B).norm(), 1e-14 * double(n) * B.norm());
+    EXPECT_LE((qz.matrixQ().adjoint() * qz.matrixQ() - I).norm(), 1e-14 * double(n));
+    EXPECT_LE((qz.matrixZ().adjoint() * qz.matrixZ() - I).norm(), 1e-14 * double(n));
+  };
+  for (const Eigen::Index n : {2, 3, 7, 40}) {
+    M A(n, n), B(n, n), shift = M::Zero(n, n);
+    for (Eigen::Index j = 0; j < n; ++j)
+      for (Eigen::Index i = 0; i < n; ++i) {
+        A(i, j) = {std::sin(double(3 * i + 7 * j * j + 1)), std::cos(double(5 * i * j + j))};
+        B(i, j) = {std::cos(double(2 * i * i + 3 * j)), std::sin(double(i + 11 * j * i + 2))};
+        shift((j + 1) % n, j) = 1;
+      }
+    M singular = B;
+    singular.col(n / 2).setZero();
+    const M zero = M::Zero(n, n), I = M::Identity(n, n), nilpotent = B.triangularView<Eigen::StrictlyUpper>();
+    check("general", A, B);
+    check("singular", A, singular);
+    check("both singular", singular, singular);
+    check("nilpotent", A, nilpotent);
+    check("zero", A, zero);
+    check("no finite eigenvalue", I, zero);
+    check("zero eigenvalues", zero, B);
+    check("cycle", shift, I);
+    check("large and small", A * 1e150, B * 1e-150);
+  }
+  M bad = M::Ones(3, 3);
+  bad(1, 1) = std::numeric_limits<double>::quiet_NaN();
+  EXPECT_NE(Eigenkleid::internal::SingleShiftQz<M>(bad, bad, true).info(), Eigen::Success);
+}
+
 }  // namespace
 
 // Closed forms, and for the other families that the likelihood has a maximum there. The tests of RunMat check more of

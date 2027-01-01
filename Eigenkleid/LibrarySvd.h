@@ -16,7 +16,20 @@ struct DenseSvd : Eigen::BDCSVD<Mat<T>> {
   static constexpr unsigned full = Eigen::ComputeFullU | Eigen::ComputeFullV;
   explicit DenseSvd(const Mat<T>& m, unsigned options = 0) {
     this->Eigen::SVDBase<Eigen::BDCSVD<Mat<T>>>::m_computationOptions = options;
-    this->compute(m);
+    if (m.size() == 0)
+      empty(m.rows(), m.cols(), options);
+    else
+      this->compute(m);
+  }
+
+ private:
+  // Eigen 5.0.1 cannot decompose an empty matrix.
+  void empty(Eigen::Index rows, Eigen::Index cols, unsigned options) {
+    Eigen::SVDBase<Eigen::BDCSVD<Mat<T>>>::allocate(rows, cols, options);
+    this->m_matrixU.setIdentity();
+    this->m_matrixV.setIdentity();
+    this->m_nonzeroSingularValues = 0;
+    this->m_isInitialized = true;
   }
 };
 

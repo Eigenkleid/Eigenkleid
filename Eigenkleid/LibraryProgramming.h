@@ -9,6 +9,7 @@
 #endif
 
 #include "IntegerProgram.h"
+#include "SparseLu.h"
 
 namespace Eigenkleid {
 namespace internal {
@@ -206,7 +207,7 @@ class QuasidefiniteSolver : public HandleObject {
     }
     // For a large matrix a less exact solution is better than the time of the other factorization.
     if (m_K.rows() <= 5000 || !best.allFinite()) {
-      Eigen::SparseLU<Matrix, Eigen::COLAMDOrdering<int>> lu(m_K);
+      SparseLu<Matrix> lu(m_K);
       if (lu.info() == Eigen::Success) best = lu.solve(b);
     }
     return m_scale.cwiseProduct(best);
@@ -221,7 +222,7 @@ class QuasidefiniteSolver : public HandleObject {
 #ifdef EIGENKLEID_MULTIFRONTAL
   using Factors = Eigen::MultifrontalLDLT<Matrix>;
 #else
-  using Factors = Eigen::SimplicialLDLT<Matrix, Eigen::Lower, Eigen::AMDOrdering<int>>;
+  using Factors = Eigen::SimplicialLDLT<Matrix, Eigen::Lower, Eigen::AMDOrdering<int> >;
 #endif
   mutable std::unique_ptr<Factors> m_ldl;
 

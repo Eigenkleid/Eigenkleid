@@ -45,6 +45,21 @@ std::vector<std::string> loadedFiles();
 bool unload(const std::string& file);
 
 }  // namespace mex
+
+namespace internal {
+inline std::string& mexFolder() {
+  static std::string folder;
+  return folder;
+}
+#ifdef EIGENKLEID_MEX_INCLUDE
+// The CMake targets give the folder to each program that uses them.
+inline const bool mexFolderIsSet = (mexFolder() = EIGENKLEID_MEX_INCLUDE, true);
+#endif
+}  // namespace internal
+
+// The folder of mex.h, for all interpreters of a program that is not built with the CMake targets.
+inline void setMexFolder(const std::string& folder) { internal::mexFolder() = folder; }
+
 }  // namespace Eigenkleid
 
 #endif

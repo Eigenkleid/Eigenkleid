@@ -5,8 +5,8 @@
 
 #include "ExactSum.h"
 #include "Ops.h"
+#include "SparseLu.h"
 #include <Eigen/OrderingMethods>
-#include <Eigen/SparseLU>
 
 namespace Eigenkleid {
 namespace internal {
@@ -676,7 +676,7 @@ Array SparseOps<Config>::mldivide(const Array& a, const Array& b) {
     using T = decltype(tag);
     SparseStorage<T> A = storageAs<T>(a);
     A.makeCompressed();
-    Eigen::SparseLU<SparseStorage<T>, Eigen::COLAMDOrdering<Eigen::Index>> lu;
+    SparseLu<SparseStorage<T>> lu;
     lu.compute(A);
     if (lu.info() != Eigen::Success) {
       if (double(a.numel()) > maxElements())

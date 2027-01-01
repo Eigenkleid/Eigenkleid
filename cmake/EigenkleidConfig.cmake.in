@@ -1,0 +1,56 @@
+# The package of Eigenkleid @PROJECT_VERSION@ for find_package. Eigenkleid::eigenkleid is the compiled interpreter, and
+# Eigenkleid::Eigenkleid the one in headers.
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+include("${CMAKE_CURRENT_LIST_DIR}/EigenkleidDependencies.cmake")
+
+# The parts that this build has.
+set(Eigenkleid_WITH_LIBRARY @EIGENKLEID_BUILD_LIBRARY@)
+set(Eigenkleid_WITH_MEX @EIGENKLEID_WITH_MEX@)
+set(Eigenkleid_WITH_HDF5 @EIGENKLEID_HDF5_FOUND@)
+set(Eigenkleid_WITH_METAL @EIGENKLEID_WITH_METAL@)
+set(Eigenkleid_WITH_CUDA @EIGENKLEID_WITH_CUDA@)
+set(Eigenkleid_WITH_AUDIO @EIGENKLEID_WITH_AUDIO@)
+set(Eigenkleid_WITH_IMAGES @EIGENKLEID_WITH_IMAGES@)
+set(Eigenkleid_WITH_ARCHIVES @EIGENKLEID_WITH_ARCHIVES@)
+
+find_dependency(Threads)
+if(NOT "@EIGENKLEID_EIGEN_VERSION@" STREQUAL "")
+  find_dependency(Eigen3 @EIGENKLEID_EIGEN_VERSION@ NO_MODULE)
+endif()
+if(NOT "@EIGENKLEID_PCRE2_FOUND@" STREQUAL "")
+  eigenkleid_find_pcre2(Eigenkleid_PCRE2_VERSION)
+  if(NOT TARGET Eigenkleid::pcre2)
+    set(Eigenkleid_FOUND FALSE)
+    set(Eigenkleid_NOT_FOUND_MESSAGE "Eigenkleid needs an installed PCRE2 of version 10.43 or later with its header")
+    return()
+  endif()
+endif()
+if("@EIGENKLEID_MINIZ_INSTALLED@")
+  eigenkleid_find_miniz()
+  if(NOT TARGET Eigenkleid::miniz)
+    set(Eigenkleid_FOUND FALSE)
+    set(Eigenkleid_NOT_FOUND_MESSAGE "Eigenkleid needs an installed miniz")
+    return()
+  endif()
+endif()
+if(Eigenkleid_WITH_HDF5)
+  if(NOT CMAKE_C_COMPILER_LOADED)
+    enable_language(C)  # FindHDF5 needs it
+  endif()
+  find_dependency(HDF5 COMPONENTS C)
+  # HDF5 ends a program when its library is not the one of the header.
+  string(REGEX MATCH "^[0-9]+\\.[0-9]+" Eigenkleid_HDF5_SERIES "${HDF5_VERSION}")
+  if(NOT Eigenkleid_HDF5_SERIES STREQUAL "@EIGENKLEID_HDF5_SERIES@")
+    message(WARNING "Eigenkleid was built with HDF5 @HDF5_VERSION@, but version ${HDF5_VERSION} is installed. Build Eigenkleid again.")
+  endif()
+  eigenkleid_add_hdf5()
+endif()
+if(Eigenkleid_WITH_CUDA)
+  find_dependency(CUDAToolkit 11.0)
+  eigenkleid_add_nvrtc_builtins()
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/EigenkleidTargets.cmake")
+check_required_components(Eigenkleid)

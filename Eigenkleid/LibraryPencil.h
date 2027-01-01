@@ -6,6 +6,7 @@
 
 #include <optional>
 
+#include "ComplexQz.h"
 #include "LibraryMatrix.h"
 #include "Random.h"
 
@@ -373,7 +374,7 @@ void Lib<Config>::registerPencil(In& in) {
         return Array::make(c, {n, n}, std::vector<T>(m.data(), m.data() + m.size()), is_complex<T>::value);
       };
       if (n < 2) return Values{make(A), make(C), make(Mat<T>::Identity(n, n)), make(Mat<T>::Identity(n, n))};
-      using Solver = std::conditional_t<is_complex<T>::value, Eigen::ComplexQZ<Mat<T>>, Eigen::RealQZ<Mat<T>>>;
+      using Solver = std::conditional_t<is_complex<T>::value, ComplexQz<Mat<T>>, Eigen::RealQZ<Mat<T>>>;
       std::optional<Solver> qz(std::in_place, A, C, nargout > 2);
       // The iteration can stagnate when C is nearly singular. Then U * A * W and U * C * W with random unitary U and W
       // start it at another place; the eigenvalues are the same.

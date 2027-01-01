@@ -1696,15 +1696,16 @@ void Lib<Config>::registerData(In& in) {
         // The variables of the file. With search, those without the values that have no form in the file.
         const auto merged = [&](bool search) {
           typename Mat::Vars out = vars;
-          for (const auto& [n, value] : wanted) {
-            std::optional<Array> rest = value;
+          for (const auto& variable : wanted) {
+            const std::string& n = variable.first;
+            std::optional<Array> rest = variable.second;
             const size_t before = left.size();
             try {
-              if (search && !skip) rest = withoutHandles(in, value, n, left);
+              if (search && !skip) rest = withoutHandles(in, variable.second, n, left);
             } catch (const Error& e) {  // too many levels: the error of the file follows
               if (e.identifier() != visibleId("Eigenkleid:nesting")) throw;
               left.resize(before);
-              rest = value;
+              rest = variable.second;
             }
             if (!rest) continue;
             if (skip && !Mat::writable(in, *rest)) {
