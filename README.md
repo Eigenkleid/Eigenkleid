@@ -54,7 +54,7 @@ GCC), CMake 3.18 or later, and the internet for its first step, which downloads 
 and of a few small libraries. macOS and Linux are tested; Windows is not.
 
 ```bash
-git clone --branch v0.2.0 https://github.com/Eigenkleid/Eigenkleid.git
+git clone --branch v0.2.1 https://github.com/Eigenkleid/Eigenkleid.git
 cmake -S Eigenkleid -B Eigenkleid/build -DCMAKE_BUILD_TYPE=Release -DEIGENKLEID_BUILD_TESTS=OFF -DEIGENKLEID_BUILD_BENCH=OFF
 cmake --build Eigenkleid/build -j 4
 cmake --install Eigenkleid/build --prefix ~/.local
@@ -804,7 +804,7 @@ The folder [packaging](packaging/README.md) has recipes for Conan, vcpkg and Hun
 command-line program. No registry has Eigenkleid yet, so use the recipes from a checkout of this repository:
 
 ```bash
-conan create packaging/conan-center-index/recipes/eigenkleid/all --version=0.2.0 --build=missing
+conan create packaging/conan-center-index/recipes/eigenkleid/all --version=0.2.1 --build=missing
 vcpkg install eigenkleid --overlay-ports=packaging/vcpkg/ports
 ```
 

@@ -26,7 +26,7 @@ Nobody has tried the recipes on Linux yet. Eigenkleid was never built on Windows
 After the push of a new tag, write it into the recipes, look at the changes, try the recipes and commit them:
 
 ```bash
-packaging/hashes.sh v0.2.0
+packaging/hashes.sh v0.2.1
 ```
 
 No registry follows the tags of this repository: each release needs a pull request in each of them.
@@ -58,7 +58,7 @@ in a Debug build.
 **Conan** 2.0.9 or later:
 
 ```bash
-conan create packaging/conan-center-index/recipes/eigenkleid/all --version=0.2.0 --build=missing
+conan create packaging/conan-center-index/recipes/eigenkleid/all --version=0.2.1 --build=missing
 ```
 
 `-o "&:shared=True"` makes a shared library. The recipe then takes a shared PCRE2 too, because the library and the program
