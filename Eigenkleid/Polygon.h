@@ -510,10 +510,11 @@ inline std::vector<std::array<int, 3>> triangulated(const Polygons& p) {
     const auto joinTouching = [&] {
       for (bool again = true; again;) {
         again = false;
-        for (size_t h = 0; h < holes.size() && !again; ++h) {
+        // After a join, l is gone: again comes first in the conditions.
+        for (size_t h = 0; !again && h < holes.size(); ++h) {
           std::vector<int>& l = holes[h];
-          for (size_t j = 0; j < l.size() && !again; ++j)
-            for (size_t k = 0; k < ring.size() && !again; ++k) {
+          for (size_t j = 0; !again && j < l.size(); ++j)
+            for (size_t k = 0; !again && k < ring.size(); ++k) {
               if (at[size_t(l[j])] != at[size_t(ring[k])] || !enters(k, l[(j + 1) % l.size()])) continue;
               std::rotate(l.begin(), l.begin() + long(j), l.end());
               l.push_back(l[0]);
