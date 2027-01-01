@@ -1,6 +1,8 @@
 # A project that has Eigenkleid as a part. SOURCE_DIR takes the place of a download by GIT_TAG.
 cmake_minimum_required(VERSION 3.18)
 project(HasEigenkleid LANGUAGES CXX)
+# The installed program finds libraries outside of the folders of the system, such as CUDA.
+set(CMAKE_INSTALL_RPATH_USE_LINK_PATH ON)
 if(USE_FETCHCONTENT)
   include(FetchContent)
   FetchContent_Declare(Eigenkleid SOURCE_DIR "${EIGENKLEID_FOLDER}")

@@ -545,6 +545,10 @@ std::string stbJpeg(size_t width, size_t height, int channels, const std::string
   return out;
 }
 
+// The type of the bit buffer of stb_image_write: int in version 1.16, and unsigned int in 1.19.
+template <typename Buffer>
+Buffer bufferOf(void (*)(stbi__write_context*, Buffer*, int*, const unsigned short*));
+
 // stb_image_write always writes three components, so the header of a gray picture is made here from the tables of a
 // small one. Ref: ITU-T Recommendation T.81 (1992), Annexes B and C.
 std::string encodeGrayJpeg(const Picture& p, const std::string& bytes, int quality) {
@@ -577,7 +581,7 @@ std::string encodeGrayJpeg(const Picture& p, const std::string& bytes, int quali
   }
   stbi__write_context s = {};
   stbi__start_write_callbacks(&s, append, &out);
-  unsigned buffer = 0;
+  decltype(bufferOf(stbiw__jpg_writeBits)) buffer = 0;
   int count = 0, dc = 0;
   for (size_t y = 0; y < p.height; y += 8)
     for (size_t x = 0; x < p.width; x += 8) {
