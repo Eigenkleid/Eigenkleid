@@ -2,11 +2,10 @@
 
 Eigenkleid is an interpreter for a math language, written in C++17 on top of
 [Eigen](https://eigen.tuxfamily.org). It is a header-only library that a C++ program can embed, and
-a command-line program, `eigenkleid`.
+a command-line program, `eigenkleid` / `ek`.
 
 It has a lexer, a recursive descent parser that makes a syntax tree, and an evaluator over
-dynamically typed arrays. Results are checked against GNU Octave. Eigenkleid is in development: not
-every function of the language exists yet.
+dynamically typed arrays. Eigenkleid is in development, so ymmv.
 
 ```cpp
 #include "Eigenkleid.h"
@@ -28,47 +27,77 @@ eigenkleid -P dir script.m    add a directory to the function search path, after
 eigenkleid --error-prefix Name script.m    give errors and warnings names such as Name:UndefinedFunction
 ```
 
-On a terminal, `eigenkleid` has line editing, Tab completion, and a history of 1000 commands in `~/.eigenkleid/history` (or
-the file in `EIGENKLEID_HISTORY`), which several programs can use at the same time. The arrow keys reach the last 200 of
-them. Tab completes variables, functions (also those on the search path), keywords, fields, properties and methods after
-a dot, and files in quoted text and after commands such as `cd` and `load`. Input from a pipe is read line by line.
-`eigenkleid --help` lists all options.
+## Install from source
 
-`restoredefaultpath` gives the search path that the program itself has at its start: the folders of `--path`, without
-those of the settings, the startup script and `addpath`. It changes only the session. `savepath` keeps the present folders
-in the settings file, if the file exists, and `savepath(file)` writes them as commands. `pathdef` returns the path that the
-next start gives. `matlabroot` is `lib/eigenkleid` next to the folder `bin` of an installed program, or the folder of the program itself
-when there is no such folder, as in a build tree or for a program that was copied.
+There are no finished programs to download. A build needs a C++17 compiler (Apple Clang, Clang or
+GCC), CMake 3.18 or later, and the internet for its first step, which downloads the sources of Eigen
+and of a few small libraries. macOS and Linux are tested; Windows is not.
 
-Programs ask for the release and for products. `--release R2025b` sets the release that they get, `R2026b` without it.
-`ver` and `license` know the products of the table in [Release.h](Eigenkleid/Release.h): the subjects of which Eigenkleid
-has the functions that its test packages call.
+```bash
+git clone --branch v0.2.0 https://github.com/Eigenkleid/Eigenkleid.git
+cmake -S Eigenkleid -B Eigenkleid/build -DCMAKE_BUILD_TYPE=Release -DEIGENKLEID_BUILD_TESTS=OFF -DEIGENKLEID_BUILD_BENCH=OFF
+cmake --build Eigenkleid/build -j 4
+cmake --install Eigenkleid/build --prefix ~/.local
+```
 
-`matlabroot` has a virtual folder `toolbox`, because packages look for the functions of the language there. It exists only
-in the interpreter, not on the disk. Each function of the library has a file in it, in the folder of its product, such as
-`toolbox/stats`, or in a group of the language, such as `toolbox/matlab/linalg`; `toolbox/rl` is empty, because Spinach
-checks it.
+The program is then `~/.local/bin/eigenkleid`, so `~/.local/bin` must be in your `PATH`. The build
+takes a few minutes on a fast computer. The files are large for a compiler, so use a smaller number
+after `-j` when the computer has little memory. The installation also has the library and its
+headers for programs in C++; see [Use from CMake](#use-from-cmake).
 
-* `exist`, `isfile`, `isfolder`, `dir`, `what`, `genpath`, `fileattrib` and `which` know the folder. `which` gives the path of
-  a function in the math language, and `built-in (<path>)` for a function in C++. `which name -all` also gives what a file
-  on the search path hides. The stack of an error and `functions` have the same paths.
-* The files have no text: `fopen` gives -1, and `fileread`, `type`, `copyfile` and other functions that read raise
-  `Eigenkleid:toolbox:builtIn`. Nothing in the folder can be written, made or deleted (`Eigenkleid:toolbox:readOnly`), and `cd`
-  cannot go there. `addpath` and `rmpath` accept the folders and change nothing.
-* Programs outside of the interpreter, for example those that `system` and `mex` start, see only the disk, and so no such
-  folder. A real folder `toolbox` in `matlabroot` stays hidden from the functions of the language.
+* **MAT-files of version 7.3** need the HDF5 library at the build: `brew install hdf5`,
+  `dnf install hdf5-devel` or `apt install libhdf5-dev`. Without it, the build gives a note, and
+  `load` of such a file gives an error.
+* **The short name `ek`**, and the program with windows, `ekg`, come with
+  [Eigenkreide](https://github.com/Eigenkleid/Eigenkreide), which builds this program too. With
+  Homebrew, on macOS and Linux:
+
+  ```bash
+  brew tap eigenkleid/eigenkreide https://github.com/Eigenkleid/Eigenkreide.git
+  brew install eigenkleid/eigenkreide/eigenkreide
+  ```
+
+* **Other ways to build**, with the tests, a GPU, or no internet: see [Build](#build).
+
+## Environment notes
+
+On a terminal, `eigenkleid` has line editing, Tab completion, and a history of 1000 commands in
+`~/.eigenkleid/history` (or the file in `EIGENKLEID_HISTORY`), which several programs can use at the
+same time. The arrow keys reach the last 200 of them. Tab completes variables, functions (also those
+on the search path), keywords, fields, properties and methods after a dot, and files in quoted text
+and after commands such as `cd` and `load`. Input from a pipe is read line by line.  `eigenkleid
+--help` lists all options.
+
+`restoredefaultpath` gives the search path that the program itself has at its start: the folders of
+`--path`, without those of the settings, the startup script and `addpath`. It changes only the
+session. `savepath` keeps the present folders in the settings file, if the file exists, and
+`savepath(file)` writes them as commands. `pathdef` returns the path that the next start
+gives. `matlabroot` is `lib/eigenkleid` next to the folder `bin` of an installed program, or the
+folder of the program itself when there is no such folder, as in a build tree or for a program that
+was copied. It has a folder `toolbox` with a file for each function of the library. This folder
+exists only in the interpreter, not on the disk:
+
+* `exist`, `isfile`, `isfolder`, `dir`, `what`, `genpath`, `fileattrib` and `which` know the
+  folder. `which` gives the path of a function in the math language, and `built-in (<path>)` for a
+  function in C++. `which name -all` also gives what a file on the search path hides. The stack of
+  an error and `functions` have the same paths.
+* The files have no text: `fopen` gives -1, and `fileread`, `type`, `copyfile` and other functions
+  that read raise `Eigenkleid:toolbox:builtIn`. Nothing in the folder can be written, made or
+  deleted (`Eigenkleid:toolbox:readOnly`), and `cd` cannot go there. `addpath` and `rmpath` accept
+  the folders and change nothing.
+* Programs outside of the interpreter, for example those that `system` and `mex` start, see only the
+  disk, and so no such folder. A real folder `toolbox` in `matlabroot` stays hidden from the
+  functions of the language.
 
 ### First start
 
-Without a settings file or a default workbench, a start on a terminal asks before it creates them. "No, quit" ends the
-program, and nothing in the home folder changes. The answer can also give a different folder for the default workbench.
-`eigenkleid` creates this folder for programs with a window; it does not save variables there. Scripts, `-e`, pipes and
-`--no-config` ask nothing and create nothing. With an empty `EIGENKLEID_CONFIG` there is no settings file to create, but a start on a
-terminal still asks for the default workbench if it does not exist.
+Without a settings file or a default workbench, a start on a terminal asks before it creates
+them. `eigenkleid` creates this folder for programs with a window; it does not save variables
+there.
 
-If files of GNU Octave exist, the question offers to copy its history, to use the folders that its `savepath` kept, and
-to run `~/.octaverc` at each start. The last one needs a file without syntax that only Octave knows, such as comments
-with `#`. The files of Octave do not change.
+If files of GNU Octave exist, the question offers to copy its history, to use the folders that its
+`savepath` kept, and to run `~/.octaverc` at each start. The last one needs a file without syntax
+that only Octave knows, such as comments with `#`.
 
 ### Settings
 
@@ -144,14 +173,14 @@ command:
 
 ```cpp
 Eigenkleid::setRelease("R2026b");             // for all interpreters; this one is the usual release
-in.setInstallFolder("/opt/my/share");       // matlabroot; see below
+in.setInstallFolder("/opt/my/share");       // install root; see below
 in.addStartPath("/opt/my/functions");       // a folder of the program: restoredefaultpath keeps it
 Eigenkleid::Settings::read().apply(in);       // the settings of the user (Eigenkleid/Settings.h), if the program uses them
 ```
 
-* The folder for `setInstallFolder` belongs to the program. Its folder `toolbox` is virtual, so the program and its installer
-  need not make one, and `matlabroot` itself need not exist. Without `setInstallFolder`, `matlabroot` follows from the place
-  of the program.
+* The folder for `setInstallFolder` belongs to the program. Its folder `toolbox` is virtual, so the
+  program and its installer need not make one, and it need not exist. Without `setInstallFolder`,
+  it follows from the place of the binary.
 * No folder of the user may be below it, because packages take the files there for a part of the language.
 * **Memory:** the interpreter makes many small blocks, mostly for small arrays and lists of arguments. A program that links
   the CMake target `Eigenkleid::small_blocks` keeps free ones for each thread, as the `eigenkleid` program does; two cases of
@@ -177,8 +206,8 @@ in.addFunction("twice", [](Eigenkleid::Interpreter<>& in, std::vector<Array>& ar
 });
 in.addPath("my/functions");           // directory with .m files
 in.addStartPath("my/library");        // the same, and restoredefaultpath keeps it
-in.setInstallFolder("/opt/my");       // for matlabroot, instead of the folder of the program; see below
-Eigenkleid::setRelease("R2025b");       // for version() and similar functions, in all interpreters
+in.setInstallFolder("/opt/my");       // for install root, instead of the folder of the program; see below
+Eigenkleid::setRelease("R2025b");     // for version() and similar functions, in all interpreters
 in.setOutput([](const std::string& text, bool isError) { std::cout << text; });
 in.setMaxLoopIterations(1000000);     // 0 means no limit
 in.requestInterrupt();                // from any thread: ends the program with the error Eigenkleid:interrupted
@@ -246,17 +275,13 @@ A build with `indexBase = 0` has only the builtins, which are about 700 function
   property defaults, validation, access rules, `get.x`/`set.x`, constant, dependent and abstract
   members, inheritance with `obj@Super(...)`, static methods, operator methods, own `subsref`,
   `subsasgn`, `size` and `end`, object arrays, enumerations (also of numeric classes), `delete`
-  methods, events with `notify` and `addlistener`. Classes made with
-  `class(struct, name, parents...)` in a constructor `@name/name.m` work too, also with `superiorto`
-  and `inferiorto`. A class can derive from a numeric class, `logical` or `char`: its object holds an
-  array of that class, operators and functions work on it, and indexing and concatenation keep the
-  class. Objects of different classes can be in one array when they share a superclass that derives
-  from `matlab.mixin.Heterogeneous`; the class of the array is the nearest such superclass. `metaclass(x)`, `?Class` and `meta.class.fromName` describe classes with `meta.class`,
-  `meta.property`, `meta.method`, `meta.event` and `meta.package` objects. `save` and `load` keep
-  objects, also handle objects that refer to each other, with `saveobj`, `loadobj`, `Transient` and
-  `ConstructOnLoad`.
-  A changed `classdef` file, or a constructor `@name/name.m` that now makes other fields, applies after
-  `clear classes`; objects that still exist then, for example in global variables, keep their old class.
+  methods, events with `notify` and `addlistener`. Classes made with `class(struct, name,
+  parents...)` in a constructor `@name/name.m` work too, also with `superiorto` and `inferiorto`. A
+  class can derive from a numeric class, `logical` or `char`: its object holds an array of that
+  class, operators and functions work on it, and indexing and concatenation keep the class.  A
+  changed `classdef` file, or a constructor `@name/name.m` that now makes other fields, applies
+  after `clear classes`; objects that still exist then, for example in global variables, keep their
+  old class.
 * **Order of functions:** local and nested functions, private functions, methods, then files in the current folder and
   on the search path, and last the functions of the library. A file with the name of a library function takes its
   place in programs, with one warning (`Eigenkleid:hiddenFunction`) at `addpath`; `builtin(name, ...)` still calls the
@@ -917,17 +942,18 @@ The driver is loaded when the program first asks for a GPU. Without a driver or 
   recording passed it.
 
 **2. Scaling benchmarks** (Release build), with Google Benchmark: `cmake --build build --target
-bench`. Each case runs over a range of N. The time is divided by the expected work, for example
-N log N, and the run fails when this cost per unit grows too much from the cheapest size to the
+bench`. Each case runs over a range of N. The time is divided by the expected work, for example N
+log N, and the run fails when this cost per unit grows too much from the cheapest size to the
 largest one. A limited rise is accepted, because data that is larger than the processor cache costs
-more per access. `eigenkleid-bench --list` prints the cases and their expected big-O classes. [bench/NOTES.md](bench/NOTES.md)
-has measurements that need not be repeated, and what was decided from them.
+more per access. `eigenkleid-bench --list` prints the cases and their expected big-O
+classes. [bench/NOTES.md](bench/NOTES.md) has measurements that need not be repeated, and what was
+decided from them.
 
 **3. External regression tests** (local only; they download several GB into `.external/`):
 
 ```bash
-tests/external/run_external.py                  # parse large open-source packages
-tests/external/run_suites.py                    # the test suites of GNU Octave and RunMat
+tests/external/run_external.py                    # parse large open-source packages
+tests/external/run_suites.py                      # the test suites of GNU Octave and RunMat
 tests/external/run_spinach.py build/eigenkleid    # Spinach's own tests; one of them needs HDF5
 tests/external/run_chebfun.py build/eigenkleid    # Chebfun's own tests
 tests/external/run_matpower.py build/eigenkleid   # MATPOWER's own tests
@@ -954,22 +980,26 @@ folder and the most frequent missing functions. A case that must raise an error 
 the error only says that a function of Octave or RunMat is missing in Eigenkleid. Cases that use a
 name of `tests/external/octave_only.txt` do not run.
 
-The tests of Octave are inside its source files, so `run_suites.py` fetches the complete repositories of Octave and RunMat.
-They are in a folder of their own beside the package folder, `.external-suites/` or `$EIGENKLEID_SUITES_DIR`, where no search
-of the packages finds them. Only `run_suites.py` reads this folder. Nobody else opens or searches it, neither a person nor a
-program, because the source code of Octave and RunMat is not a source for Eigenkleid. To read the tests, use the files
-`octave-cases.txt` and `runmat-cases.txt` in the package folder, which each run writes: they hold the cases that run, without
-any other code. Clones that an older version left in the package folder move at the next run.
+The tests of Octave are inside its source files, so `run_suites.py` fetches the complete
+repositories of Octave and RunMat.  They are in a folder of their own beside the package folder,
+`.external-suites/` or `$EIGENKLEID_SUITES_DIR`, where no search of the packages finds them. Only
+`run_suites.py` reads this folder. Nobody else opens or searches it, neither a person nor a program,
+because the source code of Octave and RunMat is not a source for Eigenkleid. To read the tests, use
+the files `octave-cases.txt` and `runmat-cases.txt` in the package folder, which each run writes:
+they hold the cases that run, without any other code. Clones that an older version left in the
+package folder move at the next run.
 
-`run_jsonlab.py` also compiles the MEX function of ZMat (GPL-3.0) in the copy, because JSONLab has no base64 encoder of its
-own. It is only a test package: nothing of it becomes a part of Eigenkleid.
+`run_jsonlab.py` also compiles the MEX function of ZMat (GPL-3.0) in the copy, because JSONLab has
+no base64 encoder of its own. It is only a test package: nothing of it becomes a part of Eigenkleid.
 
-When Ipopt is installed (`pkg-config` finds it), `run_matpower.py` also compiles the MEX function of mexIPOPT in the
-temporary copy and runs MATPOWER's tests for it; `--no-ipopt` leaves them out. Eigenkleid itself does not use Ipopt.
+When Ipopt is installed (`pkg-config` finds it), `run_matpower.py` also compiles the MEX function of
+mexIPOPT in the temporary copy and runs MATPOWER's tests for it; `--no-ipopt` leaves them
+out. Eigenkleid itself does not use Ipopt.
 
-The Marine Systems Simulator has no tests with a verdict. `run_mss.py` counts for each of its scripts whether it runs to
-its end, which is a weak test, and for the scripts that Octave runs too, whether the numeric variables at the end agree
-with those of Octave to 6 digits. `run_mss.py --record` writes these values to `tests/external/reference/mss.json`.
+The Marine Systems Simulator has no tests with a verdict. `run_mss.py` counts for each of its
+scripts whether it runs to its end, which is a weak test, and for the scripts that Octave runs too,
+whether the numeric variables at the end agree with those of Octave to 6 digits. `run_mss.py
+--record` writes these values to `tests/external/reference/mss.json`.
 
 `--pattern <regex>` runs only the tests whose name matches, and compares only those with the
 baseline. `--accept` needs a run without it. For one subject of the Octave suite:
@@ -992,29 +1022,6 @@ do this; `clean.py` then ends the programs that still work in its folder. It doe
 tests/external/clean.py --dry-run
 tests/external/clean.py
 ```
-
-## Upgrade from EigenLab2
-
-The project was called EigenLab2 before. What a user must change:
-
-For a few days in December 2026 the name was spelled EigenKleid, in the error identifiers and in the C++ names too.
-Code from those days needs the present spelling, Eigenkleid. Figure files from then still load.
-
-| before | now |
-|---|---|
-| the command `eigenlab` | `eigenkleid` |
-| the settings folder `~/.eigenlab` | `~/.eigenkleid`; the first start asks and moves it |
-| variables of the environment such as `EIGENLAB_WORKERS` | `EIGENKLEID_WORKERS`; the command warns at each start about an old one that is set, also with `--no-config`, and the runners in `tests/external` stop |
-| error and warning identifiers such as `EigenLab:nomem` | `Eigenkleid:nomem` |
-| classes such as `eigenlab.unittest.TestCase` | `eigenkleid.unittest.TestCase`; `matlab.unittest.TestCase` works as before |
-| in C++: `#include "EigenLab2.h"`, the namespace `EigenLab`, the macros `EIGENLAB_...`, the CMake target `EigenLab2::eigenlab` | `Eigenkleid.h`, `Eigenkleid`, `EIGENKLEID_...`, `Eigenkleid::eigenkleid` |
-
-* **Identifiers in programs:** change them where a program compares `err.identifier` or calls `warning('off', ...)`, `error` or
-  `MException` with one. Nothing is translated: an identifier that a file holds as text, such as that of a saved error, keeps
-  its old first part. `--error-prefix EigenLab` gives the old first part for a time.
-* **Files:** MAT-files and figure files of the old version can be read. The own folder `~/eigenlab` with `startup.m` and
-  `tools` is still used, beside `~/eigenkleid`.
-* **MEX files** need no change: `mex.h` and the extension stay.
 
 ## License and credits
 
