@@ -1,5 +1,9 @@
 cmake_minimum_required(VERSION 3.18)
 project(Eigenkleid VERSION 0.2.1 LANGUAGES CXX)
+file(STRINGS Eigenkleid/Version.h EIGENKLEID_VERSION_LINE REGEX "#define EIGENKLEID_VERSION ")
+if(NOT EIGENKLEID_VERSION_LINE MATCHES "\"${PROJECT_VERSION}\"")
+  message(FATAL_ERROR "Eigenkleid/Version.h must have the version ${PROJECT_VERSION}")
+endif()
 
 if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
   set(EIGENKLEID_TOP_LEVEL ON)

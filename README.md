@@ -25,6 +25,7 @@ eigenkleid -e "x = 1:3"       evaluate code
 eigenkleid -p file.m          check the syntax only
 eigenkleid -P dir script.m    add a directory to the function search path, after the current folder
 eigenkleid --error-prefix Name script.m    give errors and warnings names such as Name:UndefinedFunction
+eigenkleid --version          show the version
 ```
 
 ## Test status

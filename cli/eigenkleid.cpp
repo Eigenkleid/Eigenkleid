@@ -30,6 +30,7 @@
 #endif
 
 #include "Eigenkleid.h"
+#include "Eigenkleid/Version.h"
 #include "Eigenkleid/FirstStart.h"
 #include "Eigenkleid/LineEdit.h"
 #include "Eigenkleid/Settings.h"
@@ -48,6 +49,7 @@ static void usage(const char* argv0) {
                "  --release <name>      release that version() and similar functions report (default R2026b)\n"
                "  --set <key=value>     change the settings file, and end; no value gives the usual one back\n"
                "  --no-config           do not use the settings file\n"
+               "  --version             show the version of the program, and end\n"
                "  -h, --help            show this help\n"
                "With no code or scripts, start an interactive session.\n";
 }
@@ -300,6 +302,9 @@ static int runProgram(int argc, char** argv) {
     };
     if (a == "-h" || a == "--help") {
       usage(argv[0]);
+      return 0;
+    } else if (a == "--version") {
+      std::cout << "eigenkleid " EIGENKLEID_VERSION "\n";
       return 0;
     } else if (a == "--set") {
       return change(value());

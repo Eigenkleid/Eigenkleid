@@ -165,3 +165,9 @@ if(EIGENKLEID_TEST_PACKAGE AND NOT EIGENKLEID_SANITIZE)
     endif()
   endif()
 endif()
+
+# The command-line program names the version of the project.
+if(TARGET eigenkleid-cli)
+  add_test(NAME Program.Version COMMAND eigenkleid-cli --version)
+  set_tests_properties(Program.Version PROPERTIES PASS_REGULAR_EXPRESSION "^eigenkleid ${PROJECT_VERSION}\n$")
+endif()
