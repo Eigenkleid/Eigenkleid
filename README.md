@@ -27,6 +27,26 @@ eigenkleid -P dir script.m    add a directory to the function search path, after
 eigenkleid --error-prefix Name script.m    give errors and warnings names such as Name:UndefinedFunction
 ```
 
+## Test status
+
+Eigenkleid development is heavily driven by tests. Here is the current status of tested packages:
+
+| Suite | Pass | Total | |
+|---|---:|---:|---:|
+| GNU Octave tests | 16,057 | 16,132 | 99.5% |
+| RunMat tests | 880 | 906 | 97.1% |
+| Spinach | 288 | 288 | 100% |
+| Pulseq | 435 | 435 | 100% |
+| MATPOWER | 98 | 98 | 100% |
+| CoSMoMVPA | 138 | 138 | 100% |
+| EasySpin | 1,269 | 1,280 | 99.1% |
+| JSONLab | 4,260 | 4,302 | 99.0% |
+| Chebfun | 1,082 | 1,102 | 98.2% |
+| LTFAT | 263 | 272 | 96.7% |
+| YALMIP | 524 | 561 | 93.4% |
+| CORA | 1,095 | 1,202 | 91.1% |
+| Robotics Toolbox | 379 | 417 | 90.9% |
+
 ## Install from source
 
 There are no finished programs to download. A build needs a C++17 compiler (Apple Clang, Clang or
