@@ -1024,6 +1024,9 @@ inline Expr substitute(const Expr& e, const List& from, const List& to) {
   return mapped(e, [&](const Expr& x) { return substitute(x, from, to); });
 }
 
+// Whether substitute finds x in e.
+inline bool hasPart(const Expr& e, const Expr& x) { return !equal(substitute(e, {x}, {symbol("el_other")}), e); }
+
 inline Expr derivative(const Expr& e, const Expr& x) {
   if (equal(e, x)) return number(1);
   const auto d = [&](size_t k) { return derivative(e->args[k], x); };

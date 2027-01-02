@@ -717,6 +717,14 @@ struct SymObject : ArrayObject<Config> {
       const Expr a = from(given[given.size() - 2])->at(0), b = from(given.back())->at(0);
       return out = {each([&](const Expr& e) { return sym::Integral::between(e, x, a, b); })}, true;
     }
+    if (name == "has" && args.size() == 2) {
+      // Whether each element contains one of the given expressions, in the sense of subs.
+      const List parts = from(args[1])->list();
+      std::vector<uint8_t> v;
+      for (const Expr& e : list())
+        v.push_back(std::any_of(parts.begin(), parts.end(), [&](const Expr& x) { return sym::hasPart(e, x); }));
+      return out = {Array::make(ClassId::Logical, dims, std::move(v))}, true;
+    }
     if (name == "symvar" && args.size() == 2) {
       // The n symbols that are nearest to x.
       const double n = L::num(args[1]);
@@ -1394,7 +1402,7 @@ void Lib<Config>::defineSymbolic(In& in) {
   // For values that are not symbolic yet; the class has the functions themselves. The language has
   // symvar and formula for other values.
   for (const char* name : {"simplify", "expand", "subs", "collect", "children", "int", "solve", "jacobian", "hessian",
-                           "coeffs", "sym2poly", "numden", "charpoly", "adjoint", "taylor"})
+                           "coeffs", "sym2poly", "numden", "charpoly", "adjoint", "taylor", "has"})
     def(name, [name = std::string(name)](In& in, Values& a, int nargout) {
       nargs(a, 1, size_t(-1));
       if (S::of(a[0])) raise(name + ": the inputs are not supported", "Eigenkleid:" + name + ":badInput");
