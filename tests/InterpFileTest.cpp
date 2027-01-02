@@ -835,7 +835,12 @@ TEST(Interp, MinimizersCallDeal) {
       {"o = optimoptions('fmincon', 'Display', 'off', 'SpecifyObjectiveGradient', true, "
        "'SpecifyConstraintGradient', true); x = fmincon(@(x) deal(sum((x - 2).^2), 2 * (x - 2)), [0; 0], [], [], [], "
        "[], [], [], @(x) deal(sum(x.^2) - 1, [], 2 * x, []), o); norm(x - sqrt(0.5)) < 1e-4",
-       "o = optimoptions('linprog', 'Display', 'off'); strcmp(o.Algorithm, 'dual-simplex')"});
+       "o = optimoptions('linprog', 'Display', 'off'); strcmp(o.Algorithm, 'dual-simplex')",
+       // The gradient falls from 1e6 to 0.1 long before the minimum 0 of the objective, as in the fits of CORA.
+       "w = 94 - 1e-4 * (0:40); d = 8e-8 * (-0.7 - 7 * w); r = @(p) p(1) * (-0.7 - p(2) * w) - d; g = @(p) 2 * [r(p) * "
+       "(-0.7 - p(2) * w)'; -p(1) * (r(p) * w')]; x = fmincon(@(p) deal(sum(r(p).^2), g(p)), [1; 1], [], [], [], [], "
+       "[], "
+       "[], [], optimoptions('fmincon', 'Display', 'off', 'SpecifyObjectiveGradient', true)); norm(r(x)) < 1e-6"});
   EXPECT_EQ(c("fmincon(@(x) error('a:b', 'c'), 1, 1, 1)"), "error a:b");
 }
 

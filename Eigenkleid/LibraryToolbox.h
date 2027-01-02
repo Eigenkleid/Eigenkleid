@@ -186,9 +186,11 @@ function [x, f, flag, out, g, B] = el_minimize(fun, x0, lo, hi, s, hessian, prod
   shape = size(x0); n = numel(x0); x = min(max(double(x0(:)), lo), hi); el_check(isreal(x), 'optim', 'the start point must be real');
   s.hess = s.grad && isequal(hessian, 'output'); newton = s.hess || isa(hessian, 'function_handle');
   [f, g, H, ne] = el_objective(fun, x, shape, s, lo, hi); el_check(isfinite(f), 'optim', 'the objective function is not finite at the start point');
-  B = eye(n); flag = 0; it = 0; scaled = false; g0 = max(1, norm(g, inf));
+  B = eye(n); flag = 0; it = 0; scaled = false; g0 = max(1, norm(g, inf)); df = inf; near = false;
   while true
-    fixed = (x <= lo & g > 0) | (x >= hi & g < 0); pg = g; pg(fixed) = 0; if norm(pg, inf) <= s.tg * g0, flag = 1; break; end
+    fixed = (x <= lo & g > 0) | (x >= hi & g < 0); pg = g; pg(fixed) = 0; near = norm(pg, inf) <= s.tg * g0;
+    % A gradient that is small only beside that of the start can be far from a minimum: go on while the objective falls.
+    if near && (norm(pg, inf) <= s.tg || df <= 1e-6 * abs(f) || it >= s.maxit || ne >= s.maxf), flag = 1; break; end
     if it >= s.maxit || ne >= s.maxf, break; end, it = it + 1; free = ~fixed; d = zeros(n, 1);
     if newton
       if ~s.hess, H = hessian(reshape(x, shape), struct('ineqnonlin', [], 'eqnonlin', [])); end
@@ -211,7 +213,7 @@ function [x, f, flag, out, g, B] = el_minimize(fun, x0, lo, hi, s, hessian, prod
     end
     if norm(p ./ max(abs(x), 1), inf) <= s.tx && s.tx > 0, flag = 2; break; end, if df <= s.tf * max(1, abs(f)) * eps^0.25, flag = 3; break; end
   end
-  if newton && ~isempty(H) && isnumeric(H), B = H; end
+  if near, flag = 1; end, if newton && ~isempty(H) && isnumeric(H), B = H; end
   t = {'The number of iterations reached the limit.', 'Local minimum found.', 'The last step was smaller than the tolerance.', 'The objective changed less than the tolerance.', '', 'No step along the search direction made the objective smaller.', 'The number of function evaluations reached the limit.'};
   if flag == 0 && it < s.maxit, k = 7; else, k = flag + 1; end
   x = reshape(x, shape); g = reshape(g, n, 1); out = struct('iterations', it, 'funcCount', ne, 'firstorderopt', norm(pg, inf), 'algorithm', 'quasi-newton', 'message', t{k});
