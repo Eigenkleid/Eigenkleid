@@ -3,6 +3,9 @@
 #include "InterpTest.h"
 
 #include <cstring>
+#ifdef __linux__
+#include <sched.h>
+#endif
 
 namespace {
 
@@ -328,6 +331,34 @@ TEST(Interp, PoolIsNotDeletedInUse) {
                            "function el_later(q), pause(0.3); send(q, 1); end"),
             "error Eigenkleid:parpool:inUse");
   EXPECT_EQ(output(start + "send(q, 1); disp(isempty(gcp('nocreate')));"), "   1\n");
+}
+
+// The error that ended an spmd block is the one that the client gets, not one that followed from it. On one processor a
+// worker often begins only after the block ended, which lost the error in 2 of 100 runs.
+TEST(Interp, SpmdFirstError) {
+#ifdef __linux__
+  struct OneProcessor {
+    cpu_set_t all;
+    OneProcessor() {
+      CPU_ZERO(&all);
+      sched_getaffinity(0, sizeof(all), &all);
+      cpu_set_t one;
+      CPU_ZERO(&one);
+      for (int k = 0; k < CPU_SETSIZE && !CPU_COUNT(&one); ++k)
+        if (CPU_ISSET(k, &all)) CPU_SET(k, &one);
+      sched_setaffinity(0, sizeof(one), &one);
+    }
+    ~OneProcessor() { sched_setaffinity(0, sizeof(all), &all); }
+  } processor;
+#endif
+  EXPECT_EQ(
+      output("parpool(4); n = 0;\n"
+             "for k = 1:1000\n"
+             "  try, spmd, if spmdIndex == 2, error('c:d', 'x'); end, spmdBarrier; end\n"
+             "  catch e, n = n + (strcmp(e.identifier, 'c:d') && strcmp(e.message, 'Error on worker 2: x')); end\n"
+             "end\n"
+             "fprintf('%d', n);"),
+      "1000");
 }
 
 // A worker that waits for others which do not come gets an error, and an interrupt ends the wait.
