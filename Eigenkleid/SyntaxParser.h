@@ -33,8 +33,7 @@ class Parser {
         continue;
       }
       if (at(Tok::KwFunction)) {
-        FunctionPtr f = parseFunction();
-        flattenInto(prog.functions, std::move(f));
+        parseFunctions(prog.functions);
         continue;
       }
       prog.body.push_back(parseStatement());
@@ -147,17 +146,6 @@ class Parser {
   }
   void skipNewlines() {
     while (at(Tok::Newline)) next();
-  }
-
-  static void flattenInto(std::vector<FunctionPtr>& list, FunctionPtr f) {
-    if (!f->endTerminated) {
-      std::vector<FunctionPtr> nested = std::move(f->nested);
-      f->nested.clear();
-      list.push_back(std::move(f));
-      for (auto& n : nested) flattenInto(list, std::move(n));
-    } else {
-      list.push_back(std::move(f));
-    }
   }
 
   // ---- statements ----
@@ -422,16 +410,52 @@ class Parser {
     if (!isLvalue(e)) throw SyntaxError("Invalid assignment target", e->loc);
   }
 
-  struct ScopeGuard {
-    Parser& p;
-    ScopeGuard(Parser& p) : p(p) { p.m_scopes.push_back(p.m_scopes.back()); }
-    ~ScopeGuard() { p.m_scopes.pop_back(); }
-  };
+  // Reads a function, and those that follow it up to its end, or up to the end of the file when it has none. Only an
+  // end makes a function nested in the one before it; functions without one stand side by side. So the open functions
+  // are in a list, and their number has no limit. The depth of nested functions has the limit maxDepth.
+  void parseFunctions(std::vector<FunctionPtr>& list) {
+    struct Scopes {
+      Parser& p;
+      const size_t before = p.m_scopes.size();
+      ~Scopes() { p.m_scopes.resize(before); }
+    } scopes{*this};
+    struct Open {
+      FunctionPtr f;
+      int height = 1;  // levels of functions, with the nested ones
+    };
+    std::vector<Open> open;
+    while (true) {
+      if (at(Tok::KwFunction)) {
+        m_scopes.emplace_back();
+        open.push_back({parseFunctionStart()});
+      }
+      Block part = parseBlock({Tok::KwEnd, Tok::KwFunction});
+      for (auto& st : part) open.back().f->body.push_back(std::move(st));
+      if (at(Tok::KwFunction)) continue;
+      const SourceLoc loc = cur().loc;
+      if (!accept(Tok::KwEnd)) break;
+      Open done = std::move(open.back());
+      open.pop_back();
+      m_scopes.pop_back();
+      done.f->endTerminated = true;
+      if (open.empty()) {
+        list.push_back(std::move(done.f));
+        return;
+      }
+      open.back().height = std::max(open.back().height, done.height + 1);
+      if (done.height >= m_opt.maxDepth) throw SyntaxError("Functions nested too deeply", loc);
+      open.back().f->nested.push_back(std::move(done.f));
+    }
+    for (Open& o : open) {
+      std::vector<FunctionPtr> nested = std::move(o.f->nested);
+      o.f->nested.clear();
+      list.push_back(std::move(o.f));
+      for (FunctionPtr& n : nested) list.push_back(std::move(n));
+    }
+  }
 
-  FunctionPtr parseFunction() {
-    DepthGuard g(*this);
-    ScopeGuard sg(*this);
-    m_scopes.back().clear();
+  // The line with the name, the inputs and the outputs, and the blocks of arguments.
+  FunctionPtr parseFunctionStart() {
     auto f = std::make_unique<FunctionDef>();
     f->loc = cur().loc;
     expect(Tok::KwFunction);
@@ -480,16 +504,6 @@ class Parser {
       skipSeparators();
     }
     m_lex->setArgumentsBlock(false);
-    while (true) {
-      Block part = parseBlock({Tok::KwEnd, Tok::KwFunction});
-      for (auto& st : part) f->body.push_back(std::move(st));
-      if (at(Tok::KwFunction)) {
-        f->nested.push_back(parseFunction());
-        continue;
-      }
-      if (accept(Tok::KwEnd)) f->endTerminated = true;
-      break;
-    }
     return f;
   }
 
@@ -632,7 +646,7 @@ class Parser {
       if (accept(Tok::KwEnd)) return;
       if (at(Tok::Eof)) throw SyntaxError("Missing 'end' for a methods block", loc);
       if (at(Tok::KwFunction)) {
-        m.functions.push_back(parseFunction());
+        parseFunctions(m.functions);
         continue;
       }
       MethodSignature sig;

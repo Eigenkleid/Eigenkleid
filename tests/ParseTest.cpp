@@ -61,4 +61,23 @@ TEST(Parser, LongChainsDoNotOverflowTheStack) {
   EXPECT_EQ(in.eval(sum).elementAs<double>(0), 1000001.0);
 }
 
+// Functions without end are not nested, so that a file can have any number of them; functions with end can be.
+TEST(Parser, DepthOfFunctions) {
+  std::string open;
+  for (int i = 0; i < 20000; ++i) open += "function f" + std::to_string(i) + "\n x = " + std::to_string(i) + ";\n";
+  const auto all = Eigenkleid::syntax::Parser().parseProgram(open);
+  ASSERT_EQ(all.functions.size(), 20000u);
+  EXPECT_EQ(all.functions[12345]->name, "f12345");
+  EXPECT_TRUE(all.functions[12345]->nested.empty());
+  const auto nested = [](int n) {
+    std::string code;
+    for (int i = 0; i < n; ++i) code += "function f\n";
+    for (int i = 0; i < n; ++i) code += "end\n";
+    return code;
+  };
+  EXPECT_EQ(Eigenkleid::syntax::Parser().parseProgram(nested(150)).functions.size(), 1u);
+  for (int n : {201, 100000})
+    EXPECT_THROW(Eigenkleid::syntax::Parser().parseProgram(nested(n)), Eigenkleid::SyntaxError);
+}
+
 }  // namespace
