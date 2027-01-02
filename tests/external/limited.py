@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Runs a program with a limit on its memory and a fixed size of its parallel pool, for the harnesses in this folder.
 Also for one command, such as a reproduction or a fuzz run:
   tests/external/limited.py --memory 2 --timeout 10 build/eigenkleid -e "x = 1"
