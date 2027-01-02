@@ -33,11 +33,22 @@ Array Interpreter<Config>::copyObject(const Array& a) {
   if (!o) internal::raise("copy: the argument must be an object", "Eigenkleid:class:invalidType");
   if (!classOf(a)->copyable)
     internal::raise("copy: class " + a.className() + " is not copyable", "Eigenkleid:class:notCopyable");
-  if (a.numel() == 1) return Array::object(cloneObject(*o));
-  std::vector<ObjectPtr> all;
   if (a.isEmpty()) return a;
-  for (const ObjectPtr& p : a.template data<ObjectPtr>())
-    all.push_back(cloneObject(static_cast<internal::ClassObject&>(*p)));
+  // The method copyElement of the class copies each element; that of matlab.mixin.Copyable copies only the values.
+  const auto one = [&](const ObjectPtr& p) -> ObjectPtr {
+    Values args{Array::object(p)};
+    const Method* m = methodOf(*classOf(args[0]), "copyElement");
+    if (!m || !m->fn || m->isStatic) return cloneObject(static_cast<internal::ClassObject&>(*p));
+    const Values r = callUser(*m->fn, args, 1);
+    if (r.empty() || !objectOf(r[0]) || r[0].numel() != 1)
+      internal::raise("copy: the method copyElement of class " + a.className() + " must return one object",
+                      "Eigenkleid:class:invalidType");
+    return r[0].template data<ObjectPtr>()[0];
+  };
+  const std::vector<ObjectPtr> from = a.template data<ObjectPtr>();
+  if (from.size() == 1) return Array::object(one(from[0]));
+  std::vector<ObjectPtr> all;
+  for (const ObjectPtr& p : from) all.push_back(one(p));
   return classArray(a.dims(), std::move(all));
 }
 
@@ -947,6 +958,10 @@ void Interpreter<Config>::superCall(const syntax::SuperRefExpr* e, Values& args,
   std::shared_ptr<ClassInfo> s;
   if (now && now->name != e->className &&
       (now->ancestors.count(e->className) || now->ancestors.count(internal::ownClassName(e->className)))) {
+    if (e->className == "matlab.mixin.Copyable" && e->name == "copyElement" && args.size() == 1 && objectOf(args[0])) {
+      out.push_back(Array::object(cloneObject(*objectOf(args[0]))));
+      return;
+    }
     if (e->className == "handle" || e->className.compare(0, 13, "matlab.mixin.") == 0) {
       if (Array* v = findVar(e->name)) out.push_back(*v);
       return;

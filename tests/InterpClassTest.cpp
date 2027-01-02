@@ -592,6 +592,16 @@ TEST(Interp, ClassPackagesAndEnumerations) {
   EXPECT_EQ(c("pk.Color.Green").substr(0, 5), "error");
 }
 
+// Each element of an array, and each object of a derived class, goes through copyElement.
+TEST(Interp, CopiesThatAClassMakes) {
+  Classes c;
+  EXPECT_EQ(c("a = CopyTree(1, [CopyTree(2), CopyTree(3)]); b = copy(a); b.Value = 7; b.Kids(1).Value = 8; "
+              "[a.Value, a.Kids.Value, b.Value, b.Kids.Value, a.Copies, b.Copies, b.Kids(2).Copies]"),
+            "double 1x9 1 2 3 7 8 3 0 1 1");
+  EXPECT_EQ(c("k = copy(a.Kids); k(2).Value = 9; [a.Kids.Value, k.Value, k.Copies]"), "double 1x6 2 3 2 9 1 1");
+  EXPECT_EQ(c("copyElement(a)").substr(0, 5), "error");
+}
+
 TEST(Interp, AbstractClass) {
   Classes c;
   EXPECT_EQ(c("Shape()"), "error Eigenkleid:class:abstract");
