@@ -3542,8 +3542,11 @@ liboctinterp/corefcn/util/cellfun.cc:1129
 liboctinterp/corefcn/util/cellfun.cc:1130
 liboctinterp/corefcn/util/cellfun.cc:1131
 liboctinterp/corefcn/util/cellfun.cc:1132
+liboctinterp/corefcn/util/cellfun.cc:1549
+liboctinterp/corefcn/util/cellfun.cc:1564
 liboctinterp/corefcn/util/cellfun.cc:1574
 liboctinterp/corefcn/util/cellfun.cc:1576
+liboctinterp/corefcn/util/cellfun.cc:1582
 liboctinterp/corefcn/util/cellfun.cc:1590
 liboctinterp/corefcn/util/cellfun.cc:1592
 liboctinterp/corefcn/util/cellfun.cc:1594
@@ -3587,6 +3590,8 @@ liboctinterp/corefcn/util/cellfun.cc:2111
 liboctinterp/corefcn/util/cellfun.cc:2112
 liboctinterp/corefcn/util/cellfun.cc:2521
 liboctinterp/corefcn/util/cellfun.cc:2533
+liboctinterp/corefcn/util/cellfun.cc:702
+liboctinterp/corefcn/util/cellfun.cc:717
 liboctinterp/corefcn/util/cellfun.cc:725
 liboctinterp/corefcn/util/cellfun.cc:726
 liboctinterp/corefcn/util/cellfun.cc:728
@@ -3995,6 +4000,8 @@ liboctinterp/dldfcn/fftw.cc:399
 liboctinterp/dldfcn/fftw.cc:400
 liboctinterp/dldfcn/fftw.cc:401
 liboctinterp/graphics/graphics.cc:12225
+liboctinterp/graphics/graphics.cc:12690
+liboctinterp/graphics/graphics.cc:12836
 liboctinterp/graphics/graphics.cc:2805
 liboctinterp/graphics/graphics.cc:2839
 liboctinterp/interp/Cell.cc:237
@@ -4211,6 +4218,7 @@ liboctinterp/octave-value/ov-struct.cc:2033
 liboctinterp/octave-value/ov-struct.cc:2034
 liboctinterp/octave-value/ov-struct.cc:2161
 liboctinterp/octave-value/ov-struct.cc:2170
+liboctinterp/octave-value/ov-struct.cc:2172
 liboctinterp/octave-value/ov-struct.cc:2174
 liboctinterp/octave-value/ov-struct.cc:2176
 liboctinterp/octave-value/ov-struct.cc:2178
@@ -4316,6 +4324,8 @@ liboctinterp/parse-tree/pt-idx.cc:862
 liboctinterp/parse-tree/pt-idx.cc:870
 liboctinterp/parse-tree/pt-idx.cc:878
 liboctinterp/parse-tree/pt-idx.cc:886
+liboctinterp/parse-tree/pt-idx.cc:894
+liboctinterp/parse-tree/pt-idx.cc:902
 liboctinterp/parse-tree/pt-tm-const.cc:739
 liboctinterp/parse-tree/pt-tm-const.cc:740
 liboctinterp/parse-tree/pt-tm-const.cc:742
@@ -6918,6 +6928,7 @@ scripts/linear-algebra/logm.m:190
 scripts/linear-algebra/logm.m:191
 scripts/linear-algebra/logm.m:192
 scripts/linear-algebra/logm.m:205
+scripts/linear-algebra/logm.m:206
 scripts/linear-algebra/logm.m:209
 scripts/linear-algebra/logm.m:210
 scripts/linear-algebra/lscov.m:174
@@ -9551,6 +9562,7 @@ scripts/sparse/svds.m:321
 scripts/sparse/tfqmr.m:351
 scripts/sparse/tfqmr.m:384
 scripts/sparse/tfqmr.m:395
+scripts/sparse/tfqmr.m:407
 scripts/sparse/tfqmr.m:422
 scripts/sparse/tfqmr.m:429
 scripts/sparse/tfqmr.m:442
@@ -11267,6 +11279,7 @@ scripts/statistics/normalize.m:550
 scripts/statistics/normalize.m:551
 scripts/statistics/normalize.m:554
 scripts/statistics/normalize.m:555
+scripts/statistics/normalize.m:558
 scripts/statistics/normalize.m:593
 scripts/statistics/normalize.m:598
 scripts/statistics/normalize.m:603
@@ -12357,6 +12370,7 @@ test/bug-58593/bug-58593.tst:38
 test/bug-58593/bug-58593.tst:42
 test/bug-58593/bug-58593.tst:47
 test/bug-58593/bug-58593.tst:52
+test/bug-59451/bug-59451.tst:28
 test/bug-59617/bug-59617.tst:1
 test/bug-59661/bug-59661.tst:1
 test/bug-59704/bug-59704.tst:1
@@ -12508,6 +12522,7 @@ test/bug-64739/bug-64739.tst:97
 test/bug-64739/bug-64739.tst:99
 test/bug-67096/bug-67096.tst:4
 test/bug-67096/bug-67096.tst:9
+test/bug-67403/bug-67403.tst:1
 test/class-concat/class-concat.tst:26
 test/class-concat/class-concat.tst:32
 test/classdef-enum/classdef-enum.tst:1003
@@ -13385,6 +13400,7 @@ test/classdef/classdef.tst:3633
 test/classdef/classdef.tst:3635
 test/classdef/classdef.tst:3636
 test/classdef/classdef.tst:3638
+test/classdef/classdef.tst:3643
 test/classdef/classdef.tst:3647
 test/classdef/classdef.tst:3650
 test/classdef/classdef.tst:367
@@ -13737,6 +13753,8 @@ test/fcn-handle/keyword.tst:26
 test/fcn-handle/keyword.tst:34
 test/fcn-handle/object-method.tst:32
 test/fcn-handle/object-method.tst:42
+test/fcn-handle/object-method.tst:51
+test/fcn-handle/object-method.tst:63
 test/fcn-handle/package-function.tst:26
 test/fcn-handle/package-function.tst:30
 test/fcn-handle/package-function.tst:35
@@ -14313,6 +14331,7 @@ test/nest/nest.tst:65
 test/nest/nest.tst:68
 test/nest/nest.tst:71
 test/nest/nest.tst:76
+test/nest/nest.tst:81
 test/nest/nest.tst:82
 test/nest/nest.tst:83
 test/nest/nest.tst:92

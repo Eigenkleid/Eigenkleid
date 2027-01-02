@@ -32,6 +32,31 @@ TEST(Interp, ObjectArraysGrow) {
   yes("h = Han(1); h(4) = Han(2); h(2).x = 5; isequal([h.x], [1 5 4 2])");
 }
 
+// A handle to a method of a variable finds the object when it is called. Only handles do that, as in GNU Octave.
+TEST(Interp, HandleOfLaterObject) {
+  Interp in;
+  in.eval(
+      "classdef Late\n  properties, v = 3; end\n  methods, function r = add(o, x), r = o.v + x; end, end\n"
+      "  methods (Static), function r = twice(x), r = 2 * x; end, end\nend\n");
+  const auto yes = [&](const std::string& code) { EXPECT_EQ(interp::repr(in.eval(code)), "logical 1x1 1") << code; };
+  yes("f = @o.add; g = @o.twice; h = str2func('o.add'); o = Late(); f(4) == 7 && g(4) == 8 && h(1) == 4");
+  yes("o.v = 10; f(4) == 14");
+  yes("try, feval('o.add', 4); r = false; catch e, r = strcmp(e.identifier, 'Eigenkleid:UndefinedFunction'); end; r");
+  yes("o = 5; try, f(4); r = false; catch e, r = strcmp(e.identifier, 'Eigenkleid:UndefinedFunction'); end; r");
+}
+
+// numArgumentsFromSubscript gives the number of values of x{...} and x.f, but not of x(...), and not of [a, b] = x.f.
+TEST(Interp, NumArgumentsFromSubscript) {
+  Interp in;
+  in.eval(
+      "classdef Two\n  methods\n    function varargout = subsref(o, s), varargout = cell(1, max(nargout, 1)); "
+      "varargout(:) = {nargout}; end\n    function n = numArgumentsFromSubscript(o, s, c), n = 2; end\n  end\nend\n");
+  const auto yes = [&](const std::string& code) { EXPECT_EQ(interp::repr(in.eval(code)), "logical 1x1 1") << code; };
+  yes("o = Two(); isequal([o{1:10}], [2 2]) && isequal([o.a], [2 2]) && isequal([o(1).a], [2 2])");
+  yes("isequal(o(1:3), 1) && isequal([o{1}.a(1:3)], 1)");
+  yes("[a, b, c] = o(1); [d, e, f] = o.a; isequal([a b c d e f], 3 * ones(1, 6))");
+}
+
 // Arrays whose elements have different classes with a common superclass that allows it.
 TEST(Interp, MixedObjectArrays) {
   Interp in;

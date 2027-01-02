@@ -40,6 +40,12 @@ void onAlarm(int) {
 // Octave's assert(observed, expected, tol): same size, values within tol (negative tol is relative). Without a
 // tolerance the classes must be the same as well.
 bool close(const Array& a, const Array& b, double tol) {
+  if (tol != 0 && a.is(ClassId::Cell) && b.is(ClassId::Cell)) {  // the tolerance holds for the elements
+    if (a.dims() != b.dims()) return false;
+    for (Eigen::Index k = 0; k < a.numel(); ++k)
+      if (!close(a.data<Array>()[size_t(k)], b.data<Array>()[size_t(k)], tol)) return false;
+    return true;
+  }
   if (!Eigenkleid::isArithmeticClass(a.classId()) || !Eigenkleid::isArithmeticClass(b.classId()) || tol == 0)
     return Lib::equalValues(a, b, true);
   if (a.dims() != b.dims()) return false;

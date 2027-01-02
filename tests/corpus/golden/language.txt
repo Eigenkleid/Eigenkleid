@@ -73,3 +73,19 @@ L73 error
 L74 cell 1x4 {double 1x2 1 2 ; double 2x1 1 2 ; double 1x2 0 3 ; double 1x3 2 0 2}
 L75 error
 L76 cell 1x5 {double 1x2 2 200 ; double 1x1 20100 ; double 2x1 77 -77 ; double 1x2 400 1 ; double 1x1 -77}
+L77 double 1x2 1 1
+L78 double 1x2 1 2
+L79 cell 1x2 {double 1x2 1 3 ; double 1x2 3 2}
+L80 double 1x2 1 2
+L81 double 1x2 2 -1
+L82 cell 1x2 {double 1x2 1 1 ; double 1x1 3}
+L83 double 2x2 2 4 3 5
+L84 double 1x2 3 4
+L85 double 1x0
+L86 cell 1x2 {double 1x2 1 1 ; double 1x3 1 1 1}
+L87 error
+L88 cell 1x2 {double 1x2 2 4 ; double 1x1 16}
+L89 cell 1x2 {double 1x2 2 3 ; double 1x1 24}
+L90 cell 1x2 {double 1x2 3 4 ; double 1x1 21}
+L91 cell 1x2 {double 1x2 0 0 ; cell 1x1 {char 1x1 102}}
+L92 error

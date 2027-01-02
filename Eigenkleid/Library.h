@@ -1080,13 +1080,20 @@ struct Lib {
     }
     if (opts.size() % 2) raise("Options must be name-value pairs");
     Dims d = inputs[0].dims();
+    // arrayfun uses a single element with each element of the others.
+    const auto single = [&](const Array& x) { return !cells && x.numel() == 1; };
     for (const Array& x : inputs)
-      if (x.dims() != d)
+      if (!single(x)) {
+        d = x.dims();
+        break;
+      }
+    for (const Array& x : inputs)
+      if (x.dims() != d && !single(x))
         raise("All of the input arguments must be of the same size and shape", "Eigenkleid:cellfun:argSizeMismatch");
     if (cells)
       for (const Array& x : inputs)
         if (!x.is(ClassId::Cell)) raise("cellfun only accepts cell arrays as inputs", "Eigenkleid:cellfun:NotACell");
-    Eigen::Index n = inputs[0].numel(), silent = 0;  // silent counts the calls without a result
+    Eigen::Index n = internal::numelOf(d), silent = 0;  // silent counts the calls without a result
     const int nout = std::max(nargout, 1);
     std::vector<std::vector<Array>> results(static_cast<size_t>(nout));
     for (Eigen::Index k = 0; k < n; ++k) {
@@ -1096,7 +1103,7 @@ struct Lib {
           args.push_back(x.data<Array>()[size_t(k)]);
         } else {
           internal::Subscript s;
-          s.idx = {k};
+          s.idx = {single(x) ? 0 : k};
           s.shape = {1, 1};
           args.push_back(X::index(x, {s}));
           args.back().narrowComplex();

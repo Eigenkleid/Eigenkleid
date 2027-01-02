@@ -1031,18 +1031,23 @@ void Lib<Config>::registerCore(In& in) {
         place.push_back(known.emplace(n, f.size()).first->second);
         if (place.back() == f.size()) f.push_back(n);
       }
-      size_t dim = a.size() > 2 ? dimArg(a[2]) : 0;
-      if (c.ndims() > 2 || dim > 1) raise("cell2struct: only 2-D cell arrays are supported");
-      Eigen::Index nf = c.dim(dim), ne = c.dim(1 - dim);
-      if (nf != Eigen::Index(given.size()))
+      const size_t dim = a.size() > 2 ? dimArg(a[2]) : 0;
+      if (c.dim(dim) != Eigen::Index(given.size()))
         raise("Number of field names must match number of fields in new structure",
               "Eigenkleid:cell2struct:ArgDimensionMismatch");
-      Array r = Array::structArray({ne, 1}, f);
+      // The struct array has the other dimensions; those of a matrix give a column.
+      Dims d = c.dims();
+      if (dim < d.size()) d.erase(d.begin() + std::ptrdiff_t(dim));
+      if (d.size() < 2) d.push_back(1);
+      Array r = Array::structArray(d, f);
       StructData& o = r.mutableStruct();
-      for (Eigen::Index e = 0; e < ne; ++e)
-        for (Eigen::Index k = 0; k < nf; ++k)
-          o.values[size_t(e) * f.size() + place[size_t(k)]] =
-              c.data<Array>()[size_t(dim == 0 ? k + e * c.rows() : e + k * c.rows())];
+      Eigen::Index inner = 1;  // elements before the next one in the dimension of the fields
+      for (size_t k = 0; k < dim && k < c.dims().size(); ++k) inner *= c.dim(k);
+      const Eigen::Index nf = c.dim(dim);
+      for (Eigen::Index k = 0; k < c.numel(); ++k) {
+        const Eigen::Index field = k / inner % nf, element = k % inner + k / (inner * nf) * inner;
+        o.values[size_t(element) * f.size() + place[size_t(field)]] = c.data<Array>()[size_t(k)];
+      }
       return one(r);
     });
     def("structfun", [](In& in, Values& a, int nargout) {

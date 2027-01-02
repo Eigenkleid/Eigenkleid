@@ -151,3 +151,10 @@ abs(qr(sparse([1 1 1; 1 1+1e-13 2; 1 1 3])))
 A = sparse([1 0; 0 0; 0 2]); [Q, R] = qr(A); isequal(Q * R, A) && nnz(R) == 2 && istriu(R)
 A = sparse([1 2 0; 2 4 1; 3 6 0]); [Q, R, E] = qr(A); {any(full(R), 2), norm(full(Q * R - A * E)) < 1e-14}
 isreal(qr(sparse([1 2; 1i 2i; 0 0])))
+expm([-Inf 0; 0 1])
+expm(-Inf)
+logm(zeros(3))
+logm([-1 0; 0 4])
+logm(single([1 0; 0 2]))
+n = 100; A = spdiags([-2*ones(n,1) 4*ones(n,1) -ones(n,1)], -1:1, n, n); b = sum(A, 2); M1 = spdiags([ones(n,1)/(-2) ones(n,1)], -1:0, n, n); M2 = spdiags([4*ones(n,1) -ones(n,1)], 0:1, n, n); [x, f, r, i, v] = tfqmr(A, b, 1e-8, 15, M1, M2); [f, i, numel(v), r < 1e-8, norm(x - 1) < 1e-6]
+n = 100; A = spdiags([-2*ones(n,1) 4*ones(n,1) -ones(n,1)], -1:1, n, n); b = sum(A, 2); [x, f, r, i, v] = tfqmr(A, b, 1e-14, 4); [f, i, numel(v), abs(r - norm(b - A*x)/norm(b)) < 1e-14]

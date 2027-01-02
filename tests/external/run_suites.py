@@ -338,13 +338,19 @@ def octave_cases(root, banned, work):
                     pattern, code = split_error_pattern(rest + "\n" + "\n".join(body))
                     expect = "error" if kind == "error" else "ok"
                 block = code
+                # A function in a test of Octave is nested in the function that runs the test and shares its variables.
+                if kind == "test" and re.search(r"(?m)^\s*function\b", code):
+                    code = "el_case ();\nfunction el_case ()\n" + code.rstrip() + "\nend\n"
                 code, reason = exclusion(shared + code + "\n" + used_functions(shared + code, functions), banned)
                 reason = file_reason or reason
                 if reason:
                     excluded["Octave-only function" if re.match(r"(Octave-only )?function", reason) else reason] += 1
                 else:
                     if rel.startswith("test/") and path.suffix == ".tst":
-                        code = helper_path(path.parent, root, work) + code
+                        helpers = helper_path(path.parent, root, work)
+                        if helpers and re.search(r"(?m)^\s*cd \w", code):  # into a folder beside the test
+                            helpers += f"el_old = cd('{work / 'helpers' / path.parent.name}'); el_back = onCleanup(@() cd(el_old));\n"
+                        code = helpers + code
                     cases.append((f"{rel}:{lineno}", expect, code, pattern))
                 # A block that assigns to a shared variable changes it for the later blocks; its other variables end with it.
                 if (kind in ("test", "assert") and any(assigns(block, x) for x in names) and
@@ -539,7 +545,7 @@ def missing_function(message, pattern, functions):
     if not m:
         return None
     name, (known, beside) = m.group(1), functions
-    if pattern.strip() == "undefined" or "undefined-function" in pattern or f"'{name}' undefined" in pattern:
+    if pattern.strip() == "undefined" or "undefined-function" in pattern or f"{name}' undefined" in pattern:
         return None
     if name in known or name.split(".")[0] in known or (pattern and name in beside):
         return name
@@ -654,7 +660,7 @@ def write_cases(path, name, commit, cases):
     """Write the cases to a file that people can read and search, in place of the sources."""
     text = [f"The cases of {name} @ {commit[:10]} that run_suites.py runs, in the form in which it runs them.\n"]
     for cid, expect, code, pattern in cases:
-        code = re.sub(r"(?m)^addpath\('[^'\n]*/helpers/[^'\n]*'\);\n", "", code).strip("\n")
+        code = re.sub(r"(?m)^(el_old = cd|addpath)\('[^'\n]*/helpers/.*\n", "", code).strip("\n")
         wanted = expect + (f" {pattern}" if pattern else "")
         text.append(f"\n==== {cid}  [{wanted}]\n{code}\n")
     path.parent.mkdir(parents=True, exist_ok=True)

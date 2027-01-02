@@ -43,13 +43,24 @@ struct MatrixFns {
     return r;
   }
 
+  template <typename T>
+  static bool onlyDiagonal(const Mat<T>& A) {
+    for (Index j = 0; j < A.cols(); ++j)
+      for (Index i = 0; i < A.rows(); ++i)
+        if (i != j && A(i, j) != T(0)) return false;
+    return true;
+  }
+
   // Scaling and squaring with Pade approximants. Ref: Higham, SIAM J. Matrix Anal. Appl. 26 (2005).
   // https://doi.org/10.1137/04061101x
   template <typename T>
   static Mat<T> expDense(const Mat<T>& A) {
     if (A.size() == 0) return A;
-    if (!A.allFinite()) return Mat<T>::Constant(A.rows(), A.cols(), T(std::numeric_limits<double>::quiet_NaN()));
     if (A.rows() == 1) return Mat<T>::Constant(1, 1, std::exp(A(0, 0)));
+    if (!A.allFinite()) {
+      if (onlyDiagonal(A)) return A.diagonal().unaryExpr([](const T& x) { return std::exp(x); }).asDiagonal();
+      return Mat<T>::Constant(A.rows(), A.cols(), T(std::numeric_limits<double>::quiet_NaN()));
+    }
     return A.exp();
   }
 
@@ -464,6 +475,14 @@ void Lib<Config>::registerMatrix(In& in) {
     nargs(a, 1, 1);
     F::requireSquare(a[0], "logm");
     typename F::template Mat<Cx> X = F::template matrixOf<Cx>(a[0]);
+    if (X.size() && F::onlyDiagonal(X)) {  // zeros on the diagonal give -Inf
+      const auto d = X.diagonal().eval();
+      X.setZero();
+      for (Eigen::Index k = 0; k < d.size(); ++k) X(k, k) = d(k) == Cx(0) ? Cx(-INFINITY) : std::log(d(k));
+      Array r = F::template arrayOf<Cx>(X, a[0]);
+      r.narrowComplex();
+      return one(r);
+    }
     if (X.size()) X = typename F::template Mat<Cx>(X.log());
     Array r = F::template arrayOf<Cx>(X, a[0]);
     if (!a[0].isComplex() && X.size() && X.imag().cwiseAbs().maxCoeff() <= 1e-14 * X.cwiseAbs().maxCoeff())

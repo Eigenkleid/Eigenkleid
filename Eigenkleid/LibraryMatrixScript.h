@@ -279,18 +279,20 @@ function varargout = qmr(A, b, varargin)
   end
   [varargout{1:max(nargout, 1)}] = el_kfinish(s, x, best, at, nargout);
 end
+% Each iteration has two steps, and the residual is checked after both; iter counts the full iterations.
 % Ref: Freund, SIAM J. Sci. Comput. 14 (1993) 470. https://doi.org/10.1137/0914029
 function varargout = tfqmr(A, b, varargin)
   s = el_ksetup('tfqmr', false, A, b, varargin{:}); x = s.x; best = x; at = 0; low = s.resvec(1); stag = 0;
   if ~s.done
     r = s.r; w = r; u = r; rt = r; d = 0; mu = s.M(u); v = s.A(mu); au = v; tau = norm(r); th = 0; eta = 0; rho = rt' * r; if ~all(isfinite(mu)), s.flag = 2; s.maxit = 0; end
     for k = 1:s.maxit
-      sigma = rt' * v; if sigma == 0 || rho == 0 || ~isfinite(sigma), s.flag = 4; break; end, alpha = rho / sigma; un = u - alpha * v; fail = false;
+      sigma = rt' * v; if sigma == 0 || rho == 0 || ~isfinite(sigma), s.flag = 4; break; end, alpha = rho / sigma; un = u - alpha * v; stop = false;
       for m = 1:2
-        if m == 2, u = un; mu = s.M(u); if ~all(isfinite(mu)), s.flag = 2; fail = true; break; end, au = s.A(mu); end
-        w = w - alpha * au; d = mu + (th^2 * eta / alpha) * d; th = norm(w) / tau; c = 1 / sqrt(1 + th^2); tau = tau * th * c; eta = c^2 * alpha; if norm(eta * d) < eps * norm(x), stag = stag + 1; else, stag = 0; end, x = x + eta * d; if tau == 0, break; end
+        if m == 2, u = un; mu = s.M(u); if ~all(isfinite(mu)), s.flag = 2; stop = true; break; end, au = s.A(mu); end
+        w = w - alpha * au; d = mu + (th^2 * eta / alpha) * d; th = norm(w) / tau; c = 1 / sqrt(1 + th^2); tau = tau * th * c; eta = c^2 * alpha; if norm(eta * d) < eps * norm(x), stag = stag + 1; else, stag = 0; end, x = x + eta * d;
+        nr = norm(s.b - s.A(x)); s.resvec(end+1) = nr; if nr <= s.tol * s.nb, s.flag = 0; s.iter = k - 2 + m; s.relres = nr / s.nb; stop = true; break; end, if nr < low, low = nr; best = x; at = k - 2 + m; end, if tau == 0, break; end
       end
-      if fail, break; end, nr = norm(s.b - s.A(x)); s.resvec(end+1) = nr; if nr <= s.tol * s.nb, s.flag = 0; s.iter = k; s.relres = nr / s.nb; break; end, if nr < low, low = nr; best = x; at = k; end, if stag >= 3, s.flag = 3; break; end
+      if stop, break; end, if stag >= 3, s.flag = 3; break; end
       old = rho; rho = rt' * w; beta = rho / old; u = w + beta * u; mu = s.M(u); if ~all(isfinite(mu)), s.flag = 2; break; end, o = au; au = s.A(mu); v = au + beta * (o + beta * v);
     end
   end

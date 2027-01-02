@@ -63,6 +63,61 @@ yalmip  mpt/test_mpt_pwa_3d_dp  # needs pwa3d, which is not in YALMIP's reposito
 yalmip  mpt/test_mpt_pwa_3d_dp/test1  # needs pwa3d, which is not in YALMIP's repository
 yalmip  mpt/test_mpt_pwa_sincos_dp  # needs opt_sincos, which is not in YALMIP's repository
 yalmip  mpt/test_mpt_pwa_sincos_dp/test1  # needs opt_sincos, which is not in YALMIP's repository
+octave  liboctinterp/corefcn/numeric/eig.cc:487  # expects a different result with and without balancing; here this matrix needs none, and both are the same
+octave  liboctinterp/corefcn/numeric/eig.cc:592  # asks whether A*V and A*V*D are equal to the last bit
+octave  liboctinterp/corefcn/numeric/ordqz.cc:638  # selects the fourth eigenvalue of qz, whose order is not fixed: 0.54 is the last here, 0.63 in Octave; the residuals are below 1e-14
+octave  liboctinterp/corefcn/numeric/symrcm.cc:685  # one of several orderings with the same bandwidth, 6
+octave  liboctinterp/corefcn/util/bsxfun.cc:748  # calls atan2 with integers, which is an error here (Interp.MatlabOnlyValidation); Octave and RunMat accept them
+octave  liboctinterp/corefcn/util/cellfun.cc:1733  # needs an error of mat2str('a') for the handler; here the result is the text a with its quotes, three characters
+octave  liboctinterp/corefcn/util/cellfun.cc:1740  # as cellfun.cc:1733
+octave  liboctinterp/graphics/graphics.cc:12666  # XTickLabel with numbers becomes a character matrix in Octave; here it keeps the numbers
+octave  liboctinterp/graphics/graphics.cc:12674  # XTickLabel with a text that has | becomes a character matrix in Octave; here it stays one text
+octave  liboctinterp/interp/sparse-xpow.cc:254  # a power of a 0x2 matrix is 0x0 in Octave; here it is an error, as in RunMat
+octave  liboctinterp/interp/symtab.cc:906  # expects the text 'command-line function' from which
+octave  liboctinterp/interp/symtab.cc:915  # as symtab.cc:906
+octave  liboctinterp/octave-value/ov-fcn-handle.cc:3536  # expects the spaces of Octave in the text of func2str
+octave  liboctinterp/octave-value/ov.cc:3844  # c(k) = 0 puts a number into a cell array in Octave; here it is an error, as in RunMat
+octave  liboctinterp/parse-tree/pt-assign.cc:356  # [a, ~] = f() without a second value; here it is an error, as in RunMat, and Octave accepts it
+octave  liboctinterp/parse-tree/pt-assign.cc:359  # as pt-assign.cc:356
+octave  liboctinterp/parse-tree/pt-assign.cc:367  # [~, y] = f() when f gives the first output no value; here it is an error, as in RunMat, and Octave accepts it
+octave  liboctinterp/parse-tree/pt-assign.cc:376  # as pt-assign.cc:367
+octave  liboctinterp/parse-tree/pt-assign.cc:379  # as pt-assign.cc:367
+octave  liboctinterp/parse-tree/pt-idx.cc:836  # struct(zeros(0, 1), names) is a form of struct that only Octave has
+octave  liboctinterp/parse-tree/pt-idx.cc:841  # as pt-idx.cc:836
+octave  scripts/+containers/Map.m:712  # Octave takes a character matrix with two rows as a key
+octave  scripts/general/isequal.m:459  # y(2) = text puts a text into a cell array in Octave; here it is an error, as with a number in RunMat
+octave  scripts/general/rat.m:305  # expects a space after NaN: 'complex (NaN , 0)'
+octave  scripts/general/subsindex.m:82  # subsindex exists only as a method of a class here
+octave  scripts/general/subsindex.m:85  # as subsindex.m:82
+octave  scripts/linear-algebra/funm.m:851  # the function values are right; the blocks have another order, and one has 4 terms of the Taylor series instead of 3
+octave  scripts/linear-algebra/funm.m:883  # one element of the cosine has an error of 5 eps, limit 4 eps; Octave has 2 eps
+octave  scripts/linear-algebra/isbanded.m:66  # isbanded([], 0, 0) is [] in Octave; here it is true, as isdiag([]) is in both
+octave  scripts/miscellaneous/isfile.m:59  # which names a function of the library 'built-in (...)', which is no file
+octave  scripts/miscellaneous/isfile.m:61  # as isfile.m:59
+octave  scripts/miscellaneous/isfile.m:62  # as isfile.m:59
+octave  scripts/plot/draw/contourc.m:169  # expects each point of a line that goes through a grid point twice; here it is there once
+octave  scripts/polynomial/deconv.m:131  # one element of the remainder has an error of 10.1 eps, limit 10 eps; Octave has 9.5 eps
+octave  scripts/set/ismember.m:320  # Octave takes a character matrix in a cell as one text, its first row, with a warning
+octave  scripts/signal/movfun.m:1397  # Octave accepts an empty cell array as data
+octave  scripts/sparse/ilu.m:506  # two elements of L*U have an error of 8.9e-16, limit 2.2e-16; two pivots have the same size, and the order of their rows differs
+octave  scripts/sparse/treelayout.m:234  # expects a result for a permutation that is no postorder; all nodes but one are at 0 in it
+octave  scripts/statistics/corr.m:203  # Octave takes an array with three dimensions beside a number or a row and uses a part of it
+octave  scripts/statistics/corr.m:204  # as corr.m:203
+octave  scripts/statistics/corr.m:205  # as corr.m:203
+octave  scripts/statistics/movmad.m:180  # Octave takes a number, the kind of the deviation, after the options too
+octave  test/classdef/classdef.tst:686  # [object, 2] calls the constructor of the class also for a cell in Octave; here a cell beside an object gives a cell
+octave  test/classdef/classdef.tst:720  # as classdef.tst:686
+octave  test/classdef/classdef.tst:3228  # a = []; a(3) = object converts to double when the class has that method; here [] becomes an array of objects, as an undefined variable does
+octave  test/classdef/classdef.tst:3386  # expects x in the text of a size, 2x3, and the size that a method of the class gives
+octave  test/classdef/classdef.tst:3394  # as classdef.tst:3386
+octave  test/classdef-refactor/classdef-refactor.tst:41  # expects the packages in meta.package 'meta', which has no files here
+octave  test/command.tst:38  # sprintf('%s|') without values is empty in Octave; here it is '|'
+octave  test/error.tst:69  # expects a row from warning(); here it is a column, as in RunMat
+octave  test/error.tst:116  # expects the field column in the stack of lasterror
+octave  test/mex/bug-51725.tst:26  # needs a MEX file of the suite, which the tool does not build
+octave  test/mex/bug-54096.tst:26  # as bug-51725.tst:26
+octave  test/mex/bug-69022.tst:41  # as bug-51725.tst:26
+octave  test/mex/mexnumtst.tst:1  # as bug-51725.tst:26
 robotics  robotics/SimulinkTest/braitenberg_test  # needs sim, and models in .slx files, of Simulink
 robotics  robotics/SimulinkTest/lanechange_test  # needs sim, and models in .slx files, of Simulink
 robotics  robotics/SimulinkTest/pursuit_test  # needs sim, and models in .slx files, of Simulink
