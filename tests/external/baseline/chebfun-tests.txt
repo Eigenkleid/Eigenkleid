@@ -114,6 +114,7 @@ bndfun/test_restrict
 cheb/test_bernoulli
 cheb/test_bspline
 cheb/test_gallery
+cheb/test_gallery2
 cheb/test_galleryball
 cheb/test_gallerytrig
 cheb/test_normal2
@@ -311,6 +312,7 @@ chebfun2/test_feval
 chebfun2/test_fevalm
 chebfun2/test_gradys_function1
 chebfun2/test_gradys_function2
+chebfun2/test_guide
 chebfun2/test_imag
 chebfun2/test_integral
 chebfun2/test_integral2
@@ -655,7 +657,6 @@ chebop2/test_rhs
 chebop2/test_rhs2
 chebop2/test_schrodinger
 chebop2/test_separableFormat
-chebop2/test_squarewaveequation
 chebop2/test_subsref
 chebop2/test_transport
 chebop2/test_univariate
