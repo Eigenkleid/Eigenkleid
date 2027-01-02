@@ -40,8 +40,8 @@ Eigenkleid development is heavily driven by tests. Here is the current status of
 | Pulseq | 435 | 435 | 100% |
 | MATPOWER | 98 | 98 | 100% |
 | CoSMoMVPA | 138 | 138 | 100% |
+| JSONLab | 4,379 | 4,385 | 99.9% |
 | EasySpin | 1,269 | 1,280 | 99.1% |
-| JSONLab | 4,260 | 4,302 | 99.0% |
 | Chebfun | 1,082 | 1,102 | 98.2% |
 | LTFAT | 263 | 272 | 96.7% |
 | YALMIP | 524 | 561 | 93.4% |
@@ -1023,7 +1023,7 @@ they hold the cases that run, without any other code. Clones that an older versi
 package folder move at the next run.
 
 `run_jsonlab.py` also compiles the MEX function of ZMat (GPL-3.0) in the copy, because JSONLab has
-no base64 encoder of its own. It is only a test package: nothing of it becomes a part of Eigenkleid.
+no base64 encoder of its own, with the sources of zstd and blosc2 that ZMat has. It is only a test package: nothing of it becomes a part of Eigenkleid.
 
 When Ipopt is installed (`pkg-config` finds it), `run_matpower.py` also compiles the MEX function of
 mexIPOPT in the temporary copy and runs MATPOWER's tests for it; `--no-ipopt` leaves them

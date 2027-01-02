@@ -120,7 +120,7 @@ TEST_F(Tables, Conversions) {
   yes("U = cell2table({[1 2], true, \"p\"; [3 4], false, \"q\"}); isequal(U.Var1, [1 2; 3 4]) && islogical(U.Var2) && "
       "isstring(U.Var3)");
   yes("U = cell2table({uint16(7); uint16(9)}); isequal(U.Var1, uint16([7; 9])) && iscell(cell2table({1; "
-      "int8(2)}).Var1)");
+      "true}).Var1)");
   yes("isequal(array2table([1 2]).Properties.VariableNames, {'Var1', 'Var2'}) && isequal(table2array(-table(x)), -x)");
   yes("isequal(T.uplus(), T) && istabular(T) && ~istabular(x) && isa(T, 'tabular') && ~istimetable(T)");
 }

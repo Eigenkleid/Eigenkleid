@@ -988,6 +988,7 @@ void Lib<Config>::registerScript(In& in) {
     }
     in.setSubject("matlab/files");
     in.addScriptFunctions(toolboxXml, "matlab.io.xml.dom.");
+    in.addScriptFunctions(toolboxDigest, "java.security.");
     if constexpr (Config::files) {
       add("matlab/lang", {helpText, settingsPreferences, systemFunctions});
       add("matlab/files", {settingsMemmap});

@@ -679,6 +679,76 @@ TEST(Interp, TableFilesAndText) {
   EXPECT_EQ(c("strcat([\"a\" \"b\"], {'a', 'b', 'c'})"), "error Eigenkleid:strcat:InvalidInputSize");
 }
 
+// String arrays where programs expect cell arrays, as JSONLab uses them.
+TEST(Interp, StringArraysAsCells) {
+  Classes c;
+  expectTrue(
+      c,
+      {
+          "isobject(\"a\") && isobject([\"a\" \"b\"]) && ~isobject('a') && ~isobject({\"a\"})",
+          "isequal(cellfun('isclass', [\"a\" \"b\"], 'struct'), [false false])",
+          "isequal(cellfun('isclass', [\"a\"; \"b\"], 'string'), [true; true]) && ~any(cellfun('isclass', [\"a\" "
+          "\"b\"], "
+          "'char'))",
+          "isequal(cellfun('prodofsize', [\"ab\" \"c\"]), [1 1]) && isequal(cellfun('isempty', [\"ab\" \"c\"]), [false "
+          "false])",
+          "m = containers.Map([\"a\" \"b\"], {1, 'x'}); m.Count == 2 && strcmp(m('b'), 'x') && isequal(keys(m), {'a', "
+          "'b'})",
+          "m = containers.Map([\"a\" \"b\"], [3 4]); m.Count == 2 && m(\"b\") == 4",
+          "strcmp(num2str(\"ab\"), 'ab')",
+          "k = categorical({'lo', 'hi'}, {'lo', 'hi'}, 'Ordinal', true); isequal(k, {'lo', 'hi'}) && isequal({'lo', "
+          "'hi'}, k) && isequal(k, [\"lo\" \"hi\"]) && isequal(k(1), 'lo')",
+          "~isequal(k, {'lo', 'lo'}) && ~isequal(k, {'lo'; 'hi'}) && ~isequal(k, [1 2]) && ~isequal(k, {'lo', 2})",
+          "x = {'a', categorical({'u', ''})}; ~isequal(x{2}, {'u', ''}) && isequal(x, x) == isequal(x{2}, x{2})",
+      });
+  EXPECT_EQ(c("cellfun(@(s) s, [\"a\" \"b\"], 'UniformOutput', false)"), "error Eigenkleid:cellfun:NotACell");
+}
+
+// The keys of a dictionary keep the class that they came in.
+TEST(Interp, DictionaryWithCellKeys) {
+  Classes c;
+  expectTrue(c, {
+                    "d = dictionary({'a', 'b'}, {true, 'x'}); isequal(keys(d), {'a'; 'b'}) && types(d) == \"cell\"",
+                    "d = dictionary({'a', 'b'}, [1 2]); d({'b'}) == 2 && numEntries(d) == 2",
+                    "d = dictionary({1.5, 2}, [1 2]); isequal(keys(d), {1.5; 2})",
+                    "d = dictionary([\"a\" \"b\"], [1 2]); isequal(keys(d), [\"a\"; \"b\"]) && types(d) == \"string\"",
+                    "d = dictionary(); d({'a'}) = 1; iscell(keys(d)) && ~isequal(d, dictionary(\"a\", 1))",
+                });
+}
+
+// A column of doubles and integers of one class gets that class.
+TEST(Interp, CellToTableWithMixedNumbers) {
+  Classes c;
+  expectTrue(c, {
+                    "T = cell2table({1; uint8(2)}); isa(T.Var1, 'uint8') && isequal(T.Var1, [1; 2])",
+                    "T = cell2table({1i; uint8(2)}); isnumeric(T.Var1) && isequal(T.Var1, [1i; 2])",
+                    "iscell(cell2table({1; true}).Var1) && iscell(cell2table({int8(1); uint8(2)}).Var1)",
+                    "iscell(cell2table({1; [1 2]}).Var1) && iscell(cell2table({single(1); 2}).Var1)",
+                });
+}
+
+// The examples of RFC 1321 and FIPS 180-4, and lengths around the end of a block.
+TEST(Interp, MessageDigest) {
+  Classes c;
+  c("h = @(n, d) sprintf('%2.2x', typecast(java.security.MessageDigest.getInstance(n).digest(uint8(d)), 'uint8')')");
+  expectTrue(
+      c,
+      {
+          "strcmp(h('md5', 'abc'), '900150983cd24fb0d6963f7d28e17f72')",
+          "strcmp(h('SHA-1', 'abc'), 'a9993e364706816aba3e25717850c26c9cd0d89d')",
+          "strcmp(h('sha-256', 'abc'), 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad')",
+          "strcmp(h('SHA-1', ''), 'da39a3ee5e6b4b0d3255bfef95601890afd80709')",
+          "strcmp(h('SHA-256', repmat('ab', 1, 28)), "
+          "'ee7eebb48cfd2e30381bff1c9280da8f964a48776fe5023d935c1bdf8e4d5d1f')",
+          "strcmp(h('SHA-256', repmat('a', 1, 1000)), "
+          "'41edece42d63e8d9bf515a9ba6932e1c20cbc9f5a5d134645adb5db1b9737ea3')",
+          "m = java.security.MessageDigest.getInstance('SHA-256'); update(m, uint8('a')); update(m, uint8('bc')); x = "
+          "digest(m); isa(x, 'int8') && isequal(size(x), [32 1]) && isequal(x, m.digest(uint8('abc')))",
+      });
+  EXPECT_EQ(c("java.security.MessageDigest.getInstance('SHA-512')"), "error Eigenkleid:MessageDigest:badInput");
+  EXPECT_EQ(c("m.update('abc')"), "error Eigenkleid:MessageDigest:badInput");
+}
+
 // Texts from formats and from values, in the forms of the packages that use them.
 TEST(Interp, TextsFromFormats) {
   Classes c;

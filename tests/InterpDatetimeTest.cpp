@@ -306,7 +306,7 @@ TEST_F(Datetimes, Categorical) {
   yes("isequal(c(1:2) == {'b', 'q'}, [true false]) && isequal('a' == c, c == 'a') && ~any(c == 'q')");
   yes("o(1) < o(2) && isequal(o > 'lo', [false true]) && isequal(max(o), o(2)) && ~any(o < 'q')");
   yes("isequal(c(1), categorical({'b'}, {'b', 'z'}))");
-  yes("~isequal(c(1), {'b'}) && ~isequal(o, categorical({'lo', 'hi'}))");
+  yes("isequal(c(1), {'b'}) && ~isequal(c(1), {'a'}) && ~isequal(o, categorical({'lo', 'hi'}))");
   // Elements.
   yes("d = c; d(1) = 'a'; d(2) = 'z'; isequal(categories(d), {'a'; 'b'; 'z'}) && isequal(categories(c), {'a'; 'b'})");
   yes("d = c(1:2); d(4) = 'a'; isequal(isundefined(d), [false false true false])");

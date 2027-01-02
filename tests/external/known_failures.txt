@@ -101,20 +101,11 @@ robotics  robotics/CodeGeneratorTest/genfriction_test  # CodeGenerator(rob, 'def
 robotics  robotics/CodeGeneratorTest/geninvdyn_test  # CodeGenerator(rob, 'default') makes Simulink blocks
 robotics  robotics/CodeGeneratorTest/genfdyn_test  # CodeGenerator(rob, 'default') makes Simulink blocks
 robotics  robotics/CodeGeneratorTest  # its checks: CodeGenerator(rob, 'default') makes Simulink blocks
-jsonlab  main/specfix  # its check of several codecs needs zstd, and the build script of ZMat (compilezmat) builds without it
-jsonlab  main/specfix/several codecs round trip  # needs zstd, and the build script of ZMat (compilezmat) builds without it
-jsonlab  units/jdatahash  # needs java
-jsonlab  units/neuroj  # needs java
-jsonlab  units/misc  # needs java, for a hash in jsoncache
-jsonlab  units/codecs  # needs java for base64 without ZMat
-jsonlab  units/savers/compression zstd savebj  # needs zstd, and the build script of ZMat (compilezmat) builds without it
-jsonlab  units/savers/compression zstd savejson  # needs zstd, and the build script of ZMat (compilezmat) builds without it
-jsonlab  units/savers/compression blosc2blosclz savebj  # needs blosc2, and the build script of ZMat (compilezmat) builds without it
-jsonlab  units/savers/compression blosc2blosclz savejson  # needs blosc2, and the build script of ZMat (compilezmat) builds without it
-jsonlab  units/savers/compression blosc2lz4 savebj  # needs blosc2, and the build script of ZMat (compilezmat) builds without it
-jsonlab  units/savers/compression blosc2lz4 savejson  # needs blosc2, and the build script of ZMat (compilezmat) builds without it
-jsonlab  units/savers/compression blosc2zstd savebj  # needs blosc2, and the build script of ZMat (compilezmat) builds without it
-jsonlab  units/savers/compression blosc2zstd savejson  # needs blosc2, and the build script of ZMat (compilezmat) builds without it
+jsonlab  main/yamledge  # its nested list becomes a 2x2x2 array, and the test wants a cell array; it fails in Octave 11.3 too, and the CI of JSONLab does not run this group
+jsonlab  main/yamledge/deep array is cell  # as main/yamledge
+jsonlab  units/javaio  # its checks need java; without it the group has none
+jsonlab  units/hdf5  # its checks need h5create, h5info and the functions in H5F, H5G, H5D and others; without them the group has none
+jsonlab  units/codecs  # its base64 encoder without ZMat is the one of java, which usejava('jvm') must announce
 jsonlab  fuzz  # an empty array in a mixed list comes back with the size 0x1; the test fails for this in Octave 11.3 too
 easyspin  pepper_fulld  arm64  # two forms of D give spectra that differ by 1.4e-8 with fused multiply-add, limit 1e-10; without it a change of one value by 3e-16 changes the spectrum by 1.2e-7
 easyspin  easyspin_mexfiles  # needs MEX files of other computers (mexmaci64, mexa64) that EasySpin's repository does not have

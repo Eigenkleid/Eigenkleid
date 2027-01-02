@@ -77,7 +77,7 @@ void Lib<Config>::registerCore(In& in) {
   }
   def("isobject", [](In&, Values& a, int) {
     nargs(a, 1, 1);
-    return one(boolean(a[0].is(ClassId::Object)));
+    return one(boolean(a[0].is(ClassId::Object) || a[0].is(ClassId::String)));
   });
   auto converter = [&](const char* name, ClassId c) {
     def(name, [c](In&, Values& a, int) {
@@ -793,6 +793,14 @@ void Lib<Config>::registerCore(In& in) {
         if (isText(a[k]) && k > 1) break;
         inputs.push_back(a[k]);
       }
+      // The functions given by name take a string array too; its elements are string scalars.
+      if (isText(fn))
+        for (size_t j = 1; j < k; ++j)
+          if (a[j].is(ClassId::String)) {
+            std::vector<Array> c;
+            for (const std::string& t : a[j].data<std::string>()) c.push_back(Array::string(t));
+            a[j] = inputs[j - 1] = Array::make(ClassId::Cell, a[j].dims(), std::move(c));
+          }
       // The forms cellfun('size', c, k) and cellfun('isclass', c, name).
       if (isText(fn) && a[1].is(ClassId::Cell) && (fn.text() == "size" || fn.text() == "isclass")) {
         if (a.size() != 3)

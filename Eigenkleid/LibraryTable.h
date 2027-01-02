@@ -32,8 +32,12 @@ function s = table2struct(T, varargin)
 end
 % One variable for the values of its rows: an array when they have one class and size and are not char, else a cell array.
 function v = el_tb_column(c)
-  c = c(:); v = c; if isempty(c) || iscell(c{1}) || ischar(c{1}) || isstruct(c{1}) || isa(c{1}, 'function_handle'), return; end, t = class(c{1}); s = size(c{1});
+  c = el_tb_onenumber(c(:)); v = c; if isempty(c) || iscell(c{1}) || ischar(c{1}) || isstruct(c{1}) || isa(c{1}, 'function_handle'), return; end, t = class(c{1}); s = size(c{1});
   if s(1) == 1 && all(cellfun(@(x) strcmp(class(x), t) && isequal(size(x), s), c)), try, v = vertcat(c{:}); catch, v = c; end, end
+end
+% Doubles beside integers of one class get that class.
+function c = el_tb_onenumber(c)
+  if isempty(c) || ~all(cellfun(@isnumeric, c)), return; end, t = unique(cellfun(@class, c, 'UniformOutput', false)); k = ~strcmp(t, 'double'); if numel(t) == 2 && nnz(k) == 1 && isinteger(feval(t{k}, 0)), c = cellfun(@(x) cast(x, t{k}), c, 'UniformOutput', false); end
 end
 function T = el_tb_make(v, names, rows)
   if isempty(v), T = table(); else, T = table(v{:}, 'VariableNames', cellstr(names)); end, if ~isempty(rows), T.Properties.RowNames = cellstr(rows); end

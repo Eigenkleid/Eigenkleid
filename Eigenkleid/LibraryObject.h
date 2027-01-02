@@ -570,6 +570,7 @@ struct DictionaryObject : HandleObject {
   using L = Lib<Config>;
   using O = Ops<Config>;
   bool map = false, charKeys = false;
+  bool cellKeys = false;              // the keys of a dictionary came in a cell array, and keys() gives one
   std::string numberType = "double";  // the class of the keys of a map that are numbers
   std::string valueType = "any";
   std::map<std::string, size_t> index;  // key bytes to the position in keys and values
@@ -731,6 +732,7 @@ struct DictionaryObject : HandleObject {
   }
   void putAll(const Array& k, const Array& v) {
     std::vector<Array> ks = split(k);
+    if (!map && keys.empty()) cellKeys = k.is(ClassId::Cell);
     if (ks.size() == 1) return put(ks[0], v.is(ClassId::Char) && !map ? Array::string(v.text()) : v);
     if (v.numel() != 1 && v.numel() != Eigen::Index(ks.size()))
       raise("The number of keys and values must match", "Eigenkleid:dictionary:KeyValueCount");
@@ -777,6 +779,12 @@ struct DictionaryObject : HandleObject {
         for (Array& k : v) k = k.is(ClassId::String) ? Array::chars(k.text()) : numbered(k);
       return Array::cellRow(std::move(v));
     }
+    if (wantKeys && cellKeys) {
+      for (Array& k : v)
+        if (k.is(ClassId::String)) k = Array::chars(k.text());
+      const Eigen::Index n = Eigen::Index(v.size());
+      return Array::make(ClassId::Cell, {n, 1}, std::move(v));
+    }
     if (v.empty()) return Array::zeros(ClassId::Double, {0, 1});
     return O::cat(1, v);
   }
@@ -784,6 +792,7 @@ struct DictionaryObject : HandleObject {
     // A map can refer to itself.
     static thread_local std::set<const DictionaryObject*> active;
     if (!active.insert(this).second) return;
+    if (cellKeys) s += "cell";
     for (const auto& p : index) {
       s += p.first;
       serialize(values[p.second], s);
@@ -938,6 +947,8 @@ void Lib<Config>::registerObject(In& in) {
     };
     static const std::set<std::string> options = {"KeyType", "ValueType", "UniformValues"};
     if (a.size() >= 2 && !(isText(a[0]) && options.count(a[0].text()))) {
+      if (a[0].is(ClassId::String) && a[0].numel() > 1)  // one key in each element
+        a[0] = cellOfStrings(a[0].data<std::string>(), a[0].dims());
       // Keys of one class keep it; keys of several classes, and of small integers, are doubles.
       std::set<std::string> classes;
       if (a[0].is(ClassId::Cell))
@@ -1043,7 +1054,7 @@ void Lib<Config>::registerObject(In& in) {
     const auto d = dict(a[0]);
     if (d->map || d->keys.empty())
       raise("types: the argument must be a dictionary with entries", "Eigenkleid:dictionary:noTypes");
-    return {Array::string(d->keys[0].className()), Array::string(d->values[0].className())};
+    return {Array::string(d->cellKeys ? "cell" : d->keys[0].className()), Array::string(d->values[0].className())};
   });
   def("lookup", [](In&, Values& a, int) {
     nargs(a, 2, 4);
