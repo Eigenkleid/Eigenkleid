@@ -233,6 +233,7 @@ contSet/contSet/test_contSet_projVertices
 contSet/contSet/test_contSet_single
 contSet/contSet/test_contSet_sparse
 contSet/contSet/test_contSet_times
+contSet/ellipsoid/test_ellipsoid_and
 contSet/ellipsoid/test_ellipsoid_cartProd
 contSet/ellipsoid/test_ellipsoid_center
 contSet/ellipsoid/test_ellipsoid_contains
@@ -251,6 +252,7 @@ contSet/ellipsoid/test_ellipsoid_generators
 contSet/ellipsoid/test_ellipsoid_intersectStrip
 contSet/ellipsoid/test_ellipsoid_interval
 contSet/ellipsoid/test_ellipsoid_isFullDim
+contSet/ellipsoid/test_ellipsoid_isIntersecting
 contSet/ellipsoid/test_ellipsoid_isemptyobject
 contSet/ellipsoid/test_ellipsoid_isequal
 contSet/ellipsoid/test_ellipsoid_lift

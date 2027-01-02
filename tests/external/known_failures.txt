@@ -1,4 +1,5 @@
-# Tests of the packages that fail for a known reason outside of Eigenkleid. They count as failures, but not as regressions.
+# Tests of the packages that fail for a known reason: most are outside of Eigenkleid, some are a choice or a gap of its
+# own. They count as failures, but not as regressions.
 # A crash or a time limit of such a test is not shown as known, and an error only when the test is not in the baseline.
 # One test per line: package, test, optionally the processors where it fails, then "#" and the reason. Keep each reason
 # specific. The processors are x86_64 and arm64.
@@ -153,8 +154,28 @@ runmat  crates/runmat-vm/tests/graph_builtins.rs::compiled_graph_options_paralle
 runmat  crates/runmat-vm/tests/struct_member_csl.rs::contextual_end_consumes_effectful_object_prefix_once#1  # wants one call of subsref for o.child{end}; Eigenkleid calls it for the size and then for the value, and gives the value to the caller unchanged, as Octave 11.3
 runmat  crates/runmat-vm/tests/stats_ml.rs::binscatter_surface_executes_from_scripts#1  # binscatter is missing
 runmat  crates/runmat-vm/tests/stats_ml.rs::binscatter_integer_classes_execute_from_compiled_scripts#1  # binscatter is missing
+cora  contSet/ellipsoid/test_ellipsoid_plot  # expects an outline that starts at the end of a half axis where the sign of a singular vector puts it; this sign is not defined, and GNU Octave has the other one
+cora  contSet/interval/test_interval_plot  # expects the facets in the order that another convhulln gives; the facets are the same
+cora  contSet/levelSet/test_levelSet_levelSet  # expects the identifier symbolic:sym:matlabFunction:FreeVariable, and Eigenkleid has Eigenkleid:symbolic:badInput
+cora  contSet/polygon/test_polygon_isIntersecting  # needs the numbers of gallery('uniformdata', 30, 1, s) for s = 1 and 10; neither the Mersenne Twister, seeded with a number or an array, nor the multiplicative generators with 16807, 48271 and 69621 have the expected vertices in their first 5000 numbers
+cora  contSet/polygon/test_polygon_minkDiff  # needs the numbers of gallery('uniformdata', 30, 1, s) for s = 1 and 10; neither the Mersenne Twister, seeded with a number or an array, nor the multiplicative generators with 16807, 48271 and 69621 have the expected vertices in their first 5000 numbers
+cora  contSet/polygon/test_polygon_mldivide  # needs the numbers of gallery('uniformdata', 30, 1, s) for s = 1 and 10; neither the Mersenne Twister, seeded with a number or an array, nor the multiplicative generators with 16807, 48271 and 69621 have the expected vertices in their first 5000 numbers
+cora  contSet/polygon/test_polygon_project  # needs the numbers of gallery('uniformdata', 30, 1, s) for s = 1 and 10; neither the Mersenne Twister, seeded with a number or an array, nor the multiplicative generators with 16807, 48271 and 69621 have the expected vertices in their first 5000 numbers
+cora  contSet/polygon/test_polygon_volume  # needs the numbers of gallery('uniformdata', 30, 1, s) for s = 1 and 10; neither the Mersenne Twister, seeded with a number or an array, nor the multiplicative generators with 16807, 48271 and 69621 have the expected vertices in their first 5000 numbers
+cora  contSet/polytope/test_polytope_plotHalfspaces  # expects allchild of axes without the label texts; GNU Octave 11.3 gives them, as Eigenkleid does, and RunMat 0.7.8 has no allchild
+cora  contSet/zonotope/test_zonotope_reduceUnderApprox  # needs secondordercone and coneprog, which Eigenkleid does not have
 cora  converter/cora2spaceex/test_cora2spaceex_hybrid  # makes an XML document with a Java class of another product
 cora  converter/cora2spaceex/test_cora2spaceex_linear  # makes an XML document with a Java class of another product
+cora  converter/cora2spaceex/test_cora2spaceex_nonlinear  # makes an XML document with a Java class of another product
+cora  converter/spaceex2cora/test_spaceex2cora_nonlinear  # needs log(0) as a symbolic value; Eigenkleid has no infinite symbolic values and gives an error
+cora  global/classes/reachSet/test_reachSet_plotAsGraph  # plots a graph object, which Eigenkleid cannot do yet; the test then hides the error with a wrong name, MEs
+cora  global/functions/codingConventions/test_compatibilityIssues  # codeIssues is a tool for the code of another product
+cora  global/functions/codingConventions/test_functionSignatures  # validateFunctionSignaturesJSON is a tool for the editor of another product
+cora  global/functions/verbose/plot/color/test_CORAcolor  # expects the default colors of R2025a and later; Eigenkleid reports such a release, but has the older colors
+cora  global/functions/verbose/plot/test_plotMultipleSetsUnified  # expects allchild of axes without the label texts; GNU Octave 11.3 gives them, as Eigenkleid does, and RunMat 0.7.8 has no allchild
+cora  global/functions/verbose/plot/test_plotPolygon  # expects the default colors of R2025a and later; Eigenkleid reports such a release, but has the older colors
+cora  global/functions/verbose/plot/test_plotPolytope3D  # expects allchild of axes without the label texts; GNU Octave 11.3 gives them, as Eigenkleid does, and RunMat 0.7.8 has no allchild; its facets are in the order of another convhulln too
+cora  global/thirdparty/fourier/test_fourier_installation  # needs the MEX file of fourier, which CORA does not have for this system
 cora  nn/layers/linear/test_nn_nnAvgPool2DLayer  # needs dlconv of a deep learning toolbox, which Eigenkleid does not have
 cora  nn/layers/linear/test_nn_nnConv2DLayer  # needs dlconv of a deep learning toolbox, which Eigenkleid does not have
 cora  nn/layers/linear/test_nn_nnConvTranspose2DLayer  # needs dltranspconv of a deep learning toolbox, which Eigenkleid does not have
@@ -179,8 +200,12 @@ cora  nn/neuralNetwork/testnn_neuralNetwork_train  # needs featureInputLayer of 
 cora  nn/neuralNetwork/testnn_neuralNetwork_verify  # needs a converter for ONNX files, which Eigenkleid does not claim
 cora  nn/neuralNetwork/testnn_neuralNetwork_verify_options  # needs a converter for ONNX files, which Eigenkleid does not claim
 cora  nn/neuralNetwork/testnn_neuralNetwork_verify_vnncomp_import  # needs a converter for ONNX files, which Eigenkleid does not claim
+cora  nn/optim/test_nn_nnAdamOptimizer_step  # expects adamupdate with an epsilon that is not corrected for the bias; Eigenkleid follows algorithm 1 of the paper, and the tests of RunMat agree with that
 cora  nn/rl/test_nn_rl_agentRL_validateOptions  # needs featureInputLayer of a deep learning toolbox, which Eigenkleid does not claim
+cora  nn/rl/testnn_rl_agentRL_train_all  # needs tanhLayer of a deep learning toolbox, which Eigenkleid does not have
+cora  nn/rl/testnn_rl_agentRL_train_point  # needs tanhLayer of a deep learning toolbox, which Eigenkleid does not have
 cora  nn/test_nn_polyZonotope_cnn_random  # needs dlconv of a deep learning toolbox, which Eigenkleid does not have
 cora  nn/testnn_polyZonotope_cnn_verivital_avg  # needs imageDatastore of a deep learning toolbox, which Eigenkleid does not claim
 cora  nn/testnn_polyZonotope_cnn_verivital_max  # needs imageDatastore of a deep learning toolbox, which Eigenkleid does not claim
+cora  specification/test_onlineReachSetAnalyzer  # plots a graph object, which Eigenkleid cannot do yet
 cora  unitTests/testnn_requiredToolboxes  # asks for the support package for ONNX files of another product
