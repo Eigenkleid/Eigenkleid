@@ -150,6 +150,10 @@ struct SymObject : ArrayObject<Config> {
     return e->kind == sym::Kind::Relation ||
            (e->kind == sym::Kind::Function && (e->name == "and" || e->name == "or" || e->name == "not"));
   }
+  static bool hasRelation(const Expr& e, const std::string& name) {
+    return (e->kind == sym::Kind::Relation && e->name == name) ||
+           std::any_of(e->args.begin(), e->args.end(), [&](const Expr& x) { return hasRelation(x, name); });
+  }
   // a & b, a | b and ~a of conditions and numbers. Numbers go away.
   static Expr joint(bool both, const Expr& a, const Expr& b) {
     for (const Expr* x : {&a, &b})
@@ -175,8 +179,13 @@ struct SymObject : ArrayObject<Config> {
   static Expr operation(Op op, const Expr& a, const Expr& b) {
     if (const char* name = relationName(op)) return sym::relation(name, a, b);
     if (op == Op::And || op == Op::Or) return joint(op == Op::And, a, b);
-    if (a->kind == sym::Kind::Relation || b->kind == sym::Kind::Relation)
-      sym::fail("relation", "An equation cannot be a part of an expression");
+    // A term that is added to a relation, or subtracted from it, goes to both sides.
+    const bool left = a->kind == sym::Kind::Relation, right = b->kind == sym::Kind::Relation;
+    if (left != right && !isCondition(left ? b : a) && (op == Op::Add || (left && op == Op::Sub))) {
+      const Expr &r = left ? a : b, &x = left ? b : a;
+      return sym::relation(r->name, operation(op, r->args[0], x), operation(op, r->args[1], x));
+    }
+    if (left || right) sym::fail("relation", "An equation cannot be a part of an expression");
     switch (op) {
       case Op::Add:
         return sym::sum({a, b});
@@ -734,7 +743,22 @@ struct SymObject : ArrayObject<Config> {
       const Index m = Index(v.size());
       return out = {array({m ? 1 : 0, m}, std::move(v))}, true;
     }
+    if (name == "hasSymType" && args.size() == 2) {
+      const std::string type = L::text(args[1], "Type");
+      static const std::set<std::string> relations = {"eq", "ne", "lt", "le", "gt", "ge"};
+      if (!relations.count(type)) sym::fail("badInput", "hasSymType: the type '" + type + "' is not supported");
+      std::vector<uint8_t> v;
+      for (const Expr& e : list()) v.push_back(hasRelation(e, type));
+      return out = {Array::make(ClassId::Logical, dims, std::move(v))}, true;
+    }
     if (args.size() != 1) return false;
+    if (name == "lhs" || name == "rhs")
+      return out = {each([&](const Expr& e) {
+               if (e->kind != sym::Kind::Relation) sym::fail("badInput", name + ": the input must be a relation");
+               // CORA takes a >= b as b <= a here.
+               return e->args[(name == "rhs") != (e->name == "ge" || e->name == "gt")];
+             })},
+             true;
     if (name == "children") {
       if (count() != 1) sym::fail("badInput", "children: one expression is needed");
       List v = children(at(0));
@@ -1329,7 +1353,8 @@ void Lib<Config>::defineSymbolic(In& in) {
   });
   def("str2sym", [](In&, Values& a, int) {
     nargs(a, 1, 1);
-    if (!isText(a[0]) && !isCellText(a[0])) sym::fail("badInput", "str2sym: the input must be text");
+    if (!isText(a[0]) && !isCellText(a[0]) && !a[0].is(ClassId::String))
+      sym::fail("badInput", "str2sym: the input must be text");
     return one(Array::object(S::from(a[0])));
   });
   // syms x y f(t) A [2 3] real
@@ -1401,8 +1426,9 @@ void Lib<Config>::defineSymbolic(In& in) {
   });
   // For values that are not symbolic yet; the class has the functions themselves. The language has
   // symvar and formula for other values.
-  for (const char* name : {"simplify", "expand", "subs", "collect", "children", "int", "solve", "jacobian", "hessian",
-                           "coeffs", "sym2poly", "numden", "charpoly", "adjoint", "taylor", "has"})
+  for (const char* name :
+       {"simplify", "expand", "subs", "collect", "children", "int", "solve", "jacobian", "hessian", "coeffs",
+        "sym2poly", "numden", "charpoly", "adjoint", "taylor", "has", "lhs", "rhs", "hasSymType"})
     def(name, [name = std::string(name)](In& in, Values& a, int nargout) {
       nargs(a, 1, size_t(-1));
       if (S::of(a[0])) raise(name + ": the inputs are not supported", "Eigenkleid:" + name + ":badInput");
