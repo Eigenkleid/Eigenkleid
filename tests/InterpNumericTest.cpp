@@ -784,6 +784,9 @@ TEST(Interp, GraphicsWithoutDisplay) {
           "g(1).LineWidth = 3; g(1).LineWidth == 3 && g(2).LineWidth ~= 3",
           "w = g; w(2) = []; k = [gca; w]; numel(w) == 1 && isequal(size(k), [2 1]) && all(ishandle(k))",
           "k = zeros(1, 0); k = [k g(1)]; k(end + 1) = gca; numel(k) == 2",
+          // CORA compares these names.
+          "strcmp(class(h), 'matlab.graphics.chart.primitive.Line') && isa(h, 'matlab.graphics.chart.primitive.Line')",
+          "strcmp(class(patch([0 1 1], [0 0 1], 'g')), 'matlab.graphics.primitive.Patch')",
           "title('T'); ax = gca; ax.XLabel.String = 'x'; strcmp(get(get(gca, 'Title'), 'String'), 'T') && "
           "strcmp(ax.XLabel.String, 'x')",
           "xlim([0 5]); isequal(ax.XAxis.Limits, [0 5]) && strcmp(ax.XLimMode, 'manual') && isequal(ylim, [0 10])",

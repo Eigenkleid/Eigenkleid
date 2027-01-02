@@ -147,6 +147,7 @@ contSet/capsule/test_capsule_lift
 contSet/capsule/test_capsule_mtimes
 contSet/capsule/test_capsule_ne
 contSet/capsule/test_capsule_origin
+contSet/capsule/test_capsule_plot
 contSet/capsule/test_capsule_plotRandPoint
 contSet/capsule/test_capsule_plus
 contSet/capsule/test_capsule_polygon
@@ -173,6 +174,7 @@ contSet/conPolyZono/test_conPolyZono_isemptyobject
 contSet/conPolyZono/test_conPolyZono_lift
 contSet/conPolyZono/test_conPolyZono_minkDiff
 contSet/conPolyZono/test_conPolyZono_mtimes
+contSet/conPolyZono/test_conPolyZono_plot
 contSet/conPolyZono/test_conPolyZono_plus
 contSet/conPolyZono/test_conPolyZono_polygon
 contSet/conPolyZono/test_conPolyZono_printSet
@@ -282,6 +284,7 @@ contSet/emptySet/test_emptySet_lift
 contSet/emptySet/test_emptySet_mtimes
 contSet/emptySet/test_emptySet_ne
 contSet/emptySet/test_emptySet_not
+contSet/emptySet/test_emptySet_plot
 contSet/emptySet/test_emptySet_plus
 contSet/emptySet/test_emptySet_polygon
 contSet/emptySet/test_emptySet_polytope
@@ -477,6 +480,7 @@ contSet/polygon/test_polygon_minus
 contSet/polygon/test_polygon_mtimes
 contSet/polygon/test_polygon_nrOfHoles
 contSet/polygon/test_polygon_nrOfRegions
+contSet/polygon/test_polygon_plot
 contSet/polygon/test_polygon_plus
 contSet/polygon/test_polygon_polygon
 contSet/polygon/test_polygon_printSet
@@ -524,6 +528,7 @@ contSet/polytope/test_polytope_mtimes
 contSet/polytope/test_polytope_normalizeConstraints
 contSet/polytope/test_polytope_not
 contSet/polytope/test_polytope_origin
+contSet/polytope/test_polytope_plot
 contSet/polytope/test_polytope_plus
 contSet/polytope/test_polytope_polyZonotope
 contSet/polytope/test_polytope_polygon
@@ -599,6 +604,7 @@ contSet/zonoBundle/test_zonoBundle_isFullDim
 contSet/zonoBundle/test_zonoBundle_isemptyobject
 contSet/zonoBundle/test_zonoBundle_lift
 contSet/zonoBundle/test_zonoBundle_origin
+contSet/zonoBundle/test_zonoBundle_plot
 contSet/zonoBundle/test_zonoBundle_plotRandPoint
 contSet/zonoBundle/test_zonoBundle_polygon
 contSet/zonoBundle/test_zonoBundle_polytope
@@ -644,6 +650,7 @@ contSet/zonotope/test_zonotope_mtimes
 contSet/zonotope/test_zonotope_norm
 contSet/zonotope/test_zonotope_or
 contSet/zonotope/test_zonotope_origin
+contSet/zonotope/test_zonotope_plot
 contSet/zonotope/test_zonotope_plotRandPoint
 contSet/zonotope/test_zonotope_plus
 contSet/zonotope/test_zonotope_polygon
