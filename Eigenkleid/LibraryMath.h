@@ -534,10 +534,9 @@ void Lib<Config>::registerMath(In& in) {
     def(name, [name, f, floatOnly](In&, Values& a, int) {
       nargs(a, 2, 2);
       if (a[0].isComplex() || a[1].isComplex()) raise(std::string(name) + ": complex input is not supported");
-      if (floatOnly && (isIntegerClass(a[0].classId()) || isIntegerClass(a[1].classId())))
-        raise(std::string("Invalid data type. Inputs to ") + name + " must be single or double",
-              "Eigenkleid:" + std::string(name) + ":inputType");
-      ClassId rc = O::arithClass(a[0], a[1], name);
+      // An integer input counts as a double: the result is never an integer.
+      const bool single = a[0].classId() == ClassId::Single || a[1].classId() == ClassId::Single;
+      const ClassId rc = !floatOnly ? O::arithClass(a[0], a[1], name) : single ? ClassId::Single : ClassId::Double;
       std::vector<double> ta, tb;
       const auto& A = asVector<double>(a[0], ta);
       const auto& B = asVector<double>(a[1], tb);

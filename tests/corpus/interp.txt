@@ -1850,3 +1850,10 @@ n = 0; if [0 0] & el_nofunction, n = 1; end; n
 n = 0; if 1 & el_nofunction, n = 1; end; n
 n = 0; n = 0 & el_nofunction; n
 s = struct('a', {1, 2}); n = 0; if s.a & 1, n = 1; end; n
+atan2(int32(1), int32(2))
+atan2(uint8(1), 1)
+atan2(single(1), int16(3))
+hypot(int8(100), int8(100))
+hypot(uint8(3), 4)
+hypot(int32([3 5]), int32([4; 12]))
+hypot(int8(1), int16(1))

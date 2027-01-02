@@ -128,7 +128,6 @@ TEST(Interp, CopiesAreIndependent) {
 TEST(Interp, MatlabOnlyValidation) {
   EXPECT_EQ(run("bitand(5, 3, 'int8')"), "double 1x1 1");
   EXPECT_EQ(run("['a' true]"), "error");
-  EXPECT_EQ(run("atan2(uint8(1), 1)"), "error");
   EXPECT_EQ(run("trace([1 2; 3 4; 5 6])"), "error");
   EXPECT_EQ(run("inv(-0)"), "double 1x1 Inf");
   EXPECT_EQ(run("x = [{1}, 2]; class(x)"), "char 1x4 99 101 108 108");
