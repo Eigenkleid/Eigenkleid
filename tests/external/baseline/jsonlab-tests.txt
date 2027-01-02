@@ -1,3 +1,4 @@
+main/bj
 main/bj/-inf
 main/bj/2d array
 main/bj/3d (column-major) nested array
@@ -53,7 +54,9 @@ main/bj/simple table
 main/bj/single byte
 main/bj/single float
 main/bj/skip no-op before marker and after value
+main/bj/string array
 main/bj/string escape
+main/bj/string type
 main/bj/struct array
 main/bj/symmetric band matrix
 main/bj/uint16 integer
@@ -646,20 +649,83 @@ main/jpath/jsonpath use ['*'] and ["*"]
 main/jpath/jsonpath use [] instead of .
 main/jpath/jsonpath use [] with [start:end]
 main/jpath/jsonpath use combinations
+main/js
 main/js/-inf
+main/js/1d array with flexible white space
+main/js/2d array
+main/js/2d array with flexible white space
+main/js/3d (column-major) nested array
+main/js/3d (row-major) nested array
+main/js/3d annotated array
+main/js/band matrix
 main/js/boolean as 01
+main/js/char array
+main/js/column vector
+main/js/complex number
+main/js/complex sparse matrix
+main/js/containers.Map with char keys
+main/js/containers.Map with number keys
+main/js/containers.Map with string keys
+main/js/diag matrix
+main/js/dictionary with cell keys
+main/js/dictionary with number keys
+main/js/dictionary with string keys
 main/js/empty array
 main/js/empty cell
+main/js/empty name
+main/js/empty name with map
+main/js/empty sparse matrix
 main/js/empty string
 main/js/empty struct
 main/js/empty struct with fields
+main/js/encoded fieldnames
+main/js/encoded fieldnames without decoding
+main/js/gzip compression (level 6)
+main/js/gzip round-trip case 1
+main/js/gzip round-trip case 2
+main/js/gzip round-trip case 3
+main/js/gzip round-trip case 4
+main/js/gzip round-trip case 5
+main/js/gzip round-trip case 6
+main/js/gzip round-trip case 7
+main/js/gzip round-trip case 8
+main/js/heterogeneous cell
+main/js/indentation
 main/js/inf
+main/js/key longer than 63
 main/js/large integer
 main/js/large negative integer
+main/js/lower band matrix
+main/js/lower triangular matrix
+main/js/lzma compression (level 5)
+main/js/maps
+main/js/mixed array
+main/js/mixed array from string
 main/js/nan
+main/js/non-uniform 2d array
+main/js/non-uniform array with length multiple of first element
+main/js/real sparse matrix
+main/js/row vector
+main/js/simple table
 main/js/single float
 main/js/single integer
+main/js/string array
 main/js/string escape
+main/js/string type
+main/js/struct array
+main/js/symmetric band matrix
+main/js/upper band matrix
+main/js/upper triangular matrix
+main/js/zlib round-trip case 1
+main/js/zlib round-trip case 2
+main/js/zlib round-trip case 3
+main/js/zlib round-trip case 4
+main/js/zlib round-trip case 5
+main/js/zlib round-trip case 6
+main/js/zlib round-trip case 7
+main/js/zlib round-trip case 8
+main/js/zlib/zip compression (level 6)
+main/js/zstd round-trips through jdataencode/jdatadecode
 main/jso
 main/jso/boolean
 main/jso/inf option
@@ -1115,6 +1181,7 @@ main/schemaadv/validate subkey age pass
 main/schemaadv/validate subkey name pass
 main/schemaadv/validate subkey name still pass
 main/schemaadv/validate subkey no schema pass
+main/specfix
 main/specfix/1x1x2 struct array keeps both elements
 main/specfix/ArrayChunks longer than a sparse array's dims
 main/specfix/ArrayChunks longer than the array's dims
@@ -1173,6 +1240,7 @@ main/specfix/savebj logical vector
 main/specfix/savebj of an empty struct array keeps its name
 main/specfix/savejson prints int64 beyond 2^53 exactly
 main/specfix/savejson prints uint64 beyond 2^63 exactly
+main/specfix/several codecs round trip
 main/specfix/several codecs: the list and Base64 once
 main/specfix/typed _TableCols_
 main/specfix/unwritten tile of the fill value
@@ -1394,6 +1462,7 @@ nifti/analyze/header from .img.gz
 nifti/analyze/read from .hdr
 nifti/analyze/read from .img
 nifti/analyze/read from .img.gz
+nifti/bigendian
 nifti/bigendian/big-endian double be.nii data
 nifti/bigendian/big-endian double be.nii endian
 nifti/bigendian/big-endian double be.nii extension
@@ -1424,6 +1493,7 @@ nifti/bigendian/big-endian uint16 be.nii extension
 nifti/bigendian/big-endian uint16 be.nii.gz data
 nifti/bigendian/big-endian uint16 be.nii.gz endian
 nifti/bigendian/big-endian uint16 be.nii.gz extension
+nifti/bigendian/native file endian name
 nifti/create
 nifti/create/nifti1 datatype single
 nifti/create/nifti1 dim
@@ -1716,6 +1786,7 @@ units/fuzz/yaml, features: 300 mutated documents parsed or rejected
 units/fuzz/yaml2json, features: 300 mutated documents parsed or rejected
 units/fuzz/yaml2json: 300 mutated documents parsed or rejected
 units/fuzz/yaml: 300 mutated documents parsed or rejected
+units/gaps
 units/gaps/Compression as a one-codec list
 units/gaps/Debug: MessagePack floats as text
 units/gaps/Debug: a float scalar as text
@@ -1724,12 +1795,14 @@ units/gaps/ForceRootName on an unnamed struct
 units/gaps/Raw: the text, an empty mmap
 units/gaps/SoA (row) with a nested struct
 units/gaps/SoA (row) with an empty column
+units/gaps/SoA rare columns: Undefined function or variable 'half'
 units/gaps/SoA uint64 column
 units/gaps/SoA with a memory map
 units/gaps/SoA with a nested struct, char and empty columns
 units/gaps/SoA with an empty column
 units/gaps/a bytes jdict in a struct: an extension
 units/gaps/a complex sparse row
+units/gaps/a complex table column
 units/gaps/a data link to a payload path
 units/gaps/a jdict of another kind: its data
 units/gaps/a kind that cannot format the data
@@ -2055,6 +2128,7 @@ units/gaps/yaml: a string in
 units/gaps/yaml: a surrogate pair in a quoted scalar
 units/gaps/yaml: an empty file
 units/gaps/yaml: an unreadable file errors
+units/jdata
 units/jdata/a 1x1 toeplitz
 units/jdata/a MATLAB object as a byte stream
 units/jdata/a single range
@@ -2143,8 +2217,15 @@ units/jdata/jdataencode an undirected graph, prefix x
 units/jdata/jdataencode blosc2
 units/jdata/jdataencode of an empty struct array
 units/jdata/jdataencode/jdatadecode array shape
+units/jdata/ordinal categorical
 units/jdata/table with row names
 units/jdata/unweighted graph round trip
+units/jdatahash
+units/jdatahash/md5 of a string
+units/jdatahash/row-major and column-major differ
+units/jdatahash/sha-256 known value
+units/jdatahash/sha-256 length
+units/jdatahash/sha-256 of a string
 units/jdict
 units/jdict/jdict .v(i) of a cell
 units/jdict/jdict JSONPath assignment of a key
@@ -2214,8 +2295,10 @@ units/jdict/jdict size
 units/jdict/jdict struct element with other fields
 units/jdict/jdict tobuffer/frombuffer
 units/jdict/jdict validate without a schema
+units/json
 units/json/BuiltinJSON
 units/json/BuiltinJSON falls back when jsondecode fails
+units/json/ShowProgress
 units/json/a YAML scalar such as null is text, not a file name
 units/json/a big integer above 2^53
 units/json/a big negative integer
@@ -2235,6 +2318,7 @@ units/json/an N-D char array, compressed
 units/json/an N-D char array, jdataencode
 units/json/big integers
 units/json/big-integer edge cases
+units/json/dictionary string keys, every writer
 units/json/general parser with an mmap
 units/json/general parser, UseMap
 units/json/general parser: _Inf_/_NaN_ strings
@@ -2275,7 +2359,13 @@ units/jsonget/jsonset on a file
 units/jsonget/jsonset on a string
 units/jsonget/jsonset on data
 units/jsonget/jsonset: a longer value is not written
+units/misc
 units/misc/ApplyScale with a NaN intercept
+units/misc/decodevarname UnpackHex 0
+units/misc/decodevarname of hex
+units/misc/decodevarname of x0x0_
+units/misc/decodevarname with an option
+units/misc/encodevarname/decodevarname round trip
 units/misc/jdreplace SimplifyCell 0
 units/misc/jdreplace from loadbj
 units/misc/jdreplace in a map
@@ -2296,8 +2386,13 @@ units/misc/jsave a .pmat file
 units/misc/jsave header output
 units/misc/jsave of a missing variable
 units/misc/jsave with jsonencode
+units/misc/jsoncache()
+units/misc/jsoncache(db, doc, file)
+units/misc/jsoncache: a database
 units/misc/jsoncache: a neurojson.io document
 units/misc/jsoncache: an attachment
+units/misc/jsoncache: another server (hashed name)
+units/misc/jsoncache: the io API
 units/misc/loadjd .csv
 units/misc/loadjd needs a file name
 units/misc/loadjd of another suffix: the text
@@ -2425,6 +2520,7 @@ units/msgpack/savemsgpack uint8 ["PackedArray",1,"Compression","zlib","CompressA
 units/msgpack/savemsgpack uint8 ["PackedArray",1]
 units/msgpack/savemsgpack uint8 {}
 units/msgpack/savemsgpack(var)
+units/neuroj
 units/neuroj/delete a database
 units/neuroj/delete an attachment
 units/neuroj/delete needs a database
@@ -2458,6 +2554,10 @@ units/neuroj/get a dataset
 units/neuroj/get needs a dataset
 units/neuroj/get with rev: downloaded (the URL with ?rev= is no file)
 units/neuroj/info of all databases
+units/neuroj/jdlink downloads to the cache
+units/neuroj/jdlink loads from the cache
+units/neuroj/jdlink of a list
+units/neuroj/jdlink of a list, filtered
 units/neuroj/json2couch with a command
 units/neuroj/json2couch with a failing command
 units/neuroj/json2couch with the default options
@@ -2631,6 +2731,7 @@ units/options/yaml save ["SingletArray",1]
 units/options/yaml save ["UnpackHex",0]
 units/options/yaml save ["UseArrayShape",1]
 units/options/yaml save {}
+units/savers
 units/savers/SoA layout 1 col
 units/savers/SoA layout 1 row
 units/savers/SoA layout 1, big-endian
@@ -2958,10 +3059,15 @@ units/savers/bj soa uint64 ["UBJSON",1]
 units/savers/bj soa uint64 {}
 units/savers/bj soa {}
 units/savers/bj string ["ArrayToStruct",1]
+units/savers/bj string ["Compression","zlib"]
 units/savers/bj string ["Endian","B"]
 units/savers/bj string ["KeepType",1]
-units/savers/bj string ["PreEncode",0]: cellfun only accepts cell arrays as inputs
+units/savers/bj string ["NestArray",1]
+units/savers/bj string ["PreEncode",0]
+units/savers/bj string ["SoAFormat","col","SoAThreshold",0]
+units/savers/bj string ["SoAFormat","row"]
 units/savers/bj string ["UBJSON",1]
+units/savers/bj string {}
 units/savers/bj struct of objects ["ArrayToStruct",1]
 units/savers/bj struct of objects ["Compression","zlib"]
 units/savers/bj struct of objects ["Endian","B"]
@@ -2995,6 +3101,12 @@ units/savers/bj table {}
 units/savers/compression "gzip" with shuffle
 units/savers/compression "zlib" with shuffle
 units/savers/compression ["zlib","labelac"] with shuffle
+units/savers/compression blosc2blosclz savebj
+units/savers/compression blosc2blosclz savejson
+units/savers/compression blosc2lz4 savebj
+units/savers/compression blosc2lz4 savejson
+units/savers/compression blosc2zstd savebj
+units/savers/compression blosc2zstd savejson
 units/savers/compression lz4 savebj
 units/savers/compression lz4 savejson
 units/savers/compression lz4hc savebj
@@ -3003,6 +3115,8 @@ units/savers/compression lzip savebj
 units/savers/compression lzip savejson
 units/savers/compression lzma savebj
 units/savers/compression lzma savejson
+units/savers/compression zstd savebj
+units/savers/compression zstd savejson
 units/savers/json categorical ["ArrayToStruct",1]
 units/savers/json categorical ["Compression","zlib"]
 units/savers/json categorical ["NestArray",1]
@@ -3134,7 +3248,10 @@ units/savers/json soa uint64 ["PreEncode",0]
 units/savers/json soa uint64 {}
 units/savers/json soa {}
 units/savers/json string ["ArrayToStruct",1]
-units/savers/json string ["PreEncode",0]: Options must be name-value pairs
+units/savers/json string ["Compression","zlib"]
+units/savers/json string ["NestArray",1]
+units/savers/json string ["PreEncode",0]
+units/savers/json string {}
 units/savers/json struct of objects ["ArrayToStruct",1]
 units/savers/json struct of objects ["Compression","zlib"]
 units/savers/json struct of objects ["NestArray",1]
@@ -4110,6 +4227,7 @@ units/yaml2json/yaml2json gives valid JSON: snippet 6
 units/yaml2json/yaml2json gives valid JSON: snippet 7
 units/yaml2json/yaml2json gives valid JSON: snippet 8
 units/yaml2json/yaml2json gives valid JSON: snippet 9
+units/yamlsave
 units/yamlsave/saveyaml FileName/Encoding
 units/yamlsave/saveyaml PreEncode 0 at the root: cell
 units/yamlsave/saveyaml PreEncode 0 at the root: containers.Map
@@ -4117,6 +4235,7 @@ units/yamlsave/saveyaml PreEncode 0: cell
 units/yamlsave/saveyaml PreEncode 0: containers.Map
 units/yamlsave/saveyaml ["ForceRootName",1]
 units/yamlsave/saveyaml ["SingletArray",1]
+units/yamlsave/saveyaml a dictionary
 units/yamlsave/saveyaml a map with numeric keys
 units/yamlsave/saveyaml nested lists with multi-line items
 units/yamlsave/saveyaml of an object

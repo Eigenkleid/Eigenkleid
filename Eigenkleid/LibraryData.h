@@ -1463,6 +1463,19 @@ struct MatFile {
   }
 };
 
+// The blocks of 64 bytes of a message: the data, a one bit, zeros and the number of bits in 8 bytes.
+template <typename Block>
+void hashBlocks(const uint8_t* data, size_t size, bool bigEndian, const Block& block) {
+  size_t at = 0;
+  for (; at + 64 <= size; at += 64) block(data + at);
+  uint8_t last[128] = {};
+  const size_t rest = size - at, length = rest < 56 ? 64 : 128;
+  if (rest) std::memcpy(last, data + at, rest);
+  last[rest] = 0x80;
+  for (size_t k = 0; k < 8; ++k) last[length - 8 + k] = uint8_t(uint64_t(size) * 8 >> (8 * (bigEndian ? 7 - k : k)));
+  for (size_t k = 0; k < length; k += 64) block(last + k);
+}
+
 // Ref: Rivest, RFC 1321 (1992).
 // https://doi.org/10.17487/rfc1321
 inline std::vector<uint8_t> md5(const uint8_t* data, size_t size) {
@@ -1494,18 +1507,67 @@ inline std::vector<uint8_t> md5(const uint8_t* data, size_t size) {
     h[2] += c;
     h[3] += d;
   };
-  size_t at = 0;
-  for (; at + 64 <= size; at += 64) block(data + at);
-  // The rest with a one bit, zeros and the number of bits.
-  uint8_t last[128] = {};
-  const size_t rest = size - at, length = rest < 56 ? 64 : 128;
-  if (rest) std::memcpy(last, data + at, rest);
-  last[rest] = 0x80;
-  for (size_t k = 0; k < 8; ++k) last[length - 8 + k] = uint8_t(uint64_t(size) * 8 >> (8 * k));
-  for (size_t k = 0; k < length; k += 64) block(last + k);
+  hashBlocks(data, size, false, block);
   std::vector<uint8_t> out;
   for (uint32_t x : h)
     for (int k = 0; k < 4; ++k) out.push_back(uint8_t(x >> (8 * k)));
+  return out;
+}
+
+// SHA-1 and SHA-256. Ref: NIST, FIPS 180-4 (2015), 4-6.
+// https://doi.org/10.6028/NIST.FIPS.180-4
+inline std::vector<uint8_t> sha(const uint8_t* data, size_t size, bool sha256) {
+  const auto left = [](uint32_t x, unsigned n) { return (x << n) | (x >> (32 - n)); };
+  const auto right = [](uint32_t x, unsigned n) { return (x >> n) | (x << (32 - n)); };
+  std::vector<uint32_t> h{0x67452301u, 0xefcdab89u, 0x98badcfeu, 0x10325476u, 0xc3d2e1f0u};
+  // The first 32 bits of the fractions of the cube roots and the square roots of the first prime numbers.
+  static const std::array<std::array<uint32_t, 64>, 2> roots = [] {
+    std::array<std::array<uint32_t, 64>, 2> t{};
+    size_t n = 0;
+    for (unsigned p = 2; n < 64; ++p) {
+      bool prime = true;
+      for (unsigned q = 2; q * q <= p; ++q) prime = prime && p % q != 0;
+      if (!prime) continue;
+      const double c = std::cbrt(double(p)), s = std::sqrt(double(p));
+      t[0][n] = uint32_t((c - std::floor(c)) * 4294967296.0);
+      t[1][n++] = uint32_t((s - std::floor(s)) * 4294967296.0);
+    }
+    return t;
+  }();
+  if (sha256) h.assign(roots[1].begin(), roots[1].begin() + 8);
+  const auto block = [&](const uint8_t* p) {
+    uint32_t w[80];
+    for (size_t k = 0; k < 16; ++k)
+      w[k] = uint32_t(p[4 * k]) << 24 | uint32_t(p[4 * k + 1]) << 16 | uint32_t(p[4 * k + 2]) << 8 | p[4 * k + 3];
+    std::vector<uint32_t> v = h;
+    if (sha256) {
+      for (size_t k = 16; k < 64; ++k) {
+        const uint32_t x = w[k - 15], y = w[k - 2];
+        w[k] =
+            w[k - 16] + (right(x, 7) ^ right(x, 18) ^ (x >> 3)) + w[k - 7] + (right(y, 17) ^ right(y, 19) ^ (y >> 10));
+      }
+      for (size_t k = 0; k < 64; ++k) {
+        const uint32_t a = v[0], e = v[4];
+        const uint32_t t =
+            v[7] + (right(e, 6) ^ right(e, 11) ^ right(e, 25)) + ((e & v[5]) ^ (~e & v[6])) + roots[0][k] + w[k];
+        const uint32_t u = (right(a, 2) ^ right(a, 13) ^ right(a, 22)) + ((a & v[1]) ^ (a & v[2]) ^ (v[1] & v[2]));
+        v = {t + u, a, v[1], v[2], v[3] + t, e, v[5], v[6]};
+      }
+    } else {
+      for (size_t k = 16; k < 80; ++k) w[k] = left(w[k - 3] ^ w[k - 8] ^ w[k - 14] ^ w[k - 16], 1);
+      static constexpr uint32_t steps[4] = {0x5a827999u, 0x6ed9eba1u, 0x8f1bbcdcu, 0xca62c1d6u};
+      for (size_t k = 0; k < 80; ++k) {
+        const uint32_t b = v[1], c = v[2], d = v[3];
+        const uint32_t f = k < 20 ? (b & c) ^ (~b & d) : k >= 40 && k < 60 ? (b & c) ^ (b & d) ^ (c & d) : b ^ c ^ d;
+        v = {left(v[0], 5) + f + v[4] + steps[k / 20] + w[k], v[0], left(b, 30), c, d};
+      }
+    }
+    for (size_t k = 0; k < h.size(); ++k) h[k] += v[k];
+  };
+  hashBlocks(data, size, true, block);
+  std::vector<uint8_t> out;
+  for (uint32_t x : h)
+    for (int k = 3; k >= 0; --k) out.push_back(uint8_t(x >> (8 * k)));
   return out;
 }
 
@@ -1865,6 +1927,18 @@ void Lib<Config>::registerData(In& in) {
         serialize(a[0], s);
         Eigen::Index n = Eigen::Index(s.size());
         return one(Array::make(ClassId::UInt8, {1, n}, std::vector<uint8_t>(s.begin(), s.end())));
+      },
+      true);
+  // The hash of bytes: el_digest(uint8 bytes, 'MD5', 'SHA-1' or 'SHA-256')
+  in.addFunction(
+      "el_digest",
+      [](In&, Values& a, int) {
+        nargs(a, 2, 2);
+        const std::vector<uint8_t> v = a[0].template convertedTo<uint8_t>();
+        const std::string name = text(a[1], "Algorithm");
+        const std::vector<uint8_t> h =
+            name == "MD5" ? md5(v.data(), v.size()) : sha(v.data(), v.size(), name == "SHA-256");
+        return one(Array::make(ClassId::UInt8, {Eigen::Index(h.size()), 1}, h));
       },
       true);
   in.addFunction("digestMD5", [](In&, Values& a, int) {

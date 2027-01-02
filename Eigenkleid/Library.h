@@ -742,7 +742,7 @@ struct Lib {
 
   // precision: the number of significant digits, or 0 for a choice from the values.
   static std::string num2str(const Array& a, int precision = 0) {
-    if (a.is(ClassId::Char)) return a.text();
+    if (a.is(ClassId::Char) || (a.is(ClassId::String) && a.numel() == 1)) return a.text();
     if (!isArithmeticClass(a.classId())) raise("Input to num2str must be numeric, char or logical");
     if (a.isEmpty()) return "";
     auto fmtReal = [precision](double x, int digits) {
@@ -918,6 +918,13 @@ struct Lib {
 
   static bool equalValues(const Array& a, const Array& b, bool nanEqual) {
     const Nested nested;
+    if (a.is(ClassId::Object) != b.is(ClassId::Object)) {  // only categories are equal to something else: their names
+      const Array &x = a.is(ClassId::Object) ? a : b, &y = a.is(ClassId::Object) ? b : a;
+      std::vector<std::string> names;
+      if (!(isText(y) || isCellText(y) || y.is(ClassId::String)) || x.className() != "categorical") return false;
+      return x.object()->size() == (y.is(ClassId::Char) ? Dims{1, 1} : y.dims()) && x.object()->texts(names) &&
+             names == cellStrings(y, "Element");
+    }
     bool ta = a.is(ClassId::String), tb = b.is(ClassId::String);
     if (ta || tb) {
       if (!(ta || a.is(ClassId::Char)) || !(tb || b.is(ClassId::Char))) return false;

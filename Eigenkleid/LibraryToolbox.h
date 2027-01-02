@@ -867,6 +867,26 @@ static constexpr const char dataStoreFunctions[] = R"EL(
 function r = el_dspart(m, n, k), q = floor(m / n); e = mod(m, n); r = (k - 1) * q + min(k - 1, e) + (1:q + (k <= e)); end
 )EL";
 
+// ---- the hash functions that programs take from Java ----
+static constexpr const char toolboxDigest[] = R"EL(
+% There is no Java here; this class has the name and the methods that programs for a hash call.
+classdef MessageDigest < handle
+  properties (Access = private), Name = ''; Data = zeros(0, 1, 'uint8'); end
+  methods (Static)
+    function m = getInstance(name)
+      n = upper(strrep(char(name), '-', '')); k = find(strcmp(n, {'MD5', 'SHA', 'SHA1', 'SHA256'})); el_check(isscalar(k), 'MessageDigest', 'the algorithm must be MD5, SHA-1 or SHA-256'); names = {'MD5', 'SHA-1', 'SHA-1', 'SHA-256'}; m = java.security.MessageDigest(); m.Name = names{k};
+    end
+  end
+  methods
+    function update(m, b), el_check(isa(b, 'uint8') || isa(b, 'int8'), 'MessageDigest', 'the data must be bytes'); m.Data = [m.Data; typecast(b(:), 'uint8')]; end
+    % The hash as int8 numbers, as the bytes of Java are. The next message starts empty.
+    function h = digest(m, b), if nargin > 1, update(m, b); end, h = typecast(el_digest(m.Data, m.Name), 'int8'); reset(m); end
+    function reset(m), m.Data = zeros(0, 1, 'uint8'); end
+    function s = getAlgorithm(m), s = m.Name; end
+  end
+end
+)EL";
+
 // ---- XML documents, in the package matlab.io.xml.dom ----
 static constexpr const char toolboxXml[] = R"EL(
 classdef NodeList
