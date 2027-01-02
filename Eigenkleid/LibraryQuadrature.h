@@ -150,28 +150,29 @@ function [y, dims] = el_quadeval(f, x, each, dims)
   el_check(numel(y) == numel(x), 'quad', 'the integrand must return an array of the size of its input'); y = reshape(y, 1, []);
 end
 % ---- two dimensions ----
-% Adaptive product rule with 7 x 7 points on all open rectangles at once. With 'sing' the substitution
+% Adaptive product rule with 15 x 15 points on all open rectangles at once, at most 'maxt' rectangles. With 'sing' the substitution
 % x = sin(t / 2)^2 weakens singularities on the boundary. The estimates of the errors are scaled with the quality of the
 % estimate of the rectangle that was divided. Ref: Shampine, Appl. Math. Comput. 202 (2008) 266.
 % https://doi.org/10.1016/j.amc.2008.02.012
-function [q, er] = el_quad2(f, xa, xb, ya, yb, at, rt, maxe, sing, name)
-  r = [0.960491268708020283423507092629080 0.774596669241483377035853079956480 0.434243749346802558002071502844628]; r = [-r 0 r(3:-1:1)];
-  w = [0.104656226026467265193823857192073 0.268488089868333440728569280666710 0.401397414775962222905051818618432]; w = [w 0.450916538658474142345110087045571 w(3:-1:1)]; g = [0 5/9 0 8/9 0 5/9 0];
+function [q, er, count] = el_quad2(f, xa, xb, ya, yb, at, rt, maxt, sing, name)
+  r = [0.991455371120812639206854697526329 0.949107912342758524526189684047851 0.864864423359769072789712788640926 0.741531185599394439863864773280788 0.586087235467691130294144838693013 0.405845151377397166906606412076961 0.207784955007898467600689403773245]; r = [-r 0 r(7:-1:1)];
+  w = [0.022935322010529224963732008058970 0.063092092629978553290700663189204 0.104790010322250183839876322541518 0.140653259715525918745189590510238 0.169004726639267902826583426598550 0.190350578064785409913256402421014 0.204432940075298892414161999234649]; w = [w 0.209482141084727828012999174891714 w(7:-1:1)];
+  g = zeros(1, 15); g(2:2:14) = [0.129484966168869693270611432679082 0.279705391489276667901467771423780 0.381830050505118944950369775488975 0.417959183673469387755102040816327 0.381830050505118944950369775488975 0.279705391489276667901467771423780 0.129484966168869693270611432679082];
   K = w' * w; D = K - g' * g; K = K(:).'; D = D(:).'; if sing, top = pi; else, top = 1; end
-  m = 2 + (maxe > 1e5); [i, j] = ndgrid(0:m-1); lx = i(:).' * top / m; ly = j(:).' * top / m; s = repmat(top / (2 * m), 1, m^2); done = 0; doneEr = 0; count = 0; before = []; xa = double(xa); xb = double(xb);
+  m = 2 + (maxt > 1e4); [i, j] = ndgrid(0:m-1); lx = i(:).' * top / m; ly = j(:).' * top / m; s = repmat(top / (2 * m), 1, m^2); done = 0; doneEr = 0; count = 0; before = []; xa = double(xa); xb = double(xb);
   while true
-    n = numel(lx); u = repmat(reshape(lx + s + r' .* s, 1, []), 7, 1); v = reshape(repmat(reshape(ly + s + r' .* s, 7, 1, n), 1, 7), 7, []);
+    n = numel(lx); u = repmat(reshape(lx + s + r' .* s, 1, []), 15, 1); v = reshape(repmat(reshape(ly + s + r' .* s, 15, 1, n), 1, 15), 15, []);
     if sing, X = xa + (xb - xa) * sin(u / 2).^2; jac = (xb - xa) / 2 * sin(u); else, X = xa + (xb - xa) * u; jac = xb - xa; end
     A = ya(X); H = yb(X) - A; if sing, Y = A + H .* sin(v / 2).^2; jac = jac .* H .* sin(v) / 2; else, Y = A + H .* v; jac = jac .* H; end
     Z = f(X, Y); if isscalar(Z), Z = repmat(Z, size(X)); end
     if ~isequal(size(Z), size(X)), error(['Eigenkleid:' name ':UnsupportedFunction'], '%s: the integrand must return an array of the size of its inputs', name); end
-    Z = reshape(Z .* jac, 49, n); area = s.^2; part = (K * Z) .* area; ee = abs((D * Z) .* area); count = count + 49 * n;
+    Z = reshape(Z .* jac, 225, n); area = s.^2; part = (K * Z) .* area; ee = abs((D * Z) .* area); count = count + n;
     if ~isempty(before), ratio = 10 * abs(sum(reshape(part, [], 4), 2).' - before) ./ max(beforeEr, realmin); ee = max(ee .* repmat(min(max(ratio, 1e-4), 1), 1, 4), 2 * eps * abs(part)); end
-    q = done + sum(part); er = doneEr + sum(ee); lim = max(at, rt * abs(q)) / 8; first = isempty(before);
+    q = done + sum(part); er = doneEr + sum(ee); lim = max(at, rt * abs(q)) / 8;
     if ~isfinite(q), warning(['Eigenkleid:' name ':NonFiniteValue'], '%s: an infinite or NaN value was encountered', name); return; end
-    [v, o] = sort(ee); bad = true(1, n); if ~first, bad(o(doneEr + cumsum(v) <= lim / 2)) = false; end
-    enough = er <= lim && ~first; if count > maxe || ~enough && er > 8 * lim && count + 196 * sum(bad) > maxe, warning(['Eigenkleid:' name ':MaxFunEvals'], '%s: the largest number of function evaluations was reached; the error is about %g', name, er); return; end
-    if enough || ~any(bad) || count + 196 * sum(bad) > maxe, return; end
+    [v, o] = sort(ee); bad = true(1, n); bad(o(doneEr + cumsum(v) <= lim / 2)) = false;
+    if er <= lim || ~any(bad), return; end
+    if count + 4 * sum(bad) > maxt, warning(['Eigenkleid:' name ':MaxFunEvals'], '%s: the largest number of function evaluations was reached; the error is about %g', name, er); return; end
     if min(s(bad)) < 1e-14, warning(['Eigenkleid:' name ':MinStepSize'], '%s: the error tolerance was not met, a singularity is possible', name); return; end
     done = done + sum(part(~bad)); doneEr = doneEr + sum(ee(~bad)); before = part(bad); beforeEr = ee(bad); lx = lx(bad); ly = ly(bad); s = s(bad); lx = [lx lx+s lx lx+s]; ly = [ly ly ly+s ly+s]; s = [s s s s] / 2;
   end
@@ -181,11 +182,11 @@ function [q, er] = el_iterated2(f, xa, xb, ya, yb, at, rt, name)
   g = @(x) el_quad1(@(y) f(repmat(x, size(y)), y), ya(x), yb(x), [], at / 10, rt / 10, 65536, false, name);
   [q, er] = el_quad1(@(x) el_each(g, x), xa, xb, [], at, rt, 65536, false, name);
 end
-function [q, er] = quad2d(f, xa, xb, ya, yb, varargin)
+function [q, er, count] = quad2d(f, xa, xb, ya, yb, varargin)
   if isa(f, 'inline'), f = @(varargin) feval(f, varargin{:}); end, el_check(isa(f, 'function_handle'), 'quad2d', 'the integrand must be a function handle'); el_quadlimits('quad2d', xa, xb);
   o = el_quadopts('quad2d', struct('AbsTol', 1e-10, 'RelTol', 1e-6, 'MaxFunEvals', 5000, 'Singular', true, 'Vectorized', true, 'FailurePlot', false), varargin);
   if ~o.Vectorized, f0 = f; f = @(x, y) arrayfun(f0, x, y); end
-  [q, er] = el_quad2(f, xa, xb, el_quadbound('quad2d', ya), el_quadbound('quad2d', yb), o.AbsTol, o.RelTol, o.MaxFunEvals, o.Singular, 'quad2d');
+  [q, er, count] = el_quad2(f, xa, xb, el_quadbound('quad2d', ya), el_quadbound('quad2d', yb), o.AbsTol, o.RelTol, o.MaxFunEvals, o.Singular, 'quad2d');
 end
 function [q, er] = integral2(f, xa, xb, ya, yb, varargin)
   if isa(f, 'inline'), f = @(varargin) feval(f, varargin{:}); end, el_check(isa(f, 'function_handle'), 'integral2', 'the integrand must be a function handle'); el_quadlimits('integral2', xa, xb);
@@ -196,7 +197,7 @@ function [q, er] = integral2(f, xa, xb, ya, yb, varargin)
     if nargout > 1, warning('Eigenkleid:integral2:iteratedError', 'integral2: the iterated method estimates the error of the outer integral only'); end
     [q, er] = el_iterated2(f, xa, xb, ya, yb, o.AbsTol, o.RelTol, 'integral2');
   else
-    el_check(~infinite, 'integral2', 'the tiled method needs finite limits'); [q, er] = el_quad2(f, xa, xb, ya, yb, o.AbsTol, o.RelTol, 5e6, true, 'integral2');
+    el_check(~infinite, 'integral2', 'the tiled method needs finite limits'); [q, er] = el_quad2(f, xa, xb, ya, yb, o.AbsTol, o.RelTol, 25000, true, 'integral2');
   end
 end
 function q = dblquad(f, xa, xb, ya, yb, tol, method)
@@ -218,7 +219,7 @@ function q = integral3(f, xa, xb, ya, yb, za, zb, varargin)
 end
 function q = el_slice(f, x, ya, yb, za, zb, at, rt, iterated)
   g = @(y, z) f(repmat(x, size(y)), y, z); lo = @(y) za(repmat(x, size(y)), y); hi = @(y) zb(repmat(x, size(y)), y);
-  if iterated, q = el_iterated2(g, ya(x), yb(x), lo, hi, at, rt, 'integral3'); else, q = el_quad2(g, ya(x), yb(x), lo, hi, at, rt, 5e6, true, 'integral3'); end
+  if iterated, q = el_iterated2(g, ya(x), yb(x), lo, hi, at, rt, 'integral3'); else, q = el_quad2(g, ya(x), yb(x), lo, hi, at, rt, 25000, true, 'integral3'); end
 end
 function varargout = humps(x)
   if nargin == 0, x = 0:0.05:1; end, y = 1 ./ ((x - 0.3).^2 + 0.01) + 1 ./ ((x - 0.9).^2 + 0.04) - 6;

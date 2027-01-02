@@ -91,6 +91,7 @@ TEST(Interp, ImagesNotAsOctave) {
   EXPECT_EQ(run("hsv2rgb(zeros(0, 3))"), "double 0x3");
   EXPECT_EQ(run("f = im2frame(uint8([1 2]), [0 0 0; 1 1 1]); f.cdata"), "uint8 1x2 1 2");
   EXPECT_EQ(run("isequal(colormap(), parula(256), colormap('parula'))"), "logical 1x1 1");
+  EXPECT_EQ(run("isequal(colormap('hsv(60)'), hsv(60))"), "logical 1x1 1");
   EXPECT_EQ(run("p = parula(); isequal(size(p), [256 3]) && all(p(:) >= 0 & p(:) <= 1)"), "logical 1x1 1");
   EXPECT_EQ(run("try, bone('foo'); catch e, r = strcmp(e.identifier, 'Eigenkleid:bone:badInput'); end; r"),
             "logical 1x1 1");
