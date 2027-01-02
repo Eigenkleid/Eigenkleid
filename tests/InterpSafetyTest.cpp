@@ -3,8 +3,12 @@
 #include "InterpTest.h"
 
 #include <cstring>
+#include <thread>
 #ifdef __linux__
 #include <sched.h>
+#endif
+#ifndef _WIN32
+#include <pthread.h>
 #endif
 
 namespace {
@@ -18,6 +22,86 @@ std::string output(const std::string& code) {
     q.out += "error " + e.identifier();
   }
   return q.out + q.err;
+}
+
+// Runs f on a thread whose stack has this size, where the system allows a choice.
+void onStack(size_t kilobytes, std::function<void()> f) {
+#ifdef _WIN32
+  (void)kilobytes;
+  std::thread(f).join();
+#else
+  pthread_attr_t a;
+  pthread_attr_init(&a);
+  ASSERT_EQ(pthread_attr_setstacksize(&a, kilobytes << 10), 0);
+  pthread_t t;
+  ASSERT_EQ(pthread_create(
+                &t, &a,
+                [](void* p) -> void* {
+                  (*static_cast<std::function<void()>*>(p))();
+                  return nullptr;
+                },
+                &f),
+            0);
+  pthread_join(t, nullptr);
+  pthread_attr_destroy(&a);
+#endif
+}
+
+const std::string down = "\nfunction r = down(n), if n <= 0, r = 0; else, r = 1 + down(n - 1); end, end\n";
+
+TEST(Recursion, LimitIsASetting) {
+  EXPECT_EQ(output("disp(get(0, 'RecursionLimit')); disp(down(300));" + down), "   500\n   300\n");
+  EXPECT_EQ(output("down(600);" + down), "error Eigenkleid:recursionLimit");
+  EXPECT_EQ(output("set(0, 'RecursionLimit', 50); disp(down(45)); down(55);" + down),
+            "    45\nerror Eigenkleid:recursionLimit");
+  EXPECT_EQ(output("old = get(groot, 'RecursionLimit'); set(groot, 'RecursionLimit', 40); set(groot, 'RecursionLimit', "
+                   "old); disp(down(45))" +
+                   down),
+            "    45\n");
+  for (const char* bad : {"0", "-5", "2.5", "Inf", "NaN", "'a'", "[1 2]", "[]"})
+    EXPECT_EQ(output(std::string("set(0, 'RecursionLimit', ") + bad + ")"), "error Eigenkleid:graphics:badValue")
+        << bad;
+  Quiet q;
+  EXPECT_EQ(q.in.recursionLimit(), Eigenkleid::DefaultConfig::maxRecursion);
+  q.in.setRecursionLimit(70);
+  EXPECT_EQ(interp::repr(q.in.eval("get(0, 'RecursionLimit')")), "double 1x1 70");
+  q.in.eval("set(0, 'RecursionLimit', 80)");
+  EXPECT_EQ(q.in.recursionLimit(), 80);
+  EXPECT_THROW(q.in.setRecursionLimit(0), std::invalid_argument);
+}
+
+// Without a useful limit the stack ends the recursion, with an error and not with a crash, and the program goes on.
+TEST(Recursion, EndsBeforeTheStackIsFull) {
+  const auto nested = [](const char* open, const char* close, int n) {
+    std::string a, b;
+    for (int k = 0; k < n; ++k) a += open, b += close;
+    return "r = " + a + "deep(n + 1)" + b + ";";
+  };
+  const std::string bodies[] = {
+      "r = 1 + deep(n + 1);",      "try, r = sum(cellfun(@(x) deep(x), {n + 1})); catch e, rethrow(e); end",
+      "eval('r = deep(n + 1);');", "r = feval(@deep, n + 1); c = onCleanup(@() 1);",
+      nested("[", "]", 90),        nested("-", "", 180),
+      nested("abs(", ")", 90),     nested("if n, ", "end, ", 0) + nested("{", "}", 60)};
+  for (const size_t kilobytes : {512, 1024, 8192})
+    for (const std::string& body : bodies)
+      onStack(kilobytes, [&] {
+        EXPECT_EQ(
+            output("set(0, 'RecursionLimit', 1e6); try, deep(1); catch e, disp(e.identifier); end, disp(down(3))\n"
+                   "function r = deep(n), " +
+                   body + " end" + down),
+            "Eigenkleid:recursionLimit\n     3\n")
+            << kilobytes << " kB: " << body;
+      });
+}
+
+TEST(Recursion, EndsOnAWorker) {
+  EXPECT_EQ(output("parpool(2); f = parfeval(@deepest, 1); wait(f); disp(f.Error.identifier); x = zeros(1, 2);\n"
+                   "parfor k = 1:2, x(k) = down(400); end, disp(x)\n"
+                   "try, parfor k = 1:2, x(k) = deepest(); end, catch e, disp(e.identifier), end\n"
+                   "function r = deepest(), set(0, 'RecursionLimit', 1e6); r = deep(1); end\n"
+                   "function r = deep(n), r = 1 + deep(n + 1); end" +
+                   down),
+            "Eigenkleid:recursionLimit\n   400   400\nEigenkleid:recursionLimit\n");
 }
 
 // Values that a builtin cannot convert or compute end with an error. The fuzz target found these.

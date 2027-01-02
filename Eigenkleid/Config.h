@@ -35,7 +35,8 @@ struct DefaultConfig {
   static constexpr bool network = true;     // urlread, webread, ...; a request needs EIGENKLEID_WITH_NETWORK
   static constexpr bool symbolic = true;    // the class sym: expressions with symbols and exact numbers
   static constexpr bool deepLearning = true;  // neural networks: losses, batches, layers, networks
-  static constexpr int maxRecursion = 256;
+  // Functions inside of each other at the start; set(0, 'RecursionLimit', n) changes it for one interpreter.
+  static constexpr int maxRecursion = 500;
   static constexpr int maxWorkers = 4096;              // worker threads of all pools of the process
   static constexpr size_t maxTasks = size_t(1) << 30;  // tasks of parfeval that wait in one pool
   // Whether the parsed library functions stay for the next interpreter of the process: for programs that make many.
