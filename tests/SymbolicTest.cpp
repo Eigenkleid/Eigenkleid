@@ -1295,6 +1295,18 @@ TEST_F(Symbols, PartsOfExpressions) {
   yes("isequal(has([x y 1], [x y]), [true true false]) && isequal(size(has(sym(zeros(0, 2)), x)), [0 2])");
 }
 
+// The converter of CORA for SpaceEx models moves all terms of a relation to one side.
+TEST_F(Symbols, SidesOfRelations) {
+  yes("e = x <= y + 2; isequal(lhs(e), x) && isequal(rhs(e), y + 2) && isequal(lhs([x == 1, y == 2]), [x y])");
+  yes("e = (x == y) - y; isequal(lhs(e), x - y) && isequal(rhs(e), sym(0)) && isequal(1 + (x < y), x + 1 < y + 1)");
+  yes("e = x >= 100; isequal(lhs(e), sym(100)) && isequal(rhs(e), x) && isequal(lhs(e - rhs(e)), 100 - x)");
+  yes("isequal(hasSymType([x == 1, x <= 1, x], 'eq'), [true false false])");
+  yes("isequal(str2sym([\"x + 1\"; \"-981/100\"]), [x + 1; sym(-981)/100])");
+  EXPECT_EQ(text("lhs(x + 1)"), "error Eigenkleid:symbolic:badInput");
+  EXPECT_EQ(text("2*(x == y)"), "error Eigenkleid:symbolic:relation");
+  EXPECT_EQ(text("(x == 1) - (x == y)"), "error Eigenkleid:symbolic:relation");
+}
+
 TEST_F(Symbols, Errors) {
   EXPECT_EQ(text("sym(1)/0"), "error Eigenkleid:symbolic:divideByZero");
   EXPECT_EQ(text("sym(NaN)"), "error Eigenkleid:symbolic:notFinite");
