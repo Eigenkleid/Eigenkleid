@@ -41,7 +41,7 @@ classdef polyshape
     end
     function r = convhull(p)
       r = polyshape(); v = vertcat(p.Vertices); v = v(~isnan(v(:, 1)), :); if size(v, 1) < 3, return; end
-      try, k = convhull(v(:, 1), v(:, 2)); catch e, if ~strcmp(e.identifier, 'Eigenkleid:convhull:degenerate'), rethrow(e); end, return; end, r = polyshape(v(k(1:end-1), :));
+      try, k = convhull(v(:, 1), v(:, 2)); catch e, if ~endsWith(e.identifier, ':convhull:degenerate'), rethrow(e); end, return; end, r = polyshape(v(k(1:end-1), :));
     end
     function r = rmholes(p), r = p; for k = 1:numel(p), l = el_polyloops(p(k)); r(k) = el_polyfrom(l(~p(k).Hole)); end, end
     function r = holes(p), l = el_polyloops(p); l = l(p.Hole); r = polyshape.empty(0, 1); for k = 1:numel(l), r(k, 1) = el_polyfrom(l(k)); end, end
@@ -95,7 +95,7 @@ function [k, a] = boundary(x, varargin)
   s = 0.5; n = nargin; if n > 1 && isscalar(varargin{end}) && ~isscalar(x), s = varargin{end}; n = n - 1; end, el_check(n < 3, 'boundary', 'points in space are not supported'); if n == 2, y = varargin{1}; el_check(isnumeric(y) && numel(x) == numel(y), 'boundary', 'x and y must have the same number of points'); x = [x(:) y(:)]; end
   el_check(isnumeric(x) && isreal(x) && ismatrix(x) && size(x, 2) == 2 && all(isfinite(x(:))), 'boundary', 'the points must be real and have two coordinates'); el_check(isnumeric(s) && isreal(s) && s >= 0 && s <= 1, 'boundary', 'the shrink factor must be from 0 to 1');
   k = zeros(0, 1); a = 0; x = double(x); [u, first] = unique(x, 'rows'); if size(u, 1) < 3, return; end
-  try, T = delaunay(u(:, 1), u(:, 2)); catch e, if ~strcmp(e.identifier, 'Eigenkleid:delaunay:degenerate'), rethrow(e); end, return; end
+  try, T = delaunay(u(:, 1), u(:, 2)); catch e, if ~endsWith(e.identifier, ':delaunay:degenerate'), rethrow(e); end, return; end
   p = u(T(:, 1), :); q = u(T(:, 2), :); r = u(T(:, 3), :); l = @(v) sqrt(sum(v.^2, 2)); c = abs((q(:, 1) - p(:, 1)) .* (r(:, 2) - p(:, 2)) - (q(:, 2) - p(:, 2)) .* (r(:, 1) - p(:, 1))); R = l(q - p) .* l(r - q) .* l(p - r) ./ (2 * c); R(c == 0) = Inf;
   limits = unique(R); lo = 1; hi = numel(limits); while lo < hi, m = floor((lo + hi) / 2); if el_onepiece(T(R <= limits(m), :), size(u, 1)), hi = m; else, lo = m + 1; end, end
   j = hi + round((1 - s) * (numel(limits) - hi)); while j < numel(limits) && ~el_onepiece(T(R <= limits(j), :), size(u, 1)), j = j + 1; end, T = T(R <= limits(j), :);

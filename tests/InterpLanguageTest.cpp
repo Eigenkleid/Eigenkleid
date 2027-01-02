@@ -554,6 +554,7 @@ TEST(Interp, ErrorPrefix) {
   EXPECT_TRUE(isTrue("try, error('My:own', 'x'); catch e, end, strcmp(e.identifier, 'My:own')"));
   EXPECT_TRUE(
       isTrue("warning('off', 'Other:a'); warning('Eigenkleid:a', 'x'); [~, id] = lastwarn(); strcmp(id, 'Other:a')"));
+  EXPECT_TRUE(isTrue("isempty(boundary([0 1 2]', [0 1 2]'))"));
   for (const char* bad : {"", "a b", "1a", "a:"})
     EXPECT_THROW(Eigenkleid::setErrorPrefix(bad), std::invalid_argument) << bad;
 }
