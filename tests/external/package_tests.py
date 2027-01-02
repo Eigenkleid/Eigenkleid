@@ -85,13 +85,14 @@ def known_failures(packages):
 
 
 def main(doc, packages, find_tests, script_for, baseline, prepare=None, options=None, flags=(),
-         checks_of=None, timeout=60, optional=None):
+         checks_of=None, timeout=60, optional=None, large_files=None):
     """find_tests(root) gives test names, script_for(root, name) gives the program text of one test.
     flags are command line options for eigenkleid. checks_of(test, result, output) gives the final result of a test and a
     dictionary with the results of its single checks, which count in addition with the names <test>/<check>. A result
     'NA <reason>' is a test that cannot pass anywhere; it is shown, but not in the total. optional is a regular
     expression for tests that some computers cannot run: when one does not run, it is not a regression, and --accept
-    keeps it in the baseline."""
+    keeps it in the baseline. large_files = (package, regular expression) names a package with files in Git LFS and the
+    tests that pass only with them, which are left out when git-lfs is not installed."""
     ap = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("eigenkleid", help="the eigenkleid program (use a Release build)")
     ap.add_argument("--pattern", default="", help="only tests whose name matches this regular expression")
@@ -106,6 +107,9 @@ def main(doc, packages, find_tests, script_for, baseline, prepare=None, options=
     if args.accept and args.pattern:
         ap.error("--accept needs a run of all tests, without --pattern")
     run_external.fetch(packages, EXTERNAL)
+    no_data = None
+    if large_files and not run_external.fetch_large_files(EXTERNAL / large_files[0]):
+        no_data = optional = re.compile(large_files[1])
     program = str(pathlib.Path(args.eigenkleid).resolve())
     baseline = HERE / "baseline" / baseline
     with run_external.workspace() as tmp:
@@ -119,6 +123,10 @@ def main(doc, packages, find_tests, script_for, baseline, prepare=None, options=
         scripts = root / "scripts"
         scripts.mkdir()
         tests = [t for t in find_tests(root) if re.search(args.pattern, t)]
+        if no_data:
+            left_out = [t for t in tests if no_data.search(t)]
+            tests = [t for t in tests if t not in left_out]
+            print(f"  {len(left_out)} tests need these files and are left out", flush=True)
 
         def run(test):
             script = scripts / f"run_{re.sub('[^A-Za-z0-9]', '_', test)}.m"

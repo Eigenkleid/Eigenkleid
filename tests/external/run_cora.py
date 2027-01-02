@@ -2,7 +2,8 @@
 """Local-only harness: run the short test suite of CORA through the eigenkleid program.
 
 Works on copies of .external/cora, .external/yalmip and .external/sedumi, which it fetches at the commits of packages.txt,
-without the file with a MathWorks copyright. SeDuMi is compiled as in run_yalmip.py, which needs a C compiler and a BLAS
+without the file with a MathWorks copyright. The data files of CORA are in Git LFS: without git-lfs, the tests that need
+them are left out, and the runner says so. SeDuMi is compiled as in run_yalmip.py, which needs a C compiler and a BLAS
 library. The tests are those that runTestSuite('short') and the part of runTestSuite('nn') for the
 standard installation run: each file test_*.m or testnn_*.m in unitTests, which passes when its result is true. A test
 that passed in baseline/cora-tests.txt and does not pass now is a regression.
@@ -18,6 +19,12 @@ try
   if {name}(), disp('@PASS'); else, disp('@FAIL the result is false'); end
 """
 FILES = {}
+# The tests that pass only with the data files.
+NEED_DATA = r"""(?x)^(contDynamics/linearSysDT/test_linearSysDT_(conform_01|isconform_01|observe_05)_\w+
+  |discrDynamics/(partition/test_partition_exactIntersection|road/test_(carReach_reach|intersectionDatabase))
+  |contDynamics/neurNetContrSys/testnn_neurNetContrSys_reach_02_unicycle
+  |models/test_gitlfs|unitTests/test_requiredToolboxes
+  |nn/test_nn_(conZonotope_ReLU_\w+|numeric|polyZonotope_adaptive_output_ref|taylm_(ReLU|sigmoid|tanh)|zonotope_(relu|tanh)))$"""
 
 
 def prepare(root, args, program):
@@ -54,4 +61,5 @@ def script_for(root, test):
 
 if __name__ == "__main__":
     sys.exit(package_tests.main(__doc__, ["cora", "yalmip", "sedumi"], find_tests, script_for, "cora-tests.txt", prepare,
-                                flags=("--error-prefix", "MATLAB"), timeout=300))
+                                flags=("--error-prefix", "MATLAB"), timeout=300,
+                                large_files=("cora", NEED_DATA)))

@@ -148,15 +148,8 @@ runmat  crates/runmat-vm/tests/basics.rs::rand_legacy_seed_forms_execute_from_so
 runmat  crates/runmat-vm/tests/integer_text_only_admission_semantics.rs::compiled_string_conversion_preserves_wide_integer_text_and_zero_clamps_counts#1  # strncmp with a negative count is an error, as in Octave
 runmat  crates/runmat-vm/tests/root_contracts.rs::compiled_roots_preserve_class_shape_and_domain_contracts#1  # a sparse matrix of class single becomes double, as in Octave
 runmat  crates/runmat-vm/tests/numeric_limit_contracts.rs::compiled_numeric_limits_preserve_selected_classes_and_like_representations#1  # a sparse matrix of class single becomes double, as in Octave; a complex prototype after 'like' gives a real limit
-cora  contDynamics/linearSysDT/test_linearSysDT_conform_01_pedestrians  # its data are in git lfs, and a plain clone has only a pointer to them
-cora  contDynamics/linearSysDT/test_linearSysDT_isconform_01_pedestrians  # its data are in git lfs, and a plain clone has only a pointer to them
-cora  contDynamics/linearSysDT/test_linearSysDT_observe_05_FRad_C  # its data are in git lfs, and a plain clone has only a pointer to them
 cora  converter/cora2spaceex/test_cora2spaceex_hybrid  # makes an XML document with a Java class of another product
 cora  converter/cora2spaceex/test_cora2spaceex_linear  # makes an XML document with a Java class of another product
-cora  discrDynamics/partition/test_partition_exactIntersection  # its data are in git lfs, and a plain clone has only a pointer to them
-cora  discrDynamics/road/test_carReach_reach  # its data are in git lfs, and a plain clone has only a pointer to them
-cora  discrDynamics/road/test_intersectionDatabase  # its data are in git lfs, and a plain clone has only a pointer to them
-cora  models/test_gitlfs  # its data are in git lfs, and a plain clone has only a pointer to them
 cora  nn/layers/linear/test_nn_nnAvgPool2DLayer  # needs dlconv of a deep learning toolbox, which Eigenkleid does not have
 cora  nn/layers/linear/test_nn_nnConv2DLayer  # needs dlconv of a deep learning toolbox, which Eigenkleid does not have
 cora  nn/layers/linear/test_nn_nnConvTranspose2DLayer  # needs dltranspconv of a deep learning toolbox, which Eigenkleid does not have
@@ -182,17 +175,7 @@ cora  nn/neuralNetwork/testnn_neuralNetwork_verify  # needs a converter for ONNX
 cora  nn/neuralNetwork/testnn_neuralNetwork_verify_options  # needs a converter for ONNX files, which Eigenkleid does not claim
 cora  nn/neuralNetwork/testnn_neuralNetwork_verify_vnncomp_import  # needs a converter for ONNX files, which Eigenkleid does not claim
 cora  nn/rl/test_nn_rl_agentRL_validateOptions  # needs featureInputLayer of a deep learning toolbox, which Eigenkleid does not claim
-cora  nn/test_nn_conZonotope_ReLU_approx  # its data are in git lfs, and a plain clone has only a pointer to them
-cora  nn/test_nn_conZonotope_ReLU_exact  # its data are in git lfs, and a plain clone has only a pointer to them
-cora  nn/test_nn_numeric  # its data are in git lfs, and a plain clone has only a pointer to them
-cora  nn/test_nn_polyZonotope_adaptive_output_ref  # its data are in git lfs, and a plain clone has only a pointer to them
 cora  nn/test_nn_polyZonotope_cnn_random  # needs dlconv of a deep learning toolbox, which Eigenkleid does not have
-cora  nn/test_nn_taylm_ReLU  # its data are in git lfs, and a plain clone has only a pointer to them
-cora  nn/test_nn_taylm_sigmoid  # its data are in git lfs, and a plain clone has only a pointer to them
-cora  nn/test_nn_taylm_tanh  # its data are in git lfs, and a plain clone has only a pointer to them
-cora  nn/test_nn_zonotope_relu  # its data are in git lfs, and a plain clone has only a pointer to them
-cora  nn/test_nn_zonotope_tanh  # its data are in git lfs, and a plain clone has only a pointer to them
 cora  nn/testnn_polyZonotope_cnn_verivital_avg  # needs imageDatastore of a deep learning toolbox, which Eigenkleid does not claim
 cora  nn/testnn_polyZonotope_cnn_verivital_max  # needs imageDatastore of a deep learning toolbox, which Eigenkleid does not claim
-cora  unitTests/test_requiredToolboxes  # its data are in git lfs, and a plain clone has only a pointer to them
-cora  unitTests/testnn_requiredToolboxes  # its data are in git lfs, and a plain clone has only a pointer to them
+cora  unitTests/testnn_requiredToolboxes  # asks for the support package for ONNX files of another product
