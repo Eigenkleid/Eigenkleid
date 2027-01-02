@@ -1074,7 +1074,7 @@ Array Ops<Config>::cat(int dim, const std::vector<Array>& in) {
     }
     if (rc == ClassId::Cell) return Array::cell({0, 0});  // [] beside {} is no element
     for (const Array& a : in)
-      if (a.isEmpty()) return toConcatClass(a, rc, cplx);
+      if (a.isEmpty()) return rc == ClassId::Struct ? a : toConcatClass(a, rc, cplx);  // for structs the first one
     return Array::empty(rc);
   }
   // Empty arrays are skipped when other items have elements: all of them for a char result, else those whose

@@ -1181,6 +1181,16 @@ TEST(Interp, DivisionBySingularMatrix) {
 }
 
 // Beside arrays with elements, an empty matrix of another size is left out with a warning. GNU Octave gives an error.
+// As in GNU Octave, the first of the empty arrays gives the class.
+TEST(Interp, JoinsOfEmptyArraysWithEmptyStructures) {
+  Quiet q;
+  EXPECT_EQ(interp::repr(q.in.eval("[[], struct([])]")), "double 0x0");
+  EXPECT_EQ(interp::repr(q.in.eval("[[]; struct('a', {})]")), "double 0x0");
+  EXPECT_EQ(interp::repr(q.in.eval("x = [struct([]), []]; {class(x), size(x)}")),
+            interp::repr(q.in.eval("{'struct', [0 0]}")));
+  EXPECT_EQ(interp::repr(q.in.eval("s = []; s = [s, struct([])]; s = [s, struct('a', 1)]; s.a")), "double 1x1 1");
+}
+
 TEST(Interp, JoinsWithEmptyArraysOfOtherSizes) {
   Quiet q;
   const auto check = [&](const std::string& code, const std::string& same, const std::string& id) {
