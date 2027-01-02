@@ -152,7 +152,8 @@ def main(doc, packages, find_tests, script_for, baseline, prepare=None, options=
     passed = sorted(t for t, r in results.items() if r == "PASS")
     base = set(baseline.read_text().splitlines()) if baseline.exists() else set()
     absent = {t for t in base if optional and optional.search(t) and t not in results}
-    known = {t: k for t, k in known_failures(packages).items() if results.get(t, "").startswith(("PASS", "FAIL"))}
+    known = {t: k for t, k in known_failures(packages).items()
+             if results.get(t, "").startswith(("PASS", "FAIL") if t in base else ("PASS", "FAIL", "ERR"))}
     for t in sorted(known):
         if results[t] == "PASS":
             print(f"  PASSES AGAIN {t}: remove it from known_failures.txt")
