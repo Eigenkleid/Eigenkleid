@@ -1,0 +1,3 @@
+# Expected parse failures of cora @ 904a4442e68b1dc149a34e917dd63a7d3fb49a3a
+# path<TAB>line:col<TAB>message
+app/coraApp.m	3240:24	Expression nested too deeply

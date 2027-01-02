@@ -1,0 +1,2 @@
+# Expected parse failures of zmat @ 920db2dcb1b3125cfad7f78e6608484278e4eb46
+# path<TAB>line:col<TAB>message

@@ -1,3 +1,2 @@
 # Expected parse failures of eeglab @ e557dfeff4a3b4731e756fd82e73394307673d82
 # path<TAB>line:col<TAB>message
-functions/studyfunc/std_limodesign.m	102:59	Unexpected identifier 'x'
