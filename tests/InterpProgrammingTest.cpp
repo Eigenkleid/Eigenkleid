@@ -74,6 +74,12 @@ TEST_F(Programs, ProblemsWithoutSolution) {
   yes("[x, f, k, out, l] = linprog(1, [], [], [], [], 2, 1, o); isequal(x, []) && isequal(f, []) && k == -2 && "
       "ischar(out.message) && isempty(l.lower)");
   yes("[x, f, k] = linprog([1; 1], [1 1; -1 -1], [1; -3], [], [], [], [], o); k == -2 && isempty(x)");
+  // A row that is a rounding error beside the other rows, and that no point breaks by more than the tolerance, is no
+  // limit. CORA makes such rows; with x(2) = 0 there is no solution. In small units the same row counts.
+  yes("A = [1 1; -1 -1; 0 1e-9]; [x, f, k] = linprog([1; 0], A, [2; -1; 0], [], [], [0; 0], [1; 1], o); k == 1 && "
+      "el_near(x, [0; 1]) && intlinprog([1; 0], 2, A, [2; -1; 0], [], [], [0; 0], [0.5; 1], optimoptions('intlinprog', "
+      "'Display', 'off'))(2) == 1");
+  yes("[x, f, k] = linprog(-1, 1, 1e-9, [], [], 0, 5e-9, o); k == 1 && abs(x - 1e-9) < 1e-15");
   yes("[x, f, k] = linprog([0; 0], [], [], [1 1; 1 1], [1; 2], [], [], o); k == -2");
   yes("[x, f, k] = linprog([-1; 0], [-1 1], 1, [], [], [0; 0], [], o); k == -3 && isempty(x)");
   yes("[x, f, k] = linprog([1; 1], [], [], [], [], [], [5; 5], o); k == -3");

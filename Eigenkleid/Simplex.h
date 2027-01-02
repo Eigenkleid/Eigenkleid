@@ -45,6 +45,8 @@ class Simplex {
 
   Simplex(const Columns& A, const Vec& c, const Vec& rowLo, const Vec& rowHi, const Vec& lo, const Vec& hi)
       : m_m(int(A.rows())), m_n(int(A.cols())), m_all(m_m + m_n), m_A(A) {
+    Vec top = rowHi, bottom = rowLo;
+    dropNegligible(lo, hi, bottom, top);
     scale();
     m_true = Vec::Zero(m_all);
     m_true.head(m_n) = c.cwiseProduct(m_scale.head(m_n));
@@ -52,7 +54,7 @@ class Simplex {
     m_lo.resize(m_all);
     m_hi.resize(m_all);
     for (int j = 0; j < m_n; ++j) setBounds(j, lo[j], hi[j]);
-    for (int i = 0; i < m_m; ++i) setBounds(m_n + i, -rowHi[i], -rowLo[i]);
+    for (int i = 0; i < m_m; ++i) setBounds(m_n + i, -top[i], -bottom[i]);
     m_upper.assign(size_t(m_all), 0);
     m_head.resize(size_t(m_m));
     for (int i = 0; i < m_m; ++i) m_head[size_t(i)] = m_n + i;
@@ -128,6 +130,7 @@ class Simplex {
 
  private:
   static constexpr double feasible = 1e-9, optimal = 1e-9, pivotSize = 1e-7;
+  static constexpr double infinite = std::numeric_limits<double>::infinity();
   static constexpr size_t updates = 80;  // of the factors of the basis before new ones
   // The basis after a change of column r is the old one times a matrix that has this column in place of a unit vector.
   struct Eta {
@@ -156,6 +159,29 @@ class Simplex {
   bool m_factored = false, m_shifted = false, m_above = false;
   size_t m_iterations = 0;
   rnd::Twister m_random{1};
+
+  // Takes the limits from rows whose elements are all rounding errors beside others in their columns, when no values
+  // within the bounds are beyond the limit by more than the tolerance. The scaling would make such a row a hard one.
+  void dropNegligible(const Vec& lo, const Vec& hi, Vec& rowLo, Vec& rowHi) const {
+    std::vector<uint8_t> small(size_t(m_m), 1);
+    Vec least = Vec::Zero(m_m), most = Vec::Zero(m_m);
+    for (int j = 0; j < m_n; ++j) {
+      double largest = 0;
+      for (Columns::InnerIterator it(m_A, j); it; ++it) largest = std::max(largest, std::abs(it.value()));
+      for (Columns::InnerIterator it(m_A, j); it; ++it) {
+        const double a = it.value();
+        if (a == 0) continue;
+        if (!(std::abs(a) <= 1e-8 * largest)) small[size_t(it.row())] = 0;
+        least[it.row()] += a > 0 ? a * lo[j] : a * hi[j];
+        most[it.row()] += a > 0 ? a * hi[j] : a * lo[j];
+      }
+    }
+    for (int i = 0; i < m_m; ++i) {
+      if (!small[size_t(i)]) continue;
+      if (most[i] > rowHi[i] && most[i] <= rowHi[i] + 10 * feasible) rowHi[i] = infinite;
+      if (least[i] < rowLo[i] && least[i] >= rowLo[i] - 10 * feasible) rowLo[i] = -infinite;
+    }
+  }
 
   // Rows and columns whose least and largest elements have a product near 1; powers of two keep the values exact. An
   // element that is a rounding error beside others in its row and in its column does not count.
