@@ -100,6 +100,9 @@ struct GraphicsObject : HandleObject {
     if (type == "figure") return "matlab.ui.Figure";
     if (type == "axes") return "matlab.graphics.axis.Axes";
     if (type == "numericruler") return "matlab.graphics.axis.decorator.NumericRuler";
+    // The names that programs compare with the class of a line or a patch.
+    if (type == "line") return "matlab.graphics.chart.primitive.Line";
+    if (type == "patch") return "matlab.graphics.primitive.Patch";
     std::string t = type;
     t[0] = char(std::toupper((unsigned char)t[0]));
     return "matlab.graphics." + t;
