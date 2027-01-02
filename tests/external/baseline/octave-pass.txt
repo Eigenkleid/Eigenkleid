@@ -539,7 +539,9 @@ liboctinterp/corefcn/numeric/chol.cc:410
 liboctinterp/corefcn/numeric/chol.cc:411
 liboctinterp/corefcn/numeric/chol.cc:412
 liboctinterp/corefcn/numeric/chol.cc:849
+liboctinterp/corefcn/numeric/chol.cc:859
 liboctinterp/corefcn/numeric/chol.cc:869
+liboctinterp/corefcn/numeric/chol.cc:879
 liboctinterp/corefcn/numeric/colamd.cc:778
 liboctinterp/corefcn/numeric/colamd.cc:779
 liboctinterp/corefcn/numeric/colamd.cc:780
@@ -2384,6 +2386,7 @@ liboctinterp/corefcn/numeric/lu.cc:520
 liboctinterp/corefcn/numeric/lu.cc:525
 liboctinterp/corefcn/numeric/lu.cc:531
 liboctinterp/corefcn/numeric/lu.cc:537
+liboctinterp/corefcn/numeric/lu.cc:544
 liboctinterp/corefcn/numeric/lu.cc:566
 liboctinterp/corefcn/numeric/lu.cc:569
 liboctinterp/corefcn/numeric/mappers.cc:1016
@@ -3981,6 +3984,16 @@ liboctinterp/dldfcn/__glpk__.cc:659
 liboctinterp/dldfcn/__init_gnuplot__.cc:282
 liboctinterp/dldfcn/__ode15__.cc:1368
 liboctinterp/dldfcn/__voronoi__.cc:347
+liboctinterp/dldfcn/fftw.cc:392
+liboctinterp/dldfcn/fftw.cc:393
+liboctinterp/dldfcn/fftw.cc:394
+liboctinterp/dldfcn/fftw.cc:395
+liboctinterp/dldfcn/fftw.cc:396
+liboctinterp/dldfcn/fftw.cc:397
+liboctinterp/dldfcn/fftw.cc:398
+liboctinterp/dldfcn/fftw.cc:399
+liboctinterp/dldfcn/fftw.cc:400
+liboctinterp/dldfcn/fftw.cc:401
 liboctinterp/graphics/graphics.cc:12225
 liboctinterp/graphics/graphics.cc:2805
 liboctinterp/graphics/graphics.cc:2839
@@ -4010,6 +4023,9 @@ liboctinterp/interp/error.cc:1486
 liboctinterp/interp/error.cc:1492
 liboctinterp/interp/error.cc:1954
 liboctinterp/interp/error.cc:2161
+liboctinterp/interp/event-manager.cc:749
+liboctinterp/interp/event-manager.cc:750
+liboctinterp/interp/event-manager.cc:751
 liboctinterp/interp/oct-map.cc:1245
 liboctinterp/interp/oct-map.cc:1337
 liboctinterp/interp/oct-map.cc:481
@@ -4315,6 +4331,7 @@ liboctinterp/parse-tree/pt-tm-const.cc:754
 liboctinterp/parse-tree/pt-tm-const.cc:755
 liboctinterp/parse-tree/pt-tm-const.cc:756
 liboctinterp/parse-tree/pt-tm-const.cc:757
+liboctinterp/parse-tree/pt-tm-const.cc:758
 liboctinterp/parse-tree/pt-tm-const.cc:760
 liboctinterp/parse-tree/pt-tm-const.cc:761
 liboctinterp/parse-tree/pt-tm-const.cc:762
@@ -4327,6 +4344,7 @@ liboctinterp/parse-tree/pt-tm-const.cc:768
 liboctinterp/parse-tree/pt-tm-const.cc:769
 liboctinterp/parse-tree/pt-tm-const.cc:770
 liboctinterp/parse-tree/pt-tm-const.cc:771
+liboctinterp/parse-tree/pt-tm-const.cc:772
 liboctinterp/parse-tree/pt-tm-const.cc:774
 liboctinterp/parse-tree/pt-tm-const.cc:775
 liboctinterp/parse-tree/pt-tm-const.cc:776
@@ -4339,6 +4357,7 @@ liboctinterp/parse-tree/pt-tm-const.cc:782
 liboctinterp/parse-tree/pt-tm-const.cc:783
 liboctinterp/parse-tree/pt-tm-const.cc:784
 liboctinterp/parse-tree/pt-tm-const.cc:785
+liboctinterp/parse-tree/pt-tm-const.cc:786
 liboctinterp/parse-tree/pt-tm-const.cc:788
 liboctinterp/parse-tree/pt-tm-const.cc:789
 liboctinterp/parse-tree/pt-tm-const.cc:790
@@ -4351,6 +4370,7 @@ liboctinterp/parse-tree/pt-tm-const.cc:796
 liboctinterp/parse-tree/pt-tm-const.cc:797
 liboctinterp/parse-tree/pt-tm-const.cc:798
 liboctinterp/parse-tree/pt-tm-const.cc:799
+liboctinterp/parse-tree/pt-tm-const.cc:800
 liboctinterp/parse-tree/pt-tm-const.cc:802
 liboctinterp/parse-tree/pt-tm-const.cc:803
 liboctinterp/parse-tree/pt-tm-const.cc:804
@@ -4363,6 +4383,7 @@ liboctinterp/parse-tree/pt-tm-const.cc:810
 liboctinterp/parse-tree/pt-tm-const.cc:811
 liboctinterp/parse-tree/pt-tm-const.cc:812
 liboctinterp/parse-tree/pt-tm-const.cc:813
+liboctinterp/parse-tree/pt-tm-const.cc:814
 liboctinterp/parse-tree/pt-tm-const.cc:816
 liboctinterp/parse-tree/pt-tm-const.cc:817
 liboctinterp/parse-tree/pt-tm-const.cc:818
@@ -4375,6 +4396,7 @@ liboctinterp/parse-tree/pt-tm-const.cc:824
 liboctinterp/parse-tree/pt-tm-const.cc:825
 liboctinterp/parse-tree/pt-tm-const.cc:826
 liboctinterp/parse-tree/pt-tm-const.cc:827
+liboctinterp/parse-tree/pt-tm-const.cc:828
 liboctinterp/parse-tree/pt-tm-const.cc:830
 liboctinterp/parse-tree/pt-tm-const.cc:831
 liboctinterp/parse-tree/pt-tm-const.cc:832
@@ -4387,6 +4409,7 @@ liboctinterp/parse-tree/pt-tm-const.cc:838
 liboctinterp/parse-tree/pt-tm-const.cc:839
 liboctinterp/parse-tree/pt-tm-const.cc:840
 liboctinterp/parse-tree/pt-tm-const.cc:841
+liboctinterp/parse-tree/pt-tm-const.cc:842
 liboctinterp/parse-tree/pt-tm-const.cc:844
 liboctinterp/parse-tree/pt-tm-const.cc:845
 liboctinterp/parse-tree/pt-tm-const.cc:846
@@ -4399,6 +4422,7 @@ liboctinterp/parse-tree/pt-tm-const.cc:852
 liboctinterp/parse-tree/pt-tm-const.cc:853
 liboctinterp/parse-tree/pt-tm-const.cc:854
 liboctinterp/parse-tree/pt-tm-const.cc:855
+liboctinterp/parse-tree/pt-tm-const.cc:856
 liboctinterp/parse-tree/pt-tm-const.cc:858
 liboctinterp/parse-tree/pt-tm-const.cc:859
 liboctinterp/parse-tree/pt-tm-const.cc:860
@@ -4450,6 +4474,14 @@ liboctinterp/parse-tree/pt-tm-const.cc:908
 liboctinterp/parse-tree/pt-tm-const.cc:909
 liboctinterp/parse-tree/pt-tm-const.cc:910
 liboctinterp/parse-tree/pt-tm-const.cc:911
+liboctinterp/parse-tree/pt-tm-const.cc:914
+liboctinterp/parse-tree/pt-tm-const.cc:915
+liboctinterp/parse-tree/pt-tm-const.cc:916
+liboctinterp/parse-tree/pt-tm-const.cc:917
+liboctinterp/parse-tree/pt-tm-const.cc:918
+liboctinterp/parse-tree/pt-tm-const.cc:919
+liboctinterp/parse-tree/pt-tm-const.cc:920
+liboctinterp/parse-tree/pt-tm-const.cc:921
 liboctinterp/parse-tree/pt-tm-const.cc:922
 liboctinterp/parse-tree/pt-tm-const.cc:923
 liboctinterp/parse-tree/pt-tm-const.cc:924
@@ -4494,14 +4526,23 @@ scripts/+containers/Map.m:1049
 scripts/+containers/Map.m:1051
 scripts/+containers/Map.m:1053
 scripts/+containers/Map.m:1055
+scripts/+containers/Map.m:679
 scripts/+containers/Map.m:707
+scripts/+containers/Map.m:725
 scripts/+containers/Map.m:767
+scripts/+containers/Map.m:777
 scripts/+containers/Map.m:788
+scripts/+containers/Map.m:797
+scripts/+containers/Map.m:833
 scripts/+containers/Map.m:842
 scripts/+containers/Map.m:873
 scripts/+containers/Map.m:890
 scripts/+containers/Map.m:901
+scripts/+containers/Map.m:918
 scripts/+containers/Map.m:952
+scripts/+containers/Map.m:966
+scripts/+containers/Map.m:976
+scripts/+containers/Map.m:981
 scripts/+containers/Map.m:990
 scripts/+containers/Map.m:991
 scripts/+containers/Map.m:992
@@ -4706,6 +4747,7 @@ scripts/elfun/sind.m:71
 scripts/elfun/sind.m:72
 scripts/elfun/sind.m:73
 scripts/elfun/sind.m:74
+scripts/elfun/sind.m:75
 scripts/elfun/sind.m:77
 scripts/elfun/sind.m:78
 scripts/elfun/sinpi.m:71
@@ -4770,7 +4812,6 @@ scripts/general/blkdiag.m:188
 scripts/general/blkdiag.m:189
 scripts/general/blkdiag.m:199
 scripts/general/blkdiag.m:204
-scripts/general/blkdiag.m:211
 scripts/general/blkdiag.m:212
 scripts/general/blkdiag.m:213
 scripts/general/blkdiag.m:214
@@ -5717,6 +5758,7 @@ scripts/general/quad2d.m:467
 scripts/general/quad2d.m:468
 scripts/general/quad2d.m:470
 scripts/general/quad2d.m:471
+scripts/general/quad2d.m:473
 scripts/general/quad2d.m:476
 scripts/general/quad2d.m:478
 scripts/general/quad2d.m:481
@@ -6475,6 +6517,17 @@ scripts/image/lines.m:83
 scripts/image/lines.m:90
 scripts/image/lines.m:91
 scripts/image/lines.m:99
+scripts/image/movie.m:247
+scripts/image/movie.m:248
+scripts/image/movie.m:249
+scripts/image/movie.m:250
+scripts/image/movie.m:252
+scripts/image/movie.m:254
+scripts/image/movie.m:256
+scripts/image/movie.m:258
+scripts/image/movie.m:260
+scripts/image/movie.m:262
+scripts/image/movie.m:264
 scripts/image/pink.m:100
 scripts/image/pink.m:101
 scripts/image/pink.m:103
@@ -6878,6 +6931,7 @@ scripts/linear-algebra/normest.m:100
 scripts/linear-algebra/normest.m:101
 scripts/linear-algebra/normest.m:102
 scripts/linear-algebra/normest.m:103
+scripts/linear-algebra/normest.m:90
 scripts/linear-algebra/normest.m:94
 scripts/linear-algebra/normest.m:99
 scripts/linear-algebra/normest1.m:282
@@ -6905,10 +6959,12 @@ scripts/linear-algebra/ordeig.m:145
 scripts/linear-algebra/ordeig.m:146
 scripts/linear-algebra/ordeig.m:147
 scripts/linear-algebra/ordeig.m:148
+scripts/linear-algebra/ordeig.m:149
 scripts/linear-algebra/ordeig.m:150
 scripts/linear-algebra/ordeig.m:151
 scripts/linear-algebra/ordeig.m:152
 scripts/linear-algebra/ordeig.m:153
+scripts/linear-algebra/ordeig.m:155
 scripts/linear-algebra/orth.m:83
 scripts/linear-algebra/planerot.m:79
 scripts/linear-algebra/planerot.m:86
@@ -6932,6 +6988,7 @@ scripts/linear-algebra/subspace.m:69
 scripts/linear-algebra/subspace.m:70
 scripts/linear-algebra/subspace.m:71
 scripts/linear-algebra/subspace.m:72
+scripts/linear-algebra/subspace.m:73
 scripts/linear-algebra/tensorprod.m:233
 scripts/linear-algebra/tensorprod.m:234
 scripts/linear-algebra/tensorprod.m:235
@@ -7224,11 +7281,8 @@ scripts/miscellaneous/ismac.m:39
 scripts/miscellaneous/ismethod.m:59
 scripts/miscellaneous/ispc.m:39
 scripts/miscellaneous/isunix.m:39
-scripts/miscellaneous/license.m:152
-scripts/miscellaneous/license.m:169
 scripts/miscellaneous/license.m:170
 scripts/miscellaneous/license.m:172
-scripts/miscellaneous/license.m:177
 scripts/miscellaneous/license.m:184
 scripts/miscellaneous/license.m:185
 scripts/miscellaneous/license.m:186
@@ -7706,6 +7760,8 @@ scripts/optimization/optimset.m:248
 scripts/optimization/optimset.m:249
 scripts/optimization/optimset.m:250
 scripts/path/import.m:68
+scripts/path/pathdef.m:136
+scripts/path/pathdef.m:137
 scripts/plot/appearance/annotation.m:1582
 scripts/plot/appearance/annotation.m:1583
 scripts/plot/appearance/annotation.m:1584
@@ -7717,6 +7773,9 @@ scripts/plot/appearance/annotation.m:1589
 scripts/plot/appearance/annotation.m:1590
 scripts/plot/appearance/annotation.m:1591
 scripts/plot/appearance/annotation.m:1599
+scripts/plot/appearance/camlookat.m:174
+scripts/plot/appearance/camlookat.m:312
+scripts/plot/appearance/camlookat.m:313
 scripts/plot/appearance/camorbit.m:285
 scripts/plot/appearance/camorbit.m:286
 scripts/plot/appearance/camorbit.m:287
@@ -7754,6 +7813,9 @@ scripts/plot/appearance/material.m:320
 scripts/plot/appearance/material.m:321
 scripts/plot/appearance/material.m:322
 scripts/plot/appearance/material.m:323
+scripts/plot/appearance/orient.m:166
+scripts/plot/appearance/orient.m:167
+scripts/plot/appearance/rticks.m:133
 scripts/plot/appearance/shading.m:311
 scripts/plot/appearance/shading.m:312
 scripts/plot/appearance/shading.m:313
@@ -7765,8 +7827,11 @@ scripts/plot/appearance/text.m:462
 scripts/plot/appearance/text.m:463
 scripts/plot/appearance/text.m:464
 scripts/plot/appearance/text.m:465
+scripts/plot/appearance/thetaticks.m:137
 scripts/plot/appearance/view.m:218
 scripts/plot/appearance/view.m:219
+scripts/plot/appearance/whitebg.m:256
+scripts/plot/appearance/whitebg.m:257
 scripts/plot/appearance/xtickangle.m:100
 scripts/plot/appearance/xtickangle.m:101
 scripts/plot/appearance/xtickangle.m:102
@@ -8593,8 +8658,12 @@ scripts/polynomial/unmkpp.m:105
 scripts/polynomial/unmkpp.m:106
 scripts/polynomial/unmkpp.m:107
 scripts/polynomial/unmkpp.m:92
+scripts/profiler/profile.m:123
 scripts/profiler/profile.m:156
 scripts/profiler/profile.m:157
+scripts/profiler/profshow.m:112
+scripts/profiler/profshow.m:113
+scripts/profiler/profshow.m:114
 scripts/set/intersect.m:165
 scripts/set/intersect.m:166
 scripts/set/intersect.m:167
@@ -9406,6 +9475,7 @@ scripts/sparse/spdiags.m:176
 scripts/sparse/spdiags.m:177
 scripts/sparse/spdiags.m:178
 scripts/sparse/spdiags.m:181
+scripts/sparse/speye.m:77
 scripts/sparse/speye.m:78
 scripts/sparse/speye.m:79
 scripts/sparse/speye.m:80
@@ -9726,6 +9796,7 @@ scripts/specfun/gammainc.m:518
 scripts/specfun/gammainc.m:520
 scripts/specfun/gammainc.m:521
 scripts/specfun/gammainc.m:523
+scripts/specfun/gammainc.m:525
 scripts/specfun/gammainc.m:526
 scripts/specfun/gammainc.m:527
 scripts/specfun/gammainc.m:530
@@ -9794,7 +9865,6 @@ scripts/specfun/gammaincinv.m:322
 scripts/specfun/gammaincinv.m:323
 scripts/specfun/gammaincinv.m:324
 scripts/specfun/gammaincinv.m:325
-scripts/specfun/gammaincinv.m:329
 scripts/specfun/gammaincinv.m:330
 scripts/specfun/gammaincinv.m:334
 scripts/specfun/isprime.m:195
@@ -10050,7 +10120,6 @@ scripts/special-matrix/hadamard.m:182
 scripts/special-matrix/hadamard.m:183
 scripts/special-matrix/hankel.m:102
 scripts/special-matrix/hankel.m:103
-scripts/special-matrix/hankel.m:104
 scripts/special-matrix/hankel.m:93
 scripts/special-matrix/hankel.m:94
 scripts/special-matrix/hankel.m:95
@@ -10070,6 +10139,7 @@ scripts/special-matrix/invhilb.m:131
 scripts/special-matrix/invhilb.m:132
 scripts/special-matrix/magic.m:103
 scripts/special-matrix/magic.m:104
+scripts/special-matrix/magic.m:105
 scripts/special-matrix/magic.m:108
 scripts/special-matrix/magic.m:109
 scripts/special-matrix/magic.m:89
@@ -10092,7 +10162,6 @@ scripts/special-matrix/toeplitz.m:133
 scripts/special-matrix/toeplitz.m:137
 scripts/special-matrix/toeplitz.m:138
 scripts/special-matrix/toeplitz.m:139
-scripts/special-matrix/toeplitz.m:140
 scripts/special-matrix/vander.m:100
 scripts/special-matrix/vander.m:103
 scripts/special-matrix/vander.m:104
@@ -10134,11 +10203,14 @@ scripts/statistics/bounds.m:180
 scripts/statistics/bounds.m:99
 scripts/statistics/corr.m:149
 scripts/statistics/corr.m:156
+scripts/statistics/corr.m:163
 scripts/statistics/corr.m:171
 scripts/statistics/corr.m:172
 scripts/statistics/corr.m:175
 scripts/statistics/corr.m:176
+scripts/statistics/corr.m:178
 scripts/statistics/corr.m:185
+scripts/statistics/corr.m:192
 scripts/statistics/corr.m:199
 scripts/statistics/corr.m:200
 scripts/statistics/corr.m:201
@@ -10592,6 +10664,7 @@ scripts/statistics/mape.m:900
 scripts/statistics/mape.m:902
 scripts/statistics/mape.m:904
 scripts/statistics/mape.m:906
+scripts/statistics/mean.m:1004
 scripts/statistics/mean.m:1011
 scripts/statistics/mean.m:1012
 scripts/statistics/mean.m:1013
@@ -10633,6 +10706,7 @@ scripts/statistics/mean.m:695
 scripts/statistics/mean.m:696
 scripts/statistics/mean.m:699
 scripts/statistics/mean.m:707
+scripts/statistics/mean.m:715
 scripts/statistics/mean.m:723
 scripts/statistics/mean.m:731
 scripts/statistics/mean.m:741
@@ -10671,6 +10745,11 @@ scripts/statistics/mean.m:905
 scripts/statistics/mean.m:916
 scripts/statistics/mean.m:917
 scripts/statistics/mean.m:918
+scripts/statistics/mean.m:921
+scripts/statistics/mean.m:922
+scripts/statistics/mean.m:923
+scripts/statistics/mean.m:924
+scripts/statistics/mean.m:925
 scripts/statistics/mean.m:928
 scripts/statistics/mean.m:943
 scripts/statistics/mean.m:952
@@ -13589,6 +13668,8 @@ test/complex.tst:32
 test/complex.tst:41
 test/complex.tst:42
 test/complex.tst:45
+test/complex.tst:51
+test/complex.tst:61
 test/ctor-vs-method/ctor-vs-method.tst:36
 test/diag-perm.tst:230
 test/diag-perm.tst:238
@@ -13625,6 +13706,7 @@ test/diag-perm.tst:346
 test/diag-perm.tst:41
 test/diag-perm.tst:52
 test/error.tst:101
+test/error.tst:104
 test/error.tst:34
 test/error.tst:44
 test/error.tst:56
