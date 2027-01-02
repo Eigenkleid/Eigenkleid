@@ -2737,6 +2737,36 @@ TEST(SingleShiftQz, DecomposesPairs) {
   EXPECT_NE(Eigenkleid::internal::SingleShiftQz<M>(bad, bad, true).info(), Eigen::Success);
 }
 
+// The same for real matrices, also with equal complex eigenvalues, a singular B and a permutation as A.
+TEST(DoubleShiftQz, DecomposesPairs) {
+  using M = Eigen::MatrixXd;
+  std::srand(1);
+  for (Eigen::Index n = 2; n <= 12; ++n)
+    for (int k = 0; k < 20; ++k) {
+      M J = M::Zero(n, n), K = M::Identity(n, n);
+      if (k % 4 == 3) {
+        for (Eigen::Index i = 0; i < n; ++i) J((i + 1) % n, i) = 1;
+      } else {
+        for (Eigen::Index i = 0; i + 1 < n; i += 2) J.block<2, 2>(i, i) << 0, 1, -1, 0;
+        if (k % 4 == 1) J.diagonal(2).setOnes();
+        if (k % 4 == 2) K(0, 0) = 0;
+      }
+      const M P = M::Random(n, n), R = M::Random(n, n), A = P * J * R, B = P * K * R, I = M::Identity(n, n);
+      const Eigenkleid::internal::DoubleShiftQz<M> qz(A, B, true);
+      ASSERT_EQ(qz.info(), Eigen::Success) << n << " " << k;
+      const M &S = qz.matrixS(), &T = qz.matrixT();
+      EXPECT_TRUE(T.isUpperTriangular(0));
+      for (Eigen::Index i = 0; i + 1 < n; ++i) {
+        EXPECT_TRUE((S.col(i).tail(n - i - 2).array() == 0).all());
+        EXPECT_TRUE(i + 2 == n || S(i + 1, i) == 0 || S(i + 2, i + 1) == 0);
+      }
+      EXPECT_LE((qz.matrixQ() * S * qz.matrixZ() - A).norm(), 1e-14 * double(n) * A.norm());
+      EXPECT_LE((qz.matrixQ() * T * qz.matrixZ() - B).norm(), 1e-14 * double(n) * B.norm());
+      EXPECT_LE((qz.matrixQ().transpose() * qz.matrixQ() - I).norm(), 1e-14 * double(n));
+      EXPECT_LE((qz.matrixZ().transpose() * qz.matrixZ() - I).norm(), 1e-14 * double(n));
+    }
+}
+
 }  // namespace
 
 // Closed forms, and for the other families that the likelihood has a maximum there. The tests of RunMat check more of

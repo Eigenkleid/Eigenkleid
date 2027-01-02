@@ -788,8 +788,7 @@ versions of `lu`, `qr`, `ichol` and `svds` (they use full copies or are missing)
 
 Eigenkleid needs a C++17 compiler. CMake downloads the headers of a pinned Eigen master commit
 (`EIGENKLEID_EIGEN_COMMIT`); `-DEIGENKLEID_USE_SYSTEM_EIGEN=ON` uses an installed Eigen 5 instead, also the release
-5.0.1. With that release, `qz` of some real matrices with equal eigenvalues ends with the error
-`Eigenkleid:qz:noConvergence`.
+5.0.1.
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
