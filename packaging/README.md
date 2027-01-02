@@ -6,13 +6,13 @@ the checkout.
 
 ## Status
 
-| Registry | Published | Recipe tried with 0.2.0 on macOS (arm64) |
-|---|---|---|
-| [ConanCenter](https://github.com/conan-io/conan-center-index) | no | static, shared, static with HDF5, and static with all optional parts off |
-| [vcpkg](https://github.com/microsoft/vcpkg) | no | `arm64-osx` and `arm64-osx-dynamic` with all features, and `arm64-osx-release` without features |
-| [Hunter](https://github.com/cpp-pm/hunter) | no | Release, Debug with Release, and a universal build for arm64 and x86_64 |
+| Registry | Published | Recipe tried with 0.2.0 on macOS (arm64) | On Linux (x86_64, GCC 16) |
+|---|---|---|---|
+| [ConanCenter](https://github.com/conan-io/conan-center-index) | no | static, shared, static with HDF5, and static with all optional parts off | static and shared, with the default options |
+| [vcpkg](https://github.com/microsoft/vcpkg) | no | `arm64-osx` and `arm64-osx-dynamic` with all features, and `arm64-osx-release` without features | `x64-linux` without features and with all, and `x64-linux-dynamic` with all |
+| [Hunter](https://github.com/cpp-pm/hunter) | no | Release, Debug with Release, and a universal build for arm64 and x86_64 | Release |
 
-Nobody has tried the recipes on Linux yet. Eigenkleid was never built on Windows, so the recipes do not permit it.
+On Linux, each trial also built a small program that uses the package, and ran it. Eigenkleid was never built on Windows, so the recipes do not permit it.
 
 ## What is where
 
