@@ -34,8 +34,9 @@ No registry follows the tags of this repository: each release needs a pull reque
 ## What the recipes build
 
 Only the library, without the command-line program, the tests and the benchmarks. A build of one configuration takes two
-to six minutes on an Apple computer with four jobs. One compiler process can need more than 3 GB of memory, and 4.4 GB
-in a Debug build.
+to six minutes on an Apple computer with four jobs. One compiler process can need more than 3 GB of memory with Apple
+clang, and 4.4 GB in a Debug build. With GCC 16 on Linux, a Release build needs 4.7 GiB for the library, and 6.3 GiB for
+the test program of the Conan recipe that has the interpreter in headers.
 
 * **Targets:** `Eigenkleid::eigenkleid`, the compiled interpreter, and `Eigenkleid::Eigenkleid`, the one in headers, after
   `find_package(Eigenkleid CONFIG REQUIRED)`, the same as after an installation from source.
