@@ -1830,25 +1830,25 @@ bool Interpreter<Config>::parallelSpmd(const syntax::SpmdStmt& x, const std::set
               }
             });
           };
-          // A task that waited for a worker that was left behind must not begin.
-          const bool failed = shared.stop->load() || !in.runTask(work, message, identifier);
-          group->leave(k, failed);
-          // The error of a worker ends the block on the others, whose errors are only a result of it.
-          const auto result = [](const std::string& id) {
-            return id == internal::visibleId("Eigenkleid:spmd:aborted") ||
-                   id == internal::visibleId("Eigenkleid:parallel:cancelled");
-          };
+          const std::string cancelled = internal::visibleId("Eigenkleid:parallel:cancelled");
+          // A task that waited for a worker that was left behind must not begin, which is a result of another error.
+          const bool late = shared.stop->load();
+          if (late) message = "The task was cancelled", identifier = cancelled;
+          const bool failed = late || !in.runTask(work, message, identifier);
           if (failed) {
-            {
-              std::lock_guard<std::mutex> lock(pool->mutex);
-              if (!shared.failed || (result(shared.identifier) && !result(identifier))) {
-                shared.failed = true;
-                shared.message = "Error on worker " + std::to_string(k + 1) + ": " + message;
-                shared.identifier = identifier;
-              }
+            // The error of a worker ends the block on the others, whose errors are only a result of it.
+            const auto result = [&](const std::string& id) {
+              return id == internal::visibleId("Eigenkleid:spmd:aborted") || id == cancelled;
+            };
+            std::lock_guard<std::mutex> lock(pool->mutex);
+            if (!shared.failed || (result(shared.identifier) && !result(identifier))) {
+              shared.failed = true;
+              shared.message = "Error on worker " + std::to_string(k + 1) + ": " + message;
+              shared.identifier = identifier;
             }
-            pool->cancel(shared.stop);
           }
+          group->leave(k, failed);  // after the record, so that an error comes before those that follow from it
+          if (failed) pool->cancel(shared.stop);
           std::lock_guard<std::mutex> lock(pool->mutex);
           --shared.left;
         },
