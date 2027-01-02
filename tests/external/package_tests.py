@@ -88,8 +88,10 @@ def main(doc, packages, find_tests, script_for, baseline, prepare=None, options=
          checks_of=None, timeout=60, optional=None):
     """find_tests(root) gives test names, script_for(root, name) gives the program text of one test.
     flags are command line options for eigenkleid. checks_of(test, result, output) gives the final result of a test and a
-    dictionary with the results of its single checks, which count in addition with the names <test>/<check>. optional is a regular expression for tests that some
-    computers cannot run: when one does not run, it is not a regression, and --accept keeps it in the baseline."""
+    dictionary with the results of its single checks, which count in addition with the names <test>/<check>. A result
+    'NA <reason>' is a test that cannot pass anywhere; it is shown, but not in the total. optional is a regular
+    expression for tests that some computers cannot run: when one does not run, it is not a regression, and --accept
+    keeps it in the baseline."""
     ap = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("eigenkleid", help="the eigenkleid program (use a Release build)")
     ap.add_argument("--pattern", default="", help="only tests whose name matches this regular expression")
@@ -145,8 +147,11 @@ def main(doc, packages, find_tests, script_for, baseline, prepare=None, options=
         pathlib.Path(args.log).write_text("".join(f"{t}\t{s:.1f}\t{' '.join(r.split())}\n" for t, r, s in rows))
     counts = collections.Counter(r.split()[0] for r in results.values())
     print(dict(counts))
-    print(summary(", ".join(packages), counts["PASS"], len(results) - counts["SKIP"], f"{counts['SKIP']} skipped"))
-    reasons = collections.Counter(reason(r) for r in results.values() if r.split()[0] not in ("PASS", "SKIP"))
+    others = f"{counts['SKIP']} skipped" + (f"; {counts['NA']} not applicable" if counts["NA"] else "")
+    print(summary(", ".join(packages), counts["PASS"], len(results) - counts["SKIP"] - counts["NA"], others))
+    for t in sorted(t for t, r in results.items() if r.startswith("NA ")):
+        print(f"  NOT APPLICABLE {t}: {results[t][3:]}")
+    reasons = collections.Counter(reason(r) for r in results.values() if r.split()[0] not in ("PASS", "SKIP", "NA"))
     for text, n in reasons.most_common(40):
         print(f"  {n:4} {text}")
     passed = sorted(t for t, r in results.items() if r == "PASS")

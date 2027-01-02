@@ -4,8 +4,9 @@
 Works on copies of .external/ltfat, which it fetches at the commit of packages.txt. The tests are those that test_all_ltfat.m runs by default,
 named <m or mex>/<double or single>/<test>. For the mex tests, 'make' builds the C library of LTFAT and the 'mex' command
 of eigenkleid compiles the interface files; this needs FFTW in double and single precision. A test passes when it reports
-no failure. UNLocBoX goes to thirdparty/unlocbox, where LTFAT has it as a submodule. A test that passed in
-baseline/ltfat-tests.txt and does not pass now is a regression.
+no failure. A test without MEX files is not applicable when its function exists only as a MEX file. UNLocBoX goes to
+thirdparty/unlocbox, where LTFAT has it as a submodule. A test that passed in baseline/ltfat-tests.txt and does not pass
+now is a regression.
 """
 import pathlib
 import re
@@ -96,5 +97,16 @@ def script_for(root, test):
     return SCRIPT.format(root=copy, precision=precision, name=name) + package_tests.CATCH
 
 
+def checks_of(test, result, output):
+    """Marks the tests without MEX files that end at a function without a version in the math language."""
+    missing = re.search(r"needs to be compiled|MEX/OCT file is missing|Undefined function or variable '(comp_\w+)'", result)
+    if test.startswith("m/") and result.startswith("ERR") and missing:
+        name, folder = missing[1], package_tests.EXTERNAL / "ltfat"
+        if not name or ((folder / "mex" / f"{name}.c").exists() and not (folder / "comp" / f"{name}.m").exists()):
+            return "NA " + result[4:], {}
+    return result, {}
+
+
 if __name__ == "__main__":
-    sys.exit(package_tests.main(__doc__, ["ltfat", "unlocbox"], find_tests, script_for, "ltfat-tests.txt", prepare, options))
+    sys.exit(package_tests.main(__doc__, ["ltfat", "unlocbox"], find_tests, script_for, "ltfat-tests.txt", prepare, options,
+                                checks_of=checks_of))
