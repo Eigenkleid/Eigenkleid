@@ -158,7 +158,7 @@ function [q, er, count] = el_quad2(f, xa, xb, ya, yb, at, rt, maxt, sing, name)
   r = [0.991455371120812639206854697526329 0.949107912342758524526189684047851 0.864864423359769072789712788640926 0.741531185599394439863864773280788 0.586087235467691130294144838693013 0.405845151377397166906606412076961 0.207784955007898467600689403773245]; r = [-r 0 r(7:-1:1)];
   w = [0.022935322010529224963732008058970 0.063092092629978553290700663189204 0.104790010322250183839876322541518 0.140653259715525918745189590510238 0.169004726639267902826583426598550 0.190350578064785409913256402421014 0.204432940075298892414161999234649]; w = [w 0.209482141084727828012999174891714 w(7:-1:1)];
   g = zeros(1, 15); g(2:2:14) = [0.129484966168869693270611432679082 0.279705391489276667901467771423780 0.381830050505118944950369775488975 0.417959183673469387755102040816327 0.381830050505118944950369775488975 0.279705391489276667901467771423780 0.129484966168869693270611432679082];
-  K = w' * w; D = K - g' * g; K = K(:).'; D = D(:).'; if sing, top = pi; else, top = 1; end
+  D = w' * w - g' * g; D = D(:).'; if sing, top = pi; else, top = 1; end
   m = 2 + (maxt > 1e4); [i, j] = ndgrid(0:m-1); lx = i(:).' * top / m; ly = j(:).' * top / m; s = repmat(top / (2 * m), 1, m^2); done = 0; doneEr = 0; count = 0; before = []; xa = double(xa); xb = double(xb);
   while true
     n = numel(lx); u = repmat(reshape(lx + s + r' .* s, 1, []), 15, 1); v = reshape(repmat(reshape(ly + s + r' .* s, 15, 1, n), 1, 15), 15, []);
@@ -166,7 +166,7 @@ function [q, er, count] = el_quad2(f, xa, xb, ya, yb, at, rt, maxt, sing, name)
     A = ya(X); H = yb(X) - A; if sing, Y = A + H .* sin(v / 2).^2; jac = jac .* H .* sin(v) / 2; else, Y = A + H .* v; jac = jac .* H; end
     Z = f(X, Y); if isscalar(Z), Z = repmat(Z, size(X)); end
     if ~isequal(size(Z), size(X)), error(['Eigenkleid:' name ':UnsupportedFunction'], '%s: the integrand must return an array of the size of its inputs', name); end
-    Z = reshape(Z .* jac, 225, n); area = s.^2; part = (K * Z) .* area; ee = abs((D * Z) .* area); count = count + n;
+    Z = reshape(Z .* jac, 225, n); area = s.^2; part = (w * reshape(w * reshape(Z, 15, []), 15, n)) .* area; ee = abs((D * Z) .* area); count = count + n;
     if ~isempty(before), ratio = 10 * abs(sum(reshape(part, [], 4), 2).' - before) ./ max(beforeEr, realmin); ee = max(ee .* repmat(min(max(ratio, 1e-4), 1), 1, 4), 2 * eps * abs(part)); end
     q = done + sum(part); er = doneEr + sum(ee); lim = max(at, rt * abs(q)) / 8;
     if ~isfinite(q), warning(['Eigenkleid:' name ':NonFiniteValue'], '%s: an infinite or NaN value was encountered', name); return; end
