@@ -464,19 +464,38 @@ TEST(Interp, ReplacedHostFunctionOnWorkers) {
   EXPECT_EQ(interp::repr(q.in.eval("[a b]")), "double 1x2 1 2");
 }
 
+struct OtherPrefix {
+  std::string old = Eigenkleid::errorPrefix();
+  OtherPrefix() { Eigenkleid::setErrorPrefix("Other"); }
+  ~OtherPrefix() { Eigenkleid::setErrorPrefix(old); }
+};
+
 // Control errors are found also with another prefix of the error names.
 TEST(Interp, InterruptWithAnotherPrefix) {
-  struct Prefix {
-    std::string old = Eigenkleid::errorPrefix();
-    Prefix() { Eigenkleid::setErrorPrefix("Other"); }
-    ~Prefix() { Eigenkleid::setErrorPrefix(old); }
-  } prefix;
+  OtherPrefix prefix;
   Interp in;
   bool failed = false;
   EXPECT_THROW(in.runCallback([] { throw Eigenkleid::Error("x", Eigenkleid::SourceLoc(), "Eigenkleid:interrupted"); },
                               [&](const std::string&) { failed = true; }),
                Eigenkleid::Error);
   EXPECT_FALSE(failed);
+}
+
+// The library finds its own errors then too.
+TEST(Interp, LibraryWithAnotherPrefix) {
+  OtherPrefix prefix;
+  Classes c;
+  expectTrue(
+      c,
+      {
+          "f = @(x) deal(sum((x - [1; 2]).^2), 2*(x - [1; 2])); o = optimoptions('fmincon', 'Display', 'off', "
+          "'SpecifyObjectiveGradient', true); norm(fmincon(f, [0; 0], [1 1], 2, [], [], [], [], [], o) - [0.5; 1.5]) "
+          "< 1e-5",
+          "isempty(boundary([1 2 3]', [1 2 3]'))",
+          "n = [tempname '.mat']; h = fopen(n, 'w'); fwrite(h, [blanks(124) 0 1 'IM']); fwrite(h, [15 20], 'int32'); "
+          "fwrite(h, 255 * ones(1, 20)); fclose(h); try, load(n); r = ''; catch e, r = e.identifier; end, delete(n); "
+          "strcmp(r, 'Other:load:corruptFile')",
+      });
 }
 
 // Names that were called before get a new meaning: the interpreter keeps what a name stands for only until then.

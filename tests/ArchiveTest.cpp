@@ -173,11 +173,14 @@ TEST_F(Archives, LimitOfUnzip) {
   Eigenkleid::setMaxUnpackedBytes(150000);
   Classes c;
   const std::string call = "unzip('" + (dir / "x.zip").string() + "', '" + in.string() + "')";
-  EXPECT_EQ(c(call), "error Eigenkleid:archive:tooLarge");
-  std::vector<std::string> left;
-  for (const auto& e : fs::recursive_directory_iterator(in))
-    if (e.is_regular_file()) left.push_back(e.path().filename().string());
-  EXPECT_EQ(left, std::vector<std::string>{"other"});
+  for (const std::string prefix : {"Other", "Eigenkleid"}) {
+    Eigenkleid::setErrorPrefix(prefix);
+    EXPECT_EQ(c(call), "error " + prefix + ":archive:tooLarge");
+    std::vector<std::string> left;
+    for (const auto& e : fs::recursive_directory_iterator(in))
+      if (e.is_regular_file()) left.push_back(e.path().filename().string());
+    EXPECT_EQ(left, std::vector<std::string>{"other"});
+  }
   Eigenkleid::setMaxUnpackedBytes(180000);
   EXPECT_EQ(c("numel(" + call + ")"), "double 1x1 3");
 }

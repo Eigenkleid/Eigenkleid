@@ -30,7 +30,7 @@ struct MatFile {
     try {
       return archive::inflateZlib(s, size_t(maxElements()) * 8);
     } catch (const Error& e) {
-      if (e.identifier() != "Eigenkleid:archive:badData") throw;
+      if (e.identifier() != visibleId("Eigenkleid:archive:badData")) throw;
       raise("load: the compressed data is damaged", "Eigenkleid:load:corruptFile");
     }
   }
