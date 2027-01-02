@@ -34,18 +34,18 @@ Eigenkleid development is heavily driven by tests. Here is the current status of
 
 | Suite | Pass | Total | |
 |---|---:|---:|---:|
-| GNU Octave tests | 16,057 | 16,132 | 99.5% |
-| RunMat tests | 880 | 906 | 97.1% |
+| GNU Octave tests | 16,077 | 16,132 | 99.7% |
+| RunMat tests | 885 | 906 | 97.7% |
 | Spinach | 288 | 288 | 100% |
 | Pulseq | 435 | 435 | 100% |
 | MATPOWER | 98 | 98 | 100% |
 | CoSMoMVPA | 138 | 138 | 100% |
 | JSONLab | 4,379 | 4,385 | 99.9% |
 | EasySpin | 1,269 | 1,280 | 99.1% |
-| Chebfun | 1,082 | 1,102 | 98.2% |
-| LTFAT | 263 | 272 | 96.7% |
+| Chebfun | 1,084 | 1,102 | 98.4% |
+| LTFAT | 263 | 266 | 98.9% |
 | YALMIP | 524 | 561 | 93.4% |
-| CORA | 1,095 | 1,202 | 91.1% |
+| CORA | 1,138 | 1,202 | 94.7% |
 | Robotics Toolbox | 379 | 417 | 90.9% |
 
 ## Install from source
