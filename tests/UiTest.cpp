@@ -690,10 +690,11 @@ TEST_F(Ui, WithoutADisplay) {
     return std::string();
   };
   bare.eval("f = figure('Visible', 'off'); b = uicontrol(f, 'Callback', @(s, e) uiresume(f));");
-  for (const char* code : {"uiwait(f)", "waitfor(f)", "ginput(1)", "waitforbuttonpress", "uigetfile", "uigetdir",
-                           "uiputfile", "inputdlg('a')", "questdlg('a')", "listdlg('ListString', {'a'})",
-                           "uiwait(msgbox('a'))", "x = uiconfirm(f, 'a', 'b');"})
+  for (const char* code :
+       {"uiwait(f)", "waitfor(f)", "ginput(1)", "waitforbuttonpress", "uigetfile", "uiputfile", "inputdlg('a')",
+        "questdlg('a')", "listdlg('ListString', {'a'})", "uiwait(msgbox('a'))", "x = uiconfirm(f, 'a', 'b');"})
     EXPECT_EQ(error(code), "Eigenkleid:ui:noDisplay") << code;
+  EXPECT_EQ(error("assert(isequal(uigetdir, 0))"), "");
   EXPECT_NE(out.find("a\n"), std::string::npos);
   // Events that are already there, and a function that plays the user.
   EXPECT_EQ(error("el_uipost(b, 'Action'); uiwait(f, 1);"), "");

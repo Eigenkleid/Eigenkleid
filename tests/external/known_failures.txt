@@ -136,18 +136,25 @@ ltfat  mex/double/spread  # a random sparse matrix is singular now and then, and
 # Cases of the RunMat suite. run_suites.py counts them as failures and does not read this list.
 runmat  crates/runmat-vm/tests/tables_timetables.rs::tall_gather_preserves_in_memory_source_class_shape_and_values#1  # tall arrays are not planned: they are for data larger than the memory
 runmat  crates/runmat-vm/tests/tables_timetables.rs::tall_extract_preserves_positions_and_global_match_lanes_across_row_chunks#1  # tall arrays and arrayDatastore are not planned
-runmat  crates/runmat-vm/tests/tables_timetables.rs::array_datastore_compiled_surface_preserves_all_integer_classes#1  # arrayDatastore is not planned without tall arrays
 runmat  crates/runmat-vm/tests/text_analytics.rs::text_analytics_surface_executes_from_scripts#1  # text analytics (tokenizedDocument and others) is not planned
 runmat  crates/runmat-vm/tests/integer_text_only_admission_semantics.rs::compiled_text_only_apis_retain_ordinary_text_behavior#1  # normalizeWords belongs to text analytics, which is not planned
 runmat  crates/runmat-vm/tests/stats_ml.rs::compiled_lime_explanations#1  # lime explains models of machine learning, which is not planned
 runmat  crates/runmat-vm/tests/datetime.rs::business_day_helpers_execute_in_scripts#1  # business days need the holidays of one stock exchange; fbusdate, lbusdate and days252bus are not planned
 runmat  crates/runmat-vm/tests/struct_member_csl.rs::builtin_class_array_property_list_builds_cells_rows_and_call_arguments#1  # buildplan and the build tool are not planned
-runmat  crates/runmat-vm/tests/io_uigetdir.rs::uigetdir_resolves_and_cancels_cleanly_without_dialog_provider#1  # without a display uigetdir is an error in Eigenkleid; RunMat returns 0, as if the user cancelled
 runmat  crates/runmat-vm/tests/functions.rs::compiled_compatibility_release_queries_preserve_result_types_and_comparison_depth#1  # the case needs the date of the release that RunMat names
 runmat  crates/runmat-vm/tests/basics.rs::rand_legacy_seed_forms_execute_from_source#1  # rand('seed') gives the 625 numbers of the generator's state; RunMat and Octave give one number
 runmat  crates/runmat-vm/tests/integer_text_only_admission_semantics.rs::compiled_string_conversion_preserves_wide_integer_text_and_zero_clamps_counts#1  # strncmp with a negative count is an error, as in Octave
 runmat  crates/runmat-vm/tests/root_contracts.rs::compiled_roots_preserve_class_shape_and_domain_contracts#1  # a sparse matrix of class single becomes double, as in Octave
 runmat  crates/runmat-vm/tests/numeric_limit_contracts.rs::compiled_numeric_limits_preserve_selected_classes_and_like_representations#1  # a sparse matrix of class single becomes double, as in Octave; a complex prototype after 'like' gives a real limit
+runmat  crates/runmat-vm/tests/deep_learning_builtins.rs::bert_names_the_install_command_when_the_model_is_missing#1  # checks the command of RunMat that installs a trained model
+runmat  crates/runmat-vm/tests/deep_learning_builtins.rs::minibatchqueue_worker_preprocessing_options_without_a_worker_pool#1  # checks an identifier of RunMat; Eigenkleid gives this error with its own identifier
+runmat  crates/runmat-vm/tests/deep_learning_builtins.rs::compiled_layer_graph_and_analysis_are_metadata_not_training#1  # checks a text of RunMat in the result of analyzeNetwork
+runmat  crates/runmat-vm/tests/deep_learning_builtins.rs::training_progress_monitor_records_metrics_and_info#1  # needs the images of digitTrain4DArrayData, which are not free; trainingProgressMonitor is missing
+runmat  crates/runmat-vm/tests/deep_learning_builtins.rs::dlfeval_refuses_networks_with_custom_layers#1  # wants an error for gradients through own layers, which Eigenkleid can compute
+runmat  crates/runmat-vm/tests/graph_builtins.rs::compiled_graph_options_parallel_edges_and_empty_forms_keep_documented_behavior#1  # RunMat gives the weights from adjacency(g); Eigenkleid gives the number of edges, and the weights with 'weighted'
+runmat  crates/runmat-vm/tests/struct_member_csl.rs::contextual_end_consumes_effectful_object_prefix_once#1  # wants one call of subsref for o.child{end}; Eigenkleid calls it for the size and then for the value, and gives the value to the caller unchanged, as Octave 11.3
+runmat  crates/runmat-vm/tests/stats_ml.rs::binscatter_surface_executes_from_scripts#1  # binscatter is missing
+runmat  crates/runmat-vm/tests/stats_ml.rs::binscatter_integer_classes_execute_from_compiled_scripts#1  # binscatter is missing
 cora  converter/cora2spaceex/test_cora2spaceex_hybrid  # makes an XML document with a Java class of another product
 cora  converter/cora2spaceex/test_cora2spaceex_linear  # makes an XML document with a Java class of another product
 cora  nn/layers/linear/test_nn_nnAvgPool2DLayer  # needs dlconv of a deep learning toolbox, which Eigenkleid does not have

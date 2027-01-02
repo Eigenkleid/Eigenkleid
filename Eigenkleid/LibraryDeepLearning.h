@@ -174,6 +174,25 @@ function r = onehotdecode(b, c, d, type)
   [~, k] = max(b, [], d); if strcmp(type, 'categorical'), if iscategorical(c), c = string(c); end, r = categorical(k, 1:numel(c), cellstr(string(c(:)))); return; end
   if strcmp(type, 'string') || iscategorical(c) || iscell(c), c = string(c); end, r = reshape(c(k), size(k)); if ~strcmp(type, 'string'), if isstring(r), r = double(r); end, r = cast(r, type); end
 end
+% The combinations of the columns of all matrices. The first matrix changes fastest.
+function r = combvec(varargin)
+  r = zeros(0, 1); if nargin > 0, r = varargin{1}; end
+  for k = 1:nargin, a = varargin{k}; el_check((isnumeric(a) || islogical(a)) && ismatrix(a), 'combvec', 'numeric matrices are needed'); el_check(strcmp(class(a), class(r)), 'combvec', 'the matrices must have the same class'); end
+  for k = 2:nargin, a = varargin{k}; n = size(r, 2); m = size(a, 2); r = [repmat(r, 1, m); a(:, repelem(1:m, 1, n))]; end
+end
+% Sequences of the same length along the dimension d, joined along a new last dimension, and the elements that are not padding.
+function [r, mask] = padsequences(c, d, varargin)
+  el_check(nargin > 1 && iscell(c) && ~isempty(c), 'padsequences', 'a cell array of sequences and a dimension are needed'); el_check(isnumeric(d) && isscalar(d) && d >= 1 && d == fix(d), 'padsequences', 'the dimension must be a positive integer');
+  o = el_dloptions('padsequences', struct('Length', 'longest', 'PaddingValue', 0, 'PaddingDirection', 'right', 'UniformOutput', true), varargin); n = cellfun(@(x) size(x, d), c); m = o.Length; side = lower(char(o.PaddingDirection));
+  if ischar(m) || isstring(m), el_check(any(strcmpi(m, {'longest', 'shortest'})), 'padsequences', 'the length must be ''longest'', ''shortest'' or a positive integer'); if strcmpi(m, 'longest'), m = max(n(:)); else, m = min(n(:)); end, end
+  el_check(isnumeric(m) && isscalar(m) && m >= 0 && m == fix(m), 'padsequences', 'the length must be ''longest'', ''shortest'' or a positive integer'); el_check(any(strcmp(side, {'left', 'right', 'both'})), 'padsequences', 'the direction must be ''left'', ''right'' or ''both''');
+  el_check((isnumeric(o.PaddingValue) || islogical(o.PaddingValue)) && isscalar(o.PaddingValue), 'padsequences', 'the padding value must be a number'); r = cell(size(c)); mask = r; w = d;
+  for k = 1:numel(c)
+    x = c{k}; el_check(isnumeric(x) || islogical(x), 'padsequences', 'the sequences must be numeric'); s = size(x); s(end+1:d) = 1; w = max(w, numel(s)); i = repmat({':'}, 1, numel(s)); e = m - n(k); a = 0; if strcmp(side, 'left'), a = e; elseif strcmp(side, 'both'), a = fix(e / 2); end
+    s(d) = m; y = repmat(cast(o.PaddingValue, 'like', x), s); t = false(s); from = max(a, 0) + 1:min(a + n(k), m); i{d} = from; j = i; j{d} = from - a; y(i{:}) = x(j{:}); t(i{:}) = true; r{k} = y; mask{k} = t;
+  end
+  if o.UniformOutput, r = cat(w + 1, r{:}); mask = cat(w + 1, mask{:}); end
+end
 )EL";
 
 }  // namespace internal

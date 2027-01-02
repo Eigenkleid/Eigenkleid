@@ -173,6 +173,17 @@ TEST(DeepLearning, OneHot) {
                  "isequal(onehotencode([\"b\" \"a\"], 1), [0 1; 1 0])",
                  "strcmp(catch_(@() onehotencode([1 5], 1, 'ClassNames', [1 2])), 'Eigenkleid:onehotencode:badInput')",
                  "strcmp(catch_(@() onehotencode([1 2], 2)), 'Eigenkleid:onehotencode:badInput')",
+                 "isequal(combvec([1 3; 2 4], [10 20]), [1 3 1 3; 2 4 2 4; 10 10 20 20]) && "
+                 "isequal(combvec(1:2, 3:4, 5:6), [1 2 1 2 1 2 1 2; 3 3 4 4 3 3 4 4; 5 5 5 5 6 6 6 6])",
+                 "strcmp(catch_(@() combvec(uint8(1), 2)), 'Eigenkleid:combvec:badInput')",
+                 "[p, m] = padsequences({uint16([1 2]), uint16(3)}, 2); isa(p, 'uint16') && "
+                 "isequal(p, cat(3, [1 2], [3 0])) && islogical(m) && isequal(m, cat(3, [1 1], [1 0]))",
+                 "[p, m] = padsequences({1:3, 4}, 2, 'Length', 2, 'PaddingDirection', 'left', 'UniformOutput', false, "
+                 "'PaddingValue', -1); isequal(p, {[2 3], [-1 4]}) && isequal(m, {[true true], [false true]})",
+                 "p = padsequences({1:5, 4}, 2, 'PaddingDirection', 'both'); isequal(p(:, :, 2), [0 0 4 0 0])",
+                 "isequal(padsequences({1:5, [6 7]}, 2, 'Length', 'shortest'), cat(3, [1 2], [6 7]))",
+                 "isequal(size(padsequences({ones(2, 1), ones(4, 1)}, 1)), [4 1 2])",
+                 "strcmp(catch_(@() padsequences({1}, 0)), 'Eigenkleid:padsequences:badInput')",
              });
 }
 

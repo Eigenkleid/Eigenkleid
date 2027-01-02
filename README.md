@@ -436,7 +436,8 @@ A build with `indexBase = 0` has only the builtins, which are about 700 function
   with the labels `S`, `C`, `B`, `T` and `U`; `dlfeval` records a tape for `dlgradient` (reverse mode) and
   `dljacobian` (forward mode). There are no second derivatives.
 * **Neural networks:** `softmax`, `relu` and the losses `crossentropy`, `l1loss`, `l2loss`, `huber`, `mse` and `ctc`.
-  `arrayDatastore` and `minibatchqueue` give batches of observations; `onehotencode` and `onehotdecode`.
+  `arrayDatastore` and `minibatchqueue` give batches of observations; `onehotencode`, `onehotdecode`,
+  `padsequences` and `combvec`.
   Networks: `dlnetwork` and `layerGraph` with `addLayers` and `connectLayers`, `forward`, `predict`, `initialize`,
   `Learnables` and `State`. Layers: input layers, `fullyConnectedLayer`, `convolution1dLayer`, `convolution2dLayer`,
   `maxPooling2dLayer`, `globalAveragePooling1dLayer`, `batchNormalizationLayer`, `layerNormalizationLayer`,

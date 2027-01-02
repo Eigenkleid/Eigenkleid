@@ -44,7 +44,9 @@ end
 function [f, d, i] = uigetfile(varargin), [p, n, t, s, m] = el_uifilter('uigetfile', varargin); [q, i] = el_uifile('uigetfile', t, s, m, p, n); [f, d, i] = el_uifiles(q, i, m); end
 function [f, d, i] = uiputfile(varargin), [p, n, t, s] = el_uifilter('uiputfile', varargin); [q, i] = el_uifile('uiputfile', t, s, false, p, n); [f, d, i] = el_uifiles(q, i, false); end
 function d = uigetdir(s, t)
-  if nargin < 1 || isempty(s), s = pwd; end, if nargin < 2, t = 'Select a folder'; end, q = el_uifile('uigetdir', t, s, false, {}, {}); if isempty(q), d = 0; else, d = q{1}; if numel(d) > 1 && d(end) == '/', d(end) = ''; end, end
+  if nargin < 1 || isempty(s), s = pwd; end, if nargin < 2, t = 'Select a folder'; end
+  % Without a display nobody can select a folder, which is the same as a cancelled dialog.
+  try, q = el_uifile('uigetdir', t, s, false, {}, {}); catch e, if ~strcmp(e.identifier, 'Eigenkleid:ui:noDisplay'), rethrow(e); end, q = {}; end, if isempty(q), d = 0; else, d = q{1}; if numel(d) > 1 && d(end) == '/', d(end) = ''; end, end
 end
 % ---- questions ----
 function c = inputdlg(prompt, name, n, d, varargin)
