@@ -138,6 +138,11 @@ x = 1;\nfunction y = f(x)\n y = 2*x;\nend => {(= x 1)} (function [y] f (x) {(= y
 function a()\n x = 1;\nfunction b()\n y = 2;\n => {} (function [] a () {(= x 1)}) (function [] b () {(= y 2)})
 function a()\n x = 1;\n function b()\n  y = 2;\n end\nend => {} (function [] a () {(= x 1)} (function [] b () {(= y 2)}))
 if x\nfunction f\nend\nend => error
+# without end, functions stand side by side; one with an end keeps its place, and code after it belongs to the one before
+function a\n x = 1;\nfunction b\n y = 2;\nend\n z = 3;\nfunction c\n w = 4;\n => {} (function [] a () {(= x 1) (= z 3)}) (function [] b () {(= y 2)}) (function [] c () {(= w 4)})
+function a\nfunction b\nfunction c\nend\nend\nfunction d\n => {} (function [] a () {}) (function [] b () {} (function [] c () {})) (function [] d () {})
+function a\nfunction b\nend\nfunction c\nend\nend\nfunction d\nend => {} (function [] a () {} (function [] b () {}) (function [] c () {})) (function [] d () {})
+classdef C\n methods\n  function f\n  function g\n  end\n end\nend => error
 
 # errors
 1 + => error
