@@ -670,6 +670,11 @@ TEST(Interp, TableFilesAndText) {
           "d = xmlread(g); d.getLength() == 1 && strcmp(d.item(0).getNodeName(), 'a') && e.getLength() == 1 && "
           "e.item(0).getLength() == 0 && ~hasAttributes(e.item(0)) && strcmp(toString(item(getAttributes(e), 0)), "
           "'k=\"1\"')",
+          "strcmp(e.getParentNode.getNodeName, 'a') && strcmp(d.item(0).getParentNode.getNodeName, '#document') && "
+          "strcmp(d.getDocumentElement.getChildNodes.item(0).getParentNode.getNodeName, 'a') && "
+          "isempty(getParentNode(d))",
+          "l = d.getElementsByTagName('b'); isempty(l.item(1)) && isempty(l.item(-1)) && "
+          "isempty(d.getElementsByTagName('c').item(0))",
           "fclose(fopen(g, 'w')) == 0",
           "[s, t] = system('echo hi'); s == 0 && strcmp(strtrim(t), 'hi')",
           "fu(1:2) = parallel.Future; numel(fu) == 2",

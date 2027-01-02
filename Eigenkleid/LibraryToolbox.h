@@ -772,7 +772,8 @@ function d = el_xmlparse(t, file)
   end
   if numel(names) > 1, error('Eigenkleid:xmlread:malformed', 'xmlread: the element %s is not closed', names{end}); end, d = matlab.io.xml.dom.Document(kids{1});
 end
-function c = el_xmlfind(l, n), c = {}; for k = 1:numel(l), e = l(k); if isa(e, 'matlab.io.xml.dom.Element'), if strcmp(n, '*') || strcmp(e.TagName, n), c{end+1} = e; end, c = [c el_xmlfind(e.Children, n)]; end, end, end
+% The elements with a name below a node, with their parents.
+function c = el_xmlfind(p, n), l = p.Children; c = {}; for k = 1:numel(l), e = l(k); e.Up = p; if isa(e, 'matlab.io.xml.dom.Element'), if strcmp(n, '*') || strcmp(e.TagName, n), c{end+1} = e; end, c = [c el_xmlfind(e, n)]; end, end, end
 function s = el_xmltext(s)
   if ~any(s == '&'), return; end, [m, r] = regexp(s, '&[^;\s]+;', 'match', 'split'); for k = 1:numel(m), e = m{k}(2:end-1); j = find(strcmp(e, {'lt', 'gt', 'amp', 'quot', 'apos'}), 1); if ~isempty(j), c = '<>&"'''; m{k} = c(j); elseif strncmp(e, '#x', 2), m{k} = char(hex2dec(e(3:end))); elseif e(1) == '#', m{k} = char(str2double(e(2:end))); end, end, q = [r; [m {''}]]; s = [q{:}];
 end
@@ -889,8 +890,13 @@ end
 
 // ---- XML documents, in the package matlab.io.xml.dom ----
 static constexpr const char toolboxXml[] = R"EL(
+% Nodes are values, and know their parent when they come out of it or out of a list of elements.
+classdef Node
+  properties (Hidden), Up = []; end
+  methods, function p = getParentNode(n), p = n.Up; end, end
+end
 classdef NodeList
-  properties (Hidden), Items = {}; end
+  properties (Hidden), Items = {}; Up = []; end
   properties (Dependent), Length, end
   methods
     function l = NodeList(c), if nargin, l.Items = c; end, end
@@ -900,27 +906,28 @@ classdef NodeList
     function n = getLength(l), n = numel(l.Items); end
     function tf = isempty(l), tf = isempty(l.Items); end
     function varargout = size(l, varargin), [varargout{1:max(nargout, 1)}] = size(l.Items, varargin{:}); end
-    function n = item(l, k), n = l.Items{k+1}; end
-    function varargout = subsref(l, s), if strcmp(s(1).type, '()') && isscalar(s(1).subs) && isscalar(s(1).subs{1}), r = l.Items{s(1).subs{1}}; if numel(s) > 1, [varargout{1:max(nargout, 1)}] = subsref(r, s(2:end)); else, varargout{1} = r; end, else, [varargout{1:max(nargout, 1)}] = builtin('subsref', l, s); end, end
+    % [] for a number outside of the list, as null in the DOM.
+    function n = item(l, k), n = []; if k >= 0 && k < numel(l.Items), n = l.Items{k+1}; if isobject(l.Up), n.Up = l.Up; end, end, end
+    function varargout = subsref(l, s), if strcmp(s(1).type, '()') && isscalar(s(1).subs) && isscalar(s(1).subs{1}), r = l.Items{s(1).subs{1}}; if isobject(l.Up), r.Up = l.Up; end, if numel(s) > 1, [varargout{1:max(nargout, 1)}] = subsref(r, s(2:end)); else, varargout{1} = r; end, else, [varargout{1:max(nargout, 1)}] = builtin('subsref', l, s); end, end
   end
 end
 classdef Attr
   properties, Name = ''; Value = ''; end
   methods, function a = Attr(n, v), if nargin, a.Name = n; a.Value = v; end, end, function n = getName(a), n = a.Name; end, function v = getValue(a), v = a.Value; end, function s = toString(a), s = [a.Name '="' a.Value '"']; end, end
 end
-classdef Text
+classdef Text < matlab.io.xml.dom.Node
   properties, TextContent = ''; end
   methods, function n = getLength(t), n = 0; end, function tf = hasChildNodes(t), tf = false; end, function tf = hasAttributes(t), tf = false; end, function t = Text(s), if nargin, t.TextContent = s; end, end, function s = getTextContent(t), s = t.TextContent; end, function s = getData(t), s = t.TextContent; end, function s = getNodeName(t), s = '#text'; end, end
 end
-classdef CDATASection
+classdef CDATASection < matlab.io.xml.dom.Node
   properties, TextContent = ''; end
   methods, function n = getLength(t), n = 0; end, function tf = hasChildNodes(t), tf = false; end, function tf = hasAttributes(t), tf = false; end, function t = CDATASection(s), if nargin, t.TextContent = s; end, end, function s = getTextContent(t), s = t.TextContent; end, function s = getData(t), s = t.TextContent; end, function s = getNodeName(t), s = '#cdata-section'; end, end
 end
-classdef Comment
+classdef Comment < matlab.io.xml.dom.Node
   properties, TextContent = ''; end
   methods, function n = getLength(t), n = 0; end, function tf = hasChildNodes(t), tf = false; end, function tf = hasAttributes(t), tf = false; end, function t = Comment(s), if nargin, t.TextContent = s; end, end, function s = getTextContent(t), s = t.TextContent; end, function s = getData(t), s = t.TextContent; end, function s = getNodeName(t), s = '#comment'; end, end
 end
-classdef Element
+classdef Element < matlab.io.xml.dom.Node
   properties, TagName = ''; Children; end
   properties (Hidden), Pairs = cell(0, 2); end
   properties (Dependent), HasAttributes, TextContent, end
@@ -932,27 +939,27 @@ classdef Element
     function tf = hasAttributes(e), tf = ~isempty(e.Pairs); end
     function n = getNodeName(e), n = e.TagName; end
     function n = getTagName(e), n = e.TagName; end
-    function l = getChildNodes(e), l = e.Children; end
+    function l = getChildNodes(e), l = e.Children; l.Up = e; end
     function n = getLength(e), n = numel(e.Children); end  % a node is also the list of its children
-    function c = item(e, k), c = item(e.Children, k); end
+    function c = item(e, k), c = item(getChildNodes(e), k); end
     function tf = hasChildNodes(e), tf = numel(e.Children) > 0; end
     function l = getAttributes(e), p = e.Pairs; l = matlab.io.xml.dom.NodeList(arrayfun(@(k) matlab.io.xml.dom.Attr(p{k, 1}, p{k, 2}), 1:size(p, 1), 'UniformOutput', false)); end
     function v = getAttribute(e, n), k = find(strcmp(e.Pairs(:, 1), char(n)), 1); v = ''; if ~isempty(k), v = e.Pairs{k, 2}; end, end
     function tf = hasAttribute(e, n), tf = any(strcmp(e.Pairs(:, 1), char(n))); end
-    function l = getElementsByTagName(e, n), l = matlab.io.xml.dom.NodeList(el_xmlfind(e.Children, char(n))); end
+    function l = getElementsByTagName(e, n), l = matlab.io.xml.dom.NodeList(el_xmlfind(e, char(n))); end
   end
 end
-classdef Document
+classdef Document < matlab.io.xml.dom.Node
   properties, Children; end
   methods
     function d = Document(c), d.Children = matlab.io.xml.dom.NodeList(); if nargin, d.Children = matlab.io.xml.dom.NodeList(c); end, end
-    function e = getDocumentElement(d), for k = 1:numel(d.Children), e = d.Children(k); if isa(e, 'matlab.io.xml.dom.Element'), return; end, end, e = []; end
-    function l = getChildNodes(d), l = d.Children; end
+    function e = getDocumentElement(d), for k = 1:numel(d.Children), e = d.Children(k); if isa(e, 'matlab.io.xml.dom.Element'), e.Up = d; return; end, end, e = []; end
+    function l = getChildNodes(d), l = d.Children; l.Up = d; end
     function n = getLength(d), n = numel(d.Children); end
-    function c = item(d, k), c = item(d.Children, k); end
+    function c = item(d, k), c = item(getChildNodes(d), k); end
     function tf = hasChildNodes(d), tf = numel(d.Children) > 0; end
     function n = getNodeName(d), n = '#document'; end
-    function l = getElementsByTagName(d, n), l = matlab.io.xml.dom.NodeList(el_xmlfind(d.Children, char(n))); end
+    function l = getElementsByTagName(d, n), l = matlab.io.xml.dom.NodeList(el_xmlfind(d, char(n))); end
   end
 end
 classdef Parser
