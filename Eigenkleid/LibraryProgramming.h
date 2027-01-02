@@ -414,7 +414,7 @@ function [f, x] = el_value(fun, x, shape), f = el_realvalue(el_dealt(fun, reshap
 function varargout = el_dealt(fun, x, n)
   try, [varargout{1:n}] = fun(x);
   catch e
-    if ~strcmp(e.identifier, 'Eigenkleid:deal:narginNargoutMismatch'), rethrow(e); end
+    if ~endsWith(e.identifier, ':deal:narginNargoutMismatch'), rethrow(e); end
     try, [varargout{1:2*n}] = fun(x); catch, if n > 1, rethrow(e); end, [varargout{1:3}] = fun(x); end
   end
 end

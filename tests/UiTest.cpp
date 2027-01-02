@@ -695,6 +695,9 @@ TEST_F(Ui, WithoutADisplay) {
         "questdlg('a')", "listdlg('ListString', {'a'})", "uiwait(msgbox('a'))", "x = uiconfirm(f, 'a', 'b');"})
     EXPECT_EQ(error(code), "Eigenkleid:ui:noDisplay") << code;
   EXPECT_EQ(error("assert(isequal(uigetdir, 0))"), "");
+  Eigenkleid::setErrorPrefix("Other");
+  EXPECT_EQ(error("assert(isequal(uigetdir, 0))"), "");
+  Eigenkleid::setErrorPrefix("Eigenkleid");
   EXPECT_NE(out.find("a\n"), std::string::npos);
   // Events that are already there, and a function that plays the user.
   EXPECT_EQ(error("el_uipost(b, 'Action'); uiwait(f, 1);"), "");
