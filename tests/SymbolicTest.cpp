@@ -1287,6 +1287,14 @@ TEST_F(Symbols, ArraysAndFunctionsOfOneArgument) {
   yes("syms f(t); isequal(char(f(2)), 'f(2)') && isequal(char(diff(f(t)*t, t)), 't*diff(f(t), t) + f(t)')");
 }
 
+// CORA asks this to find the states that an output depends on.
+TEST_F(Symbols, PartsOfExpressions) {
+  yes("has(x^2 + y, x) && has(x^2 + y, x^2) && ~has(x^2 + y, sym('z')) && ~has(sym(3), x) && ~has(3, x)");
+  yes("has(x + y + 1, x + y) && has(sin(x + y), x + y) && ~has(x + 2*y, x + y) && has(x, x)");
+  yes("r = has([x y; x*y 2], x); islogical(r) && isequal(r, [true false; true false])");
+  yes("isequal(has([x y 1], [x y]), [true true false]) && isequal(size(has(sym(zeros(0, 2)), x)), [0 2])");
+}
+
 TEST_F(Symbols, Errors) {
   EXPECT_EQ(text("sym(1)/0"), "error Eigenkleid:symbolic:divideByZero");
   EXPECT_EQ(text("sym(NaN)"), "error Eigenkleid:symbolic:notFinite");

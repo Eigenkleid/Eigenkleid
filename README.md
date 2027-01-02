@@ -352,8 +352,8 @@ A build with `indexBase = 0` has only the builtins, which are about 700 function
   result does not depend on their order; in GNU Octave its last digits can.
 * **Symbolic expressions:** `sym`, `syms` and `str2sym` make expressions with symbols, exact fractions, `pi` and
   functions, as arrays of class `sym`; `syms f(t)` makes a function. Operators, `det`, `inv`, `sum`, `prod`, `diag`
-  and the usual elementary functions take them, and `simplify`, `expand`, `subs`, `diff`, `symvar`, `double`, `char`
-  and `eval` work with them. Equal terms are joined at once, but products of sums stay as they are until `expand`. A
+  and the usual elementary functions take them, and `simplify`, `expand`, `subs`, `has`, `diff`, `symvar`, `double`,
+  `char` and `eval` work with them. Equal terms are joined at once, but products of sums stay as they are until `expand`. A
   number such as `0.1` counts as the fraction 1/10, and a number in a text, such as `sym('9007199254740993')`, keeps
   all its digits. Products of `exp` are joined when their exponents are multiples of each other, and by `simplify`.
   `simplify` cancels quotients and knows the identities of `sin`, `cos`, `tan`, `sinh`, `cosh`, `tanh` and `exp`; it takes
