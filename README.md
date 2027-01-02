@@ -232,6 +232,7 @@ Eigenkleid::setRelease("R2025b");     // for version() and similar functions, in
 in.setOutput([](const std::string& text, bool isError) { std::cout << text; });
 in.setMaxLoopIterations(1000000);     // 0 means no limit
 in.requestInterrupt();                // from any thread: ends the program with the error Eigenkleid:interrupted
+in.setRecursionLimit(1000);           // as set(0, 'RecursionLimit', 1000)
 in.setCacheExpressions(true);         // keep the syntax tree of repeated code
 ```
 
@@ -239,6 +240,12 @@ An error throws `Eigenkleid::Error`, which derives from `std::runtime_error` and
 `identifier()` (for example `Eigenkleid:badsubscript`) and `loc()`. `Eigenkleid::setMaxElements(n)`
 changes the maximum number of elements of one array (2^29 by default), and
 `Eigenkleid::setMaxUnpackedBytes(n)` the size of the data that one gzip file or ZIP archive can give (16 GiB by default).
+
+Functions can run inside of each other up to a depth of 500 (`Config::maxRecursion`). `set(0, 'RecursionLimit', n)`
+changes this for its interpreter; workers of a pool start with the usual value. A program also stops with the error
+`Eigenkleid:recursionLimit` before the stack of its thread is full, whatever the limit. One level of a simple function
+needs about 5 kB, so that a stack of 8 MB has room for about 1,600 levels. A thread of a host program that runs
+programs with deep recursion needs a large enough stack; the workers have 64 MB, except on Windows.
 
 `exit` and `quit` do not end the program. They run the `onCleanup` tasks and `delete` methods, clear
 the workspace, and throw `Eigenkleid::ExitRequest` with the exit code in `code()`. It is neither an

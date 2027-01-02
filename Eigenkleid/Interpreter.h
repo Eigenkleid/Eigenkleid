@@ -8,6 +8,7 @@
 #include "Files.h"
 #include "ProgramFolder.h"
 #include "Release.h"
+#include "StackRoom.h"
 #include "ClassObject.h"
 #include "Display.h"
 #include "GpuArray.h"
@@ -750,6 +751,16 @@ class Interpreter {
     if (m_diary) m_diary->write(s);
   }
 
+  // ---- recursion ----
+  // How many functions can run inside of each other, as get(0, 'RecursionLimit'). Before the stack of the thread is
+  // full, the program stops with the same error at any limit.
+  int recursionLimit() const { return *m_recursionLimit; }
+  void setRecursionLimit(int n) {
+    if (n < 1) throw std::invalid_argument("The recursion limit must be a positive number");
+    *m_recursionLimit = n;
+  }
+  const std::shared_ptr<int>& sharedRecursionLimit() const { return m_recursionLimit; }
+
   // ---- interrupt ----
   // Stops the running program with the error Eigenkleid:interrupted, which try does not catch, and all sounds and
   // recordings. Other threads and signal handlers can call it. False when there is nothing to stop, or when the program
@@ -1151,8 +1162,12 @@ class Interpreter {
   struct FrameGuard {
     Interpreter& in;
     FrameGuard(Interpreter& i, std::shared_ptr<Frame> f) : in(i) {
-      if (int(in.m_frames.size()) > Config::maxRecursion)
-        internal::raise("Maximum recursion limit of " + std::to_string(Config::maxRecursion) + " reached",
+      if (in.m_frames.size() > size_t(*in.m_recursionLimit))
+        internal::raise("Maximum recursion limit of " + std::to_string(*in.m_recursionLimit) + " reached",
+                        "Eigenkleid:recursionLimit");
+      if (internal::stackIsLow())
+        internal::raise("The functions are nested too deeply for the stack of this thread, at a depth of " +
+                            std::to_string(in.m_frames.size()),
                         "Eigenkleid:recursionLimit");
       in.m_frames.push_back(std::move(f));
     }
@@ -1307,6 +1322,7 @@ class Interpreter {
   std::vector<bool> m_scriptParsed;  // for each source
   internal::FileTable m_files;
   std::shared_ptr<internal::EventSignal> m_signal = std::make_shared<internal::EventSignal>();
+  std::shared_ptr<int> m_recursionLimit = std::make_shared<int>(Config::maxRecursion);
   std::shared_ptr<ui::Queue> m_uiQueue = std::make_shared<ui::Queue>(m_signal);
   ui::BackendPtr m_uiBackend = std::make_shared<ui::NullBackend>();
   std::function<void(Interpreter&, bool)> m_uiEvents;

@@ -34,6 +34,7 @@ struct GraphicsState {
       textSize;
   // Called for each new object, so that the interpreter can cut its cycles at the end.
   std::function<void(const GraphicsPtr&)> watch;
+  std::shared_ptr<int> recursionLimit;  // of the interpreter
   ~GraphicsState();
 };
 
@@ -863,6 +864,9 @@ inline bool GraphicsObject::property(const std::string& name, Array& out) const 
   } else if (type == "root" && k == "currentfigure") {
     auto s = state.lock();
     out = handle(s ? s->currentFigure.lock() : nullptr);
+  } else if (type == "root" && k == "recursionlimit") {
+    auto s = state.lock();
+    out = s && s->recursionLimit ? Array::scalar(double(*s->recursionLimit)) : props.at(k).value;
   } else if (type == "figure" && k == "currentaxes") {
     out = handle(currentAxes.lock());
   } else if (type == "figure" && k == "number") {
@@ -1043,6 +1047,15 @@ inline void GraphicsObject::store(const std::string& name, const std::string& k,
     if (!v.isEmpty() && (!f || f->type != "figure"))
       raise("CurrentFigure must be the handle or the number of a figure", "Eigenkleid:graphics:badHandle");
     if (auto s = state.lock()) s->currentFigure = f;
+  } else if (type == "root" && k == "recursionlimit") {
+    const double n = isArithmeticClass(v.classId()) && !v.is(ClassId::Char) && v.numel() == 1 && !v.isComplex()
+                         ? v.scalarDouble()
+                         : 0;
+    if (!(n >= 1 && n <= std::numeric_limits<int>::max() && n == std::floor(n)))
+      raise("RecursionLimit must be a positive whole number", "Eigenkleid:graphics:badValue");
+    if (auto s = state.lock())
+      if (s->recursionLimit) *s->recursionLimit = int(n);
+    put(name, Array::scalar(n));
   } else if (type == "figure" && k == "currentaxes") {
     currentAxes = graphicsOf(v);
   } else if (k.compare(0, 7, "default") == 0) {
@@ -1566,6 +1579,7 @@ void Lib<Config>::registerGraphics(In& in) {
   using G = Graphics<Config>;
   using Obj = GraphicsObject;
   auto g = std::make_shared<G>();
+  g->state->recursionLimit = in.sharedRecursionLimit();
   g->state->watch = [&in](const GraphicsPtr& p) { in.watch(p); };
   auto def = [&](const char* name, B f) { in.addFunction(name, std::move(f), true); };
   // The function for graphics handles; other values go to the function that had the name before.

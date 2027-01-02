@@ -1757,7 +1757,7 @@ TEST(Interp, GraphicsGroups) {
            "f = figure('Visible', 'off'); h = plot([1 2; 3 4]); n = zeros(1, 1); n(1) = h(2); isequal([h(1); n], h)",
            "g = gobjects(2, 3); isequal(size(g), [2 3]) && isequal(size(gobjects(2)), [2 2]) && ~any(isgraphics(g), "
            "'all')",
-           "strcmp(get(0, 'FormatSpacing'), 'loose') && get(0, 'RecursionLimit') > 100",
+           "strcmp(get(0, 'FormatSpacing'), 'loose') && get(0, 'RecursionLimit') == 500",
        })
     EXPECT_EQ(run(code), "logical 1x1 1") << code;
 }

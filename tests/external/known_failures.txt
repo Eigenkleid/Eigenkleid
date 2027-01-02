@@ -201,7 +201,6 @@ runmat  crates/runmat-vm/tests/struct_member_csl.rs::contextual_end_consumes_eff
 runmat  crates/runmat-vm/tests/stats_ml.rs::binscatter_surface_executes_from_scripts#1  # binscatter is missing
 runmat  crates/runmat-vm/tests/stats_ml.rs::binscatter_integer_classes_execute_from_compiled_scripts#1  # binscatter is missing
 cora  contDynamics/linearSys/test_linearSys_falsify  # minimizes over points of which at least one must be near, but its 0/1 variables free only one of the n limits and not n - 1; it passes when this number is corrected
-cora  contDynamics/linearSys/test_linearSys_verify_01_temporalLogic  # rewrites a formula with about 340 nested calls, and the limit of Eigenkleid is 256; it passes with a higher limit
 cora  contDynamics/linearSysDT/test_linearSysDT_computeGO_01_sim  # compares each state with the one a step later, and asks only that a signed sum is not above 1e-6, so random numbers decide: 15 of 60 seeds pass; the outputs agree to rounding
 cora  contDynamics/linearSysDT/test_linearSysDT_falsify  # minimizes over points of which at least one must be near, but its 0/1 variables free only one of the n limits and not n - 1; it passes when this number is corrected
 cora  contSet/ellipsoid/test_ellipsoid_plot  # expects an outline that starts at the end of a half axis where the sign of a singular vector puts it; this sign is not defined, and GNU Octave has the other one
@@ -262,6 +261,6 @@ cora  nn/rl/testnn_rl_agentRL_train_point  # needs tanhLayer of a deep learning 
 cora  nn/test_nn_polyZonotope_cnn_random  # needs dlconv of a deep learning toolbox, which Eigenkleid does not have
 cora  nn/testnn_polyZonotope_cnn_verivital_avg  # needs imageDatastore of a deep learning toolbox, which Eigenkleid does not claim
 cora  nn/testnn_polyZonotope_cnn_verivital_max  # needs imageDatastore of a deep learning toolbox, which Eigenkleid does not claim
-cora  specification/stl/test_stl_modelCheckReachSet  # rewrites a formula with about 2,100 nested calls, and the limit of Eigenkleid is 256; it passes with a limit of 4,000
+cora  specification/stl/test_stl_modelCheckReachSet  # rewrites a formula with about 2,100 nested calls, and the usual limit is 500; it passes after set(0, 'RecursionLimit', 4000)
 cora  specification/test_onlineReachSetAnalyzer  # plots a graph object, which Eigenkleid cannot do yet
 cora  unitTests/testnn_requiredToolboxes  # asks for the support package for ONNX files of another product
