@@ -163,7 +163,7 @@ void Lib<Config>::registerArchive(In& in) {
         writeWith(p, "unzip", [&](std::ostream& out) { state = zip.unpack(k, out); });
       } catch (const Error& e) {
         // The limit protects the disk, so the files of this call go too.
-        if (e.identifier() == "Eigenkleid:archive:tooLarge")
+        if (e.identifier() == visibleId("Eigenkleid:archive:tooLarge"))
           for (const std::string& file : names) fs::remove(file, ec);
         throw;
       }
