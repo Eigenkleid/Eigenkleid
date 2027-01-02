@@ -123,6 +123,23 @@ def fetch(names, workdir):
             checkout(Path(workdir) / p["name"], p["url"], p["commit"])
 
 
+def fetch_large_files(path):
+    """Replace the pointers of Git LFS in a clone with their files. Returns whether all files are there."""
+    find = ["git", "-C", str(path), "grep", "-lI", "^version https://git-lfs.github.com/spec/"]
+    pointers = subprocess.run(find, text=True, capture_output=True).stdout.splitlines()
+    if not pointers:
+        return True
+    if not shutil.which("git-lfs"):
+        print(f"  git-lfs is not installed: {len(pointers)} files of {path.name} are only pointers to their data", flush=True)
+        return False
+    print(f"  fetching {len(pointers)} large files of {path.name} with git-lfs", flush=True)
+    with tempfile.TemporaryDirectory() as hooks:  # git-lfs writes hooks, which fail later when it is not installed
+        config = [f"core.hooksPath={hooks}", "filter.lfs.smudge=git-lfs smudge -- %f", "filter.lfs.required=true",
+                  "filter.lfs.clean=git-lfs clean -- %f", "filter.lfs.process=git-lfs filter-process"]
+        run(["git", "-C", str(path), *(w for c in config for w in ("-c", c)), "lfs", "pull"], stdout=subprocess.DEVNULL)
+    return True
+
+
 def build_parsefiles(workdir):
     build = workdir / "build"
     run(["cmake", "-S", str(REPO), "-B", str(build), "-DCMAKE_BUILD_TYPE=Release", "-DEIGENKLEID_BUILD_CLI=OFF"],
