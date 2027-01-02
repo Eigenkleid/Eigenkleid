@@ -133,3 +133,10 @@ L150 cell 1x2 {logical 3x1 1 0 0 ; sparse double 3x2 3.7416573867739413 0 0 7.48
 L151 logical 1x1 1
 L152 cell 1x2 {logical 3x1 1 1 0 ; logical 1x1 1}
 L153 logical 1x1 1
+L154 double 2x2 0 0 0 2.7182818284590451
+L155 double 1x1 0
+L156 double 3x3 -Inf 0 0 0 -Inf 0 0 0 -Inf
+L157 doublec 2x2 0,3.1415926535897931 0,0 0,0 1.3862943611198906,0
+L158 single 2x2 0 0 0 0.69314718246459961
+L159 double 1x5 0 5 12 1 1
+L160 double 1x4 1 4 9 1

@@ -61,6 +61,8 @@ class Lexer {
   bool m_sawSpace = false;
   bool m_afterAnonParams = false;   // the last token closed the parameter list of an anonymous function
   bool m_closedAnonParams = false;  // set by close() for the token being lexed
+  // The numbers of open brackets at which the body of an anonymous function is an element of a matrix.
+  std::vector<size_t> m_anonBodies;
   bool m_done = false;
   bool m_declMode = false;
   bool m_argumentsBlock = false;
@@ -86,7 +88,7 @@ class Lexer {
       m_sawSpace = true;
       return;
     }
-    if (inMatrix() && m_sawSpace && prevEndsValue() && startsElement() && !m_afterAnonParams)
+    if (inMatrix() && m_sawSpace && prevEndsValue() && startsElement() && !m_afterAnonParams && !continuesBody())
       push(Tok::Comma, ",", here());
     lexToken();
   }
@@ -112,6 +114,12 @@ class Lexer {
   static bool isDigit(char c) { return std::isdigit(static_cast<unsigned char>(c)) != 0; }
   static bool isBlank(char c) { return c == ' ' || c == '\t' || c == '\f' || c == '\v'; }
   bool inMatrix() const { return !m_stack.empty() && (m_stack.back() == '[' || m_stack.back() == '{'); }
+
+  // In the body of an anonymous function, {@(x) x (1)} and {@(x) x -1} have one element, as in GNU Octave and RunMat.
+  bool continuesBody() const {
+    return !m_anonBodies.empty() && m_anonBodies.back() == m_stack.size() &&
+           (peek() == '(' || peek() == '+' || peek() == '-');
+  }
 
   bool prevEndsValue() const {
     if (m_out.empty()) return false;
@@ -153,6 +161,11 @@ class Lexer {
     m_out.push_back(std::move(t));
     m_sawSpace = false;
     m_afterAnonParams = k == Tok::RParen && m_closedAnonParams;
+    const bool body = !m_anonBodies.empty() && m_anonBodies.back() == m_stack.size();
+    if (body && (k == Tok::Comma || k == Tok::Semi))
+      m_anonBodies.pop_back();
+    else if (!body && m_afterAnonParams && inMatrix())
+      m_anonBodies.push_back(m_stack.size());
     m_closedAnonParams = false;
   }
 
@@ -436,6 +449,7 @@ class Lexer {
     if (!ok) fail(std::string("Unbalanced '") + c + "'", loc);
     m_stack.pop_back();
     m_closedAnonParams = top == 'a';
+    while (!m_anonBodies.empty() && m_anonBodies.back() > m_stack.size()) m_anonBodies.pop_back();
   }
 
   void lexToken() {

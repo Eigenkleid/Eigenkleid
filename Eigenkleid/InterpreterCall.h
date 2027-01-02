@@ -1768,6 +1768,23 @@ typename Interpreter<Config>::Values Interpreter<Config>::callHandle(const Handl
     if (ofLibrary && !ofProgram)
       if (const Resolved r = resolve(h->name); r.kind == Resolved::User && !r.user->library)
         return callUser(*r.user, args, nargout);
+    if constexpr (Config::classdef) {
+      // @x.method with an object x that got its value after the handle was made, as in GNU Octave.
+      const size_t dot = h->name.find('.');
+      Array* x = dot == std::string::npos ? nullptr : findVar(h->name.substr(0, dot));
+      if (x && classOf(*x) && resolve(h->name).kind == Resolved::None) {
+        const std::string method = h->name.substr(dot + 1);
+        if (const Method* m = methodOf(*classOf(*x), method)) {
+          if (!m->isStatic) {
+            args.insert(args.begin(), Array(*x));
+            return callFunction(method, args, nargout, SourceLoc());
+          }
+          requireBody(*m, method);
+          checkAccess(m->access, m->fn->cls, "method", method);
+          return callUser(*m->fn, args, nargout);
+        }
+      }
+    }
     return callFunction(h->name, args, nargout, SourceLoc(), searchMethods ? SearchFrom::File : SearchFrom::Functions);
   }
   const syntax::AnonFnExpr* a = h->anon;

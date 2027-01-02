@@ -177,6 +177,12 @@ spmd (2, 4)\n x = 1;\nend => {(spmd 2 4 {(= x 1)})}
 c = {@(x) x + 1, 2}; => {(= c {(row (@ (x) (+ x 1)) 2)})}
 c = {@() 1 2}; => {(= c {(row (@ () 1) 2)})}
 c = [f(1) @(x) x 3]; => {(= c [(row (call f 1) (@ (x) x) 3)])}
+# in the body, a parenthesis or a sign after a space continues it
+c = {@(x) x (1)}; => {(= c {(row (@ (x) (call x 1)))})}
+c = {@(x) x -1, 2 -3}; => {(= c {(row (@ (x) (- x 1)) 2 (unary- 3))})}
+c = {@(x) [x (1)] x (2)}; => {(= c {(row (@ (x) [(row x 1)]) x 2)})}
+c = {@(x) x.^2 @(y) y +1; 4 -5}; => {(= c {(row (@ (x) (.^ x 2)) (@ (y) (+ y 1)));(row 4 (unary- 5))})}
+c = {@(x) @(y) x -y}; => {(= c {(row (@ (x) (@ (y) (- x y))))})}
 # a class can overload end
 function e = end(A, k, n)\n e = 1;\nend => {} (function [e] end (A k n) {(= e 1)})
 classdef C\n methods\n  function e = end(obj, k, n)\n   e = 2;\n  end\n end\nend => {} (classdef C (methods (function [e] end (obj k n) {(= e 2)})))

@@ -74,3 +74,19 @@ s.a = 1; t.b = 2; [s t]
 {[zeros(1, 0); 1 2], [zeros(2, 0), [1; 2]], size([zeros(0, 3); zeros(0, 3)]), size(cat(3, zeros(2, 0), zeros(2, 0)))}
 [1 2; 3]
 c = cell(1, 200); for k = 1:200, c{k} = [k; -k]; end, x = [c{:}]; y = vertcat(c{:}); {size(x), sum(x(1, :)), x(:, 77), size(y), y(154)}
+size({@(x) x (1)})
+size({@(x) x -1, 2})
+c = {@() max ([1 2], [3 1]), 4 -5}; {size(c), c{1}()}
+c = {@() struct ('a', {1, 2})}; size(c{1}())
+c = {@(x) [x -1]}; c{1}(2)
+c = {@(x) @(y) x -y}; f = c{1}(5); {size(c), f(2)}
+arrayfun(@(a, b) a + b, [1 2; 3 4], 1)
+arrayfun(@plus, 1, [2 3])
+arrayfun(@(a, b) a + b, zeros(1, 0), 1)
+arrayfun(@ones, 1, [2 3], 'UniformOutput', false)
+arrayfun(@plus, [1 2], [1 2 3])
+c = reshape(num2cell(1:24), 2, 3, 4); s = cell2struct(c, {'a', 'b', 'c'}, 2); {size(s), s(2, 3).b}
+c = reshape(num2cell(1:24), 2, 3, 4); s = cell2struct(c, {'a', 'b', 'c', 'd'}, 3); {size(s), s(2, 3).d}
+c = reshape(num2cell(1:24), 2, 3, 4); s = cell2struct(c, {'a', 'b'}, 1); {size(s), s(2, 4).a}
+s = cell2struct({}, {'f'}, 3); {size(s), fieldnames(s)}
+cell2struct({1 2}, {'f'}, 2)

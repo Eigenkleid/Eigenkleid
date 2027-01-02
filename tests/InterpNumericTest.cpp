@@ -794,6 +794,9 @@ TEST(Interp, GraphicsWithoutDisplay) {
           "l = legend('a', 'b', 'c'); isequal(ax.Legend, l) && strcmp(h.DisplayName, 'a')",
           "ax.Toolbar = []; isempty(ax.Toolbar)",
           "hold off; plot(1:2); isscalar(findobj(f, 'Type', 'line')) && ~ishandle(h)",
+          "isequal(get(findobj(0, 'Tag', 'no such tag'), 'Name'), [])",
+          "isequal(size(get(findobj(0, 'Tag', 'no such tag'), {'Tag', 'Type'})), [0 2])",
+          "set(gca, 'XTickLabel', {'a', 'b', 'c'}); isequal(get(gca, 'XTickLabel'), {'a'; 'b'; 'c'})",
           "a = subplot(1, 2, 1); b = subplot(1, 2, 2); a ~= b && isequal(subplot(1, 2, 1), a)",
           "s = surf(magic(4)); isequal(clim, [1 16]) && isequal(get(gca, 'View'), [-37.5 30]) && strcmp(s.Type, "
           "'surface')",

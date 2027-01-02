@@ -1196,8 +1196,13 @@ typename Interpreter<Config>::Values Interpreter<Config>::objectStep(const Array
       const auto field = [&](size_t j) {
         return steps[j]->type == syntax::IndexType::Field || steps[j]->type == syntax::IndexType::DynField;
       };
-      if (s->type == syntax::IndexType::Brace ? k + 1 == steps.size() || (k + 2 == steps.size() && field(k + 1))
-                                              : k + 2 == steps.size() && !field(k) && field(k + 1)) {
+      if (nargout < 2 && methodOf(c, "numArgumentsFromSubscript") &&
+          (field(steps.size() - 1) || steps.back()->type == syntax::IndexType::Brace)) {
+        Values list{v, args[1], Array::chars("Expression")};
+        const Values n = call("numArgumentsFromSubscript", list);
+        if (!n.empty() && n[0].numel() == 1) want = Eigen::Index(std::max(0.0, n[0].template convertedTo<double>()[0]));
+      } else if (s->type == syntax::IndexType::Brace ? k + 1 == steps.size() || (k + 2 == steps.size() && field(k + 1))
+                                                     : k + 2 == steps.size() && !field(k) && field(k + 1)) {
         const Array& subs = args[1].structData().values[1];
         if (methodOf(c, "numel")) {  // it gives the number of values for these subscripts
           Values list{v};

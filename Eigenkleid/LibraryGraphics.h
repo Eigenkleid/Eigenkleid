@@ -967,6 +967,9 @@ inline void GraphicsObject::assign(const std::string& name, const Array& given) 
       if (at != longer.end()) v = Array::chars(at->second);
     }
   }
+  // The labels of an axis are a column.
+  if (k.size() == 10 && k.compare(1, 9, "ticklabel") == 0 && v.is(ClassId::Cell) && v.rows() == 1)
+    v.reshape({v.numel(), 1});
   if (!shared(k).empty())
     if (GraphicsPtr ax = parent.lock()) return ax->assign(shared(k), v);
   Array before;
@@ -1545,9 +1548,10 @@ struct Graphics {
     }
     if (!a[1].is(ClassId::Cell)) {
       if (h.size() == 1) return L::one(getOne(h[0], a[1]));
+      if (h.empty()) return L::one(Array());
       std::vector<Array> v;
       for (const Ptr& p : h) v.push_back(getOne(p, a[1]));
-      return L::one(Array::make(ClassId::Cell, {Eigen::Index(h.size()), h.empty() ? 0 : 1}, std::move(v)));
+      return L::one(Array::make(ClassId::Cell, {Eigen::Index(h.size()), 1}, std::move(v)));
     }
     std::vector<Array> v;
     for (const Array& n : a[1].data<Array>())
