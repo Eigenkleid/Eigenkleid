@@ -41,8 +41,8 @@ the test program of the Conan recipe that has the interpreter in headers.
 * **Targets:** `Eigenkleid::eigenkleid`, the compiled interpreter, and `Eigenkleid::Eigenkleid`, the one in headers, after
   `find_package(Eigenkleid CONFIG REQUIRED)`, the same as after an installation from source.
 * **Eigen:** Conan and vcpkg have Eigen 5.0.1, and the recipes use it. A build from source uses a later commit of Eigen.
-  With 5.0.1 one fault is known: `qz` of some real pairs with equal eigenvalues ends with the error `qz:noConvergence`,
-  and so does `lqr` for such a system. That is the only test of this repository that fails with it.
+  With 5.0.1, Eigenkleid 0.2.1 and older have one known fault: `qz` of some real pairs with equal eigenvalues ends with
+  the error `qz:noConvergence`, and so does `lqr` for such a system.
 * **Isocline** is only for the command-line program, so no recipe needs it.
 
 | Part | Conan option (default) | vcpkg feature (none is a default) | Hunter |
