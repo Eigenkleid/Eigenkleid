@@ -130,15 +130,9 @@ easyspin  cardamom_istos_md_direct  # compares with values of one sequence of no
 easyspin  pepper_iso_12c  # differs by 1.4e-5, limit 1e-5: cubicsolve.c of the package loses digits when the cubic term is nearly 0, and moves the lines by 1e-6 mT; with Newton steps on its roots the test passes; Octave 11.3 differs by 1.5e-5
 easyspin  pepper_crystal_th  # differs by 1.7e-5, limit 1e-5: cubicsolve.c of the package loses digits when the cubic term is nearly 0, and moves the lines by 1e-6 mT; with Newton steps on its roots the test passes; Octave 11.3 differs by 2.3e-5
 mss  exRRD2  # its function RRDcontainer uses the variable constant of the script, which a function does not see
-ltfat  m/double/gabfilters  # dgtreal without MEX files computes exp(2i*pi*x) for x up to 2500, error 2.3e-10, limit 1e-10; Octave 11.3 has 2.4e-10
+ltfat  m/double/gabfilters  # comp_sepdgtreal.m of the package computes exp(2i*pi*x) for x up to 2500, error 2.3e-10, limit 1e-10; with mod(x, 1) in its place the test passes; Octave 11.3 has 2.4e-10
 ltfat  m/double/spread  # a random sparse matrix is singular now and then, and the test checks its condition only by a bound; Octave 11.3 fails in 1 of 60 runs too
 ltfat  mex/double/spread  # a random sparse matrix is singular now and then, and the test checks its condition only by a bound; Octave 11.3 fails in 1 of 60 runs too
-ltfat  m/double/constructphase  # this function has no version without a MEX file; it passes with them
-ltfat  m/single/constructphase  # this function has no version without a MEX file; it passes with them
-ltfat  m/double/filterbankconstphase  # this function has no version without a MEX file; it passes with them
-ltfat  m/single/filterbankconstphase  # this function has no version without a MEX file; it passes with them
-ltfat  m/double/multidgtrealmp  # this function has no version without a MEX file; it passes with them
-ltfat  m/single/multidgtrealmp  # this function has no version without a MEX file; it passes with them
 # Cases of the RunMat suite. run_suites.py counts them as failures and does not read this list.
 runmat  crates/runmat-vm/tests/tables_timetables.rs::tall_gather_preserves_in_memory_source_class_shape_and_values#1  # tall arrays are not planned: they are for data larger than the memory
 runmat  crates/runmat-vm/tests/tables_timetables.rs::tall_extract_preserves_positions_and_global_match_lanes_across_row_chunks#1  # tall arrays and arrayDatastore are not planned
