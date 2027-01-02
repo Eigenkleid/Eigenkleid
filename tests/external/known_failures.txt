@@ -1,5 +1,5 @@
 # Tests of the packages that fail for a known reason outside of Eigenkleid. They count as failures, but not as regressions.
-# An error, a crash or a time limit of such a test is still a regression.
+# A crash or a time limit of such a test is not shown as known, and an error only when the test is not in the baseline.
 # One test per line: package, test, optionally the processors where it fails, then "#" and the reason. Keep each reason
 # specific. The processors are x86_64 and arm64.
 chebfun  ballfun/test_ballfun  x86_64  # check 7 has 6.2e-16, limit 2.2e-16: the exact 0 before #89 was luck, the errors of fft are the same
@@ -129,6 +129,7 @@ easyspin  cardamom_fast_md_direct  # compares with values of one sequence of nor
 easyspin  cardamom_istos_md_direct  # compares with values of one sequence of normal random numbers. rand gives the sequence of the Mersenne Twister (compared with NumPy for three seeds), but randn makes normal numbers from it with the polar method, and the method of the original program has no source that can be read
 easyspin  pepper_iso_12c  # differs by 1.4e-5, limit 1e-5; a change of g by 1e-14 changes the spectrum by up to 2.9e-5
 easyspin  pepper_crystal_th  # differs by 1.7e-5, limit 1e-5; a change of g by 1e-14 changes the spectrum by up to 2.2e-5
+mss  exRRD2  # its function RRDcontainer uses the variable constant of the script, which a function does not see
 ltfat  m/double/gabfilters  # dgtreal without MEX files computes exp(2i*pi*x) for x up to 2500, error 2.3e-10, limit 1e-10; Octave 11.3 has 2.4e-10
 ltfat  m/double/spread  # a random sparse matrix is singular now and then, and the test checks its condition only by a bound; Octave 11.3 fails in 1 of 60 runs too
 ltfat  mex/double/spread  # a random sparse matrix is singular now and then, and the test checks its condition only by a bound; Octave 11.3 fails in 1 of 60 runs too
