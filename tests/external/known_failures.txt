@@ -3,21 +3,19 @@
 # One test per line: package, test, optionally the processors where it fails, then "#" and the reason. Keep each reason
 # specific. The processors are x86_64 and arm64.
 chebfun  ballfun/test_ballfun  x86_64  # check 7 has 6.2e-16, limit 2.2e-16: the exact 0 before #89 was luck, the errors of fft are the same
-chebfun  bndfun/test_sum  # on x86_64 check 3 has 2.55e-14, limit 2.22e-14, with 45320 coefficients
-chebfun  cheb/test_gallery2  # check 2 calls colormap('hsv(600)'), an expression as the name of a map; GNU Octave refuses it too
+chebfun  bndfun/test_sum  # on x86_64 check 3 has 2.55e-14, limit 2.22e-14, with 45320 coefficients; GNU Octave fails it too
 chebfun  chebfun/test_aaatrig  x86_64  # a residue is wrong by 1.09e-8, limit 1e-8; it passes in a build with fused multiply-add (9.4e-9)
 chebfun  chebfun/test_constructor_unbndfun  arm64  # check 11 has 10.4 eps*vscale, limit 10, 3.25 on x86_64: x*exp(x) near the infinite end, where exp makes the rounding of x at least 9 times larger
-chebfun  chebfun/test_fix  # on x86_64 check 7 has 5.6e-19, limit 1.7e-19: the values themselves are below 1e-3
+chebfun  chebfun/test_fix  # on x86_64 check 7 has 5.6e-19, limit 1.7e-19: the values themselves are below 1e-3; GNU Octave fails it too
 chebfun  chebfun/test_overlap  # check 6 uses random points without a seed; the error is near the limit (3.0e-13, limit 4.2e-13, in a run that passed)
 chebfun  chebfun/test_power  # on x86_64 check 23 has 1.01e-12, limit 6.6e-13
-chebfun  chebfun2/test_guide  # checks 9 and 11 give quad2d only AbsTol; its RelTol of 1e-6 ends the work with an error of 9e-12
 chebfun  chebfun3/test_plotting  # checks 9 to 11 and 20 to 22 open .fig files of MATLAB
 chebfun  chebop/test_expm  # on x86_64 check 1: the error of the values is 4e-11, limit 5e-11 for the norm; matrices of second derivatives are badly conditioned, and expm is about as exact as in GNU Octave
-chebfun  chebop2/test_squarewaveequation  # Chebfun uses lyap since #111 and divides by a badly conditioned matrix first; its own solver passes, on x86_64 only with fused multiply-add
-chebfun  chebop2/test_waveequation  # Chebfun uses lyap since #111 and divides by a badly conditioned matrix first; its own solver passes
+chebfun  chebop2/test_squarewaveequation  # Chebfun uses lyap since #111 and divides by a badly conditioned matrix first (lyap itself has a residual below 1e-16); its own solver passes, on x86_64 only with fused multiply-add
+chebfun  chebop2/test_waveequation  # Chebfun uses lyap since #111 and divides by a badly conditioned matrix first (lyap itself has a residual below 1e-16); its own solver passes
 chebfun  chebtech/test_roots  # on x86_64 check 9, a double root: one unit in the last place of a coefficient moves it by 7e-9
 chebfun  diskfunv/test_diff  arm64  # check 5: 2*A - A - A leaves 6.54e-13, limit 2.2e-13; the plus of Chebfun drops the smallest term of A, a third derivative, whose size depends on rounding: 81 eps*vscale, 282 on x86_64, where it is kept; qr and svd are equally exact on both
-chebfun  fun/test_detectEdge  # on x86_64 check 2: one of ten edges is at the border of what Chebfun's search finds; 1e-12 beside it the result is right
+chebfun  fun/test_detectEdge  # on x86_64 check 2: one of ten edges is at the border of what Chebfun's search finds; 1e-12 beside it the result is right; GNU Octave misses more edges
 chebfun  misc/test_jacpts  # on x86_64 check 25 has 3.1e-15, limit 2.2e-15
 chebfun  misc/test_randnfundisk  # check 1 needs the sequence of randn after rng(0); the mean is 1.13, limit 1 +- 0.1
 chebfun  misc/test_ultrapts  # on x86_64 check 40: the limit 1e-12 is about 2 units in the last place of 3237
@@ -25,7 +23,7 @@ chebfun  singfun/test_innerProduct  arm64  # check 6 has 2.61e-15, limit 2.22e-1
 chebfun  trigtech/test_quadpts  # on x86_64 check 4 has 4.44e-16, which is the limit and must be below it
 chebfun  trigtech/test_roots  # on x86_64 check 4 has 5.8e-16, limit 5.6e-16
 chebfun  unbndfun/test_constructor  arm64  # check 11 has 10.4 eps*vscale, limit 10, 3.25 on x86_64: the same function as in chebfun/test_constructor_unbndfun
-chebfun  unbndfun/test_diff  # on x86_64 check 11 has 5.6e-19, limit 1.7e-19: the values themselves are below 1e-3
+chebfun  unbndfun/test_diff  # on x86_64 check 11 has 5.6e-19, limit 1.7e-19: the values themselves are below 1e-3; GNU Octave fails it too
 easyspin  spidyan_detectionframe  arm64  # x and y have imaginary parts of 1.1e-16, so isreal is false, with fused multiply-add; they are 0 without it
 yalmip  bnb/test_bnb_lpqp  # its checks: the expected numbers need the sequence of an old generator, rand('seed', s) or randn('seed', s), which no source shows
 yalmip  bnb/test_bnb_lpqp/test_milp  # the expected numbers need the sequence of an old generator, rand('seed', s) or randn('seed', s), which no source shows

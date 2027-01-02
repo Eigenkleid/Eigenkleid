@@ -400,7 +400,7 @@ function varargout = linkprop(varargin), el_check(nargin == 2 && numel(varargin{
 function varargout = colormap(varargin)
   a = varargin; t = []; if ~isempty(a) && el_ish(a{1}), t = a{1}; a(1) = []; end, if isempty(t), t = gca; end
   if isempty(a), m = get(t, 'Colormap'); if isempty(m) && strcmp(get(t, 'Type'), 'axes'), m = get(ancestor(t, 'figure'), 'Colormap'); end, if isempty(m), m = parula(256); end, varargout = {m}; return; end
-  m = a{1}; if ischar(m) || isstring(m), if strcmpi(m, 'default'), m = []; else, m = feval(char(m), 256); end, else, el_check(ismatrix(m) && isreal(m) && size(m, 2) == 3 && all(m(:) >= 0 & m(:) <= 1), 'colormap', 'the map must have three columns with values from 0 to 1'); end, set(t, 'Colormap', m); if nargout > 0, varargout = {m}; end
+  m = a{1}; if ischar(m) || isstring(m), if strcmpi(m, 'default'), m = []; elseif isvarname(char(m)), m = feval(char(m), 256); else, m = eval(char(m)); end, end, if ~isempty(m), el_check(ismatrix(m) && isreal(m) && size(m, 2) == 3 && all(m(:) >= 0 & m(:) <= 1), 'colormap', 'the map must have three columns with values from 0 to 1'); end, set(t, 'Colormap', m); if nargout > 0, varargout = {m}; end
 end
 function varargout = colororder(varargin)
   a = varargin; t = []; if ~isempty(a) && el_ish(a{1}), t = a{1}; a(1) = []; end, if isempty(t), t = gca; end, el_check(numel(a) < 2, 'colororder', 'too many arguments'); if strcmp(get(t, 'Type'), 'figure'), ax = findobj(t, 'Type', 'axes'); if isempty(ax), ax = axes('Parent', t); end, else, ax = t; end

@@ -34,6 +34,10 @@ abs(quad(@(x) exp(x), 0, 1) - exp(1) + 1) < 1e-6
 # two and three dimensions
 abs(quad2d(@(x, y) x .* y, 0, 1, @(x) x, 1) - 1/8) < 1e-10
 abs(quad2d(@(x, y) 1 ./ (sqrt(x + y) .* (1 + x + y).^2), 0, 1, 0, @(x) 1 - x) - (pi/4 - 1/2)) < 1e-6
+abs(quad2d(@(x, y) exp(-4000 * ((x - 0.313).^2 + (y - 0.27).^2)), -1, 1, -1, 1) - pi / 4000) < 1e-12
+abs(quad2d(@(x, y) cos(x) .* exp(y), 0, 1, 0, 1, 'AbsTol', 1e-13, 'RelTol', 1e-12) - sin(1) * (exp(1) - 1)) < 1e-14
+abs(quad2d(@(x, y) cos(x) .* exp(y), 0, 1, 0, 1) - sin(1) * (exp(1) - 1)) < 1e-12
+quad2d(@(x, y) 1i * ones(size(x)), 0, 1, 0, 1) == 1i
 abs(integral2(@(x, y) exp(-x.^2 - y.^2), -Inf, Inf, -Inf, Inf) - pi) < 1e-6
 abs(integral2(@(x, y) x * y, 0, 1, 0, 2, 'Vectorized', false) - 1) < 1e-10
 abs(integral2(@(x, y) x .* y, 0, 1, 0, 2, 'Method', 'iterated') - 1) < 1e-9
